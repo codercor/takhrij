@@ -6,6 +6,12 @@
 
 **اللغات:** [English](README.md) · [Türkçe](README.tr.md) · **العربية** · **[التجربة الحية دون إنترنت](https://codercor.github.io/takhrij/)**
 
+<p align="center">
+  <a href="https://codercor.github.io/takhrij/">
+    <img src="web/share.jpg" alt="محرك takhrij للتحقق من النصوص الشرعية دون إنترنت" width="900">
+  </a>
+</p>
+
 ---
 
 ## لماذا `takhrij`؟

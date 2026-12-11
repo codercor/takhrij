@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Note: This MIT license applies to all source code, schemas, CLI, MCP server,
-WASM bindings, web frontend, and tooling in this repository. Embedded or bundled
-scriptural texts and translations carry separate attribution and license terms
-documented in DATA_LICENSES.md.

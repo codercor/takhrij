@@ -6,6 +6,12 @@
 
 **Dil:** [English](README.md) · **Türkçe** · [العربية](README.ar.md) · **[Canlı Çevrimdışı Web Demo](https://codercor.github.io/takhrij/)**
 
+<p align="center">
+  <a href="https://codercor.github.io/takhrij/">
+    <img src="web/share.jpg" alt="takhrij çevrimdışı Rust ve WebAssembly doğrulama motoru" width="900">
+  </a>
+</p>
+
 ---
 
 ## Neden `takhrij`?
@@ -48,22 +54,22 @@ Günümüzde dini bilgi kirliliği iki koldan hızla yayılıyor:
 ## Hızlı Kurulum
 
 ```bash
-# 1. Release CLI derle
-cargo build --release -p takhrij-cli
+# 1. Tek komutta crates.io'dan kur (veya GitHub Releases'ten hazır binary indir)
+cargo install takhrij-cli
 
 # 2. Türkçe tanılama ile metin kontrol et
-./target/release/takhrij check --lang tr "Kenzü'l-Arş duasını taşıyana ateş dokunmaz"
-./target/release/takhrij check --lang tr "Kul huvallahu ehad"
+takhrij check --lang tr "Kenzü'l-Arş duasını taşıyana ateş dokunmaz"
+takhrij check --lang tr "Kul huvallahu ehad"
 
 # 3. Ayet veya Sahih Hadis sorgula (çevrimdışı)
-./target/release/takhrij lookup 67:16
-./target/release/takhrij lookup bukhari:6306
+takhrij lookup 67:16
+takhrij lookup bukhari:6306
 
 # 4. CI için SARIF 2.1.0 raporu üret
-./target/release/takhrij check --sarif --fail-on-error doc.md
+takhrij check --sarif --fail-on-error doc.md
 
 # 5. MCP sunucusu olarak çalıştır (Claude Desktop / Cursor / Antigravity / OpenCode)
-./target/release/takhrij mcp
+takhrij mcp
 ```
 
 ---

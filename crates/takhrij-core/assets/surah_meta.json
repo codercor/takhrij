@@ -1,0 +1,1794 @@
+[
+  {
+    "index": 1,
+    "ayas": 7,
+    "name_ar": "الفاتحة",
+    "name_en": "Al-Faatiha",
+    "meaning_en": "The Opening",
+    "name_tr": "Fâtiha",
+    "revelation": "Meccan",
+    "aliases": [
+      "fatiha",
+      "al-fatiha",
+      "al-fatihah",
+      "fatihah",
+      "el-fatiha",
+      "opening",
+      "al-faatiha",
+      "الفاتحة"
+    ]
+  },
+  {
+    "index": 2,
+    "ayas": 286,
+    "name_ar": "البقرة",
+    "name_en": "Al-Baqara",
+    "meaning_en": "The Cow",
+    "name_tr": "Bakara",
+    "revelation": "Medinan",
+    "aliases": [
+      "bakara",
+      "baqara",
+      "baqarah",
+      "al-baqara",
+      "al-baqarah",
+      "el-bakara",
+      "البقرة"
+    ]
+  },
+  {
+    "index": 3,
+    "ayas": 200,
+    "name_ar": "آل عمران",
+    "name_en": "Aal-i-Imraan",
+    "meaning_en": "The Family of Imraan",
+    "name_tr": "Âl-i İmrân",
+    "revelation": "Medinan",
+    "aliases": [
+      "al-i imran",
+      "ali imran",
+      "al imran",
+      "imran",
+      "aal-i-imran",
+      "aal imran",
+      "aal-i-imraan",
+      "آل عمران"
+    ]
+  },
+  {
+    "index": 4,
+    "ayas": 176,
+    "name_ar": "النساء",
+    "name_en": "An-Nisaa",
+    "meaning_en": "The Women",
+    "name_tr": "Nisâ",
+    "revelation": "Medinan",
+    "aliases": [
+      "nisa",
+      "an-nisa",
+      "nisaa",
+      "en-nisa",
+      "an-nisaa",
+      "النساء"
+    ]
+  },
+  {
+    "index": 5,
+    "ayas": 120,
+    "name_ar": "المائدة",
+    "name_en": "Al-Maaida",
+    "meaning_en": "The Table",
+    "name_tr": "Mâide",
+    "revelation": "Medinan",
+    "aliases": [
+      "maide",
+      "maida",
+      "maidah",
+      "al-maida",
+      "al-maidah",
+      "al-maaida",
+      "المائدة"
+    ]
+  },
+  {
+    "index": 6,
+    "ayas": 165,
+    "name_ar": "الأنعام",
+    "name_en": "Al-An'aam",
+    "meaning_en": "The Cattle",
+    "name_tr": "En'âm",
+    "revelation": "Meccan",
+    "aliases": [
+      "enam",
+      "en'am",
+      "anam",
+      "al-anam",
+      "al-an'am",
+      "al-an'aam",
+      "الأنعام"
+    ]
+  },
+  {
+    "index": 7,
+    "ayas": 206,
+    "name_ar": "الأعراف",
+    "name_en": "Al-A'raaf",
+    "meaning_en": "The Heights",
+    "name_tr": "A'râf",
+    "revelation": "Meccan",
+    "aliases": [
+      "araf",
+      "a'raf",
+      "al-araf",
+      "al-a'raf",
+      "al-a'raaf",
+      "الأعراف"
+    ]
+  },
+  {
+    "index": 8,
+    "ayas": 75,
+    "name_ar": "الأنفال",
+    "name_en": "Al-Anfaal",
+    "meaning_en": "The Spoils of War",
+    "name_tr": "Enfâl",
+    "revelation": "Medinan",
+    "aliases": [
+      "enfal",
+      "anfal",
+      "al-anfal",
+      "al-anfaal",
+      "الأنفال"
+    ]
+  },
+  {
+    "index": 9,
+    "ayas": 129,
+    "name_ar": "التوبة",
+    "name_en": "At-Tawba",
+    "meaning_en": "The Repentance",
+    "name_tr": "Tevbe",
+    "revelation": "Medinan",
+    "aliases": [
+      "tevbe",
+      "tawba",
+      "tawbah",
+      "at-tawba",
+      "at-tawbah",
+      "berae",
+      "baraah",
+      "التوبة"
+    ]
+  },
+  {
+    "index": 10,
+    "ayas": 109,
+    "name_ar": "يونس",
+    "name_en": "Yunus",
+    "meaning_en": "Jonas",
+    "name_tr": "Yûnus",
+    "revelation": "Meccan",
+    "aliases": [
+      "yunus",
+      "jonah",
+      "يونس"
+    ]
+  },
+  {
+    "index": 11,
+    "ayas": 123,
+    "name_ar": "هود",
+    "name_en": "Hud",
+    "meaning_en": "Hud",
+    "name_tr": "Hûd",
+    "revelation": "Meccan",
+    "aliases": [
+      "hud",
+      "هود"
+    ]
+  },
+  {
+    "index": 12,
+    "ayas": 111,
+    "name_ar": "يوسف",
+    "name_en": "Yusuf",
+    "meaning_en": "Joseph",
+    "name_tr": "Yûsuf",
+    "revelation": "Meccan",
+    "aliases": [
+      "yusuf",
+      "joseph",
+      "يوسف"
+    ]
+  },
+  {
+    "index": 13,
+    "ayas": 43,
+    "name_ar": "الرعد",
+    "name_en": "Ar-Ra'd",
+    "meaning_en": "The Thunder",
+    "name_tr": "Ra'd",
+    "revelation": "Medinan",
+    "aliases": [
+      "rad",
+      "ra'd",
+      "ar-rad",
+      "ar-ra'd",
+      "الرعد"
+    ]
+  },
+  {
+    "index": 14,
+    "ayas": 52,
+    "name_ar": "ابراهيم",
+    "name_en": "Ibrahim",
+    "meaning_en": "Abraham",
+    "name_tr": "İbrâhîm",
+    "revelation": "Meccan",
+    "aliases": [
+      "ibrahim",
+      "abraham",
+      "ابراهيم"
+    ]
+  },
+  {
+    "index": 15,
+    "ayas": 99,
+    "name_ar": "الحجر",
+    "name_en": "Al-Hijr",
+    "meaning_en": "The Rock",
+    "name_tr": "Hicr",
+    "revelation": "Meccan",
+    "aliases": [
+      "hicr",
+      "hijr",
+      "al-hijr",
+      "الحجر"
+    ]
+  },
+  {
+    "index": 16,
+    "ayas": 128,
+    "name_ar": "النحل",
+    "name_en": "An-Nahl",
+    "meaning_en": "The Bee",
+    "name_tr": "Nahl",
+    "revelation": "Meccan",
+    "aliases": [
+      "nahl",
+      "an-nahl",
+      "النحل"
+    ]
+  },
+  {
+    "index": 17,
+    "ayas": 111,
+    "name_ar": "الإسراء",
+    "name_en": "Al-Israa",
+    "meaning_en": "The Night Journey",
+    "name_tr": "İsrâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "isra",
+      "al-isra",
+      "beni israil",
+      "al-israa",
+      "الإسراء"
+    ]
+  },
+  {
+    "index": 18,
+    "ayas": 110,
+    "name_ar": "الكهف",
+    "name_en": "Al-Kahf",
+    "meaning_en": "The Cave",
+    "name_tr": "Kehf",
+    "revelation": "Meccan",
+    "aliases": [
+      "kehf",
+      "kahf",
+      "al-kahf",
+      "الكهف"
+    ]
+  },
+  {
+    "index": 19,
+    "ayas": 98,
+    "name_ar": "مريم",
+    "name_en": "Maryam",
+    "meaning_en": "Mary",
+    "name_tr": "Meryem",
+    "revelation": "Meccan",
+    "aliases": [
+      "meryem",
+      "maryam",
+      "mary",
+      "مريم"
+    ]
+  },
+  {
+    "index": 20,
+    "ayas": 135,
+    "name_ar": "طه",
+    "name_en": "Taa-Haa",
+    "meaning_en": "Taa-Haa",
+    "name_tr": "Tâhâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "taha",
+      "ta-ha",
+      "taa-haa",
+      "طه"
+    ]
+  },
+  {
+    "index": 21,
+    "ayas": 112,
+    "name_ar": "الأنبياء",
+    "name_en": "Al-Anbiyaa",
+    "meaning_en": "The Prophets",
+    "name_tr": "Enbiyâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "enbiya",
+      "anbiya",
+      "al-anbiya",
+      "anbiyaa",
+      "al-anbiyaa",
+      "الأنبياء"
+    ]
+  },
+  {
+    "index": 22,
+    "ayas": 78,
+    "name_ar": "الحج",
+    "name_en": "Al-Hajj",
+    "meaning_en": "The Pilgrimage",
+    "name_tr": "Hac",
+    "revelation": "Medinan",
+    "aliases": [
+      "hac",
+      "hajj",
+      "al-hajj",
+      "الحج"
+    ]
+  },
+  {
+    "index": 23,
+    "ayas": 118,
+    "name_ar": "المؤمنون",
+    "name_en": "Al-Muminoon",
+    "meaning_en": "The Believers",
+    "name_tr": "Mü'minûn",
+    "revelation": "Meccan",
+    "aliases": [
+      "muminun",
+      "mu'minun",
+      "al-muminun",
+      "al-muminoon",
+      "المؤمنون"
+    ]
+  },
+  {
+    "index": 24,
+    "ayas": 64,
+    "name_ar": "النور",
+    "name_en": "An-Noor",
+    "meaning_en": "The Light",
+    "name_tr": "Nûr",
+    "revelation": "Medinan",
+    "aliases": [
+      "nur",
+      "noor",
+      "an-nur",
+      "an-noor",
+      "النور"
+    ]
+  },
+  {
+    "index": 25,
+    "ayas": 77,
+    "name_ar": "الفرقان",
+    "name_en": "Al-Furqaan",
+    "meaning_en": "The Criterion",
+    "name_tr": "Furkân",
+    "revelation": "Meccan",
+    "aliases": [
+      "furkan",
+      "furqan",
+      "al-furqan",
+      "al-furqaan",
+      "الفرقان"
+    ]
+  },
+  {
+    "index": 26,
+    "ayas": 227,
+    "name_ar": "الشعراء",
+    "name_en": "Ash-Shu'araa",
+    "meaning_en": "The Poets",
+    "name_tr": "Şuarâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "suara",
+      "shuara",
+      "ash-shuara",
+      "shu'ara",
+      "ash-shu'araa",
+      "الشعراء"
+    ]
+  },
+  {
+    "index": 27,
+    "ayas": 93,
+    "name_ar": "النمل",
+    "name_en": "An-Naml",
+    "meaning_en": "The Ant",
+    "name_tr": "Neml",
+    "revelation": "Meccan",
+    "aliases": [
+      "neml",
+      "naml",
+      "an-naml",
+      "النمل"
+    ]
+  },
+  {
+    "index": 28,
+    "ayas": 88,
+    "name_ar": "القصص",
+    "name_en": "Al-Qasas",
+    "meaning_en": "The Stories",
+    "name_tr": "Kasas",
+    "revelation": "Meccan",
+    "aliases": [
+      "kasas",
+      "qasas",
+      "al-qasas",
+      "القصص"
+    ]
+  },
+  {
+    "index": 29,
+    "ayas": 69,
+    "name_ar": "العنكبوت",
+    "name_en": "Al-Ankaboot",
+    "meaning_en": "The Spider",
+    "name_tr": "Ankebût",
+    "revelation": "Meccan",
+    "aliases": [
+      "ankebut",
+      "ankabut",
+      "al-ankabut",
+      "al-ankaboot",
+      "العنكبوت"
+    ]
+  },
+  {
+    "index": 30,
+    "ayas": 60,
+    "name_ar": "الروم",
+    "name_en": "Ar-Room",
+    "meaning_en": "The Romans",
+    "name_tr": "Rûm",
+    "revelation": "Meccan",
+    "aliases": [
+      "rum",
+      "ar-rum",
+      "room",
+      "ar-room",
+      "الروم"
+    ]
+  },
+  {
+    "index": 31,
+    "ayas": 34,
+    "name_ar": "لقمان",
+    "name_en": "Luqman",
+    "meaning_en": "Luqman",
+    "name_tr": "Lokmân",
+    "revelation": "Meccan",
+    "aliases": [
+      "lokman",
+      "luqman",
+      "لقمان"
+    ]
+  },
+  {
+    "index": 32,
+    "ayas": 30,
+    "name_ar": "السجدة",
+    "name_en": "As-Sajda",
+    "meaning_en": "The Prostration",
+    "name_tr": "Secde",
+    "revelation": "Meccan",
+    "aliases": [
+      "secde",
+      "sajda",
+      "sajdah",
+      "as-sajda",
+      "as-sajdah",
+      "السجدة"
+    ]
+  },
+  {
+    "index": 33,
+    "ayas": 73,
+    "name_ar": "الأحزاب",
+    "name_en": "Al-Ahzaab",
+    "meaning_en": "The Clans",
+    "name_tr": "Ahzâb",
+    "revelation": "Medinan",
+    "aliases": [
+      "ahzab",
+      "al-ahzab",
+      "al-ahzaab",
+      "الأحزاب"
+    ]
+  },
+  {
+    "index": 34,
+    "ayas": 54,
+    "name_ar": "سبإ",
+    "name_en": "Saba",
+    "meaning_en": "Sheba",
+    "name_tr": "Sebe'",
+    "revelation": "Meccan",
+    "aliases": [
+      "sebe",
+      "saba",
+      "sheba",
+      "سبإ"
+    ]
+  },
+  {
+    "index": 35,
+    "ayas": 45,
+    "name_ar": "فاطر",
+    "name_en": "Faatir",
+    "meaning_en": "The Originator",
+    "name_tr": "Fâtır",
+    "revelation": "Meccan",
+    "aliases": [
+      "fatir",
+      "faatir",
+      "فاطر"
+    ]
+  },
+  {
+    "index": 36,
+    "ayas": 83,
+    "name_ar": "يس",
+    "name_en": "Yaseen",
+    "meaning_en": "Yaseen",
+    "name_tr": "Yâsîn",
+    "revelation": "Meccan",
+    "aliases": [
+      "yasin",
+      "yaseen",
+      "ya-sin",
+      "ya-seen",
+      "يس"
+    ]
+  },
+  {
+    "index": 37,
+    "ayas": 182,
+    "name_ar": "الصافات",
+    "name_en": "As-Saaffaat",
+    "meaning_en": "Those drawn up in Ranks",
+    "name_tr": "Sâffât",
+    "revelation": "Meccan",
+    "aliases": [
+      "saffat",
+      "as-saffat",
+      "saaffat",
+      "as-saaffaat",
+      "الصافات"
+    ]
+  },
+  {
+    "index": 38,
+    "ayas": 88,
+    "name_ar": "ص",
+    "name_en": "Saad",
+    "meaning_en": "The letter Saad",
+    "name_tr": "Sâd",
+    "revelation": "Meccan",
+    "aliases": [
+      "sad",
+      "saad",
+      "ص"
+    ]
+  },
+  {
+    "index": 39,
+    "ayas": 75,
+    "name_ar": "الزمر",
+    "name_en": "Az-Zumar",
+    "meaning_en": "The Groups",
+    "name_tr": "Zümer",
+    "revelation": "Meccan",
+    "aliases": [
+      "zumer",
+      "zumar",
+      "az-zumar",
+      "الزمر"
+    ]
+  },
+  {
+    "index": 40,
+    "ayas": 85,
+    "name_ar": "غافر",
+    "name_en": "Al-Ghaafir",
+    "meaning_en": "The Forgiver",
+    "name_tr": "Mü'min (Ğâfir)",
+    "revelation": "Meccan",
+    "aliases": [
+      "mumin",
+      "gafir",
+      "ghafir",
+      "al-ghafir",
+      "al-mumin",
+      "al-ghaafir",
+      "غافر"
+    ]
+  },
+  {
+    "index": 41,
+    "ayas": 54,
+    "name_ar": "فصلت",
+    "name_en": "Fussilat",
+    "meaning_en": "Explained in detail",
+    "name_tr": "Fussilet",
+    "revelation": "Meccan",
+    "aliases": [
+      "fussilet",
+      "fussilat",
+      "فصلت"
+    ]
+  },
+  {
+    "index": 42,
+    "ayas": 53,
+    "name_ar": "الشورى",
+    "name_en": "Ash-Shura",
+    "meaning_en": "Consultation",
+    "name_tr": "Şûrâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "sura",
+      "shura",
+      "ash-shura",
+      "الشورى"
+    ]
+  },
+  {
+    "index": 43,
+    "ayas": 89,
+    "name_ar": "الزخرف",
+    "name_en": "Az-Zukhruf",
+    "meaning_en": "Ornaments of gold",
+    "name_tr": "Zuhruf",
+    "revelation": "Meccan",
+    "aliases": [
+      "zuhruf",
+      "zukhruf",
+      "az-zukhruf",
+      "الزخرف"
+    ]
+  },
+  {
+    "index": 44,
+    "ayas": 59,
+    "name_ar": "الدخان",
+    "name_en": "Ad-Dukhaan",
+    "meaning_en": "The Smoke",
+    "name_tr": "Duhân",
+    "revelation": "Meccan",
+    "aliases": [
+      "duhan",
+      "dukhan",
+      "ad-dukhan",
+      "ad-dukhaan",
+      "الدخان"
+    ]
+  },
+  {
+    "index": 45,
+    "ayas": 37,
+    "name_ar": "الجاثية",
+    "name_en": "Al-Jaathiya",
+    "meaning_en": "Crouching",
+    "name_tr": "Câsiye",
+    "revelation": "Meccan",
+    "aliases": [
+      "casiye",
+      "jathiya",
+      "jathiyah",
+      "al-jathiya",
+      "al-jaathiya",
+      "الجاثية"
+    ]
+  },
+  {
+    "index": 46,
+    "ayas": 35,
+    "name_ar": "الأحقاف",
+    "name_en": "Al-Ahqaf",
+    "meaning_en": "The Dunes",
+    "name_tr": "Ahkâf",
+    "revelation": "Meccan",
+    "aliases": [
+      "ahkaf",
+      "ahqaf",
+      "al-ahqaf",
+      "الأحقاف"
+    ]
+  },
+  {
+    "index": 47,
+    "ayas": 38,
+    "name_ar": "محمد",
+    "name_en": "Muhammad",
+    "meaning_en": "Muhammad",
+    "name_tr": "Muhammed",
+    "revelation": "Medinan",
+    "aliases": [
+      "muhammed",
+      "muhammad",
+      "محمد"
+    ]
+  },
+  {
+    "index": 48,
+    "ayas": 29,
+    "name_ar": "الفتح",
+    "name_en": "Al-Fath",
+    "meaning_en": "The Victory",
+    "name_tr": "Fetih",
+    "revelation": "Medinan",
+    "aliases": [
+      "fetih",
+      "fath",
+      "al-fath",
+      "الفتح"
+    ]
+  },
+  {
+    "index": 49,
+    "ayas": 18,
+    "name_ar": "الحجرات",
+    "name_en": "Al-Hujuraat",
+    "meaning_en": "The Inner Apartments",
+    "name_tr": "Hucurât",
+    "revelation": "Medinan",
+    "aliases": [
+      "hucurat",
+      "hujurat",
+      "hujuraat",
+      "al-hujurat",
+      "al-hujuraat",
+      "الحجرات"
+    ]
+  },
+  {
+    "index": 50,
+    "ayas": 45,
+    "name_ar": "ق",
+    "name_en": "Qaaf",
+    "meaning_en": "The letter Qaaf",
+    "name_tr": "Kâf",
+    "revelation": "Meccan",
+    "aliases": [
+      "kaf",
+      "qaf",
+      "qaaf",
+      "ق"
+    ]
+  },
+  {
+    "index": 51,
+    "ayas": 60,
+    "name_ar": "الذاريات",
+    "name_en": "Adh-Dhaariyat",
+    "meaning_en": "The Winnowing Winds",
+    "name_tr": "Zâriyât",
+    "revelation": "Meccan",
+    "aliases": [
+      "zariyat",
+      "dhariyat",
+      "adh-dhariyat",
+      "adh-dhaariyat",
+      "الذاريات"
+    ]
+  },
+  {
+    "index": 52,
+    "ayas": 49,
+    "name_ar": "الطور",
+    "name_en": "At-Tur",
+    "meaning_en": "The Mount",
+    "name_tr": "Tûr",
+    "revelation": "Meccan",
+    "aliases": [
+      "tur",
+      "at-tur",
+      "الطور"
+    ]
+  },
+  {
+    "index": 53,
+    "ayas": 62,
+    "name_ar": "النجم",
+    "name_en": "An-Najm",
+    "meaning_en": "The Star",
+    "name_tr": "Necm",
+    "revelation": "Meccan",
+    "aliases": [
+      "necm",
+      "najm",
+      "an-najm",
+      "النجم"
+    ]
+  },
+  {
+    "index": 54,
+    "ayas": 55,
+    "name_ar": "القمر",
+    "name_en": "Al-Qamar",
+    "meaning_en": "The Moon",
+    "name_tr": "Kamer",
+    "revelation": "Meccan",
+    "aliases": [
+      "kamer",
+      "qamar",
+      "al-qamar",
+      "القمر"
+    ]
+  },
+  {
+    "index": 55,
+    "ayas": 78,
+    "name_ar": "الرحمن",
+    "name_en": "Ar-Rahmaan",
+    "meaning_en": "The Beneficent",
+    "name_tr": "Rahmân",
+    "revelation": "Medinan",
+    "aliases": [
+      "rahman",
+      "ar-rahman",
+      "ar-rahmaan",
+      "الرحمن"
+    ]
+  },
+  {
+    "index": 56,
+    "ayas": 96,
+    "name_ar": "الواقعة",
+    "name_en": "Al-Waaqia",
+    "meaning_en": "The Inevitable",
+    "name_tr": "Vâkıa",
+    "revelation": "Meccan",
+    "aliases": [
+      "vakia",
+      "waqia",
+      "waqiah",
+      "al-waqia",
+      "al-waqiah",
+      "al-waaqia",
+      "الواقعة"
+    ]
+  },
+  {
+    "index": 57,
+    "ayas": 29,
+    "name_ar": "الحديد",
+    "name_en": "Al-Hadid",
+    "meaning_en": "The Iron",
+    "name_tr": "Hadîd",
+    "revelation": "Medinan",
+    "aliases": [
+      "hadid",
+      "al-hadid",
+      "الحديد"
+    ]
+  },
+  {
+    "index": 58,
+    "ayas": 22,
+    "name_ar": "المجادلة",
+    "name_en": "Al-Mujaadila",
+    "meaning_en": "The Pleading Woman",
+    "name_tr": "Mücâdele",
+    "revelation": "Medinan",
+    "aliases": [
+      "mucadele",
+      "mujadila",
+      "mujadala",
+      "al-mujadila",
+      "al-mujaadila",
+      "المجادلة"
+    ]
+  },
+  {
+    "index": 59,
+    "ayas": 24,
+    "name_ar": "الحشر",
+    "name_en": "Al-Hashr",
+    "meaning_en": "The Exile",
+    "name_tr": "Haşr",
+    "revelation": "Medinan",
+    "aliases": [
+      "hasr",
+      "hashr",
+      "al-hashr",
+      "الحشر"
+    ]
+  },
+  {
+    "index": 60,
+    "ayas": 13,
+    "name_ar": "الممتحنة",
+    "name_en": "Al-Mumtahana",
+    "meaning_en": "She that is to be examined",
+    "name_tr": "Mümtehine",
+    "revelation": "Medinan",
+    "aliases": [
+      "mumtehine",
+      "mumtahina",
+      "mumtahanah",
+      "al-mumtahina",
+      "al-mumtahana",
+      "الممتحنة"
+    ]
+  },
+  {
+    "index": 61,
+    "ayas": 14,
+    "name_ar": "الصف",
+    "name_en": "As-Saff",
+    "meaning_en": "The Ranks",
+    "name_tr": "Saf",
+    "revelation": "Medinan",
+    "aliases": [
+      "saf",
+      "saff",
+      "as-saff",
+      "الصف"
+    ]
+  },
+  {
+    "index": 62,
+    "ayas": 11,
+    "name_ar": "الجمعة",
+    "name_en": "Al-Jumu'a",
+    "meaning_en": "Friday",
+    "name_tr": "Cum'a",
+    "revelation": "Medinan",
+    "aliases": [
+      "cuma",
+      "jumua",
+      "jumuah",
+      "al-jumua",
+      "al-jumuah",
+      "al-jumu'a",
+      "الجمعة"
+    ]
+  },
+  {
+    "index": 63,
+    "ayas": 11,
+    "name_ar": "المنافقون",
+    "name_en": "Al-Munaafiqoon",
+    "meaning_en": "The Hypocrites",
+    "name_tr": "Münâfikûn",
+    "revelation": "Medinan",
+    "aliases": [
+      "munafikun",
+      "munafiqun",
+      "al-munafiqun",
+      "al-munaafiqoon",
+      "المنافقون"
+    ]
+  },
+  {
+    "index": 64,
+    "ayas": 18,
+    "name_ar": "التغابن",
+    "name_en": "At-Taghaabun",
+    "meaning_en": "Mutual Disillusion",
+    "name_tr": "Tegâbün",
+    "revelation": "Medinan",
+    "aliases": [
+      "tegabun",
+      "taghabun",
+      "at-taghabun",
+      "at-taghaabun",
+      "التغابن"
+    ]
+  },
+  {
+    "index": 65,
+    "ayas": 12,
+    "name_ar": "الطلاق",
+    "name_en": "At-Talaaq",
+    "meaning_en": "Divorce",
+    "name_tr": "Talâk",
+    "revelation": "Medinan",
+    "aliases": [
+      "talak",
+      "talaq",
+      "at-talaq",
+      "at-talaaq",
+      "الطلاق"
+    ]
+  },
+  {
+    "index": 66,
+    "ayas": 12,
+    "name_ar": "التحريم",
+    "name_en": "At-Tahrim",
+    "meaning_en": "The Prohibition",
+    "name_tr": "Tahrîm",
+    "revelation": "Medinan",
+    "aliases": [
+      "tahrim",
+      "at-tahrim",
+      "التحريم"
+    ]
+  },
+  {
+    "index": 67,
+    "ayas": 30,
+    "name_ar": "الملك",
+    "name_en": "Al-Mulk",
+    "meaning_en": "The Sovereignty",
+    "name_tr": "Mülk",
+    "revelation": "Meccan",
+    "aliases": [
+      "mulk",
+      "al-mulk",
+      "tebareke",
+      "tabarak",
+      "الملك"
+    ]
+  },
+  {
+    "index": 68,
+    "ayas": 52,
+    "name_ar": "القلم",
+    "name_en": "Al-Qalam",
+    "meaning_en": "The Pen",
+    "name_tr": "Kalem",
+    "revelation": "Meccan",
+    "aliases": [
+      "kalem",
+      "qalam",
+      "al-qalam",
+      "القلم"
+    ]
+  },
+  {
+    "index": 69,
+    "ayas": 52,
+    "name_ar": "الحاقة",
+    "name_en": "Al-Haaqqa",
+    "meaning_en": "The Reality",
+    "name_tr": "Hâkka",
+    "revelation": "Meccan",
+    "aliases": [
+      "hakka",
+      "haqqa",
+      "haqqah",
+      "al-haqqa",
+      "al-haaqqa",
+      "الحاقة"
+    ]
+  },
+  {
+    "index": 70,
+    "ayas": 44,
+    "name_ar": "المعارج",
+    "name_en": "Al-Ma'aarij",
+    "meaning_en": "The Ascending Stairways",
+    "name_tr": "Meâric",
+    "revelation": "Meccan",
+    "aliases": [
+      "mearic",
+      "maarij",
+      "al-maarij",
+      "al-ma'aarij",
+      "المعارج"
+    ]
+  },
+  {
+    "index": 71,
+    "ayas": 28,
+    "name_ar": "نوح",
+    "name_en": "Nooh",
+    "meaning_en": "Noah",
+    "name_tr": "Nûh",
+    "revelation": "Meccan",
+    "aliases": [
+      "nuh",
+      "nooh",
+      "noah",
+      "نوح"
+    ]
+  },
+  {
+    "index": 72,
+    "ayas": 28,
+    "name_ar": "الجن",
+    "name_en": "Al-Jinn",
+    "meaning_en": "The Jinn",
+    "name_tr": "Cin",
+    "revelation": "Meccan",
+    "aliases": [
+      "cin",
+      "jinn",
+      "al-jinn",
+      "الجن"
+    ]
+  },
+  {
+    "index": 73,
+    "ayas": 20,
+    "name_ar": "المزمل",
+    "name_en": "Al-Muzzammil",
+    "meaning_en": "The Enshrouded One",
+    "name_tr": "Müzzemmil",
+    "revelation": "Meccan",
+    "aliases": [
+      "muzzemmil",
+      "muzzammil",
+      "al-muzzammil",
+      "المزمل"
+    ]
+  },
+  {
+    "index": 74,
+    "ayas": 56,
+    "name_ar": "المدثر",
+    "name_en": "Al-Muddaththir",
+    "meaning_en": "The Cloaked One",
+    "name_tr": "Müddessir",
+    "revelation": "Meccan",
+    "aliases": [
+      "muddessir",
+      "muddaththir",
+      "al-muddaththir",
+      "المدثر"
+    ]
+  },
+  {
+    "index": 75,
+    "ayas": 40,
+    "name_ar": "القيامة",
+    "name_en": "Al-Qiyaama",
+    "meaning_en": "The Resurrection",
+    "name_tr": "Kıyâmet",
+    "revelation": "Meccan",
+    "aliases": [
+      "kiyamet",
+      "qiyama",
+      "qiyamah",
+      "al-qiyama",
+      "al-qiyaama",
+      "القيامة"
+    ]
+  },
+  {
+    "index": 76,
+    "ayas": 31,
+    "name_ar": "الانسان",
+    "name_en": "Al-Insaan",
+    "meaning_en": "Man",
+    "name_tr": "İnsân",
+    "revelation": "Medinan",
+    "aliases": [
+      "insan",
+      "al-insan",
+      "dehr",
+      "dahr",
+      "al-insaan",
+      "الانسان"
+    ]
+  },
+  {
+    "index": 77,
+    "ayas": 50,
+    "name_ar": "المرسلات",
+    "name_en": "Al-Mursalaat",
+    "meaning_en": "The Emissaries",
+    "name_tr": "Mürselât",
+    "revelation": "Meccan",
+    "aliases": [
+      "murselat",
+      "mursalat",
+      "al-mursalat",
+      "al-mursalaat",
+      "المرسلات"
+    ]
+  },
+  {
+    "index": 78,
+    "ayas": 40,
+    "name_ar": "النبإ",
+    "name_en": "An-Naba",
+    "meaning_en": "The Announcement",
+    "name_tr": "Nebe'",
+    "revelation": "Meccan",
+    "aliases": [
+      "nebe",
+      "naba",
+      "an-naba",
+      "amme",
+      "النبإ"
+    ]
+  },
+  {
+    "index": 79,
+    "ayas": 46,
+    "name_ar": "النازعات",
+    "name_en": "An-Naazi'aat",
+    "meaning_en": "Those who drag forth",
+    "name_tr": "Nâziât",
+    "revelation": "Meccan",
+    "aliases": [
+      "naziat",
+      "naziaat",
+      "an-naziat",
+      "an-naazi'aat",
+      "النازعات"
+    ]
+  },
+  {
+    "index": 80,
+    "ayas": 42,
+    "name_ar": "عبس",
+    "name_en": "Abasa",
+    "meaning_en": "He frowned",
+    "name_tr": "Abese",
+    "revelation": "Meccan",
+    "aliases": [
+      "abese",
+      "abasa",
+      "عبس"
+    ]
+  },
+  {
+    "index": 81,
+    "ayas": 29,
+    "name_ar": "التكوير",
+    "name_en": "At-Takwir",
+    "meaning_en": "The Overthrowing",
+    "name_tr": "Tekvîr",
+    "revelation": "Meccan",
+    "aliases": [
+      "tekvir",
+      "takwir",
+      "at-takwir",
+      "التكوير"
+    ]
+  },
+  {
+    "index": 82,
+    "ayas": 19,
+    "name_ar": "الإنفطار",
+    "name_en": "Al-Infitaar",
+    "meaning_en": "The Cleaving",
+    "name_tr": "İnfitâr",
+    "revelation": "Meccan",
+    "aliases": [
+      "infitar",
+      "al-infitar",
+      "al-infitaar",
+      "الإنفطار"
+    ]
+  },
+  {
+    "index": 83,
+    "ayas": 36,
+    "name_ar": "المطففين",
+    "name_en": "Al-Mutaffifin",
+    "meaning_en": "Defrauding",
+    "name_tr": "Mutaffifîn",
+    "revelation": "Meccan",
+    "aliases": [
+      "mutaffifin",
+      "al-mutaffifin",
+      "المطففين"
+    ]
+  },
+  {
+    "index": 84,
+    "ayas": 25,
+    "name_ar": "الإنشقاق",
+    "name_en": "Al-Inshiqaaq",
+    "meaning_en": "The Splitting Open",
+    "name_tr": "İnşikâk",
+    "revelation": "Meccan",
+    "aliases": [
+      "insikak",
+      "inshiqaq",
+      "al-inshiqaq",
+      "al-inshiqaaq",
+      "الإنشقاق"
+    ]
+  },
+  {
+    "index": 85,
+    "ayas": 22,
+    "name_ar": "البروج",
+    "name_en": "Al-Burooj",
+    "meaning_en": "The Constellations",
+    "name_tr": "Bürûc",
+    "revelation": "Meccan",
+    "aliases": [
+      "buruc",
+      "buruj",
+      "al-buruj",
+      "al-burooj",
+      "البروج"
+    ]
+  },
+  {
+    "index": 86,
+    "ayas": 17,
+    "name_ar": "الطارق",
+    "name_en": "At-Taariq",
+    "meaning_en": "The Morning Star",
+    "name_tr": "Târık",
+    "revelation": "Meccan",
+    "aliases": [
+      "tarik",
+      "tariq",
+      "at-tariq",
+      "at-taariq",
+      "الطارق"
+    ]
+  },
+  {
+    "index": 87,
+    "ayas": 19,
+    "name_ar": "الأعلى",
+    "name_en": "Al-A'laa",
+    "meaning_en": "The Most High",
+    "name_tr": "A'lâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "ala",
+      "a'la",
+      "al-ala",
+      "al-a'la",
+      "al-a'laa",
+      "الأعلى"
+    ]
+  },
+  {
+    "index": 88,
+    "ayas": 26,
+    "name_ar": "الغاشية",
+    "name_en": "Al-Ghaashiya",
+    "meaning_en": "The Overwhelming",
+    "name_tr": "Gâşiye",
+    "revelation": "Meccan",
+    "aliases": [
+      "gasiye",
+      "ghashiya",
+      "ghashiyah",
+      "al-ghashiya",
+      "al-ghaashiya",
+      "الغاشية"
+    ]
+  },
+  {
+    "index": 89,
+    "ayas": 30,
+    "name_ar": "الفجر",
+    "name_en": "Al-Fajr",
+    "meaning_en": "The Dawn",
+    "name_tr": "Fecr",
+    "revelation": "Meccan",
+    "aliases": [
+      "fecr",
+      "fajr",
+      "al-fajr",
+      "الفجر"
+    ]
+  },
+  {
+    "index": 90,
+    "ayas": 20,
+    "name_ar": "البلد",
+    "name_en": "Al-Balad",
+    "meaning_en": "The City",
+    "name_tr": "Beled",
+    "revelation": "Meccan",
+    "aliases": [
+      "beled",
+      "balad",
+      "al-balad",
+      "البلد"
+    ]
+  },
+  {
+    "index": 91,
+    "ayas": 15,
+    "name_ar": "الشمس",
+    "name_en": "Ash-Shams",
+    "meaning_en": "The Sun",
+    "name_tr": "Şems",
+    "revelation": "Meccan",
+    "aliases": [
+      "sems",
+      "shams",
+      "ash-shams",
+      "الشمس"
+    ]
+  },
+  {
+    "index": 92,
+    "ayas": 21,
+    "name_ar": "الليل",
+    "name_en": "Al-Lail",
+    "meaning_en": "The Night",
+    "name_tr": "Leyl",
+    "revelation": "Meccan",
+    "aliases": [
+      "leyl",
+      "layl",
+      "lail",
+      "al-layl",
+      "al-lail",
+      "الليل"
+    ]
+  },
+  {
+    "index": 93,
+    "ayas": 11,
+    "name_ar": "الضحى",
+    "name_en": "Ad-Dhuhaa",
+    "meaning_en": "The Morning Hours",
+    "name_tr": "Duhâ",
+    "revelation": "Meccan",
+    "aliases": [
+      "duha",
+      "ad-duha",
+      "dhuha",
+      "ad-dhuhaa",
+      "الضحى"
+    ]
+  },
+  {
+    "index": 94,
+    "ayas": 8,
+    "name_ar": "الشرح",
+    "name_en": "Ash-Sharh",
+    "meaning_en": "The Consolation",
+    "name_tr": "İnşirâh",
+    "revelation": "Meccan",
+    "aliases": [
+      "insirah",
+      "inshirah",
+      "sharh",
+      "ash-sharh",
+      "elem nesrah",
+      "الشرح"
+    ]
+  },
+  {
+    "index": 95,
+    "ayas": 8,
+    "name_ar": "التين",
+    "name_en": "At-Tin",
+    "meaning_en": "The Fig",
+    "name_tr": "Tîn",
+    "revelation": "Meccan",
+    "aliases": [
+      "tin",
+      "at-tin",
+      "teen",
+      "التين"
+    ]
+  },
+  {
+    "index": 96,
+    "ayas": 19,
+    "name_ar": "العلق",
+    "name_en": "Al-Alaq",
+    "meaning_en": "The Clot",
+    "name_tr": "Alak",
+    "revelation": "Meccan",
+    "aliases": [
+      "alak",
+      "alaq",
+      "al-alaq",
+      "العلق"
+    ]
+  },
+  {
+    "index": 97,
+    "ayas": 5,
+    "name_ar": "القدر",
+    "name_en": "Al-Qadr",
+    "meaning_en": "The Power, Fate",
+    "name_tr": "Kadir",
+    "revelation": "Meccan",
+    "aliases": [
+      "kadir",
+      "qadr",
+      "al-qadr",
+      "القدر"
+    ]
+  },
+  {
+    "index": 98,
+    "ayas": 8,
+    "name_ar": "البينة",
+    "name_en": "Al-Bayyina",
+    "meaning_en": "The Evidence",
+    "name_tr": "Beyyine",
+    "revelation": "Medinan",
+    "aliases": [
+      "beyyine",
+      "bayyina",
+      "bayyinah",
+      "al-bayyina",
+      "البينة"
+    ]
+  },
+  {
+    "index": 99,
+    "ayas": 8,
+    "name_ar": "الزلزلة",
+    "name_en": "Az-Zalzala",
+    "meaning_en": "The Earthquake",
+    "name_tr": "Zilzâl",
+    "revelation": "Medinan",
+    "aliases": [
+      "zilzal",
+      "zalzala",
+      "zalzalah",
+      "az-zalzala",
+      "الزلزلة"
+    ]
+  },
+  {
+    "index": 100,
+    "ayas": 11,
+    "name_ar": "العاديات",
+    "name_en": "Al-Aadiyaat",
+    "meaning_en": "The Chargers",
+    "name_tr": "Âdiyât",
+    "revelation": "Meccan",
+    "aliases": [
+      "adiyat",
+      "aadiyat",
+      "al-adiyat",
+      "al-aadiyaat",
+      "العاديات"
+    ]
+  },
+  {
+    "index": 101,
+    "ayas": 11,
+    "name_ar": "القارعة",
+    "name_en": "Al-Qaari'a",
+    "meaning_en": "The Calamity",
+    "name_tr": "Kâria",
+    "revelation": "Meccan",
+    "aliases": [
+      "karia",
+      "qaria",
+      "qariah",
+      "al-qaria",
+      "al-qaari'a",
+      "القارعة"
+    ]
+  },
+  {
+    "index": 102,
+    "ayas": 8,
+    "name_ar": "التكاثر",
+    "name_en": "At-Takaathur",
+    "meaning_en": "Competition",
+    "name_tr": "Tekâsür",
+    "revelation": "Meccan",
+    "aliases": [
+      "tekasur",
+      "takathur",
+      "at-takathur",
+      "at-takaathur",
+      "التكاثر"
+    ]
+  },
+  {
+    "index": 103,
+    "ayas": 3,
+    "name_ar": "العصر",
+    "name_en": "Al-Asr",
+    "meaning_en": "The Declining Day, Epoch",
+    "name_tr": "Asr",
+    "revelation": "Meccan",
+    "aliases": [
+      "asr",
+      "al-asr",
+      "العصر"
+    ]
+  },
+  {
+    "index": 104,
+    "ayas": 9,
+    "name_ar": "الهمزة",
+    "name_en": "Al-Humaza",
+    "meaning_en": "The Traducer",
+    "name_tr": "Hümeze",
+    "revelation": "Meccan",
+    "aliases": [
+      "humeze",
+      "humaza",
+      "humazah",
+      "al-humaza",
+      "الهمزة"
+    ]
+  },
+  {
+    "index": 105,
+    "ayas": 5,
+    "name_ar": "الفيل",
+    "name_en": "Al-Fil",
+    "meaning_en": "The Elephant",
+    "name_tr": "Fîl",
+    "revelation": "Meccan",
+    "aliases": [
+      "fil",
+      "feel",
+      "al-fil",
+      "الفيل"
+    ]
+  },
+  {
+    "index": 106,
+    "ayas": 4,
+    "name_ar": "قريش",
+    "name_en": "Quraish",
+    "meaning_en": "Quraysh",
+    "name_tr": "Kureyş",
+    "revelation": "Meccan",
+    "aliases": [
+      "kureys",
+      "quraysh",
+      "quraish",
+      "قريش"
+    ]
+  },
+  {
+    "index": 107,
+    "ayas": 7,
+    "name_ar": "الماعون",
+    "name_en": "Al-Maa'un",
+    "meaning_en": "Almsgiving",
+    "name_tr": "Mâûn",
+    "revelation": "Meccan",
+    "aliases": [
+      "maun",
+      "maaun",
+      "al-maun",
+      "al-maa'un",
+      "الماعون"
+    ]
+  },
+  {
+    "index": 108,
+    "ayas": 3,
+    "name_ar": "الكوثر",
+    "name_en": "Al-Kawthar",
+    "meaning_en": "Abundance",
+    "name_tr": "Kevser",
+    "revelation": "Meccan",
+    "aliases": [
+      "kevser",
+      "kawthar",
+      "kauthar",
+      "al-kawthar",
+      "الكوثر"
+    ]
+  },
+  {
+    "index": 109,
+    "ayas": 6,
+    "name_ar": "الكافرون",
+    "name_en": "Al-Kaafiroon",
+    "meaning_en": "The Disbelievers",
+    "name_tr": "Kâfirûn",
+    "revelation": "Meccan",
+    "aliases": [
+      "kafirun",
+      "kafiroon",
+      "al-kafirun",
+      "al-kaafiroon",
+      "الكافرون"
+    ]
+  },
+  {
+    "index": 110,
+    "ayas": 3,
+    "name_ar": "النصر",
+    "name_en": "An-Nasr",
+    "meaning_en": "Divine Support",
+    "name_tr": "Nasr",
+    "revelation": "Medinan",
+    "aliases": [
+      "nasr",
+      "an-nasr",
+      "النصر"
+    ]
+  },
+  {
+    "index": 111,
+    "ayas": 5,
+    "name_ar": "المسد",
+    "name_en": "Al-Masad",
+    "meaning_en": "The Palm Fibre",
+    "name_tr": "Tebbet (Mesed)",
+    "revelation": "Meccan",
+    "aliases": [
+      "tebbet",
+      "mesed",
+      "masad",
+      "al-masad",
+      "lahab",
+      "المسد"
+    ]
+  },
+  {
+    "index": 112,
+    "ayas": 4,
+    "name_ar": "الإخلاص",
+    "name_en": "Al-Ikhlaas",
+    "meaning_en": "Sincerity",
+    "name_tr": "İhlâs",
+    "revelation": "Meccan",
+    "aliases": [
+      "ihlas",
+      "ikhlas",
+      "al-ikhlas",
+      "al-ikhlaas",
+      "الإخلاص"
+    ]
+  },
+  {
+    "index": 113,
+    "ayas": 5,
+    "name_ar": "الفلق",
+    "name_en": "Al-Falaq",
+    "meaning_en": "The Dawn",
+    "name_tr": "Felak",
+    "revelation": "Meccan",
+    "aliases": [
+      "felak",
+      "falaq",
+      "al-falaq",
+      "الفلق"
+    ]
+  },
+  {
+    "index": 114,
+    "ayas": 6,
+    "name_ar": "الناس",
+    "name_en": "An-Naas",
+    "meaning_en": "Mankind",
+    "name_tr": "Nâs",
+    "revelation": "Meccan",
+    "aliases": [
+      "nas",
+      "naas",
+      "an-nas",
+      "an-naas",
+      "الناس"
+    ]
+  }
+]

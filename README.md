@@ -8,10 +8,17 @@
 
 [![CI](https://github.com/codercor/takhrij/actions/workflows/ci.yml/badge.svg)](https://github.com/codercor/takhrij/actions/workflows/ci.yml)
 [![Pages](https://github.com/codercor/takhrij/actions/workflows/pages.yml/badge.svg)](https://codercor.github.io/takhrij/)
+[![Crates.io](https://img.shields.io/crates/v/takhrij-cli.svg)](https://crates.io/crates/takhrij-cli)
 [![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange)](#quick-start)
 [![WASM](https://img.shields.io/badge/WebAssembly-2.14%20MB%20gzip-2456d6)](https://codercor.github.io/takhrij/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-0f5c45)](LICENSE)
 [![Data Provenance](https://img.shields.io/badge/Quran%20Text-Tanzil%20Verbatim-0f5c45)](DATA_LICENSES.md)
+
+<p align="center">
+  <a href="https://codercor.github.io/takhrij/">
+    <img src="web/share.jpg" alt="takhrij offline Rust and WebAssembly sacred-text verification engine" width="900">
+  </a>
+</p>
 
 ---
 
@@ -110,31 +117,34 @@ See [`bench/RESULTS.md`](bench/RESULTS.md) for full methodology and latency perc
 ### 1. CLI Linter, Lookup & SARIF 2.1.0 CI
 
 ```bash
-# Build release binary
+# Install directly from crates.io (or download a prebuilt binary from Releases)
+cargo install takhrij-cli
+
+# Or build from source
 cargo build --release -p takhrij-cli
 
 # Verify any text (English or Turkish diagnostics: --lang tr)
-./target/release/takhrij check --lang tr "Ramazan'ın başladığını ilk müjdeleyene cehennem ateşi haramdır"
+takhrij check --lang tr "Ramazan'ın başladığını ilk müjdeleyene cehennem ateşi haramdır"
 
 # Verify a messy Turkish Latin transliteration via phonetic alignment
-./target/release/takhrij check "Kul huvallahu ehad"
-./target/release/takhrij check "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar"
+takhrij check "Kul huvallahu ehad"
+takhrij check "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar"
 
 # CI / GitHub Code Scanning SARIF 2.1.0 mode (exits 1 if Flagged)
-./target/release/takhrij check --sarif --fail-on-error llm_output.md > takhrij.sarif
+takhrij check --sarif --fail-on-error llm_output.md > takhrij.sarif
 
 # Look up any verbatim Tanzil Quran verse OR Sahih Hadith Arabic matn offline
-./target/release/takhrij lookup 67:16
-./target/release/takhrij lookup bukhari:6306
-./target/release/takhrij lookup muslim:1
+takhrij lookup 67:16
+takhrij lookup bukhari:6306
+takhrij lookup muslim:1
 
 # Search 60 canonical Ma'thur duas
-./target/release/takhrij dua anxiety
+takhrij dua anxiety
 
 # Browse or validate all 75 Open Mawdu'at advisories
-./target/release/takhrij advisory list
-./target/release/takhrij advisory show MWD-2026-0006
-./target/release/takhrij advisory validate data/advisories
+takhrij advisory list
+takhrij advisory show MWD-2026-0006
+takhrij advisory validate data/advisories
 ```
 
 ### 2. Model Context Protocol (MCP) Server

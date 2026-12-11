@@ -2,6 +2,13 @@
 
 All notable changes to `takhrij` are documented in this file.
 
+## [1.0.1] - 2026-12-11
+
+### Fixed & Improved
+- **Standalone `crates.io` Packaging (`takhrij-core` & `takhrij-cli`):** Bundled pre-validated JSON data snapshots inside `crates/takhrij-core/assets/` with workspace live-TOML validation fallback in `build.rs`, and pinned `takhrij-core = { version = "1.0.1", path = "../takhrij-core" }` in `takhrij-cli`.
+- **Automated Cross-Platform Release CI (`.github/workflows/release.yml`):** Automatically builds and attaches `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-gnu`, `x86_64-pc-windows-msvc` binaries, the Manifest V3 Chrome/Edge extension zip, and `SHA256SUMS.txt` on every `v*` tag.
+- **GitHub MIT License Detection & Visual README:** Kept `LICENSE` as pure standard MIT text (data attributions stay in `DATA_LICENSES.md`) and embedded the live product preview (`web/share.jpg`) plus `cargo install takhrij-cli` across `README.md`, `README.tr.md`, and `README.ar.md`.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

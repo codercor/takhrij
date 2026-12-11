@@ -41,14 +41,39 @@ struct CollectionsFile {
 
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
-    let workspace_root = manifest_dir
+    let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
+    let assets_dir = manifest_dir.join("assets");
+
+    let workspace_data = manifest_dir
         .parent()
         .and_then(Path::parent)
-        .expect("workspace root");
-    let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
+        .map(|root| root.join("data"));
+    let has_workspace_data = workspace_data.as_ref().is_some_and(|d| {
+        d.join("advisories").is_dir() && d.join("mathur/core_duas.toml").is_file()
+    });
+
+    if !has_workspace_data {
+        // Standalone crate build (e.g. crates.io tarball): copy pre-validated bundled JSON assets.
+        for name in [
+            "advisories.json",
+            "core_duas.json",
+            "hadith_collections.json",
+            "surah_meta.json",
+        ] {
+            let src = assets_dir.join(name);
+            println!("cargo:rerun-if-changed={}", src.display());
+            let bytes = fs::read(&src)
+                .unwrap_or_else(|e| panic!("missing bundled crate asset {}: {e}", src.display()));
+            fs::write(out_dir.join(name), bytes)
+                .unwrap_or_else(|e| panic!("failed writing {}: {e}", name));
+        }
+        return;
+    }
+
+    let data_dir = workspace_data.expect("workspace data dir");
 
     // 1. Validate & bundle Open Mawdu'at Advisory DB (data/advisories/MWD-*.toml)
-    let adv_dir = workspace_root.join("data").join("advisories");
+    let adv_dir = data_dir.join("advisories");
     println!("cargo:rerun-if-changed={}", adv_dir.display());
     let mut adv_files: Vec<PathBuf> = fs::read_dir(&adv_dir)
         .expect("read data/advisories")
@@ -120,7 +145,7 @@ fn main() {
     .expect("write advisories.json");
 
     // 2. Validate & bundle Core Ma'thur Duas
-    let mathur_path = workspace_root.join("data/mathur/core_duas.toml");
+    let mathur_path = data_dir.join("mathur/core_duas.toml");
     println!("cargo:rerun-if-changed={}", mathur_path.display());
     let mathur_text = fs::read_to_string(&mathur_path).expect("read core_duas.toml");
     let mathur: MathurFile = toml::from_str(&mathur_text).expect("parse core_duas.toml");
@@ -131,7 +156,7 @@ fn main() {
     .expect("write core_duas.json");
 
     // 3. Validate & bundle Hadith Collection Bounds
-    let coll_path = workspace_root.join("data/citations/hadith_collections.toml");
+    let coll_path = data_dir.join("citations/hadith_collections.toml");
     println!("cargo:rerun-if-changed={}", coll_path.display());
     let coll_text = fs::read_to_string(&coll_path).expect("read hadith_collections.toml");
     let colls: CollectionsFile = toml::from_str(&coll_text).expect("parse hadith_collections.toml");
@@ -142,7 +167,7 @@ fn main() {
     .expect("write hadith_collections.json");
 
     // 4. Copy Surah metadata
-    let surah_path = workspace_root.join("data/quran/surah_meta.json");
+    let surah_path = data_dir.join("quran/surah_meta.json");
     println!("cargo:rerun-if-changed={}", surah_path.display());
     let surah_text = fs::read_to_string(&surah_path).expect("read surah_meta.json");
     fs::write(out_dir.join("surah_meta.json"), surah_text).expect("write surah_meta.json");

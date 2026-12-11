@@ -5,10 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
+homepage.workspace = true
 repository.workspace = true
 keywords.workspace = true
 categories.workspace = true
-description = "Cross-lingual deterministic verification engine for Quranic verses, Ma'thur duas, Hadith citations, and Open Mawdu'at advisories."
+readme = "../../README.md"
+description = "Cross-lingual deterministic verification engine for Quranic verses, 14,956 Sahih hadiths, Ma'thur duas, Hadith citations, and Open Mawdu'at advisories."
 
 [dependencies]
 serde.workspace = true

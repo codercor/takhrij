@@ -1,0 +1,110 @@
+name: Release Binaries & Browser Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cli:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            ext: ""
+            archive: tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            ext: ""
+            archive: tar.gz
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            ext: ""
+            archive: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            ext: ".exe"
+            archive: zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release CLI
+        run: cargo build --release --target ${{ matrix.target }} -p takhrij-cli
+      - name: Package Unix archive
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          STAGE="dist/pkg"
+          mkdir -p "$STAGE"
+          cp "target/${{ matrix.target }}/release/takhrij" README.md LICENSE DATA_LICENSES.md "$STAGE/"
+          tar -czf "dist/takhrij-${TAG}-${{ matrix.target }}.tar.gz" -C "$STAGE" .
+      - name: Package Windows archive
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          New-Item -ItemType Directory -Force -Path dist/pkg | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/takhrij.exe", README.md, LICENSE, DATA_LICENSES.md dist/pkg/
+          Compress-Archive -Path dist/pkg/* -DestinationPath "dist/takhrij-$tag-${{ matrix.target }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.target }}
+          path: dist/takhrij-*
+
+  build-extension:
+    name: Build Offline Chrome/Edge Extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+      - name: Compile WASM into extension/pkg
+        run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../extension/pkg
+      - name: Zip Manifest V3 extension
+        run: |
+          mkdir -p dist
+          zip -qr "dist/takhrij-extension-${GITHUB_REF_NAME}.zip" extension
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-zip
+          path: dist/takhrij-extension-*.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-cli, build-extension]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS.txt
+        working-directory: artifacts
+        run: sha256sum * > SHA256SUMS.txt
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber --repo "${{ github.repository }}"
+          else
+            gh release create "$TAG" artifacts/* \
+              --repo "${{ github.repository }}" \
+              --title "takhrij ${TAG}" \
+              --generate-notes
+          fi

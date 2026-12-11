@@ -7,11 +7,12 @@ members = [
 ]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
 authors = ["Takhrij Contributors"]
+homepage = "https://codercor.github.io/takhrij/"
 repository = "https://github.com/codercor/takhrij"
 keywords = ["quran", "hadith", "dua", "verification", "nlp"]
 categories = ["text-processing", "command-line-utilities", "wasm"]
