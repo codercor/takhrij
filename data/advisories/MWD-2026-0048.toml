@@ -1,0 +1,32 @@
+id = "MWD-2026-0048"
+title = "'Allahumma Barik Lana fi Rajaba wa Sha'ban...' (Weak Chain, Permissible Personal Dua)"
+title_tr = "'Allahümme Bârik Lenâ fî Recebe ve Şa'bân...' Duasının İsnad Durumu"
+verdict = "weak_with_authentic_alt"
+category = "dua"
+severity = "info"
+
+summary_en = "The well-known supplication 'O Allah, bless us in Rajab and Sha'ban and let us reach Ramadan' (Musnad Ahmad 2346) has a weak chain (graded da'if by al-Nawawi, Ibn Rajab, and al-Albani). Its meaning is completely sound as a personal dua, so one may pray with it without claiming it is a Sahih prophetic Sunnah."
+summary_tr = "'Allah'ım! Recep ve Şaban'ı bize mübarek kıl ve bizi Ramazan'a ulaştır' rivayetinin (Müsned 2346) senedi İmam Nevevî ve İbn Receb tarafından zayıf kabul edilmiştir. Manası güzel olduğundan kişisel dua olarak okunmasında hiçbir sakınca yoktur, ancak sahih sünnet diye kesinleştirilmemelidir."
+
+arabic_patterns = [
+    "اللهم بارك لنا في رجب وشعبان وبلغنا رمضان",
+]
+latin_patterns = [
+    "allahumme barik lena fi recebe ve saban",
+    "allahümme barik lena fi recebe ve şaban",
+    "allahumma barik lana fi rajaba wa shaban",
+    "bless us in rajab and shaban and let us reach ramadan",
+]
+keyword_groups = [
+    ["recep", "saban", "ramazana", "ulastir"],
+    ["barik", "rajab", "shaban", "ramadan"],
+]
+
+citations = [
+    "Imam al-Nawawi, al-Adhkar (noted chain weakness)",
+    "Ibn Rajab al-Hanbali, Lata'if al-Ma'arif; Al-Albani, Da'if al-Jami' (#4395)",
+]
+
+authentic_alternative_en = "You may make this supplication personally for its sound meaning, alongside Sahih prophetic prayers like Rabbana Atina (2:201)."
+authentic_alternative_tr = "Sahih hadis iddiası taşımadan kişisel dua olarak okuyabilirsiniz; ayrıca Rabbenâ Âtinâ (2:201) gibi sahih dualara devam edebilirsiniz."
+authentic_ref = "Quran 2:201; Musnad Ahmad 2346 (da'if isnad)"

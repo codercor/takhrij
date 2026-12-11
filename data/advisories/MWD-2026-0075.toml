@@ -1,0 +1,35 @@
+id = "MWD-2026-0075"
+title = "'The Month of Safar Is Unlucky / Calamities Rain Down in Safar' Superstition"
+title_tr = "'Safer Ayı Uğursuzdur / Safer'de 320.000 Bela İner' Hurafesi"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "high"
+
+summary_en = "Every year viral messages warn that 320,000 calamities descend on the last Wednesday of Safar and prescribe special protective prayers. The Prophet (ﷺ) explicitly abolished the superstition of Safar in Sahih al-Bukhari 5757 ('There is no bad omen in Safar')."
+summary_tr = "Her yıl Safer ayında yayılan 'Safer ayı uğursuzdur, son Çarşamba günü 320.000 bela iner, şu özel duayı okumayan korunamaz' iddiası tamamen cahiliye hurafesidir. Hz. Peygamber Sahih-i Buhârî 5757'de 'Safer ayında uğursuzluk yoktur' buyurarak bunu kesin biçimde reddetmiştir."
+
+arabic_patterns = [
+    "ينزل في آخر أربعاء من صفر ثلاثمائة وعشرون ألف بلية",
+]
+latin_patterns = [
+    "safer ayi ugursuzdur",
+    "safer ayı uğursuzdur",
+    "safer ayinda 320 bin bela",
+    "safer ayi son carsamba bela duasi",
+    "month of safar is unlucky",
+    "320000 calamities last wednesday of safar",
+]
+keyword_groups = [
+    ["safer", "ayi", "ugursuz"],
+    ["safer", "bela", "carsamba"],
+    ["safar", "calamities", "wednesday"],
+]
+
+citations = [
+    "Sahih al-Bukhari 5757 & Sahih Muslim 2220 ('La Safar' — explicit prophetic refutation)",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Safer ayı açıklaması",
+]
+
+authentic_alternative_en = "Every month belongs to Allah; maintain regular authentic morning/evening adhkar (Sunan Abi Dawud 5088) without attributing bad luck to Safar."
+authentic_alternative_tr = "Bütün aylar Allah'ındır, hiçbir ayda uğursuzluk yoktur; her gün okunan sahih sabah-akşam dualarına (Ebû Dâvûd 5088) devam edin."
+authentic_ref = "Sahih al-Bukhari 5757; Sunan Abi Dawud 5088"

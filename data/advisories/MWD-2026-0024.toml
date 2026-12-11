@@ -1,0 +1,30 @@
+id = "MWD-2026-0024"
+title = "'Whoever Teaches Me One Letter, I Become Their Slave for 40 Years'"
+title_tr = "'Bana Bir Harf Öğretenin Kırk Yıl Kölesi Olurum' Sözünün Hadis/Hz. Ali Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Commonly misattributed to the Prophet Muhammad or decisively to Caliph 'Ali ibn Abi Talib as a verbatim quote with '40 years'. It is not a prophetic hadith, and the '40 years' phrasing has no authentic chain even to 'Ali; it is a later cultural aphorism praising respect for teachers."
+summary_tr = "Bazen Hz. Peygamber'e bazen de Hz. Ali'ye kesin olarak isnat edilen 'Bana bir harf öğretenin kırk yıl kölesi olurum' sözü kesinlikle hadis değildir; 'kırk yıl' vurgusuyla Hz. Ali'ye ulaşan sahih bir isnadı da yoktur. Öğretmene saygıyı ifade eden kültürel bir özdeyiştir."
+
+arabic_patterns = [
+    "من علمني حرفا صرت له عبدا",
+]
+latin_patterns = [
+    "bana bir harf ogretenin kirk yil kolesi",
+    "bana bir harf öğretenin kırk yıl kölesi",
+    "teaches me one letter slave forty years",
+]
+keyword_groups = [
+    ["bir", "harf", "ogretenin", "kolesi"],
+    ["one", "letter", "slave", "forty"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı & TDV İslam Araştırmaları — Meşhur sözler incelemesi",
+]
+
+authentic_alternative_en = "Express respect for teachers and knowledge via Jami' at-Tirmidhi 2685 ('Allah and His angels send blessings upon the one who teaches people good')."
+authentic_alternative_tr = "Öğretmenlik ve ilmin fazileti için Tirmizî 2685'i nakledin ('Allah, melekleri ve gök-yer ehli insanlara hayrı öğretene dua eder')."
+authentic_ref = "Jami' at-Tirmidhi 2685"

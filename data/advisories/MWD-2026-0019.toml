@@ -1,0 +1,34 @@
+id = "MWD-2026-0019"
+title = "'I Was a Hidden Treasure and Loved to Be Known' (Kuntu Kanzan Makhfiyyan)"
+title_tr = "'Ben Gizli Bir Hazineydim, Bilinmek İstedim' Sözünün Kudsî Hadis Nispeti"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "high"
+
+summary_en = "Widely quoted as a Hadith Qudsi, yet Ibn Taymiyyah, al-Zarkashi, Ibn Hajar al-Asqalani, al-Suyuti, and Ali al-Qari all confirm it has no known chain of transmission (neither sahih nor even da'if) from the Prophet."
+summary_tr = "Yaygın biçimde kudsî hadis sanılan 'Ben gizli bir hazineydim, bilinmeyi sevdim ve mahlûkatı yarattım' sözü hakkında İbn Hacer, Zerkeşî, Süyûtî ve Ali el-Kârî 'Peygamberimize ulaşan sahih ya da zayıf hiçbir isnadı yoktur' demiştir."
+
+arabic_patterns = [
+    "كنت كنزا مخفيا فأحببت أن أعرف",
+    "كنت كنزاً مخفياً",
+]
+latin_patterns = [
+    "ben gizli bir hazineydim",
+    "kuntu kanzan makhfiyyan",
+    "i was a hidden treasure and loved to be known",
+    "gizli hazineydim bilinmek istedim",
+]
+keyword_groups = [
+    ["gizli", "hazineydim", "bilinmek"],
+    ["hidden", "treasure", "loved", "known"],
+]
+
+citations = [
+    "Al-Zarkashi, al-La'ali al-Manthurah (#149)",
+    "Ibn Hajar al-Asqalani & Al-Suyuti, al-Durar al-Muntathirah (#330 — la asla lahu)",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#353)",
+]
+
+authentic_alternative_en = "Cite Quran 51:56 ('I did not create jinn and mankind except to worship Me')."
+authentic_alternative_tr = "Yaratılış gayesi için doğrudan Zâriyât 51:56 ayetini referans gösterin."
+authentic_ref = "Quran 51:56"

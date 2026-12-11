@@ -1,0 +1,31 @@
+id = "MWD-2026-0040"
+title = "'Working Is Worship' (Çalışmak İbadettir) Quoted as a Literal Prophetic Hadith"
+title_tr = "'Çalışmak İbadettir' Sözünün Lafzen Hadis Olarak Aktarılması"
+verdict = "misattributed"
+category = "attribution"
+severity = "info"
+
+summary_en = "Earning a lawful living with good intention is indeed rewarded in Islam, but the exact three-word Turkish/Arabic slogan 'Work is worship' is not a verbatim prophetic hadith."
+summary_tr = "Helal rızık için iyi niyetle çalışmak elbette sevap kazandırır; ancak 'Çalışmak ibadettir' ifadesi lafzen Peygamberimize ait bir hadis değildir."
+
+arabic_patterns = [
+    "العمل عبادة",
+]
+latin_patterns = [
+    "calismak ibadettir hadis",
+    "çalışmak ibadettir hadis",
+    "work is worship hadith",
+]
+keyword_groups = [
+    ["calismak", "ibadettir", "hadis"],
+    ["calismak", "ibadettir", "peygamber"],
+    ["work", "worship", "hadith"],
+]
+
+citations = [
+    "Diyanet DİYK — Meşhur sözlerin hadis nispeti incelemesi",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 2072 ('Nobody has ever eaten a better meal than that which one has earned by working with one's own hands')."
+authentic_alternative_tr = "Buhârî 2072'yi nakledin: 'Hiç kimse kendi elinin emeğinden daha hayırlı bir yemek yememiştir.'"
+authentic_ref = "Sahih al-Bukhari 2072"

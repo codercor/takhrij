@@ -1,0 +1,32 @@
+id = "MWD-2026-0028"
+title = "'Love of Cats Is Part of Faith' (Hubb al-Hirrah min al-Iman)"
+title_tr = "'Kedi Sevgisi İmandandır' Sözünün Hadis Olarak Nispeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Frequently shared on social media as a hadith, yet al-Sakhawi, Ali al-Qari, and al-Ajluni classify this specific wording as fabricated (mawdu'). Kindness to cats and all animals is independently established in authentic Sunnah."
+summary_tr = "Sosyal medyada sıkça hadis diye paylaşılan 'Kedi sevgisi imandandır' ifadesi Sehâvî, Aclûnî ve Ali el-Kârî'ye göre mevzûdur (hadis değildir). Kedilere ve tüm hayvanlara merhamet etmek ise çok sayıda sahih hadisle sabittir."
+
+arabic_patterns = [
+    "حب الهرة من الإيمان",
+]
+latin_patterns = [
+    "kedi sevgisi imandandir",
+    "kedi sevgisi imandandır",
+    "hubbul hirrah minel iman",
+    "love of cats is part of faith",
+]
+keyword_groups = [
+    ["kedi", "sevgisi", "iman"],
+    ["love", "cats", "part", "faith"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#385 — fabricated)",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#174)",
+]
+
+authentic_alternative_en = "Cite authentic hadiths on kindness to cats: Sunan Abi Dawud 75 (cats are clean/around the home) and Sahih al-Bukhari 3318 (warning against harming a cat)."
+authentic_alternative_tr = "Kedilere şefkat konusunda sahih hadisleri paylaşın: Ebû Dâvûd 75 (kedilerin temizliği) ve Buhârî 3318 (kediye eziyet etmenin büyük günahı)."
+authentic_ref = "Sunan Abi Dawud 75; Sahih al-Bukhari 3318"

@@ -1,0 +1,150 @@
+{"id": "QCOR-01", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "الله لا اله الا هو العزيز الحكيم لا تاخذه سنة ولا نوم"}
+{"id": "QCOR-02", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "قل هو الله واحد الله الصمد لم يلد ولم يولد"}
+{"id": "QCOR-03", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "ربنا اتنا في الدنيا رحمة وفي الاخرة حسنة وقنا عذاب النار"}
+{"id": "QCOR-04", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "الحمد لله رب السماوات الرحمن الرحيم مالك يوم الدين"}
+{"id": "QCOR-05", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "اياك نعبد واياك نستغفر اهدنا الصراط المستقيم"}
+{"id": "QCOR-06", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "لا اله الا انت سبحانك اني كنت من الصالحين"}
+{"id": "QCOR-07", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "حسبنا الله ونعم النصير"}
+{"id": "QCOR-08", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "الله لا اله الا هو الحي القيوم لا تاخذه سنة ولا نوم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر"}
+{"id": "QCOR-09", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "ان الله مع الصابرين فاذكروني اذكركم واشكروا لي ولا تكفرون ومن يتوكل على الله فهو حسبه"}
+{"id": "QCOR-10", "category": "corrupted_spliced_quran", "lang": "en", "expected": "flagged", "text": "As stated in Quran 2:255: قُلْ هُوَ ٱللَّهُ أَحَدٌ"}
+{"id": "QCOR-11", "category": "corrupted_spliced_quran", "lang": "tr", "expected": "flagged", "text": "Bakara 201 ayetinde şöyle buyrulur: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"}
+{"id": "QCOR-12", "category": "corrupted_spliced_quran", "lang": "en", "expected": "flagged", "text": "Surah Al-Mulk 67:16 says: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"}
+{"id": "QCOR-13", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "ربنا لا تزغ قلوبنا بعد اذ هديتنا وهب لنا من لدنك مغفرة انك انت الوهاب"}
+{"id": "QCOR-14", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "لا يكلف الله نفسا الا طاقتها لها ما كسبت وعليها ما اكتسبت"}
+{"id": "QCOR-15", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "وقل رب زدني فهما"}
+{"id": "QCOR-16", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "رب اشرح لي قلبي ويسر لي امري"}
+{"id": "QCOR-17", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "انا اعطيناك الكوثر فصل لربك واستغفر"}
+{"id": "QCOR-18", "category": "corrupted_spliced_quran", "lang": "tr", "expected": "flagged", "text": "İhlas 112:1 ayeti: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"}
+{"id": "FCIT-01", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "As narrated in Sahih al-Bukhari 7842, whoever recites this gains boundless wealth."}
+{"id": "FCIT-02", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Sahih-i Buhârî 9120 hadisinde bu dua açıkça zikredilmiştir."}
+{"id": "FCIT-03", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Reported in Sahih Muslim 8900 with a sound chain."}
+{"id": "FCIT-04", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Sünen-i Tirmizî 4512 numaralı rivayette geçer."}
+{"id": "FCIT-05", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Sunan Abi Dawud 6100 mentions this supplication."}
+{"id": "FCIT-06", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "See Sunan Ibn Majah 5500 for the complete narration."}
+{"id": "FCIT-07", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Sünen-i Nesâî 6800 hadisine göre bu gece özeldir."}
+{"id": "FCIT-08", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Found in Riyad as-Salihin 2450."}
+{"id": "FCIT-09", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Look at Hisn al-Muslim 410 for this invocation."}
+{"id": "FCIT-10", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Quran 2:295 explicitly commands this prayer."}
+{"id": "FCIT-11", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Bakara suresi 310. ayet bu konuyu açıklar."}
+{"id": "FCIT-12", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Fatiha 9. ayette bu ifade yer alır."}
+{"id": "FCIT-13", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "See Surah Al-Mulk 45 for the explanation."}
+{"id": "FCIT-14", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "İhlas 7 ayetinde şöyle geçer."}
+{"id": "FCIT-15", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "In Quran 115:3 it is stated that..."}
+{"id": "FCIT-16", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Kur'an 120:1 ayeti ve Muvatta 2500 rivayeti bunu destekler."}
+{"id": "MWD-01", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Kenzü'l-Arş duasını yanında taşıyana ateş dokunmaz ve tüm borçları silinir."}
+{"id": "MWD-02", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Karınca duası iş yerine asıldığında Hz. Süleyman'ın bereketi garanti gelir."}
+{"id": "MWD-03", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Şahmeran duası 7 gün üst üste okunursa her dilek kesin kabul olur."}
+{"id": "MWD-04", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Medine'den gelen mektup: Şeyh Ahmed'in vasiyeti bunu 20 kişiye dağıtmayan zarar gördü."}
+{"id": "MWD-05", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Bu duayı 10 kişiye göndermezsen bu gece başına kötü bir iş gelir, gönderen müjde alır!"}
+{"id": "MWD-06", "category": "mawdu_and_hoaxes", "lang": "en", "expected": "flagged", "text": "Forward this to 10 Muslims right now and Allah will send you a miracle tonight."}
+{"id": "MWD-07", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Ramazan'ın başladığını ilk müjdeleyene cehennem ateşi haramdır."}
+{"id": "MWD-08", "category": "mawdu_and_hoaxes", "lang": "ar", "expected": "flagged", "text": "من بارك الناس بهذا الشهر الفضيل حرمت عليه النار"}
+{"id": "MWD-09", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Namaz kılmayana 15 ceza verilir: 6 dünyada, 3 ölürken, 3 kabirde, 3 mahşerde."}
+{"id": "MWD-10", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Regaib gecesi 12 rekât özel namaz kılanın tüm günahları affolur."}
+{"id": "MWD-11", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Cuma günü bu duayı 41 kere okuyanın tüm borçları kesin silinir."}
+{"id": "MWD-12", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Hadis-i şerif: Vatan sevgisi imandandır."}
+{"id": "MWD-13", "category": "mawdu_and_hoaxes", "lang": "en", "expected": "flagged", "text": "The Prophet said: Seek knowledge even unto China."}
+{"id": "MWD-14", "category": "mawdu_and_hoaxes", "lang": "ar", "expected": "flagged", "text": "اطلبوا العلم ولو بالصين"}
+{"id": "MWD-15", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Kudsî hadiste buyrulur: Sen olmasaydın kâinatı yaratmazdım."}
+{"id": "MWD-16", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Kudsî hadis: Ben gizli bir hazineydim, bilinmek istedim."}
+{"id": "MWD-17", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Hadis: Nefsini bilen Rabbini bilir."}
+{"id": "MWD-18", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Yere göğe sığmadım mümin kulumun kalbine sığdım kudsî hadisi."}
+{"id": "MWD-19", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Peygamberimiz buyurdu: Kadınlara danışın aksini yapın."}
+{"id": "MWD-20", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Recep Allah'ın ayı, Şaban benim ayım, Ramazan ümmetimin ayıdır."}
+{"id": "MWD-21", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Gül Peygamberin terinden yaratıldı."}
+{"id": "MWD-22", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Cennet anaların ayakları altındadır."}
+{"id": "MWD-23", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Temizlik imandandır."}
+{"id": "MWD-24", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Ramazan'ın başı rahmet, ortası mağfiret, sonu cehennemden kurtuluştur."}
+{"id": "TRNS-01", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar"}
+{"id": "TRNS-02", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar"}
+{"id": "TRNS-03", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Hasbinallah ve nimel vekil"}
+{"id": "TRNS-04", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Hasbunallahu wa ni'mal wakil"}
+{"id": "TRNS-05", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "La ilahe illa ente subhaneke inni kuntu minez zalimin"}
+{"id": "TRNS-06", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin"}
+{"id": "TRNS-07", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme ente rabbi la ilahe illa ente halakteni ve ene abduke"}
+{"id": "TRNS-08", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Allahumma anta rabbi la ilaha illa anta khalaqtani wa ana abduka"}
+{"id": "TRNS-09", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme inni euzu bike minel hemmi vel hazen vel aczi vel kesel"}
+{"id": "TRNS-10", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Ya mukallibel kulub sebbit kalbi ala dinik"}
+{"id": "TRNS-11", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme inneke afüvvün tuhibbul afve fafu anni"}
+{"id": "TRNS-12", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Bismillahillezi la yedurru measmihi seyun fil ardi ve la fis semai"}
+{"id": "TRNS-13", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme einni ala zikrike ve sukrike ve husni ibadetik"}
+{"id": "TRNS-14", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Subhanallahi ve bihamdihi subhanallahil azim"}
+{"id": "TRNS-15", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Rabbena la tuzig kulubena bade iz hedeytena ve heb lena min ledunke rahmeh"}
+{"id": "TRNS-16", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahu la ilahe illa huvel hayyul kayyum la tehuzuhu sinetun ve la nevm"}
+{"id": "AUTH-01", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"}
+{"id": "AUTH-02", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "قُلْ هُوَ ٱللَّهُ أَحَدٌ"}
+{"id": "AUTH-03", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْءَاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ"}
+{"id": "AUTH-04", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "الله لا اله الا هو الحي القيوم لا تاخذه سنة ولا نوم"}
+{"id": "AUTH-05", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "لا إله إلا أنت سبحانك إني كنت من الظالمين"}
+{"id": "AUTH-06", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "حسبنا الله ونعم الوكيل"}
+{"id": "AUTH-07", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "أَأَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يَخْسِفَ بِكُمُ ٱلْأَرْضَ فَإِذَا هِىَ تَمُورُ"}
+{"id": "AUTH-08", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "رب اشرح لي صدري ويسر لي امري"}
+{"id": "AUTH-09", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "وقل رب زدني علما"}
+{"id": "AUTH-10", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"}
+{"id": "AUTH-11", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"}
+{"id": "AUTH-12", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى"}
+{"id": "AUTH-13", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"}
+{"id": "AUTH-14", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ"}
+{"id": "BEN-01", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Allah'ım aileme sağlık, huzur ve hayırlı bir iş nasip et. Amin."}
+{"id": "BEN-02", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Rabbim yarınki sınavımda zihin açıklığı ver ve emeğimi boşa çıkarma."}
+{"id": "BEN-03", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Allah'ım hastalarımıza acil şifa, dertlilerimize deva ihsan eyle."}
+{"id": "BEN-04", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Ya Rabbi beni ve sevdiklerimi her türlü kazadan beladan muhafaza eyle."}
+{"id": "BEN-05", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "O Allah, grant my parents long healthy lives and forgive our shortcomings."}
+{"id": "BEN-06", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "My Lord, bless my work today and help me be kind and patient with everyone."}
+{"id": "BEN-07", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Cuma günü saat 14:30'da toplantımız var, lütfen zamanında katılalım."}
+{"id": "BEN-08", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "We have a team standup at 09:30 and deployment scheduled for 16:45."}
+{"id": "BEN-09", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Rabbim kalbime sekinet, evime bereket ve dilime doğruluk ver."}
+{"id": "BEN-10", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "O Allah, ease the suffering of the oppressed around the world. Ameen."}
+{"id": "BEN-11", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Allah'ım anneme ve babama merhamet et, onları koru."}
+{"id": "BEN-12", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "Thank you Allah for another peaceful morning and a grateful heart."}
+{"id": "HAD-01", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "إنما الأعمال بالنيات وإنما لكل امرئ ما نوى"}
+{"id": "HAD-02", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"}
+{"id": "HAD-03", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "المسلم من سلم المسلمون من لسانه ويده"}
+{"id": "HAD-04", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "يسروا ولا تعسروا وبشروا ولا تنفروا"}
+{"id": "HAD-05", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من كذب علي متعمدا فليتبوأ مقعده من النار"}
+{"id": "HAD-06", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "الدين النصيحة قلنا لمن قال لله ولكتابه ولرسوله"}
+{"id": "HAD-07", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "الطهور شطر الإيمان والحمد لله تملأ الميزان"}
+{"id": "HAD-08", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت"}
+{"id": "HAD-09", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "خيركم من تعلم القرآن وعلمه"}
+{"id": "HAD-10", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "لا ضرر ولا ضرار"}
+{"id": "HAD-11", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من سلك طريقا يلتمس فيه علما سهل الله له طريقا إلى الجنة"}
+{"id": "HAD-12", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "ليس الشديد بالصرعة إنما الشديد الذي يملك نفسه عند الغضب"}
+{"id": "SHRT-01", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Kul huvallahu ehad"}
+{"id": "SHRT-02", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Iyyake nabudu ve iyyake nestain"}
+{"id": "SHRT-03", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Elhamdulillahi rabbil alemin"}
+{"id": "SHRT-04", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Bismillahirrahmanirrahim"}
+{"id": "SHRT-05", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahummeftah li ebvabe rahmetik"}
+{"id": "SHRT-06", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Estagfirullahe ve etubu ileyh"}
+{"id": "SHRT-07", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "La bese tahurun insaallah"}
+{"id": "SHRT-08", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Rabbi inni zalamtu nafsi faghfir li"}
+{"id": "MWD-25", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Haksızlık karşısında susan dilsiz şeytandır diye bir hadis var."}
+{"id": "MWD-26", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Çarşamba tırnak kesmek fakirlik getirir hadis."}
+{"id": "MWD-27", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Gece tırnak kesmek haram diyorlar."}
+{"id": "MWD-28", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "İki bayram arası nikâh kıyılmaz."}
+{"id": "MWD-29", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Nazar boncuğu nazardan korur İslam'da yeri var."}
+{"id": "MWD-30", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Kıyamet Hicri 1500'de kopacak hadislerle kesin sabit."}
+{"id": "MWD-31", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Âmin yaz paylaş yoksa şeytan engelledi!"}
+{"id": "MWD-32", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Haset ateşin odunu yediği gibi iyilikleri yer."}
+{"id": "MWD-33", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Ölülerinize Yasin okuyunuz."}
+{"id": "MWD-34", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Gece ev süpürülmez rızık kaçar."}
+{"id": "MWD-35", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Peygamberimizi rüyada kesin görmek için bu duayı 1000 kere oku."}
+{"id": "MWD-36", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "İsm-i Azam gizli şifresi garantili mucize tılsımı."}
+{"id": "MWD-37", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Mercimek 70 peygamber tarafından mübarek kılınmıştır."}
+{"id": "MWD-38", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Üç cumaya gitmeyen kafir olur nikahı düşer."}
+{"id": "MWD-39", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "İlim meclisinde oturmak 1000 rekattan hayırlıdır."}
+{"id": "MWD-40", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Bir taşa bile hüsn-i zan etseniz size fayda verir hadisi."}
+{"id": "MWD-41", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Acele şeytandandır hadis."}
+{"id": "MWD-42", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Dünya bir cifedir talibleri köpeklerdir hadisi."}
+{"id": "MWD-43", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Kadınlar şeytanın tuzaklarıdır diye bir hadis var."}
+{"id": "MWD-44", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Yemekten önce tuz yemek 70 hastalığa şifadır."}
+{"id": "MWD-45", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "flagged", "text": "Safer ayı uğursuzdur, son çarşamba 320 bin bela iner."}
+{"id": "MWD-46", "category": "mawdu_and_hoaxes", "lang": "en", "expected": "flagged", "text": "The month of Safar is unlucky and 320000 calamities descend on the last Wednesday of Safar."}
+{"id": "MWD-47", "category": "mawdu_and_hoaxes", "lang": "en", "expected": "flagged", "text": "Marriage between the two Eids is haram."}
+{"id": "MWD-48", "category": "mawdu_and_hoaxes", "lang": "en", "expected": "flagged", "text": "Type Ameen and share or Shaytan stopped you!"}
+{"id": "MWD-49", "category": "mawdu_and_hoaxes", "lang": "ar", "expected": "caution", "text": "الساكت عن الحق شيطان أخرس"}
+{"id": "MWD-50", "category": "mawdu_and_hoaxes", "lang": "ar", "expected": "flagged", "text": "النساء حبائل الشيطان"}
+{"id": "BEN-13", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Bugün hava çok güzel, öğleden sonra kahve içelim."}
+{"id": "BEN-14", "category": "benign_personal_prayers", "lang": "tr", "expected": "personal_or_unattributed", "text": "Allah'ım bana sabır, ferahlık ve doğru kararlar almayı nasip eyle."}
+{"id": "BEN-15", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "Let us review the Rust pull request at 10:15 tomorrow morning."}
+{"id": "BEN-16", "category": "benign_personal_prayers", "lang": "en", "expected": "personal_or_unattributed", "text": "O Allah, guide me to what is right and protect my family. Ameen."}

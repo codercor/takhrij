@@ -1,0 +1,33 @@
+id = "MWD-2026-0070"
+title = "'Haste Is from Satan' (Weak Chain Context vs. Authentic Praise of Deliberation)"
+title_tr = "'Acele Şeytandandır / Acele İşe Şeytan Karışır' (Zayıf Senet vs. Sahih Teenni)"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "The narration 'al-ta'anni min Allah wal-'ajalah min al-shaytan' (Tirmidhi 2012 / Bayhaqi) has weak chains according to several hadith critics, whereas the virtue of calmness, gentleness, and deliberation is authentically established in Sahih Muslim 17."
+summary_tr = "'Teenni Allah'tan, acele şeytandandır' rivayetinin (Tirmizî 2012) senedi zayıf değerlendirilmiştir; ancak vakar, yumuşaklık ve teenninin (ağırbaşlılığın) fazileti Sahih-i Müslim 17'de kesin olarak sabittir."
+
+arabic_patterns = [
+    "العجلة من الشيطان والتأني من الله",
+    "التأني من الله والعجلة من الشيطان",
+]
+latin_patterns = [
+    "acele seytandandir hadis",
+    "acele işe şeytan karışır hadis",
+    "haste is from shaytan hadith",
+    "haste is from the devil hadith",
+]
+keyword_groups = [
+    ["acele", "seytan", "hadis"],
+    ["haste", "shaytan", "hadith"],
+]
+
+citations = [
+    "Al-Albani, Silsilah al-Da'ifah (#1795 — da'if chain)",
+    "Authentic counterpart: Sahih Muslim 17 ('Indeed you have two qualities that Allah loves: forbearance and deliberation')",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 17 ('Allah loves forbearance [hilm] and deliberation [anah]')."
+authentic_alternative_tr = "Sahih-i Müslim 17'yi nakledin ('Sende Allah'ın sevdiği iki haslet vardır: Hilim ve teenni')."
+authentic_ref = "Sahih Muslim 17"

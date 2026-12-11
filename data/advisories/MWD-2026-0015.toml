@@ -1,0 +1,34 @@
+id = "MWD-2026-0015"
+title = "'Love of One's Homeland Is Part of Faith' (Hubb al-Watan min al-Iman)"
+title_tr = "'Vatan Sevgisi İmandandır' Sözünün Hadis Olarak Nispeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Widely quoted as a prophetic hadith across Turkey and the Arab world. Classical hadith masters (al-Saghani, al-Sakhawi, al-Ajluni, al-Albani) agree it is fabricated/baseless as a hadith, even though natural love for one's homeland is a sound human sentiment."
+summary_tr = "Yaygın biçimde hadis sanılan 'Vatan sevgisi imandandır' (Hubbü'l-vatan mine'l-îmân) sözü, Sâğânî, Sehâvî, Aclûnî ve çağdaş hadisçilerin ittifakıyla Peygamberimize ait sahih bir hadis değildir (mevzû/asılsız). Vatanı sevmek fıtrî ve güzel bir duygudur ancak bu söz hadis diye nakledilmemelidir."
+
+arabic_patterns = [
+    "حب الوطن من الإيمان",
+]
+latin_patterns = [
+    "vatan sevgisi imandandir",
+    "vatan sevgisi imandandır",
+    "hubbul vatan minel iman",
+    "love of homeland is part of faith",
+    "love of country is part of faith",
+]
+keyword_groups = [
+    ["vatan", "sevgisi", "iman"],
+    ["love", "homeland", "faith", "hadith"],
+]
+
+citations = [
+    "Al-Saghani, al-Mawdu'at (#81 — fabricated)",
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#386 — not established as hadith)",
+    "Al-Ajluni, Kashf al-Khafa (#1102); Al-Albani, Silsilah al-Da'ifah (#36)",
+]
+
+authentic_alternative_en = "Cite the Prophet's authentic expression of love for Makkah/Madinah (Sahih al-Bukhari 1889; Jami' at-Tirmidhi 3925)."
+authentic_alternative_tr = "Hz. Peygamber'in Mekke ve Medine sevgisini anlatan sahih rivayetleri nakledebilirsiniz (Buhârî 1889; Tirmizî 3925)."
+authentic_ref = "Sahih al-Bukhari 1889; Jami' at-Tirmidhi 3925"

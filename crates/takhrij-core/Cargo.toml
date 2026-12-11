@@ -1,0 +1,22 @@
+[package]
+name = "takhrij-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Cross-lingual deterministic verification engine for Quranic verses, Ma'thur duas, Hadith citations, and Open Mawdu'at advisories."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+miniz_oxide.workspace = true
+regex-lite.workspace = true
+
+[build-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true

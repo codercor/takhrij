@@ -1,0 +1,32 @@
+id = "MWD-2026-0061"
+title = "'Recite Surah Ya-Sin Over Your Dying/Deceased' (Disputed/Weak Chain Note)"
+title_tr = "'Ölülerinize Yâsîn Okuyunuz' Rivayetinin Senet Durumu"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "Sunan Abi Dawud 3121 ('Iqra'u Yasin 'ala mawtakum') is graded weak/disputed in its chain by al-Daraqutni, Ibn al-Qattan, and al-Albani, while some classical jurists acted upon it for the dying. Presented neutrally for citation accuracy."
+summary_tr = "Ebû Dâvûd 3121'deki 'Ölülerinize (veya ölmek üzere olanlara) Yâsîn okuyunuz' rivayetinin senedi Dârekutnî ve İbnü'l-Kattân tarafından zayıf bulunmuştur; bazı fakihler ölüm döşeğindeki kimseye okunmasını müstehap görmüştür. Rivayetin senet zayıflığı bilinerek nakledilmelidir."
+
+arabic_patterns = [
+    "اقرءوا يس على موتاكم",
+]
+latin_patterns = [
+    "olulerinize yasin okuyunuz",
+    "ölülerinize yasin okuyunuz",
+    "recite yasin over your dead",
+    "read yaseen over your deceased",
+]
+keyword_groups = [
+    ["olulerinize", "yasin", "okuyunuz"],
+    ["recite", "yasin", "dead"],
+]
+
+citations = [
+    "Al-Daraqutni & Ibn al-Qattan (noted chain weakness in Abu Dawud 3121)",
+    "Al-Albani, Irwa' al-Ghalil (#688 — da'if)",
+]
+
+authentic_alternative_en = "The unambiguously Sahih Sunnah for the dying is gently prompting 'La ilaha illallah' (Sahih Muslim 916) and praying for forgiveness after burial (Abu Dawud 3221)."
+authentic_alternative_tr = "Ölmek üzere olana kelime-i tevhid telkini (Müslim 916) ve defin sonrası mağfiret/sebat duası (Ebû Dâvûd 3221) kesin sahih sünnettir."
+authentic_ref = "Sahih Muslim 916; Sunan Abi Dawud 3221"

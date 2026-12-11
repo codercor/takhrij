@@ -1,0 +1,34 @@
+id = "MWD-2026-0001"
+title = "Kanz al-Arsh (Kenzü'l-Arş) Attributed Prophetic Dua & Guaranteed Miracles"
+title_tr = "Kenzü'l-Arş Duası'nın Nebevî İsnadı ve Garantili Mucize İddiaları"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "high"
+
+summary_en = "Circulated in leaflets and social media with claims that Jibril brought it to the Prophet and that carrying or reciting it guarantees protection from fire, poverty, and enemies. Classical Sunni hadith collections contain no authentic chain (isnad) attributing this text or its promised rewards to the Prophet."
+summary_tr = "Cebrail'in Peygamberimize getirdiği ve okuyanın/taşıyanın ateşten, fakirlikten ve her türlü beladan kesin kurtulacağı iddiasıyla yayılan metnin Kütüb-i Sitte ve sahih hadis kaynaklarında Peygamberimize ulaşan sahih bir isnadı yoktur."
+
+arabic_patterns = [
+    "كنز العرش",
+    "دعاء كنز العرش",
+]
+latin_patterns = [
+    "kenzul ars",
+    "kenzül arş",
+    "kanz al arsh",
+    "kanzul arsh",
+    "kenz-ül arş",
+]
+keyword_groups = [
+    ["kenz", "ars", "dua"],
+    ["kanz", "arsh", "dua"],
+]
+
+citations = [
+    "TDV İslam Ansiklopedisi, 'Dua' & 'Mevzu' Literature",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Kenzü'l-Arş değerlendirmesi",
+]
+
+authentic_alternative_en = "Use verified Quranic and prophetic comprehensiveness prayers such as Ayat al-Kursi (2:255), Rabbana Atina (2:201), and Sayyid al-Istighfar (Sahih al-Bukhari 6306)."
+authentic_alternative_tr = "Âyetü'l-Kürsî (Bakara 2:255), Rabbenâ Âtinâ (2:201) ve Seyyidü'l-İstiğfar (Buhârî 6306) gibi sahih duaları tercih edin."
+authentic_ref = "Quran 2:255; Sahih al-Bukhari 6306"

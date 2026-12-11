@@ -1,0 +1,34 @@
+id = "MWD-2026-0014"
+title = "Fabricated 100-Rak'ah Mid-Sha'ban (Berat Gecesi) Special Prayer Narration"
+title_tr = "Berat Gecesi 100 Rekât (1000 İhlâslı) Özel Namaz Rivayeti"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "high"
+
+summary_en = "The narration prescribing a special 100-rak'ah prayer with 1,000 recitations of Surah al-Ikhlas on the 15th night of Sha'ban (Salat al-Alfiyyah) is unanimously graded fabricated (mawdu') by Ibn al-Jawzi, Imam al-Nawawi, and al-Suyuti."
+summary_tr = "Berat gecesinde her rekâtta 10 İhlâs ile 100 rekât kılınan özel namaza (Salâtü'l-Elfiyye) dair rivayet İbnü'l-Cevzî, İmam Nevevî ve Süyûtî tarafından mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "صلاة الألفية",
+    "مائة ركعة ليلة النصف من شعبان",
+]
+latin_patterns = [
+    "berat gecesi 100 rekat",
+    "100 rekat 1000 ihlas",
+    "salat al-alfiyyah",
+    "100 rakat shaban",
+]
+keyword_groups = [
+    ["berat", "100", "rekat"],
+    ["100", "rekat", "ihlas", "saban"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at (Vol. 2, p. 127 — fabricated)",
+    "Imam al-Nawawi, al-Majmu' (Vol. 4, p. 56)",
+    "TDV İslam Ansiklopedisi, 'Berat Gecesi' maddesi",
+]
+
+authentic_alternative_en = "Observe general voluntary worship, istighfar, and authentic dua without attributing a fabricated fixed-rak'ah ritual to the Sunnah."
+authentic_alternative_tr = "Uydurma özel şablonlar yerine genel nafile ibadet, tövbe-istiğfar ve sahih dualarla meşgul olun."
+authentic_ref = "Sahih al-Bukhari 1145"

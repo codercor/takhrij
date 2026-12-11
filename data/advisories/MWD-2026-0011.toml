@@ -1,0 +1,31 @@
+id = "MWD-2026-0011"
+title = "Jawshan al-Kabir (Cevşen) — Historical Uhud/Jibril Armor Isnad Clarification"
+title_tr = "Cevşenü'l-Kebîr'in 'Uhud'da Cebrail Zırhı Çıkar Dedi' İsnadı Hakkında Not"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "info"
+
+summary_en = "The supplication text of Jawshan al-Kabir contains praise of Allah's Beautiful Names and permissible meanings; however, the widely circulated story claiming Jibril descended at Uhud telling the Prophet to remove his armor and recite Jawshan has no chain in classical Sunni Kutub al-Sittah hadith collections."
+summary_tr = "Cevşenü'l-Kebîr'in içeriği Allah'ın isim ve sıfatlarıyla yapılan ve dua olarak okunmasında sakınca olmayan ifadelerden oluşur; ancak Uhud Savaşı'nda Cebrail'in gelip 'zırhı çıkar bunu oku' dediğine dair isnat klasik Sünnî hadis külliyatında (Kütüb-i Sitte) yer almaz."
+
+arabic_patterns = [
+    "انزع هذه الدرع واقرأ هذا الدعاء الجوشن",
+]
+latin_patterns = [
+    "cebrail uhudda zirhi cikar cevsen oku",
+    "cevsen uhudda cebrail getirdi",
+    "jibril brought jawshan at uhud remove armor",
+]
+keyword_groups = [
+    ["cevsen", "uhud", "zirh"],
+    ["jawshan", "uhud", "armor"],
+]
+
+citations = [
+    "TDV İslam Ansiklopedisi, 'Cevşen' maddesi (earliest attribution appears in late Shi'i source al-Kaf'ami, d. 905 AH)",
+    "Diyanet DİYK — Cevşen değerlendirmesi (dua metni olarak okunabilir, ancak nebevî sahih isnadı sabit değildir)",
+]
+
+authentic_alternative_en = "You may read Jawshan as a non-attributed devotional prayer for its sound meanings, while prioritizing verified Sunnah protection prayers like Ayat al-Kursi and Mu'awwidhatayn (Bukhari 5017)."
+authentic_alternative_tr = "Cevşen'i sahih hadis iddiası olmadan güzel mana içeren bir dua olarak okuyabilir; korunma için öncelikle Âyetü'l-Kürsî, İhlâs, Felak ve Nâs surelerini (Buhârî 5017) tercih edebilirsiniz."
+authentic_ref = "Sahih al-Bukhari 5017; Sunan Abi Dawud 5088"

@@ -1,0 +1,28 @@
+id = "MWD-2026-0062"
+title = "'Sweeping the House at Night Drives Away Sustenance' Superstition"
+title_tr = "'Gece Ev Süpürülmez, Rızık Kaçar' Hurafesi"
+verdict = "baseless_la_asla"
+category = "ritual"
+severity = "medium"
+
+summary_en = "A cultural superstition occasionally presented as an Islamic rule or hadith; no authentic source forbids cleaning or sweeping at night."
+summary_tr = "Gece ev süpürmenin rızkı kaçırdığı veya dinen yasak olduğu iddiası tamamen halk hurafesidir; İslam'da hiçbir dayanağı yoktur."
+
+arabic_patterns = []
+latin_patterns = [
+    "gece ev supurulmez rizik kacar",
+    "gece ev süpürülmez",
+    "sweeping at night brings poverty islam",
+]
+keyword_groups = [
+    ["gece", "ev", "supurulmez"],
+    ["sweeping", "night", "poverty", "islam"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı — Halk arasındaki batıl inanışlar incelemesi",
+]
+
+authentic_alternative_en = "Cleanliness is praised at any time (Sahih Muslim 223)."
+authentic_alternative_tr = "Temizlik her vakit güzeldir (Müslim 223)."
+authentic_ref = "Sahih Muslim 223"

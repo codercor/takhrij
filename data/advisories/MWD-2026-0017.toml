@@ -1,0 +1,33 @@
+id = "MWD-2026-0017"
+title = "'Whoever Knows Himself Knows His Lord' (Man 'Arafa Nafsahu)"
+title_tr = "'Nefsini Bilen Rabbini Bilir' Sözünün Hadis Olarak Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "high"
+
+summary_en = "Frequently quoted as a prophetic hadith, whereas Imam al-Nawawi, Ibn Taymiyyah, al-Suyuti, and al-Sakhawi clarify it is not an authentic prophetic narration; it is attributed to the classical scholar Yahya ibn Mu'adh al-Razi (d. 258 AH)."
+summary_tr = "Sıkça hadis olarak aktarılan 'Nefsini bilen Rabbini bilir' (Men arafe nefsehû fekad arafe rabbehû) sözü, İmam Nevevî, Süyûtî ve Sehâvî'nin belirttiği üzere Peygamberimize ait sahih bir hadis değildir; büyük âlim Yahyâ b. Muâz er-Râzî'ye ait bir hikmetli sözdür."
+
+arabic_patterns = [
+    "من عرف نفسه فقد عرف ربه",
+]
+latin_patterns = [
+    "nefsini bilen rabbini bilir",
+    "men arafe nefsehu",
+    "whoever knows himself knows his lord",
+    "he who knows himself knows his lord",
+]
+keyword_groups = [
+    ["nefsini", "bilen", "rabbini"],
+    ["knows", "himself", "knows", "lord"],
+]
+
+citations = [
+    "Imam al-Nawawi, Fatawa (not established as hadith)",
+    "Al-Suyuti, al-Hawi lil-Fatawi & al-Durar al-Muntathirah (#419)",
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1149)",
+]
+
+authentic_alternative_en = "Cite as a classical scholarly aphorism (Yahya ibn Mu'adh) rather than a hadith, or cite Quran 51:21 ('And in yourselves — will you not see?')."
+authentic_alternative_tr = "Bunu hadis yerine 'Yahyâ b. Muâz'ın hikmetli sözü' olarak nakledin veya Zâriyât 51:21 ayetini referans gösterin."
+authentic_ref = "Quran 51:21"

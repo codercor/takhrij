@@ -1,0 +1,32 @@
+id = "MWD-2026-0023"
+title = "'Work for This World as If You Will Live Forever...' Attributed as Hadith"
+title_tr = "'Hiç Ölmeyecekmiş Gibi Dünya İçin, Yarın Ölecekmiş Gibi Ahiret İçin Çalış' Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Widely circulated as a prophetic hadith, though scholars (including al-Albani, Silsilah al-Da'ifah #8) note that it is not established as a statement of the Prophet (marfu'); a similar wording is attributed to the Companion 'Abdullah ibn 'Amr ibn al-'As."
+summary_tr = "Çok yaygın şekilde hadis diye aktarılan 'Hiç ölmeyecekmiş gibi dünya için, yarın ölecekmiş gibi ahiret için çalış' sözü Hz. Peygamber'den sahih bir merfû hadis olarak sabit değildir; sahâbî Abdullah b. Amr'a nispet edilen mevkuf bir sözdür."
+
+arabic_patterns = [
+    "اعمل لدنياك كأنك تعيش أبدا واعمل لآخرتك كأنك تموت غدا",
+]
+latin_patterns = [
+    "hic olmeyecekmis gibi dunya icin",
+    "hiç ölmeyecekmiş gibi dünya için",
+    "work for this world as if you will live forever",
+    "live as if you will die tomorrow",
+]
+keyword_groups = [
+    ["olmeyecekmis", "dunya", "ahiret"],
+    ["work", "world", "live", "forever", "die", "tomorrow"],
+]
+
+citations = [
+    "Al-Albani, Silsilah al-Da'ifah (#8 — not marfu' from the Prophet)",
+    "Ibn Qutaybah, Gharib al-Hadith (attributed to 'Abdullah ibn 'Amr)",
+]
+
+authentic_alternative_en = "Cite Quran 28:77 ('Seek the home of the Hereafter, and do not forget your share of the world')."
+authentic_alternative_tr = "Doğrudan Kasas 28:77 ayetini ('Ahiret yurdunu ara, dünyadan da nasibini unutma') referans gösterin."
+authentic_ref = "Quran 28:77"

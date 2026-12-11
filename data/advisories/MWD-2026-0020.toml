@@ -1,0 +1,33 @@
+id = "MWD-2026-0020"
+title = "'Differences of My Ummah Are a Mercy' (Ikhtilaf Ummati Rahmah)"
+title_tr = "'Ümmetimin İhtilafı Rahmettir' Sözünün Hadis Olarak Nispeti"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Frequently cited as a hadith, yet classical scholars including al-Subki, al-Suyuti, and al-Albani noted that no authentic, weak, or even fabricated chain to the Prophet has been found for it; it is a well-known scholarly maxim regarding juristic breadth."
+summary_tr = "Hadis olarak nakledilen 'Ümmetimin ihtilafı rahmettir' sözü hakkında Sübkî, Süyûtî ve hadis münekkitleri 'sahih, zayıf hatta mevzû bir senedine bile rastlanmamıştır' tespitini yapmıştır; fıkhî bir hikmet sözüdür, hadis değildir."
+
+arabic_patterns = [
+    "اختلاف أمتي رحمة",
+]
+latin_patterns = [
+    "ummetimin ihtilafi rahmettir",
+    "ümmetimin ihtilafı rahmettir",
+    "ikhtilaf ummati rahmah",
+    "differences of my ummah are a mercy",
+    "difference of opinion in my ummah is a mercy",
+]
+keyword_groups = [
+    ["ummetimin", "ihtilafi", "rahmet"],
+    ["differences", "ummah", "mercy"],
+]
+
+citations = [
+    "Taqi al-Din al-Subki (quoted in al-Ajluni, Kashf al-Khafa #153)",
+    "Al-Suyuti, al-Jami' al-Saghir; Al-Albani, Silsilah al-Da'ifah (#57)",
+]
+
+authentic_alternative_en = "Present it accurately as a classical juristic maxim rather than a prophetic hadith."
+authentic_alternative_tr = "Bunu hadis diye değil, fıkıh geleneğinde yerleşmiş bir âlimler sözü olarak zikredin."
+authentic_ref = "Al-Ajluni, Kashf al-Khafa #153"

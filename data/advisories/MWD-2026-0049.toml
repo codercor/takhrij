@@ -1,0 +1,32 @@
+id = "MWD-2026-0049"
+title = "'The Most Hated Permissible Thing to Allah Is Divorce' (Weak Mursal Chain)"
+title_tr = "'Allah Katında En Sevimsiz Helal Boşanmadır' Rivayetinin İsnad Durumu"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "Recorded in Sunan Abi Dawud 2178, this famous narration is graded weak/mursal by al-Daraqutni, al-Bayhaqi, and al-Albani. While Islam strongly encourages preserving marriages and reconciliation (Quran 4:35), scholars note the chain weakness of this specific wording."
+summary_tr = "Ebû Dâvûd 2178'de yer alan 'Allah katında en sevimsiz helal boşanmadır' rivayeti Dârekutnî, Beyhakî ve hadis münekkitlerince mürsel/zayıf kabul edilmiştir. Aileyi koruma ve ıslah prensibi ise Nisâ 4:35 gibi sahih ayetlerle zaten sabittir."
+
+arabic_patterns = [
+    "أبغض الحلال إلى الله الطلاق",
+]
+latin_patterns = [
+    "allahin en sevmedigi helal bosanmadir",
+    "allah'ın en sevmediği helal boşanmadır",
+    "most hated permissible thing to allah is divorce",
+    "abghadul halal ilallahi at-talaq",
+]
+keyword_groups = [
+    ["en", "sevmedigi", "helal", "bosanma"],
+    ["hated", "permissible", "allah", "divorce"],
+]
+
+citations = [
+    "Al-Daraqutni, al-'Ilal (mursal/weak)",
+    "Al-Bayhaqi, al-Sunan al-Kubra; Al-Albani, Irwa' al-Ghalil (#2040)",
+]
+
+authentic_alternative_en = "Cite Quran 4:19 & 4:35 regarding kindness in marriage and seeking reconciliation."
+authentic_alternative_tr = "Aile hukuku ve uzlaşma için doğrudan Nisâ 4:19 ve 4:35 ayetlerini referans gösterin."
+authentic_ref = "Quran 4:19; Quran 4:35"

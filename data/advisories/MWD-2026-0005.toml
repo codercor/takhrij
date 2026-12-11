@@ -1,0 +1,46 @@
+id = "MWD-2026-0005"
+title = "WhatsApp / Social Media Chain-Forwarding Dua Threat ('Send to N People or Else')"
+title_tr = "WhatsApp / Sosyal Medya 'N Kişiye Göndermezsen...' Zincir Dua Mesajları"
+verdict = "viral_chain_hoax"
+category = "chain_hoax"
+severity = "high"
+
+summary_en = "Viral chain messages claiming that forwarding a dua/dhikr to 7, 10, 12, or 21 contacts guarantees good news within hours, or threatens misfortune/guilt if not forwarded. Emotionally manipulative superstition with zero basis in Islam."
+summary_tr = "Bir dua veya zikri 7, 10, 12 veya 21 kişiye gönderirsen birkaç saat içinde müjde alacağını, göndermezsen işinin rast gitmeyeceğini iddia eden zincir mesajlar tamamen hurafe ve istismardır; İslam'da hiçbir dayanağı yoktur."
+
+arabic_patterns = [
+    "أرسلها إلى عشرة",
+    "أرسلها لسبعة",
+    "انشرها ولك الأجر وإلا",
+]
+latin_patterns = [
+    "7 kisiye gonder",
+    "10 kisiye gonder",
+    "12 kisiye gonder",
+    "21 kisiye gonder",
+    "kisiye gondermezsen",
+    "kişiye göndermezsen",
+    "send this to 10 people",
+    "forward this to 7",
+    "forward this to 10",
+    "forward to 10 muslims",
+    "gondermeyen pisman olur",
+    "silersen basina",
+    "bozma zinciri",
+]
+keyword_groups = [
+    ["kisiye", "gonder", "dua"],
+    ["kisiye", "gonder", "mujde"],
+    ["forward", "people", "good news", "allah"],
+    ["forward", "muslims", "miracle"],
+    ["send", "people", "miracle", "allah"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Zincir mesajlar hakkında açıklama",
+    "Sahih al-Bukhari 107 & Sahih Muslim (Introduction) on verifying religious attributions",
+]
+
+authentic_alternative_en = "Share authentic dhikr (e.g., Subhanallahi wa Bihamdihi, Sahih al-Bukhari 6406) purely for Allah's sake without chain conditions."
+authentic_alternative_tr = "Zincir şartı ve batıl tehdit olmadan samimiyetle sahih zikir paylaşın (ör. Sübhânallâhi ve bi-Hamdihî — Buhârî 6406)."
+authentic_ref = "Sahih al-Bukhari 6406"

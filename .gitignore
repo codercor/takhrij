@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+web/pkg/
+web/.taste-skill/
+web/shots/
+extension/pkg/
+data/hadith/*.min.json
+bench/results_*.json
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

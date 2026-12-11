@@ -1,0 +1,32 @@
+id = "MWD-2026-0044"
+title = "'Nine-Tenths of Provision Is in Trade' (Tis'at A'shar al-Rizq fi al-Tijarah)"
+title_tr = "'Rızkın Onda Dokuzu Ticarettedir' Rivayetinin Sıhhati"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Frequently cited as a Sahih hadith; classical hadith verifiers (al-'Iraqi, al-Suyuti, al-Albani) show its chain is weak/broken (mursal/da'if) and not established from the Prophet. Lawful trade is praised in authentic sources without this exact ratio."
+summary_tr = "Sıkça sahih hadis diye nakledilen 'Rızkın onda dokuzu ticarettedir' sözünün Peygamberimize ulaşan sahih bir senedi yoktur (mürsel/zayıf). Helal ve dürüst ticaret başka sahih hadislerle zaten övülmüştür."
+
+arabic_patterns = [
+    "تسعة أعشار الرزق في التجارة",
+]
+latin_patterns = [
+    "rizkin onda dokuzu ticarettedir",
+    "rızkın onda dokuzu ticarettedir",
+    "nine tenths of sustenance is in trade",
+    "nine-tenths of rizq is in business",
+]
+keyword_groups = [
+    ["rizkin", "onda", "dokuzu", "ticaret"],
+    ["nine", "tenths", "trade", "rizq"],
+]
+
+citations = [
+    "Al-'Iraqi, al-Mughni 'an Haml al-Asfar (mursal/weak)",
+    "Al-Albani, Silsilah al-Da'ifah (#3402 — weak)",
+]
+
+authentic_alternative_en = "Cite Jami' at-Tirmidhi 1209 ('The truthful, trustworthy merchant is with the prophets, the truthful, and the martyrs')."
+authentic_alternative_tr = "Dürüst ticaretin fazileti için Tirmizî 1209'u ('Doğru ve güvenilir tüccar nebîler, sıddıklar ve şehitlerle beraberdir') nakledin."
+authentic_ref = "Jami' at-Tirmidhi 1209"

@@ -1,0 +1,36 @@
+id = "MWD-2026-0008"
+title = "Salat al-Ragha'ib (12-Rak'ah First Friday of Rajab Special Prayer)"
+title_tr = "Regaib Gecesi 12 Rekât Özel Namaz (Salâtü'r-Regâib) Rivayeti"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "high"
+
+summary_en = "The narration prescribing a specific 12-rak'ah prayer with fixed counts of Surah al-Qadr and al-Ikhlas on the first Friday night of Rajab (Salat al-Ragha'ib) is unanimously graded fabricated (mawdu') by classical hadith masters including Ibn al-Jawzi, Imam al-Nawawi, and Ibn Hajar."
+summary_tr = "Recep ayının ilk cuma gecesinde (Regaib) kılınması özel sevaplarla tarif edilen 12 rekâtlık 'Salâtü'r-Regâib' namazına dair rivayet İbnü'l-Cevzî, İmam Nevevî ve İbn Hacer başta olmak üzere hadis otoritelerince mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "صلاة الرغائب",
+    "اثنتي عشرة ركعة في أول جمعة من رجب",
+]
+latin_patterns = [
+    "salat al-raghaib",
+    "salat al raghaib",
+    "salatur regaib",
+    "regaib gecesi 12 rekat",
+    "regaip namazi 12 rekat",
+]
+keyword_groups = [
+    ["regaib", "12", "rekat"],
+    ["regaip", "12", "rekat"],
+    ["raghaib", "12", "rak"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at (Vol. 2, p. 124 — fabricated)",
+    "Imam al-Nawawi, al-Majmu' (Vol. 4, p. 56 — fabricated innovation)",
+    "TDV İslam Ansiklopedisi, 'Regaib Gecesi' maddesi",
+]
+
+authentic_alternative_en = "Engage in general voluntary night prayer (Tahajjud), Quran recitation, istighfar, and authentic dua on any night."
+authentic_alternative_tr = "Uydurma özel şablonlar yerine her zaman meşru olan genel nafile namaz, Kur'an tilaveti, istiğfar ve sahih dualarla geceyi ihya edebilirsiniz."
+authentic_ref = "Sahih al-Bukhari 1145 (last third of every night)"

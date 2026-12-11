@@ -1,0 +1,30 @@
+id = "MWD-2026-0068"
+title = "'Sitting 1 Hour in a Knowledge Gathering Equals 1,000 Funerals / 1,000 Rak'ahs'"
+title_tr = "'İlim Meclisinde 1 Saat Oturmak 1000 Cenaze / 1000 Rekâttan Hayırlıdır' Uydurma Çarpanı"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Exaggerated numerical multipliers comparing one hour of study to 1,000 funerals or 1,000 units of prayer are graded fabricated (mawdu') by Ibn al-Jawzi and al-Albani."
+summary_tr = "Bir saatlik ilim meclisinin kesin olarak '1000 cenaze veya 1000 rekât namazdan üstün' olduğuna dair sayısal çarpanlı rivayetler İbnü'l-Cevzî ve hadis münekkitlerince mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "حضور مجلس علم أفضل من صلاة ألف ركعة",
+]
+latin_patterns = [
+    "ilim meclisinde oturmak 1000 rekattan",
+    "ilim meclisi 1000 cenazeden hayirlidir",
+    "one hour in gathering of knowledge better than 1000 rakat",
+]
+keyword_groups = [
+    ["ilim", "meclisi", "1000"],
+    ["knowledge", "gathering", "1000", "rakat"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at; Al-Albani, Silsilah al-Da'ifah",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 2699 on gatherings of Quran & knowledge surrounded by angels and mercy."
+authentic_alternative_tr = "İlim ve Kur'an meclislerinin fazileti için Sahih-i Müslim 2699'u paylaşın."
+authentic_ref = "Sahih Muslim 2699"

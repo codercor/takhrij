@@ -1,0 +1,36 @@
+id = "MWD-2026-0007"
+title = "Fabricated '15 Punishments for Abandoning Prayer' (Namaz Kılmayana 15 Ceza)"
+title_tr = "'Namaz Kılmayana 15 Ceza (6 Dünyada, 3 Ölürken, 3 Kabirde, 3 Mahşerde)' Uydurması"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "A widely printed booklet and viral post attributing a 15-point list of punishments (including a giant snake named 'Shuja' al-Aqra' for abandoning prayer) to the Prophet. While neglecting prayer is a grave sin established in authentic texts, this specific 15-punishment narration is explicitly classified as fabricated (mawdu') by classical critics."
+summary_tr = "Namaz kılmayana dünyada 6, ölürken 3, kabirde 3, mahşerde 3 olmak üzere 15 ceza verileceğini ve Şücâü'l-Akra' adlı yılanı anlatan bu uzun rivayet hadis otoritelerince mevzû (uydurma) kabul edilmiştir. Namazın farziyeti ve terkinin büyük günah olduğu sahih ayet ve hadislerle zaten sabittir; uydurma rivayete ihtiyaç yoktur."
+
+arabic_patterns = [
+    "من تهاون في الصلاة عاقبه الله بخمس عشرة عقوبة",
+    "خمس عشرة عقوبة لتارك الصلاة",
+]
+latin_patterns = [
+    "namaz kilmayana 15 ceza",
+    "namaz kılmayana 15 ceza",
+    "15 punishments for missing prayer",
+    "fifteen punishments for abandoning salah",
+    "6 dunyada 3 olurken 3 kabirde",
+]
+keyword_groups = [
+    ["namaz", "15", "ceza"],
+    ["prayer", "15", "punishments"],
+    ["salah", "fifteen", "punishments"],
+]
+
+citations = [
+    "Imam al-Dhahabi, Mizan al-I'tidal (declared fabricated/batil)",
+    "Ibn Hajar al-Asqalani, Lisan al-Mizan (explicitly graded fabricated)",
+    "Ibn Hajar al-Haytami, al-Zawajir; Diyanet DİYK",
+]
+
+authentic_alternative_en = "Cite authentic texts on the importance of prayer: Quran 29:45, Sahih Muslim 82, and Sahih al-Bukhari 528."
+authentic_alternative_tr = "Namazın önemi için sahih kaynakları paylaşın: Ankebût 29:45, Müslim 82, Buhârî 528."
+authentic_ref = "Quran 29:45; Sahih Muslim 82"

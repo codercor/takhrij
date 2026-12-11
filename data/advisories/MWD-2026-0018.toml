@@ -1,0 +1,37 @@
+id = "MWD-2026-0018"
+title = "'Were It Not for You, I Would Not Have Created the Universe' (Lawlaka)"
+title_tr = "'Sen Olmasaydın Kâinatı/Eflâki Yaratmazdım' (Levlâke) Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "The narration 'Lawlaka lama khalaqtu al-aflak' is explicitly classified as fabricated (mawdu') by al-Saghani, al-Ajluni, Ali al-Qari, and al-Shawkani."
+summary_tr = "'Sen olmasaydın kâinatı/felekleri yaratmazdım' (Levlâke lemâ halaktü'l-eflâk) sözü Sâğânî, Aclûnî, Şevkânî ve Ali el-Kârî tarafından mevzû (uydurma) hadis olarak kaydedilmiştir."
+
+arabic_patterns = [
+    "لولاك لما خلقت الأفلاك",
+    "لولاك ما خلقت الأفلاك",
+]
+latin_patterns = [
+    "sen olmasaydin kainati yaratmazdim",
+    "sen olmasaydın kainatı yaratmazdım",
+    "sen olmasaydin alemleri yaratmazdim",
+    "levlake lema halaktul eflak",
+    "lawlaka lama khalaqtu",
+    "if not for you i would not have created the universe",
+]
+keyword_groups = [
+    ["sen", "olmasaydin", "yaratmazdim"],
+    ["levlake", "eflak"],
+    ["not", "created", "universe", "lawlaka"],
+]
+
+citations = [
+    "Al-Saghani, al-Mawdu'at (#52 — fabricated)",
+    "Al-Ajluni, Kashf al-Khafa (#2123 — mawdu')",
+    "Al-Albani, Silsilah al-Da'ifah (#282)",
+]
+
+authentic_alternative_en = "Express the Prophet's lofty status through authentic Quranic verses such as Quran 21:107 ('We have not sent you except as a mercy to the worlds') and 68:4."
+authentic_alternative_tr = "Hz. Peygamber'in yüce makamını sahih ayetlerle ifade edin: Enbiyâ 21:107 ('Seni ancak âlemlere rahmet olarak gönderdik') ve Kalem 68:4."
+authentic_ref = "Quran 21:107; Quran 68:4"

@@ -1,0 +1,31 @@
+id = "MWD-2026-0030"
+title = "'Eggplant Is a Cure for Whatever Intention It Is Eaten For'"
+title_tr = "'Patlıcan Ne Niyetle Yenirse Ona Şifadır' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Classically cited in hadith-criticism textbooks as a textbook example of a fabricated food hadith (mawdu')."
+summary_tr = "'Patlıcan ne niyetle yenirse ona şifadır' sözü hadis usulü kitaplarında uydurma (mevzû) yiyecek hadislerinin klasik örneği olarak zikredilir."
+
+arabic_patterns = [
+    "الباذنجان لما أكل له",
+]
+latin_patterns = [
+    "patlican ne niyetle yenirse",
+    "patlıcan ne niyetle yenirse",
+    "eggplant is for whatever it is eaten",
+]
+keyword_groups = [
+    ["patlican", "niyetle", "sifa"],
+    ["eggplant", "cure", "eaten"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at; Al-Sakhawi, al-Maqasid (#211 — batil/la asla lahu)",
+    "Al-Albani, Silsilah al-Da'ifah (#191)",
+]
+
+authentic_alternative_en = "That authentic phrasing ('It is for whatever it is drunk for') belongs to Zamzam water (Sunan Ibn Majah 3062), not eggplant."
+authentic_alternative_tr = "'Ne niyetle içilirse ona şifadır' sahih rivayeti patlıcan değil Zemzem suyu hakkındadır (İbn Mâce 3062)."
+authentic_ref = "Sunan Ibn Majah 3062"

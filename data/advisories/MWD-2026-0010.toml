@@ -1,0 +1,34 @@
+id = "MWD-2026-0010"
+title = "Ashura Kohl / Special Cooking / 1000 Ikhlas Fabricated Hadith Claims"
+title_tr = "Aşure Günü Sürme Çekmek / Yıkanmak Hakkındaki Uydurma Hadis İddiaları"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "medium"
+
+summary_en = "Narrations claiming that applying kohl (ithmid), bathing, or wearing perfume on the Day of Ashura prevents eye disease or illness all year are classified as fabricated (mawdu') by Ibn al-Jawzi, al-Suyuti, and Ali al-Qari."
+summary_tr = "Aşure günü gözüne sürme çekenin yıl boyu göz ağrısı görmeyeceği veya o gün yıkananın hastalanmayacağı şeklindeki rivayetler İbnü'l-Cevzî, Süyûtî ve Ali el-Kârî tarafından mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "من اكتحل بالإثمد يوم عاشوراء",
+    "من اغتسل يوم عاشوراء لم يمرض",
+]
+latin_patterns = [
+    "asure gunu surme ceken",
+    "aşure günü sürme çeken",
+    "kohl on ashura never eye disease",
+    "asure gunu yikanan hastalanmaz",
+]
+keyword_groups = [
+    ["asure", "surme", "goz"],
+    ["ashura", "kohl", "eye"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at (Vol. 2, p. 203)",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#426)",
+    "Ibn al-Qayyim, al-Manar al-Munif (p. 111)",
+]
+
+authentic_alternative_en = "The established prophetic practice on Ashura (10th of Muharram) is fasting, which expiates the sins of the preceding year (Sahih Muslim 1162)."
+authentic_alternative_tr = "Aşure günü için sahih sünnette sabit olan amel oruç tutmaktır (Müslim 1162)."
+authentic_ref = "Sahih Muslim 1162"

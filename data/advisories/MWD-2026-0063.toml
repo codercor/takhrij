@@ -1,0 +1,28 @@
+id = "MWD-2026-0063"
+title = "'Qurbani/Udhiyah Is Invalid Unless Distributed to Exactly 7 Neighbors'"
+title_tr = "'Kurban Eti 7 Komşuya Dağıtılmazsa Kabul Olmaz' İddiası"
+verdict = "baseless_la_asla"
+category = "ritual"
+severity = "info"
+
+summary_en = "Sharing Qurbani meat with the poor and neighbors is highly recommended (Quran 22:28, 22:36), but claiming a mandatory '7 neighbors' validity rule from hadith has no prophetic basis."
+summary_tr = "Kurban etini muhtaçlara ve komşulara dağıtmak elbette çok faziletlidir; ancak 'mutlaka 7 komşuya vermezsen kurban kabul olmaz' şeklinde bir hadis veya fıkıh şartı yoktur."
+
+arabic_patterns = []
+latin_patterns = [
+    "kurban eti 7 komsuya dagitilmazsa kabul olmaz",
+    "kurban 7 komşuya verilmezse olmaz",
+    "qurbani invalid unless 7 neighbors",
+]
+keyword_groups = [
+    ["kurban", "7", "komsu"],
+    ["qurbani", "7", "neighbors"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Kurban etinin dağıtımı fetvası",
+]
+
+authentic_alternative_en = "Follow Quran 22:28 & 22:36 and the recommended three-part sharing practice (family, neighbors/friends, and the needy)."
+authentic_alternative_tr = "Hac 22:28 ve 22:36 ayetleri ışığında kurban etini ev halkı, dost-komşu ve muhtaçlarla paylaşmak müstehaptır."
+authentic_ref = "Quran 22:28; Quran 22:36"

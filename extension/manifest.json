@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "takhrij — Sacred-Text & Dua Verifier (Offline Rust/WASM)",
+  "version": "1.0.0",
+  "description": "100% offline Rust/WebAssembly verification for Quranic verses, Sahih Hadiths, Ma'thur duas, and viral Mawdu'at hoaxes on WhatsApp Web, X, and ChatGPT.",
+  "permissions": ["contextMenus", "storage"],
+  "action": {
+    "default_title": "takhrij — Verify Dua / Ayah / Hadith",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

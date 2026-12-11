@@ -1,0 +1,32 @@
+id = "MWD-2026-0043"
+title = "'Rajab Is Allah's Month, Sha'ban Is My Month, Ramadan Is My Ummah's Month'"
+title_tr = "'Recep Allah'ın Ayı, Şaban Benim Ayım, Ramazan Ümmetimin Ayıdır' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Widely shared at the start of the Three Months (Üç Aylar), yet Ibn al-Jawzi, al-Suyuti, and al-Albani classify this narration as fabricated (mawdu') or severely baseless."
+summary_tr = "Üç aylar başlangıcında sıkça paylaşılan 'Recep Allah'ın ayı, Şaban benim ayım, Ramazan ümmetimin ayıdır' rivayeti İbnü'l-Cevzî ve hadis münekkitlerince mevzû/asılsız kabul edilmiştir."
+
+arabic_patterns = [
+    "رجب شهر الله وشعبان شهري ورمضان شهر أمتي",
+]
+latin_patterns = [
+    "recep allahin ayi saban benim ayim",
+    "recep allah'ın ayı şaban benim ayım",
+    "rajab is the month of allah shaban is my month",
+]
+keyword_groups = [
+    ["recep", "allahin", "saban", "ramazan"],
+    ["rajab", "month", "shaban", "ummah"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at; Al-Suyuti, al-La'ali",
+    "Al-Albani, Silsilah al-Da'ifah (#4400 — mawdu')",
+    "TDV İslam Ansiklopedisi, 'Receb' maddesi",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 1969 (the Prophet fasted most abundantly in Sha'ban outside Ramadan) and Quran 9:36 (the four sacred months including Rajab)."
+authentic_alternative_tr = "Haram aylar için Tevbe 9:36'yı, Şaban orucu için Buhârî 1969'u paylaşın."
+authentic_ref = "Quran 9:36; Sahih al-Bukhari 1969"

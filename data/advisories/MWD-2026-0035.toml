@@ -1,0 +1,33 @@
+id = "MWD-2026-0035"
+title = "'One Hour of Contemplation Is Better Than 60 / 1,000 Years of Worship'"
+title_tr = "'Bir Saat Tefekkür 60 / 1000 Yıl İbadetten Hayırlıdır' Hadis Nispeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Contemplation (tafakkur) is strongly praised in the Quran, but the specific prophetic attribution claiming 'one hour of reflection equals 60 or 1,000 years of worship' is graded fabricated (mawdu') by Ibn al-Jawzi and al-Albani (the core aphorism originates from early sages like Abu al-Darda'/al-Hasan)."
+summary_tr = "Tefekkür Kur'an'da çokça teşvik edilir; ancak 'Bir saatlik tefekkür 60 veya 1000 yıllık ibadetten hayırlıdır' şeklindeki merfû hadis rivayeti İbnü'l-Cevzî ve hadis münekkitlerince mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "تفكر ساعة خير من عبادة ستين سنة",
+    "تفكر ساعة خير من عبادة ألف سنة",
+]
+latin_patterns = [
+    "bir saat tefekkur 60 yil ibadetten",
+    "bir saat tefekkür altmış yıl",
+    "one hour of contemplation is better than sixty years",
+    "one hour of reflection 60 years",
+]
+keyword_groups = [
+    ["bir", "saat", "tefekkur", "ibadet"],
+    ["hour", "contemplation", "years", "worship"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at (Vol. 3, p. 144)",
+    "Al-Albani, Silsilah al-Da'ifah (#173 — mawdu')",
+]
+
+authentic_alternative_en = "Cite Quran 3:190–191 praising those who reflect upon the creation of the heavens and the earth."
+authentic_alternative_tr = "Âl-i İmrân 3:190–191 ayetlerini referans gösterin."
+authentic_ref = "Quran 3:190–191"

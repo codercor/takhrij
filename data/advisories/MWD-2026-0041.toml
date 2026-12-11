@@ -1,0 +1,30 @@
+id = "MWD-2026-0041"
+title = "'Speech Is Silver, Silence Is Gold' Misattributed as Hadith"
+title_tr = "'Söz Gümüşse Sükût Altındır' Atasözünün Hadis Sanılması"
+verdict = "misattributed"
+category = "attribution"
+severity = "info"
+
+summary_en = "A universal proverb (sometimes attributed to Luqman or classical sages) that is occasionally misquoted as a hadith. It is not a prophetic narration."
+summary_tr = "Sıkça hadis sanılan 'Söz gümüşse sükût altındır' ifadesi bir atasözü/hikmet sözüdür, Peygamberimize ait bir hadis değildir."
+
+arabic_patterns = [
+    "إذا كان الكلام من فضة فالسكوت من ذهب",
+]
+latin_patterns = [
+    "soz gumusse sukut altindir hadis",
+    "söz gümüşse sükut altındır hadis",
+    "speech is silver silence is gold hadith",
+]
+keyword_groups = [
+    ["soz", "gumus", "sukut", "hadis"],
+    ["speech", "silver", "silence", "gold", "hadith"],
+]
+
+citations = [
+    "Al-Ajluni, Kashf al-Khafa (proverb/wise saying, not prophetic hadith)",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 6018 ('Whoever believes in Allah and the Last Day, let him speak good or remain silent')."
+authentic_alternative_tr = "Sahih hadisi paylaşın: 'Allah'a ve ahiret gününe iman eden ya hayır söylesin ya sussun' (Buhârî 6018)."
+authentic_ref = "Sahih al-Bukhari 6018"

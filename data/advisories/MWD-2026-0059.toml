@@ -1,0 +1,34 @@
+id = "MWD-2026-0059"
+title = "Social Media Engagement-Bait Guilt Chains ('Type Ameen & Share or You Don't Love Allah')"
+title_tr = "'Âmin Yaz Paylaş Yoksa...' Sosyal Medya Etkileşim İstismarı Mesajları"
+verdict = "viral_chain_hoax"
+category = "chain_hoax"
+severity = "medium"
+
+summary_en = "Algorithmic engagement-bait posts guilting viewers ('Type Ameen and share in 3 seconds or Shaytan stopped you / you don't love Allah'). Religious manipulation with zero basis in Islam."
+summary_tr = "'Âmin yaz paylaş, geçersen şeytan engellemiştir / Allah'ı sevmiyorsan geç' şeklindeki etkileşim avcılığı paylaşımları dini duyguların algoritmik istismarıdır; İslam'da hiçbir karşılığı yoktur."
+
+arabic_patterns = [
+    "اكتب آمين وانشرها وإلا فالشيطان منعك",
+]
+latin_patterns = [
+    "amin yaz gecme seytan",
+    "âmin yaz paylaş yoksa",
+    "paylasmazsan seytan engelledi",
+    "type ameen and share or shaytan",
+    "ignore if you dont love allah",
+    "scroll past if you love shaytan",
+]
+keyword_groups = [
+    ["amin", "yaz", "seytan"],
+    ["type", "ameen", "share", "shaytan"],
+    ["ignore", "scroll", "love", "allah"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı — Dijital medya ve dini istismar uyarıları",
+]
+
+authentic_alternative_en = "Make sincere dua quietly in your heart without falling for social-media guilt traps (Quran 7:55)."
+authentic_alternative_tr = "Sosyal medya manipülasyonlarına itibar etmeden samimiyetle ve gizlice dua edin (A'râf 7:55)."
+authentic_ref = "Quran 7:55"

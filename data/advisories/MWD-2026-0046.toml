@@ -1,0 +1,33 @@
+id = "MWD-2026-0046"
+title = "'Paradise Lies Under the Feet of Mothers' (Weak Literal Chain vs. Authentic Nasa'i 3104)"
+title_tr = "'Cennet Anaların Ayakları Altındadır' (Zayıf Lafız vs. Sahih Nesâî 3104)"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "The famous literal phrasing 'al-Jannatu tahta aqdam al-ummahat' has a weak/munkar chain, BUT the exact same meaning is authentically established in Sunan an-Nasa'i 3104 where the Prophet told a companion: 'Stay by her feet, for there is Paradise.'"
+summary_tr = "Meşhur 'el-Cennetü tahte akdâmi'l-ümmehât' lafzının senedi zayıftır; ANCAK aynı mana Nesâî 3104 ve İbn Mâce 2781'de sahih olarak sabittir: Hz. Peygamber annesine hizmet etmek isteyen sahâbîye 'Annenin ayağının dibinden ayrılma, çünkü cennet oradadır' buyurmuştur."
+
+arabic_patterns = [
+    "الجنة تحت أقدام الأمهات",
+]
+latin_patterns = [
+    "cennet analarin ayaklari altindadir",
+    "cennet annelerin ayakları altındadır",
+    "paradise lies under the feet of mothers",
+    "heaven lies under the feet of mothers",
+]
+keyword_groups = [
+    ["cennet", "analarin", "ayaklari"],
+    ["cennet", "annelerin", "ayaklari"],
+    ["paradise", "feet", "mothers"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#367); Al-Albani, Silsilah al-Da'ifah (#593)",
+    "Authentic counterpart: Sunan an-Nasa'i 3104; Sunan Ibn Majah 2781",
+]
+
+authentic_alternative_en = "Cite the authentic wording in Sunan an-Nasa'i 3104: 'Stay at your mother's feet, for there is Paradise.'"
+authentic_alternative_tr = "Sahih rivayeti nakledin: 'Annenin ayağının dibinden ayrılma, çünkü cennet oradadır' (Nesâî 3104)."
+authentic_ref = "Sunan an-Nasa'i 3104; Sunan Ibn Majah 2781"

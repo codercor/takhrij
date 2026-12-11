@@ -1,0 +1,31 @@
+id = "MWD-2026-0072"
+title = "'Do Not Buy a House, Buy a Neighbor' (Ev Alma Komşu Al) Quoted as Sahih Hadith"
+title_tr = "'Ev Alma Komşu Al' Atasözünün Sahih Hadis Olarak Aktarılması"
+verdict = "misattributed"
+category = "attribution"
+severity = "info"
+
+summary_en = "The proverb 'Choose the neighbor before the house' (al-jar qabl al-dar) is a famous Arab/Turkish maxim whose prophetic attribution has weak chains (al-Albani, Da'ifah #2024). The rights of neighbors are abundantly proven in Sahih al-Bukhari 6014–6018."
+summary_tr = "'Ev alma komşu al' sözü meşhur bir atasözüdür; hadis olarak nakledilen 'el-Câru kable'd-dâr' rivayetinin senedi zayıftır. Komşuluk haklarının önemi Sahih-i Buhârî 6014–6018'de kesin olarak sabittir."
+
+arabic_patterns = [
+    "الجار قبل الدار",
+]
+latin_patterns = [
+    "ev alma komsu al hadis",
+    "ev alma komşu al hadis",
+    "neighbor before the house sahih hadith",
+]
+keyword_groups = [
+    ["ev", "alma", "komsu", "hadis"],
+    ["neighbor", "before", "house", "hadith"],
+]
+
+citations = [
+    "Al-Albani, Silsilah al-Da'ifah (#2024 — weak chain)",
+    "Authentic neighbor rights: Sahih al-Bukhari 6014, 6018",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 6014 ('Jibril kept advising me about the neighbor until I thought he would make him an heir')."
+authentic_alternative_tr = "Sahih-i Buhârî 6014'ü nakledin ('Cebrail bana komşuyu o kadar tavsiye etti ki neredeyse onu mirasçı kılacak sandım')."
+authentic_ref = "Sahih al-Bukhari 6014"

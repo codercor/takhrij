@@ -1,0 +1,30 @@
+id = "MWD-2026-0013"
+title = "Guaranteed Wealth Dua Attributed to Khidr / Uways al-Qarani"
+title_tr = "Hz. Hızır veya Veysel Karânî'ye Atfedilen Garantili Zenginlik Duası"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "medium"
+
+summary_en = "Online posts attributing secret guaranteed-wealth formulas to al-Khidr or Uways al-Qarani lack any verifiable historical chain in classical hadith or biographical sources."
+summary_tr = "Hz. Hızır'a veya Veysel Karânî'ye isnat edilerek paylaşılan 'garantili zenginlik / gizli hazine' dualarının muteber hadis ve tarih kaynaklarında sahih bir dayanağı bulunmamaktadır."
+
+arabic_patterns = [
+    "دعاء الخضر للرزق",
+]
+latin_patterns = [
+    "hizir aleyhisselamin zenginlik duasi",
+    "veysel karani zenginlik duasi",
+    "khidr wealth dua",
+]
+keyword_groups = [
+    ["hizir", "zenginlik", "dua"],
+    ["veysel", "karani", "dua", "garanti"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı — Sahih dua ve tevekkül ilkeleri",
+]
+
+authentic_alternative_en = "Use verified Quranic and prophetic prayers for provision: Quran 28:24 and Jami' at-Tirmidhi 3563."
+authentic_alternative_tr = "Sahih rızık dualarını tercih edin: Kasas 28:24 ve Tirmizî 3563."
+authentic_ref = "Quran 28:24; Jami' at-Tirmidhi 3563"

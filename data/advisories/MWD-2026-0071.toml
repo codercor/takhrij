@@ -1,0 +1,31 @@
+id = "MWD-2026-0071"
+title = "'The World Is a Carcass and Those Who Seek It Are Dogs' Attributed as Hadith"
+title_tr = "'Dünya Bir Cifedir, Onun Talibleri Köpeklerdir' Sözünün Hadis Nispeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly graded baseless/fabricated (la asla lahu / mawdu') as a prophetic hadith by al-Sakhawi, al-Ajluni, and Ali al-Qari."
+summary_tr = "'Dünya bir leştir, ona talip olanlar köpeklerdir' sözü Sehâvî, Aclûnî ve Ali el-Kârî'nin ittifakıyla Peygamberimize ait bir hadis değildir (uydurma/asılsızdır)."
+
+arabic_patterns = [
+    "الدنيا جيفة وطلابها كلاب",
+]
+latin_patterns = [
+    "dunya bir cifedir talibleri kopeklerdir",
+    "dünya bir leştir peşindekiler köpek",
+    "world is a carcass and its seekers are dogs",
+]
+keyword_groups = [
+    ["dunya", "cife", "kopek"],
+    ["world", "carcass", "dogs"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#494 — la asla lahu)",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#196); Al-Ajluni, Kashf al-Khafa (#1315)",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 2957 (the Prophet's authentic reminder of the world's transient worth compared to the Hereafter)."
+authentic_alternative_tr = "Dünyanın geçiciliği konusunda Sahih-i Müslim 2957'yi referans gösterin."
+authentic_ref = "Sahih Muslim 2957"

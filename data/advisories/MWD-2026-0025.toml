@@ -1,0 +1,31 @@
+id = "MWD-2026-0025"
+title = "'Seek Knowledge from the Cradle to the Grave' Attributed as Hadith"
+title_tr = "'Beşikten Mezara Kadar İlim Öğreniniz' Sözünün Hadis Nispeti"
+verdict = "baseless_la_asla"
+category = "attribution"
+severity = "medium"
+
+summary_en = "A noble educational proverb widely misattributed as a prophetic hadith. Classical hadith critics confirm it has no chain of transmission to the Prophet."
+summary_tr = "Anlamı son derece güzel olmakla birlikte 'Beşikten mezara kadar ilim öğreniniz' (Utlubü'l-ilme mine'l-mehdi ile'l-lahd) sözünün Hz. Peygamber'e ulaşan sahih bir hadis senedi yoktur; hikmetli bir sözdür."
+
+arabic_patterns = [
+    "اطلبوا العلم من المهد إلى اللحد",
+]
+latin_patterns = [
+    "besikten mezara kadar ilim",
+    "beşikten mezara kadar ilim",
+    "seek knowledge from the cradle to the grave",
+]
+keyword_groups = [
+    ["besikten", "mezara", "ilim"],
+    ["cradle", "grave", "knowledge"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (not established as hadith)",
+    "Diyanet DİYK — Hadis doğrulama arşivi",
+]
+
+authentic_alternative_en = "Cite Quran 20:114 ('My Lord, increase me in knowledge') or Sahih Muslim 2699."
+authentic_alternative_tr = "Tâhâ 20:114 ('Rabbim, ilmimi artır') veya Müslim 2699'u nakledin."
+authentic_ref = "Quran 20:114; Sahih Muslim 2699"

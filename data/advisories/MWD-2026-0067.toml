@@ -1,0 +1,31 @@
+id = "MWD-2026-0067"
+title = "Claiming 'Missing 3 Friday Prayers Automatically Makes One a Disbeliever (Kafir)'"
+title_tr = "'Üç Cuma Namazına Gitmeyen Otomatik Kâfir Olur / Nikâhı Düşer' Abartılı İddiası"
+verdict = "misattributed"
+category = "hadith"
+severity = "medium"
+
+summary_en = "While neglecting Jumu'ah without excuse is a serious sin warned against in Sunan Abi Dawud 1052 ('Allah places a seal over his heart'), classical Sunni consensus does NOT declare automatic apostasy (kufr) or annulment of marriage merely from missing 3 Fridays."
+summary_tr = "Özürsüz olarak üç Cuma namazını terk etmek büyük bir günahtır ve Ebû Dâvûd 1052'de kalbin mühürlenmesiyle uyarılmıştır; ancak 'üç Cumaya gitmeyen dinden çıkar / nikâhı düşer' şeklindeki tekfir iddiası sahih hadis metninde geçmez ve Ehl-i Sünnet fıkhına aykırıdır."
+
+arabic_patterns = []
+latin_patterns = [
+    "uc cumaya gitmeyen kafir olur",
+    "üç cumaya gitmeyen kafir olur",
+    "3 cumaya gitmeyenin nikahi duser",
+    "missing 3 jummah makes you kafir",
+]
+keyword_groups = [
+    ["cumaya", "gitmeyen", "kafir"],
+    ["cumaya", "nikahi", "duser"],
+    ["missing", "3", "jummah", "kafir"],
+]
+
+citations = [
+    "Sunan Abi Dawud 1052 (actual wording: sealing of the heart, not automatic takfir)",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK)",
+]
+
+authentic_alternative_en = "Quote the actual narration accurately: 'Whoever leaves three Jumu'ahs out of negligence, Allah seals his heart' (Sunan Abi Dawud 1052)."
+authentic_alternative_tr = "Sahih lafzı doğru aktarın: 'Kim önemsemeyerek üç Cumayı terk ederse Allah onun kalbini mühürler' (Ebû Dâvûd 1052)."
+authentic_ref = "Sunan Abi Dawud 1052"

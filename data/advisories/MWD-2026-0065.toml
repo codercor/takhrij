@@ -1,0 +1,32 @@
+id = "MWD-2026-0065"
+title = "Occult / Secret-Code 'Guaranteed Ism al-A'zam Talisman' Claims"
+title_tr = "'Gizli Şifreli / Garantili İsm-i A'zam Tılsımı' İddiaları"
+verdict = "viral_chain_hoax"
+category = "dua"
+severity = "high"
+
+summary_en = "Online posts selling or circulating secret letter-codes / talismanic grids claiming to unlock guaranteed miracles via a hidden 'Ism al-A'zam cipher'. Authentic narrations identify Allah's Greatest Name openly in known Quranic & prophetic supplications."
+summary_tr = "Sosyal medyada gizli harf şifresi veya tılsım tablosu gibi sunulan 'kesin sonuç veren İsm-i A'zam şifresi' paylaşımları istismardır; sahih hadislerde İsm-i A'zam açıkça bilinen Kur'an ve sünnet dualarında zikredilmiştir."
+
+arabic_patterns = [
+    "طلسم الاسم الأعظم المجرب",
+]
+latin_patterns = [
+    "ismi azam gizli sifresi garantili",
+    "ism-i azam tılsımı",
+    "secret ism al azam talisman guaranteed",
+]
+keyword_groups = [
+    ["ismi", "azam", "tilsim"],
+    ["ism", "azam", "tilsim"],
+    ["ismi", "azam", "sifre", "garanti"],
+    ["ism", "azam", "sifre", "garanti"],
+]
+
+citations = [
+    "Sunan Abi Dawud 1495; Jami' at-Tirmidhi 3475 (authentic Ism al-A'zam narrations)",
+]
+
+authentic_alternative_en = "Use the authentic prophetic supplications reported regarding Ism al-A'zam (Sunan Abi Dawud 1495, Quran 2:163, 3:1–2, 21:87)."
+authentic_alternative_tr = "Sahih hadislerde işaret edilen duaları okuyun (Ebû Dâvûd 1495, Bakara 2:163, Enbiyâ 21:87)."
+authentic_ref = "Sunan Abi Dawud 1495; Quran 21:87"

@@ -1,0 +1,33 @@
+id = "MWD-2026-0012"
+title = "Seven Seals / Seven Verses Talisman Dua (Yedi Mühür / 7 Ayetler Tılsımı)"
+title_tr = "Yedi Mühür / Yedi Ayetler Tılsım ve Dokunulmazlık İddiası"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "medium"
+
+summary_en = "While the seven selected Quranic verses themselves are authentic revelation, the viral claim that carrying them as a 'Seven Seals' talisman guarantees invulnerability to bullets, knives, or all worldly harm has no prophetic basis."
+summary_tr = "Seçilen yedi ayetin kendisi elbette Kur'an ayetidir; ancak bunları 'Yedi Mühür / 7 Ayetler' adıyla üzerinde taşıyana kurşun/bıçak işlemeyeceği veya kesin koruma sağlayacağı şeklindeki iddiaların sahih hadislerde dayanağı yoktur."
+
+arabic_patterns = [
+    "العهود السليمانية",
+    "السبع آيات المنجيات",
+]
+latin_patterns = [
+    "yedi muhur duasi",
+    "yedi mühür duası",
+    "yedi ayetler tilsimi",
+    "kursun gecirmeyen dua",
+    "seven seals dua",
+]
+keyword_groups = [
+    ["yedi", "muhur", "dua"],
+    ["yedi", "ayet", "tilsim"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Tılsım ve muska değerlendirmesi",
+]
+
+authentic_alternative_en = "Recite the verified protection surahs (al-Ikhlas, al-Falaq, al-Nas) and Sunan Abi Dawud 5088 morning and evening."
+authentic_alternative_tr = "Sabah-akşam sahih korunma dualarını (İhlâs, Felak, Nâs ve Ebû Dâvûd 5088) okuyun."
+authentic_ref = "Sunan Abi Dawud 5082, 5088"

@@ -1,0 +1,20 @@
+[package]
+name = "takhrij-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "CLI diagnostic linter and stdio MCP server for takhrij sacred-text & Mawdu'at verification."
+
+[[bin]]
+name = "takhrij"
+path = "src/main.rs"
+
+[dependencies]
+takhrij-core = { path = "../takhrij-core" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true

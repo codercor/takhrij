@@ -1,0 +1,30 @@
+id = "MWD-2026-0057"
+title = "Blue Evil-Eye Bead (Nazar Boncuğu) Claimed as Islamic Protection"
+title_tr = "Nazar Boncuğunun İslami Korunma Vesilesi Olduğu İddiası"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "high"
+
+summary_en = "Attributing protective power against the evil eye to blue glass beads (nazar boncuğu) or amulets contradicts authentic prophetic teachings prohibiting protective talismans (Sunan Abi Dawud 3883, Musnad Ahmad 17422)."
+summary_tr = "Nazar boncuğunun veya mavi boncukların nazardan koruduğuna inanmak ve bunu İslam'a nispet etmek sahih sünnete aykırıdır; korunma yalnızca Allah'tan ve sahih dualarla istenir (Ebû Dâvûd 3883)."
+
+arabic_patterns = []
+latin_patterns = [
+    "nazar boncugu nazardan korur",
+    "nazar boncuğu korur",
+    "evil eye bead protects in islam",
+    "blue eye amulet islamic protection",
+]
+keyword_groups = [
+    ["nazar", "boncugu", "korur"],
+    ["evil", "eye", "bead", "islam", "protect"],
+]
+
+citations = [
+    "Sunan Abi Dawud 3883; Musnad Ahmad 17422",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Nazar boncuğu fetvası",
+]
+
+authentic_alternative_en = "Seek refuge in Allah with Surah al-Falaq (113), Surah al-Nas (114), and Sahih al-Bukhari 3371."
+authentic_alternative_tr = "Nazardan korunmak için Felak ve Nâs surelerini ve Hz. Peygamber'in torunlarına okuduğu sahih duayı (Buhârî 3371) okuyun."
+authentic_ref = "Quran 113–114; Sahih al-Bukhari 3371"

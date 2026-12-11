@@ -1,0 +1,32 @@
+id = "MWD-2026-0047"
+title = "'First Ten Days of Ramadan Are Mercy, Middle Forgiveness, Last Freedom from Fire'"
+title_tr = "'Ramazan'ın Başı Rahmet, Ortası Mağfiret, Sonu Cehennemden Kurtuluştur' Rivayeti"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "Widely quoted every Ramadan, yet the narration dividing Ramadan into three 10-day phases (Ibn Khuzaymah 1887) is graded weak/munkar by Abu Hatim al-Razi and al-Albani. All of Ramadan is filled with mercy, forgiveness, and deliverance from the Fire (Sahih al-Bukhari 1899, Tirmidhi 682)."
+summary_tr = "Her Ramazan çokça paylaşılan bu üçlü taksim rivayeti (İbn Huzeyme 1887) Ebû Hâtim er-Râzî ve hadis münekkitlerince zayıf/münker kabul edilmiştir. Sahih hadislere göre Ramazan'ın tamamı rahmet, mağfiret ve her gece cehennemden azat vesilesidir (Tirmizî 682)."
+
+arabic_patterns = [
+    "أوله رحمة وأوسطه مغفرة وآخره عتق من النار",
+]
+latin_patterns = [
+    "ramazanin basi rahmet ortasi magfiret",
+    "ramazan'ın başı rahmet ortası mağfiret",
+    "first ten days of ramadan are mercy",
+    "first third of ramadan mercy middle forgiveness",
+]
+keyword_groups = [
+    ["ramazan", "rahmet", "magfiret", "sonu"],
+    ["ramadan", "mercy", "forgiveness", "fire"],
+]
+
+citations = [
+    "Abu Hatim al-Razi, al-'Ilal (#733 — munkar/weak)",
+    "Al-Albani, Silsilah al-Da'ifah (#871, #1569)",
+]
+
+authentic_alternative_en = "Cite Jami' at-Tirmidhi 682 ('Allah frees people from the Fire every single night of Ramadan') and Sahih al-Bukhari 1899."
+authentic_alternative_tr = "Sahih rivayeti paylaşın: 'Ramazan'ın her gecesinde Allah'ın ateşten azat ettiği kulları vardır' (Tirmizî 682; Buhârî 1899)."
+authentic_ref = "Sahih al-Bukhari 1899; Jami' at-Tirmidhi 682"

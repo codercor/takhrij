@@ -1,0 +1,33 @@
+id = "MWD-2026-0021"
+title = "'This World Is the Sowing Ground of the Hereafter' (Al-Dunya Mazra'at al-Akhirah)"
+title_tr = "'Dünya Ahiretin Tarlasıdır' Sözünün Hadis Olarak Nispeti"
+verdict = "baseless_la_asla"
+category = "attribution"
+severity = "medium"
+
+summary_en = "A meaningful Islamic aphorism frequently misquoted as a hadith. Al-Sakhawi, al-Ajluni, and Ali al-Qari confirm it has no chain from the Prophet (la asla lahu as marfu' hadith), though its meaning aligns with Quran 42:20."
+summary_tr = "Manası İslami açıdan doğru olmakla birlikte 'Dünya ahiretin tarlasıdır' sözü Sehâvî, Aclûnî ve Ali el-Kârî'nin tespitiyle Peygamberimize ait sabit bir hadis değildir."
+
+arabic_patterns = [
+    "الدنيا مزرعة الآخرة",
+]
+latin_patterns = [
+    "dunya ahiretin tarlasidir",
+    "dünya ahiretin tarlasıdır",
+    "dunya mazraat al akhirah",
+    "world is the sowing ground of the hereafter",
+    "world is the farm of the hereafter",
+]
+keyword_groups = [
+    ["dunya", "ahiretin", "tarlasidir"],
+    ["world", "farm", "hereafter", "hadith"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#497 — not established as hadith)",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#197)",
+]
+
+authentic_alternative_en = "Cite Quran 42:20 ('Whoever desires the harvest of the Hereafter, We increase for him his harvest')."
+authentic_alternative_tr = "Doğrudan Şûrâ 42:20 ayetini ('Kim ahiret ekinini isterse onun ekinini artırırız') referans gösterin."
+authentic_ref = "Quran 42:20"

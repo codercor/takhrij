@@ -1,0 +1,33 @@
+id = "MWD-2026-0066"
+title = "Fabricated Food Hadiths: 'Lentils Were Blessed by 70 Prophets' / 'Rice Was Created From Me'"
+title_tr = "'Mercimek 70 Peygamberce Takdis Edildi' / 'Pirinç Benden Yaratıldı' Uydurmaları"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Classic textbook examples of fabricated (mawdu') food narrations explicitly refuted by Ibn al-Jawzi, Ibn al-Qayyim (al-Manar al-Munif), and al-Suyuti."
+summary_tr = "'Mercimek 70 peygamberin diliyle mübarek kılındı' ve 'Pirinç benim nurumdan yaratıldı' sözleri İbnü'l-Cevzî ve İbn Kayyim tarafından mevzû (uydurma) yemek hadislerinin başlıca örnekleri olarak kaydedilmiştir."
+
+arabic_patterns = [
+    "عليكم بالعدس فإنه مبارك يرقق القلب",
+    "الأرز مني وأنا من الأرز",
+]
+latin_patterns = [
+    "mercimek 70 peygamber",
+    "pirinc benden yaratildi",
+    "lentils blessed by 70 prophets",
+    "rice was created from me hadith",
+]
+keyword_groups = [
+    ["mercimek", "70", "peygamber"],
+    ["lentils", "70", "prophets"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at; Ibn al-Qayyim, al-Manar al-Munif (all rice/lentil praise hadiths are fabricated)",
+    "Al-Albani, Silsilah al-Da'ifah (#369, #457)",
+]
+
+authentic_alternative_en = "Eat all lawful wholesome foods with gratitude and Bismillah (Sahih al-Bukhari 5376)."
+authentic_alternative_tr = "Tüm helal nimetleri besmele ve şükürle yemek sünnettir (Buhârî 5376)."
+authentic_ref = "Sahih al-Bukhari 5376"

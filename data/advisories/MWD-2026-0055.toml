@@ -1,0 +1,30 @@
+id = "MWD-2026-0055"
+title = "'Justice Is the Foundation of Sovereignty' Misattributed as a Prophetic Hadith"
+title_tr = "'Adalet Mülkün Temelidir' Sözünün Hadis Olarak Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "info"
+
+summary_en = "A famous maxim of Caliph 'Umar ibn al-Khattab and classical Islamic political ethics, occasionally misattributed as a verbatim prophetic hadith. Justice is a central Quranic command (Quran 4:135, 16:90)."
+summary_tr = "Hz. Ömer'e ve klasik İslam devlet geleneğine nispet edilen 'Adalet mülkün temelidir' sözü lafzen bir hadis değildir; adalet ilkesi doğrudan Kur'an ayetleriyle (Nisâ 4:135, Nahl 16:90) sabittir."
+
+arabic_patterns = [
+    "العدل أساس الملك",
+]
+latin_patterns = [
+    "adalet mulkun temelidir hadis",
+    "adalet mülkün temelidir hadis",
+    "justice is the foundation of dominion hadith",
+]
+keyword_groups = [
+    ["adalet", "mulkun", "temelidir", "hadis"],
+    ["adalet", "mulkun", "peygamber"],
+]
+
+citations = [
+    "Classical attribution to Caliph 'Umar ibn al-Khattab / Ibn Khaldun, Muqaddimah",
+]
+
+authentic_alternative_en = "Cite Quran 16:90 ('Indeed, Allah commands justice and excellence') or Sahih Muslim 1827."
+authentic_alternative_tr = "Nahl 16:90 ayetini veya Sahih-i Müslim 1827'yi referans gösterin."
+authentic_ref = "Quran 16:90; Sahih Muslim 1827"

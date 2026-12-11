@@ -1,0 +1,29 @@
+id = "MWD-2026-0064"
+title = "Guaranteed Dream-Recipe Formula to See the Prophet (ﷺ) Tonight"
+title_tr = "'Bu Gece Şunu 1000 Kere Okursan Peygamberimizi Rüyada Kesin Görürsün' Reçeteleri"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "high"
+
+summary_en = "While seeing the Prophet (ﷺ) in a true dream is an authentic blessing (Sahih al-Bukhari 6993), viral 'guaranteed numerical dream formulas' claiming fixed counts force a vision on a given night have no authentic prophetic basis."
+summary_tr = "Hz. Peygamber'i rüyada görmek büyük bir nimettir (Buhârî 6993); ancak 'şu duayı 1000 kere okuyup sağa yatarsan bu gece kesin görürsün' şeklindeki garantili reçetelerin sahih sünnette dayanağı yoktur."
+
+arabic_patterns = []
+latin_patterns = [
+    "peygamberimizi ruyada kesin gormek icin",
+    "rüyada peygamberimizi görmek için garantili dua",
+    "guaranteed dua to see the prophet in your dream tonight",
+]
+keyword_groups = [
+    ["ruyada", "peygamber", "kesin", "dua"],
+    ["see", "prophet", "dream", "guaranteed"],
+]
+
+citations = [
+    "Sahih al-Bukhari 6993 (authentic narration without numerical dream formulas)",
+    "Diyanet DİYK — Rüyalar ve asılsız dua reçeteleri",
+]
+
+authentic_alternative_en = "Send abundant authentic Salawat (Sahih al-Bukhari 3370) and follow the Prophet's Sunnah sincerely."
+authentic_alternative_tr = "Uydurma reçeteler yerine bolca sahih salavat (Buhârî 3370) getirip sünnetine ittiba etmeye gayret edin."
+authentic_ref = "Sahih al-Bukhari 3370, 6993"

@@ -1,0 +1,32 @@
+id = "MWD-2026-0060"
+title = "'Envy Devours Good Deeds as Fire Devours Wood' (Weak Chain vs. Authentic Prohibition)"
+title_tr = "'Haset Ateşin Odunu Yediği Gibi İyilikleri Yer' (Zayıf Senet vs. Sahih Yasak)"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "Recorded in Sunan Abi Dawud 4903, this specific metaphor has a weak/disconnected chain (noted by Imam al-Bukhari and al-Albani). Envy itself is strictly forbidden in Sahih Muslim 2564 and Sahih al-Bukhari 6065."
+summary_tr = "Ebû Dâvûd 4903'te geçen 'Haset ateşin odunu yediği gibi iyilikleri yer' rivayetinin senedi İmam Buhârî ve hadis münekkitlerince zayıf görülmüştür. Hasetin yasaklığı Sahih-i Buhârî 6065 ve Müslim 2564'te kesin olarak sabittir."
+
+arabic_patterns = [
+    "الحسد يأكل الحسنات كما تأكل النار الحطب",
+]
+latin_patterns = [
+    "haset atesin odunu yedigi gibi",
+    "haset ateşin odunu yediği gibi",
+    "envy devours good deeds as fire devours wood",
+    "jealousy eats good deeds like fire",
+]
+keyword_groups = [
+    ["haset", "ates", "odun", "iyilik"],
+    ["envy", "fire", "wood", "deeds"],
+]
+
+citations = [
+    "Imam al-Bukhari, al-Tarikh al-Kabir (noted chain defect); Al-Albani, Da'if Abi Dawud (#4903)",
+    "Authentic prohibition of envy: Sahih al-Bukhari 6065; Sahih Muslim 2564",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 6065 ('Do not hate one another, do not envy one another, and be servants of Allah as brothers')."
+authentic_alternative_tr = "Sahih hadisi nakledin: 'Birbirinize buğzetmeyin, birbirinize haset etmeyin; ey Allah'ın kulları kardeş olun' (Buhârî 6065)."
+authentic_ref = "Sahih al-Bukhari 6065; Sahih Muslim 2564"

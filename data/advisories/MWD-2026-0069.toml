@@ -1,0 +1,32 @@
+id = "MWD-2026-0069"
+title = "'Even If You Have Good Belief in a Stone, It Will Benefit You' (Fabricated)"
+title_tr = "'Bir Taşa Bile Hüsn-i Zan Etseniz Size Fayda Verir' Uydurma Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly condemned as a fabricated narration (mawdu') contradicting pure monotheism (tawhid) by Ibn al-Qayyim, Ibn Hajar al-Asqalani, al-Sakhawi, and Ali al-Qari."
+summary_tr = "'Bir taşa bile hüsn-i zan etseniz Allah size onunla fayda verir' sözü İbn Kayyim, İbn Hacer, Sehâvî ve Ali el-Kârî tarafından tevhide aykırı mevzû (uydurma) bir söz olarak reddedilmiştir."
+
+arabic_patterns = [
+    "لو أحسن أحدكم ظنه بحجر لنفعه",
+    "لو اعتقد أحدكم في حجر لنفعه",
+]
+latin_patterns = [
+    "tasa bile husni zan etseniz fayda verir",
+    "taşa bile hüsn-i zan etseniz",
+    "good opinion of a stone will benefit you",
+]
+keyword_groups = [
+    ["tasa", "husni", "zan", "fayda"],
+    ["stone", "good", "opinion", "benefit"],
+]
+
+citations = [
+    "Ibn al-Qayyim, Ighathat al-Lahfan (fabricated by idol-apologists)",
+    "Ibn Hajar & Al-Sakhawi, al-Maqasid al-Hasanah (#916 — la asla lahu)",
+]
+
+authentic_alternative_en = "Place good expectation (husn al-zann) solely in Allah (Sahih al-Bukhari 7405: 'I am as My servant expects of Me')."
+authentic_alternative_tr = "Hüsn-i zan yalnızca Allah'a karşı beslenir (Buhârî 7405: 'Ben kulumun bana olan zannı üzereyim')."
+authentic_ref = "Sahih al-Bukhari 7405"

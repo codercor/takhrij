@@ -1,0 +1,32 @@
+id = "MWD-2026-0037"
+title = "'Religion Is Intellect; He Who Has No Intellect Has No Religion'"
+title_tr = "'Din Akıldır, Aklı Olmayanın Dini Yoktur' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly declared baseless/fabricated by Imam al-Nasa'i, Ibn al-Jawzi, and Ibn al-Qayyim (al-Manar al-Munif: 'All hadiths praising al-'aql with these wordings are fabricated')."
+summary_tr = "'Din akıldır, aklı olmayanın dini yoktur' şeklindeki rivayet İmam Nesâî, İbnü'l-Cevzî ve İbn Kayyim tarafından bâtıl/mevzû olarak nitelendirilmiştir. Aklı kullanmanın önemi zaten onlarca Kur'an ayetiyle sabittir."
+
+arabic_patterns = [
+    "الدين هو العقل ومن لا دين له لا عقل له",
+    "لا دين لمن لا عقل له",
+]
+latin_patterns = [
+    "din akildir akli olmayanin dini yoktur",
+    "din akıldır aklı olmayanın dini yoktur",
+    "no religion for one who has no intellect",
+]
+keyword_groups = [
+    ["akli", "olmayanin", "dini", "yoktur"],
+    ["no", "intellect", "no", "religion", "hadith"],
+]
+
+citations = [
+    "Imam al-Nasa'i, al-Kuna (declared batil/munkar)",
+    "Ibn al-Qayyim, al-Manar al-Munif (#109 — fabricated)",
+]
+
+authentic_alternative_en = "Cite Quran 39:9 ('Are those who know equal to those who do not know? Only those of understanding will remember')."
+authentic_alternative_tr = "Aklın ve tefekkürün değeri için Zümer 39:9 veya Bakara 2:269 ayetlerini paylaşın."
+authentic_ref = "Quran 39:9; Quran 2:269"

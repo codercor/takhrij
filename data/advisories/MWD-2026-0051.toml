@@ -1,0 +1,33 @@
+id = "MWD-2026-0051"
+title = "'He Who Remains Silent About Truth Is a Mute Devil' Misattributed as Hadith"
+title_tr = "'Haksızlık Karşısında Susan Dilsiz Şeytandır' Sözünün Hadis Olarak Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Widely quoted as a prophetic hadith, whereas Imam al-Nawawi (Sharh Sahih Muslim) clarifies it is actually a famous statement of the classical scholar Abu 'Ali al-Daqqaq (d. 405 AH), not a narration from the Prophet."
+summary_tr = "Yaygın biçimde hadis diye aktarılan 'Haksızlık/hak karşısında susan dilsiz şeytandır' sözü, İmam Nevevî'nin Sahih-i Müslim şerhinde belirttiği üzere Peygamberimize ait bir hadis değil, klasik âlim Ebû Ali ed-Dekkâk'a (ö. 405/1015) ait hikmetli bir sözdür."
+
+arabic_patterns = [
+    "الساكت عن الحق شيطان أخرس",
+]
+latin_patterns = [
+    "haksizlik karsisinda susan dilsiz seytandir",
+    "haksızlık karşısında susan dilsiz şeytandır",
+    "hak karsisinda susan dilsiz seytandir",
+    "silent about truth is a mute devil",
+    "silent against injustice is a mute devil",
+]
+keyword_groups = [
+    ["susan", "dilsiz", "seytan"],
+    ["silent", "mute", "devil"],
+]
+
+citations = [
+    "Imam al-Nawawi, al-Minhaj Sharh Sahih Muslim (Book of Faith, #49 — attributed to Abu 'Ali al-Daqqaq)",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK)",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 49 ('Whoever among you sees an evil, let him change it with his hand; if unable, with his tongue; if unable, with his heart')."
+authentic_alternative_tr = "Doğrudan Sahih-i Müslim 49'u ('Sizden kim bir kötülük görürse onu eliyle, gücü yetmezse diliyle, ona da gücü yetmezse kalbiyle değiştirsin') nakledin."
+authentic_ref = "Sahih Muslim 49"

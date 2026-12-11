@@ -1,0 +1,31 @@
+id = "MWD-2026-0026"
+title = "'People Are Asleep, and When They Die They Wake Up' Attributed as Hadith"
+title_tr = "'İnsanlar Uykudadır, Ölünce Uyanırlar' Sözünün Hadis Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Frequently quoted as a prophetic hadith, though al-Sakhawi and al-Ajluni note it is not established from the Prophet; it is commonly attributed to Caliph 'Ali ibn Abi Talib or early ascetics."
+summary_tr = "Hadis olarak nakledilen 'İnsanlar uykudadır, ölünce uyanırlar' sözü Sehâvî ve Aclûnî'nin belirttiği gibi merfû (Peygamber sözü) bir hadis değildir; Hz. Ali'ye veya hikmet ehline nispet edilir."
+
+arabic_patterns = [
+    "الناس نيام فإذا ماتوا انتبهوا",
+]
+latin_patterns = [
+    "insanlar uykudadir olunce uyanirlar",
+    "insanlar uykudadır ölünce uyanırlar",
+    "people are asleep and when they die they wake up",
+]
+keyword_groups = [
+    ["insanlar", "uykudadir", "olunce"],
+    ["people", "asleep", "die", "wake"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1239)",
+    "Al-Ajluni, Kashf al-Khafa (#2795)",
+]
+
+authentic_alternative_en = "Cite Quran 50:22 ('You were heedless of this, so We have removed from you your cover, and your sight this Day is sharp')."
+authentic_alternative_tr = "Kâf 50:22 ayetini ('Sen bundan gaflet içindeydin; şimdi gözünden perdeyi kaldırdık, bugün gözün keskindir') referans gösterin."
+authentic_ref = "Quran 50:22"

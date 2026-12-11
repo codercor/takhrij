@@ -1,0 +1,32 @@
+id = "MWD-2026-0045"
+title = "'Cleanliness Is Part of Faith' (Weak Wording) vs. Authentic Muslim 223"
+title_tr = "'Temizlik İmandandır' (Zayıf Lafız) vs. Sahih 'Temizlik İmanın Yarısıdır' (Müslim 223)"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "The exact wording 'al-Nazafatu min al-Iman' ('Cleanliness is from faith') has a weak chain, whereas the authentic prophetic wording in Sahih Muslim 223 is 'al-Tahuru shatr al-iman' ('Purity is half of faith')."
+summary_tr = "'en-Nezâfetü mine'l-îmân' (Temizlik imandandır) lafzı zayıf bir rivayettir; Sahih-i Müslim 223'teki sahih nebevî lafız 'et-Tahûru şatru'l-îmân' (Temizlik/taharet imanın yarısıdır) şeklindedir."
+
+arabic_patterns = [
+    "النظافة من الإيمان",
+]
+latin_patterns = [
+    "temizlik imandandir",
+    "temizlik imandandır",
+    "en nezafetu minel iman",
+    "cleanliness is part of faith",
+]
+keyword_groups = [
+    ["temizlik", "imandandir"],
+    ["cleanliness", "part", "faith", "hadith"],
+]
+
+citations = [
+    "Al-'Iraqi, Takhrij al-Ihya & Al-Sakhawi (weak chain for al-nazafah wording)",
+    "Sahih Muslim 223 (authentic alternative: al-tahuru shatr al-iman)",
+]
+
+authentic_alternative_en = "Use the exact Sahih wording: 'Purity (al-tuhur) is half of faith' (Sahih Muslim 223)."
+authentic_alternative_tr = "Sahih lafzı kullanın: 'Temizlik imanın yarısıdır' (Sahih-i Müslim 223)."
+authentic_ref = "Sahih Muslim 223"

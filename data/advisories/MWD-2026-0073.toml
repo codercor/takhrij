@@ -1,0 +1,33 @@
+id = "MWD-2026-0073"
+title = "'Women Are the Snares/Traps of Satan' Misattributed as a Prophetic Hadith"
+title_tr = "'Kadınlar Şeytanın Tuzaklarıdır' Sözünün Hadis Olarak Nispeti"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly clarified by al-Sakhawi, al-Ajluni, Ali al-Qari, and al-Albani as NOT a prophetic hadith (la asla lahu as marfu'). In authentic Sunnah, the Prophet (ﷺ) called a righteous woman the greatest treasure of this world (Sahih Muslim 1467)."
+summary_tr = "'Kadınlar şeytanın ağları/tuzaklarıdır' sözü Sehâvî, Aclûnî ve Ali el-Kârî'nin tespitiyle Peygamberimize ait merfû bir hadis değildir. Sahih-i Müslim 1467'de ise Hz. Peygamber saliha kadını dünyanın en hayırlı nimeti olarak övmüştür."
+
+arabic_patterns = [
+    "النساء حبائل الشيطان",
+]
+latin_patterns = [
+    "kadinlar seytanin tuzaklaridir",
+    "kadınlar şeytanın tuzaklarıdır",
+    "women are the traps of satan hadith",
+    "women are snares of shaytan",
+]
+keyword_groups = [
+    ["kadinlar", "seytanin", "tuzak"],
+    ["women", "snares", "satan"],
+    ["women", "traps", "shaytan"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1242 — not marfu' from the Prophet)",
+    "Al-Ajluni, Kashf al-Khafa (#2807); Sahih Muslim 1467",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 1467 ('The entire world is a provision, and the best provision of this world is a righteous woman')."
+authentic_alternative_tr = "Sahih-i Müslim 1467'yi paylaşın ('Dünya geçici bir nimettir; dünya nimetlerinin en hayırlısı saliha kadındır')."
+authentic_ref = "Sahih Muslim 1467"

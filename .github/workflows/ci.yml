@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-test-and-lint:
+    name: Rust Test, Clippy & Advisory DB Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Run unit & integration tests
+        run: cargo test --workspace
+      - name: Build release CLI & validate Open Mawdu'at Advisory DB
+        run: |
+          cargo build --release -p takhrij-cli
+          ./target/release/takhrij advisory validate data/advisories
+      - name: Run CrossLingual-Takhrij-Bench (150 cases)
+        run: python3 bench/run_bench.py
+
+  wasm-build:
+    name: Build WebAssembly Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+      - name: Compile takhrij-wasm
+        run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
+      - name: Report WASM bundle size
+        run: ls -lh web/pkg/takhrij_wasm_bg.wasm

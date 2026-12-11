@@ -1,0 +1,32 @@
+id = "MWD-2026-0034"
+title = "'The Sleep of a Scholar Is Worship' (Nawm al-'Alim 'Ibadah)"
+title_tr = "'Âlimin Uykusu İbadettir' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "medium"
+
+summary_en = "Often circulated as a hadith, yet al-Ajluni, al-Suyuti, and al-Albani classify it as fabricated/baseless (mawdu')."
+summary_tr = "'Âlimin uykusu ibadettir' (Nevmü'l-âlimi ibâdetün) sözü Süyûtî, Aclûnî ve hadis otoritelerince mevzû/asılsız kabul edilmiştir."
+
+arabic_patterns = [
+    "نوم العالم عبادة",
+]
+latin_patterns = [
+    "alimin uykusu ibadettir",
+    "âlimin uykusu ibadettir",
+    "sleep of a scholar is worship",
+    "nawm al alim ibadah",
+]
+keyword_groups = [
+    ["alimin", "uykusu", "ibadet"],
+    ["sleep", "scholar", "worship"],
+]
+
+citations = [
+    "Al-Ajluni, Kashf al-Khafa (#2827)",
+    "Al-Albani, Silsilah al-Da'ifah (#652 — fabricated)",
+]
+
+authentic_alternative_en = "Cite Jami' at-Tirmidhi 2682 on the superiority of the scholar over the worshipper."
+authentic_alternative_tr = "İlmin ve âlimin fazileti için Tirmizî 2682'yi nakledin."
+authentic_ref = "Jami' at-Tirmidhi 2682"

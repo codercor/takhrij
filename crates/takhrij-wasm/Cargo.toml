@@ -1,0 +1,21 @@
+[package]
+name = "takhrij-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "WebAssembly bindings for takhrij-core (100% offline browser sacred-text & Mawdu'at verification)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+takhrij-core = { path = "../takhrij-core" }
+wasm-bindgen.workspace = true
+serde-wasm-bindgen.workspace = true
+serde_json.workspace = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--enable-bulk-memory", "--enable-nontrapping-float-to-int"]

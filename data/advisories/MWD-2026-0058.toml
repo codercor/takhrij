@@ -1,0 +1,34 @@
+id = "MWD-2026-0058"
+title = "Fabricated Exact End-Times Date Predictions (Hijri 1500 / 2026 / 2030 Qiyamah Claims)"
+title_tr = "'Kıyametin Kesin Tarihi (Hicri 1500 / 2026 / 2030) Hadislerle Sabit' İddiası"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Claims fixing an exact calendar year for the Day of Judgment directly contradict Quran 7:187 ('Its knowledge is only with my Lord') and the Hadith of Jibril (Sahih al-Bukhari 50)."
+summary_tr = "Kıyametin kesin yılını (Hicri 1500, 2026 vb.) hadislere dayandırarak ilan eden tüm iddialar 'Onun ilmi ancak Rabbimin katındadır' (A'râf 7:187) ayetine ve Cibrîl hadisine (Buhârî 50) açıkça aykırıdır."
+
+arabic_patterns = [
+    "عمر أمتي ألف وخمسمائة سنة",
+]
+latin_patterns = [
+    "kiyamet hicri 1500de kopacak",
+    "kıyamet hicri 1500'de kopacak",
+    "ummetimin omru 1500 yildir",
+    "kiyamet tarihi hadislerle kesin",
+    "day of judgment exact year 1500 hijri",
+]
+keyword_groups = [
+    ["kiyamet", "1500", "hadis"],
+    ["ummetimin", "omru", "1500"],
+    ["qiyamah", "exact", "year", "hadith"],
+]
+
+citations = [
+    "Quran 7:187 & 31:34; Sahih al-Bukhari 50 (Hadith of Jibril)",
+    "Ibn al-Qayyim, al-Manar al-Munif (all date-fixing hadiths for the Hour are fabricated)",
+]
+
+authentic_alternative_en = "Remember the Prophet's reply when asked about the Hour: 'What have you prepared for it?' (Sahih al-Bukhari 3688)."
+authentic_alternative_tr = "Hz. Peygamber'in kıyametin zamanını soran kişiye verdiği cevabı hatırlayın: 'Onun için ne hazırladın?' (Buhârî 3688)."
+authentic_ref = "Quran 7:187; Sahih al-Bukhari 3688"

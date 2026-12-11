@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/takhrij-core",
+    "crates/takhrij-cli",
+    "crates/takhrij-wasm",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Takhrij Contributors"]
+repository = "https://github.com/codercor/takhrij"
+keywords = ["quran", "hadith", "dua", "verification", "nlp"]
+categories = ["text-processing", "command-line-utilities", "wasm"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+miniz_oxide = "0.8"
+regex-lite = "0.1"
+clap = { version = "4.5", features = ["derive"] }
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

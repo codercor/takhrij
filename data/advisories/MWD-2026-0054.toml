@@ -1,0 +1,31 @@
+id = "MWD-2026-0054"
+title = "'Marriage Between the Two Eids Is Unlucky / Prohibited' (İki Bayram Arası Nikâh Kıyılmaz)"
+title_tr = "'İki Bayram Arası Nikâh Kıyılmaz' Hurafesi"
+verdict = "fabricated_mawdu"
+category = "ritual"
+severity = "high"
+
+summary_en = "A pre-Islamic superstition directly refuted by the Sunnah: the Prophet Muhammad (ﷺ) himself married 'Aishah (r.a.) in Shawwal — directly between Eid al-Fitr and Eid al-Adha (Sahih Muslim 1423)."
+summary_tr = "Cahiliye döneminden kalma bu hurafe sahih sünnetle doğrudan reddedilmiştir: Hz. Peygamber bizzat iki bayram arasındaki Şevval ayında evlenmiştir (Sahih-i Müslim 1423)."
+
+arabic_patterns = []
+latin_patterns = [
+    "iki bayram arasi nikah kiyilmaz",
+    "iki bayram arası nikah kıyılmaz",
+    "iki bayram arasi evlenilmez",
+    "marriage between the two eids is haram",
+    "no marriage between eid al-fitr and eid al-adha",
+]
+keyword_groups = [
+    ["iki", "bayram", "arasi", "nikah"],
+    ["between", "two", "eids", "marriage"],
+]
+
+citations = [
+    "Sahih Muslim 1423 (explicit refutation by 'Aishah r.a.)",
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK)",
+]
+
+authentic_alternative_en = "Marriage is permissible and blessed in Shawwal and in every month of the year (Sahih Muslim 1423)."
+authentic_alternative_tr = "İki bayram arasında (Şevval ve Zilkade aylarında) nikâh kıymak tamamen caiz ve mübarektir (Müslim 1423)."
+authentic_ref = "Sahih Muslim 1423"

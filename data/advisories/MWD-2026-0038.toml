@@ -1,0 +1,32 @@
+id = "MWD-2026-0038"
+title = "'The Stomach Is the House of Disease' Attributed as Prophetic Hadith"
+title_tr = "'Mide Hastalıkların Evidir, Perhiz İlacın Başıdır' Sözünün Hadis Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Frequently misattributed to the Prophet Muhammad; classical scholars (al-Sakhawi, al-Ajluni, Ibn al-Qayyim) clarify it is actually a medical maxim of the famous Arab physician al-Harith ibn Kalada."
+summary_tr = "Hadis sanılan 'Mide hastalıkların evidir, perhiz bütün ilaçların başıdır' sözü Sehâvî, Aclûnî ve İbn Kayyim'in belirttiği üzere hadis değildir; dönemin ünlü Arap hekimi Hâris b. Kelede'ye ait tıbbî bir özdeyiştir."
+
+arabic_patterns = [
+    "المعدة بيت الداء والحمية رأس الدواء",
+]
+latin_patterns = [
+    "mide hastaliklarin evidir",
+    "mide hastalıkların evidir",
+    "stomach is the house of disease",
+    "el meidetu beytud da",
+]
+keyword_groups = [
+    ["mide", "hastaliklarin", "evidir"],
+    ["stomach", "house", "disease"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1053 — statement of al-Harith ibn Kalada)",
+    "Al-Ajluni, Kashf al-Khafa (#2406)",
+]
+
+authentic_alternative_en = "Cite Quran 7:31 ('Eat and drink, but be not excessive') and Jami' at-Tirmidhi 2380 (one-third food, one-third water, one-third air)."
+authentic_alternative_tr = "A'râf 7:31 ayetini ve Tirmizî 2380'deki sahih ölçülü beslenme hadisini paylaşın."
+authentic_ref = "Quran 7:31; Jami' at-Tirmidhi 2380"

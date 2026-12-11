@@ -1,0 +1,32 @@
+id = "MWD-2026-0036"
+title = "'Love of the World Is the Root of Every Sin' Attributed as Prophetic Hadith"
+title_tr = "'Dünya Sevgisi Bütün Hataların Başıdır' Sözünün Merfû Hadis Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Widely quoted as a hadith of the Prophet, though al-Sakhawi, al-Suyuti, and al-Albani clarify it is not authentically marfu' from the Prophet; it is a wise saying of al-Hasan al-Basri / Malik ibn Dinar."
+summary_tr = "Hadis olarak yaygınlaşan 'Dünya sevgisi bütün hataların başıdır' sözü Peygamberimizden sahih merfû hadis olarak sabit değildir; Hasan-ı Basrî ve Mâlik b. Dînâr'a ait meşhur bir hikmet sözüdür."
+
+arabic_patterns = [
+    "حب الدنيا رأس كل خطيئة",
+]
+latin_patterns = [
+    "dunya sevgisi butun hatalarin basidir",
+    "dünya sevgisi bütün hataların başıdır",
+    "love of the world is the root of every sin",
+    "hubbud dunya rasu kulli hatiah",
+]
+keyword_groups = [
+    ["dunya", "sevgisi", "hatalarin", "basi"],
+    ["love", "world", "root", "sin"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#384)",
+    "Al-Albani, Silsilah al-Da'ifah (#2827 — mursal/weak as marfu')",
+]
+
+authentic_alternative_en = "Attribute it to Hasan al-Basri or cite Sahih al-Bukhari 6416 ('Be in this world as though you were a stranger or a traveler')."
+authentic_alternative_tr = "Hasan-ı Basrî'nin sözü olarak nakledin veya Buhârî 6416'yı ('Dünyada garip veya yolcu gibi ol') paylaşın."
+authentic_ref = "Sahih al-Bukhari 6416"

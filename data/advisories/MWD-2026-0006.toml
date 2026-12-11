@@ -1,0 +1,37 @@
+id = "MWD-2026-0006"
+title = "Fabricated 'Whoever First Announces Ramadan Is Forbidden to Hellfire' Hadith"
+title_tr = "'Ramazan'ın Başladığını İlk Müjdeleyene Cehennem Haramdır' Uydurma Hadisi"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Every year before Ramadan, a viral message circulates claiming the Prophet said: 'Whoever first congratulates/informs another about the arrival of Ramadan, Hellfire becomes forbidden upon them.' Hadith scholars unanimously confirm this narration is fabricated (mawdu') with no chain in any authentic book."
+summary_tr = "Her yıl Ramazan öncesi hızla yayılan 'Kim Ramazan ayının girdiğini bir başkasına ilk müjdelerse ona cehennem ateşi haram olur' sözü kesinlikle uydurma (mevzû) bir rivayettir; hiçbir muteber hadis kaynağında yer almaz."
+
+arabic_patterns = [
+    "من بارك الناس بهذا الشهر الفضيل حرمت عليه النار",
+    "من بشر بقدوم رمضان حرمت عليه النار",
+    "حرمت عليه النار من بارك برمضان",
+]
+latin_patterns = [
+    "ramazanin basladigini ilk mujdeleyene",
+    "ramazan'ın başladığını ilk müjdeleyene",
+    "ramazani ilk mujdeleyene cehennem haram",
+    "ramazan ayini ilk haber verene cehennem",
+    "whoever first congratulates ramadan hellfire",
+    "whoever informs about ramadan hellfire is forbidden",
+]
+keyword_groups = [
+    ["ramazan", "mujde", "cehennem", "haram"],
+    ["ramadan", "hellfire", "forbidden", "first"],
+    ["ramadan", "congratulate", "hellfire"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Ramazan müjdeleme hadisi açıklaması",
+    "Dar al-Ifta & Contemporary Hadith Verification Committees (unanimously graded mawdu'/fabricated)",
+]
+
+authentic_alternative_en = "Share the authentic glad tidings of Ramadan: 'When Ramadan enters, the gates of Paradise are opened...' (Sahih al-Bukhari 1899, Sahih Muslim 1079)."
+authentic_alternative_tr = "Sahih Ramazan hadisini paylaşın: 'Ramazan ayı girdiğinde cennet kapıları açılır, cehennem kapıları kapanır...' (Buhârî 1899, Müslim 1079)."
+authentic_ref = "Sahih al-Bukhari 1899; Sahih Muslim 1079"

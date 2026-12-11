@@ -1,0 +1,31 @@
+id = "MWD-2026-0002"
+title = "Ant Supplication (Karınca Duası / Bereket Duası) Attributed to Prophet Sulayman"
+title_tr = "Karınca Duası / Bereket Duası'nın Hz. Süleyman veya Hadis İsnadı"
+verdict = "baseless_la_asla"
+category = "dua"
+severity = "high"
+
+summary_en = "Widely hung in shops and shared online as a guaranteed wealth/abundance prayer attributed to Prophet Sulayman or Prophet Muhammad. It has no authentic chain in canonical hadith sources, though asking Allah for lawful sustenance in sound words is permissible without attributing a specific miraculous text to revelation."
+summary_tr = "İş yerlerine asılan ve Hz. Süleyman'a veya Hz. Peygamber'e isnat edilerek kesin bereket/zenginlik vaadiyle paylaşılan 'Karınca Duası'nın sahih hadis kaynaklarında dayanağı yoktur. Anlamı uygun kişisel dua etmek caizdir, ancak vahye/sünnete nispet edilmesi ve tılsım gibi kullanılması doğru değildir."
+
+arabic_patterns = [
+    "دعاء النملة",
+]
+latin_patterns = [
+    "karinca duasi",
+    "karınca duası",
+    "karinca bereket duasi",
+    "ant dua for wealth",
+]
+keyword_groups = [
+    ["karinca", "dua"],
+    ["karinca", "bereket", "suleyman"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Karınca Duası fetvası",
+]
+
+authentic_alternative_en = "Recite authentic sustenance supplications: Quran 28:24 (Prophet Musa) or Sunan Ibn Majah 925 ('Allahumma inni as'aluka ilman nafi'an wa rizqan tayyiban...')."
+authentic_alternative_tr = "Sahih rızık dualarını okuyun: Kasas 28:24 veya İbn Mâce 925 ('Allahümme innî es'elüke ilmen nâfian ve rızkan tayyiben ve amelen mütekabbelâ')."
+authentic_ref = "Quran 28:24; Sunan Ibn Majah 925"

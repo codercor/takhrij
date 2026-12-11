@@ -1,0 +1,32 @@
+id = "MWD-2026-0033"
+title = "'Backbiting Is Worse Than Adultery' (Al-Ghibatu Ashaddu min al-Zina)"
+title_tr = "'Gıybet Zinadan Daha Şiddetlidir' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "While backbiting (ghibah) is a severe major sin condemned in Quran 49:12, the narration claiming it is strictly worse than zina is classified as fabricated/severely weak by Ibn al-Jawzi, al-Suyuti, and al-Albani."
+summary_tr = "Gıybet Kur'an'da (Hucurât 49:12) şiddetle yasaklanan büyük bir günahtır; ancak 'Gıybet zinadan daha şiddetlidir' şeklindeki rivayet İbnü'l-Cevzî ve hadis münekkitlerince mevzû/çok zayıf kabul edilmiştir."
+
+arabic_patterns = [
+    "الغيبة أشد من الزنا",
+]
+latin_patterns = [
+    "giybet zinadan daha siddetlidir",
+    "gıybet zinadan daha şiddetlidir",
+    "backbiting is worse than adultery",
+    "backbiting is worse than zina",
+]
+keyword_groups = [
+    ["giybet", "zinadan", "siddetli"],
+    ["backbiting", "worse", "adultery"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Ilal al-Mutanahiyah (not authentic)",
+    "Al-Albani, Silsilah al-Da'ifah (#1846 — mawdu'/munkar)",
+]
+
+authentic_alternative_en = "Cite Quran 49:12 (likening backbiting to eating the flesh of one's dead brother) and Sahih Muslim 2589."
+authentic_alternative_tr = "Hucurât 49:12 ayetini ve Müslim 2589'daki sahih gıybet tarifini paylaşın."
+authentic_ref = "Quran 49:12; Sahih Muslim 2589"

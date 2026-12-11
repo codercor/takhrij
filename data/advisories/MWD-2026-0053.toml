@@ -1,0 +1,31 @@
+id = "MWD-2026-0053"
+title = "'Cutting Nails at Night Is Forbidden / Brings Bad Luck' Superstition"
+title_tr = "'Gece Tırnak Kesilmez / Günahtır' Hurafesi"
+verdict = "baseless_la_asla"
+category = "ritual"
+severity = "medium"
+
+summary_en = "The belief that trimming nails at night is Islamically forbidden or brings misfortune is a cultural superstition with no Quranic or prophetic basis."
+summary_tr = "Gece tırnak kesmenin dinen yasak veya uğursuz olduğu inancı İslam'da hiçbir dayanağı olmayan bir halk hurafesidir."
+
+arabic_patterns = []
+latin_patterns = [
+    "gece tirnak kesilmez gunah",
+    "gece tırnak kesilmez günah",
+    "gece tirnak kesmek haram",
+    "cutting nails at night is haram",
+    "cutting nails at night brings bad luck",
+]
+keyword_groups = [
+    ["gece", "tirnak", "gunah"],
+    ["gece", "tirnak", "haram"],
+    ["nails", "night", "haram"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Gece tırnak kesme fetvası",
+]
+
+authentic_alternative_en = "Personal hygiene is encouraged at any time of day or night (Sahih al-Bukhari 5889)."
+authentic_alternative_tr = "Temizlik ve fıtrat sünnetleri gece veya gündüz her vakit yapılabilir (Buhârî 5889)."
+authentic_ref = "Sahih al-Bukhari 5889"

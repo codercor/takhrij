@@ -1,0 +1,33 @@
+id = "MWD-2026-0029"
+title = "'The Rose Was Created from My Sweat' (Al-Ward min 'Araqi)"
+title_tr = "'Gül Benim Terimden Yaratıldı' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "The narration claiming roses were created from the Prophet's sweat on the night of Mi'raj is classified as fabricated (mawdu') by Ibn al-Jawzi, al-Suyuti, and Ali al-Qari."
+summary_tr = "Gülün Miraç gecesi Peygamberimizin terinden yaratıldığına dair rivayet İbnü'l-Cevzî, Süyûtî ve Ali el-Kârî tarafından mevzû (uydurma) olarak tespit edilmiştir."
+
+arabic_patterns = [
+    "الورد الأبيض خلق من عرقي",
+    "الورد من عرقي",
+]
+latin_patterns = [
+    "gul peygamberin terinden yaratildi",
+    "gül benim terimden yaratıldı",
+    "rose was created from my sweat",
+]
+keyword_groups = [
+    ["gul", "terinden", "yaratildi"],
+    ["rose", "created", "sweat", "prophet"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at",
+    "Al-Suyuti, al-La'ali al-Masnu'ah",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#366)",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 2331 regarding the Prophet's naturally pleasant fragrance."
+authentic_alternative_tr = "Hz. Peygamber'in güzel kokusu hakkında sahih rivayet (Müslim 2331) yeterlidir."
+authentic_ref = "Sahih Muslim 2331"

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>takhrij — Offline Verifier</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#fff; --ink:#161d19; --muted:#5a655e; --border:#e3ddd1; --accent:#0f5c45; --err:#b42318; --err-bg:#fef3f2; --ok:#0f5c45; --ok-bg:#ecfdf5; --warn:#b45309; --warn-bg:#fffbeb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; width: 420px; min-height: 480px; background: var(--bg); color: var(--ink); font: 13.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .brand { font-family: ui-monospace, monospace; font-weight: 700; font-size: 15px; color: var(--accent); }
+    .lang { display: inline-flex; gap: 4px; }
+    .lang button { border: 1px solid var(--border); background: var(--surface); padding: 2px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .lang button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; background: var(--surface); }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 10px; gap: 8px; }
+    button.primary { border: 0; background: var(--accent); color: #fff; padding: 7px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; }
+    .status { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+    .card { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 10px; margin-bottom: 8px; background: var(--surface); }
+    .card.error { border-left-color: var(--err); background: var(--err-bg); }
+    .card.warning { border-left-color: var(--warn); background: var(--warn-bg); }
+    .card.verified { border-left-color: var(--ok); background: var(--ok-bg); }
+    .code { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 700; background: rgba(0,0,0,0.07); padding: 1px 6px; border-radius: 4px; }
+    .ar { font-size: 18px; direction: rtl; text-align: right; background: #fff; padding: 6px 8px; border-radius: 6px; margin-top: 6px; border: 1px solid var(--border); }
+    .small { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">takhrij v1.0 · Offline WASM</span>
+    <div class="lang">
+      <button type="button" data-lang="tr" class="active">TR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <textarea id="txt" rows="5" placeholder="Doğrulamak istediğiniz ayet, dua, hadis veya WhatsApp mesajını yapıştırın..."></textarea>
+  <div class="row">
+    <span class="status" id="st">WASM yükleniyor…</span>
+    <button type="button" class="primary" id="go">Doğrula</button>
+  </div>
+  <div id="out"></div>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

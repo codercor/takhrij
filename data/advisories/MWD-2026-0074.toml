@@ -1,0 +1,32 @@
+id = "MWD-2026-0074"
+title = "'Eating Salt Before and After Meals Cures 70 / 330 Diseases' (Fabricated)"
+title_tr = "'Yemekten Önce ve Sonra Tuz Yemek 70 / 330 Hastalığa Şifadır' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Narrations claiming starting and ending meals with salt cures 70 or 330 diseases (including leprosy and insanity) are classified as fabricated (mawdu') by Ibn al-Jawzi, al-Suyuti, Ali al-Qari, and al-Albani."
+summary_tr = "Yemeğe tuzla başlayıp tuzla bitirenin 70 veya 330 hastalıktan korunacağına dair rivayet İbnü'l-Cevzî, Süyûtî ve Ali el-Kârî tarafından mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "من بدأ بالملح وختم به عافاه الله من سبعين داء",
+    "ابدءوا بالملح واختموا بالملح",
+]
+latin_patterns = [
+    "yemekten once tuz yemek 70 hastaliga",
+    "yemeğe tuzla başlamak 70 hastalık",
+    "salt before and after meals cures 70 diseases",
+]
+keyword_groups = [
+    ["tuz", "70", "hastalik"],
+    ["salt", "70", "diseases", "meal"],
+]
+
+citations = [
+    "Ibn al-Jawzi, al-Mawdu'at; Ali al-Qari, al-Asrar al-Marfu'ah",
+    "Al-Albani, Silsilah al-Da'ifah (#622, #1836 — mawdu')",
+]
+
+authentic_alternative_en = "Follow the authentic meal Sunnah: say Bismillah, eat with the right hand from what is nearest (Sahih al-Bukhari 5376), and praise Allah afterward."
+authentic_alternative_tr = "Yemek adabında sahih sünnete uyun: Besmele çekmek, sağ elle önünden yemek (Buhârî 5376) ve sonunda hamd etmek."
+authentic_ref = "Sahih al-Bukhari 5376"

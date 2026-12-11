@@ -1,0 +1,33 @@
+id = "MWD-2026-0022"
+title = "'He Whose Two Days Are Equal Is at a Loss' (Man Istawa Yawmahu)"
+title_tr = "'İki Günü Eşit Olan Ziyandadır' Sözünün Hadis Olarak Nispeti"
+verdict = "misattributed"
+category = "attribution"
+severity = "medium"
+
+summary_en = "Frequently quoted as a prophetic hadith, whereas hadith critics (al-Sakhawi, al-Ajluni, al-Albani) show it is not a prophetic narration — it is a wise saying from early righteous predecessors (Abd al-Aziz ibn Abi Rawwad)."
+summary_tr = "Sıkça hadis olarak aktarılan 'İki günü eşit olan ziyandadır' sözü hadis değildir; Sehâvî ve Aclûnî'nin belirttiği üzere Abdülazîz b. Ebî Ravvâd gibi selef âlimlerine ait hikmetli bir sözdür."
+
+arabic_patterns = [
+    "من استوى يوماه فهو مغبون",
+]
+latin_patterns = [
+    "iki gunu esit olan ziyandadir",
+    "iki günü eşit olan ziyandadır",
+    "iki gunu bir olan ziyandadir",
+    "whose two days are equal is at a loss",
+]
+keyword_groups = [
+    ["iki", "gunu", "esit", "ziyan"],
+    ["two", "days", "equal", "loss"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1088)",
+    "Al-Ajluni, Kashf al-Khafa (#2477)",
+    "Diyanet DİYK — Hadis doğrulama arşivi",
+]
+
+authentic_alternative_en = "Attribute it accurately to early scholars, or cite Sahih al-Bukhari 6412 on guarding health and free time."
+authentic_alternative_tr = "Bunu selef âlimlerinin sözü olarak aktarın veya vakti değerlendirme konusunda Buhârî 6412'yi zikredin."
+authentic_ref = "Sahih al-Bukhari 6412"

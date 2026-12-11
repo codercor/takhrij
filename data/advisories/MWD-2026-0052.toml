@@ -1,0 +1,35 @@
+id = "MWD-2026-0052"
+title = "Fabricated Day-of-the-Week Nail-Cutting Restrictions ('Cutting Nails on Day X Causes Poverty/Madness')"
+title_tr = "'Şu Gün Tırnak Kesmek Fakirlik/Delilik Getirir' Tırnak Kesme Günleri Uydurması"
+verdict = "baseless_la_asla"
+category = "ritual"
+severity = "medium"
+
+summary_en = "Viral charts specifying prohibited days of the week for trimming nails (threatening poverty, leprosy, or madness) have zero authentic basis in the Sunnah. Ibn Hajar al-Asqalani and al-Sakhawi confirmed that no authentic hadith restricts trimming nails to specific days."
+summary_tr = "'Salı/Çarşamba/Pazar tırnak kesmek fakirlik veya hastalık getirir' şeklindeki tırnak kesme günleri listelerinin sahih hadislerde hiçbir dayanağı yoktur. İbn Hacer ve Sehâvî tırnak kesmek için özel bir gün yasağına dair sahih hadis bulunmadığını belirtmiştir."
+
+arabic_patterns = [
+    "من قص أظفاره يوم كذا",
+]
+latin_patterns = [
+    "tirnak kesme gunleri hadis",
+    "tırnak kesme günleri hadis",
+    "carsamba tirnak kesmek fakirlik",
+    "pazar tirnak kesmek fakirlik",
+    "cutting nails on wednesday causes",
+    "days to cut nails hadith poverty",
+]
+keyword_groups = [
+    ["tirnak", "kesmek", "fakirlik"],
+    ["tirnak", "kesme", "gunleri", "hadis"],
+    ["cutting", "nails", "poverty", "hadith"],
+]
+
+citations = [
+    "Ibn Hajar al-Asqalani, Fath al-Bari (nothing authentic on specific nail-cutting days)",
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#1029); Diyanet DİYK",
+]
+
+authentic_alternative_en = "Trim nails whenever needed as part of natural hygiene (fitrah), and do not leave them beyond 40 nights (Sahih Muslim 258)."
+authentic_alternative_tr = "Tırnaklar ihtiyaç duyulan her gün kesilebilir; sünnette sabit olan fıtrat ölçüsü kırk günü geçirmemektir (Müslim 258)."
+authentic_ref = "Sahih Muslim 258"

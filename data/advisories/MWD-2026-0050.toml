@@ -1,0 +1,31 @@
+id = "MWD-2026-0050"
+title = "'Prayer with Miswak Is 70 Times Better' (Weak Wording vs. Authentic Bukhari 887)"
+title_tr = "'Misvakla Kılınan Namaz 70 Kat Üstündür' (Zayıf Rivayet vs. Sahih Buhârî 887)"
+verdict = "weak_with_authentic_alt"
+category = "hadith"
+severity = "info"
+
+summary_en = "The specific 70-fold multiplier narration is graded weak (da'if) by Ibn Hajar and al-Albani, whereas the strong virtue of miswak is authentically established in Sahih al-Bukhari 887 and Sunan an-Nasa'i 5."
+summary_tr = "Misvakla kılınan namazın '70 kat üstün' olduğuna dair lafzın senedi zayıftır; misvakın büyük fazileti ise Buhârî 887 ve Nesâî 5'te sahih olarak sabittir."
+
+arabic_patterns = [
+    "صلاة على أثر سواك أفضل من سبعين صلاة",
+]
+latin_patterns = [
+    "misvakla kilinan namaz 70 kat",
+    "misvakla kılınan namaz 70",
+    "prayer with miswak is 70 times better",
+]
+keyword_groups = [
+    ["misvak", "namaz", "70"],
+    ["miswak", "prayer", "70"],
+]
+
+citations = [
+    "Al-Albani, Silsilah al-Da'ifah (#1503 — da'if)",
+    "Authentic counterpart: Sahih al-Bukhari 887; Sunan an-Nasa'i 5",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 887 ('Were it not for hardship upon my Ummah, I would have commanded them to use the miswak before every prayer')."
+authentic_alternative_tr = "Sahih hadisi nakledin: 'Ümmetime zor gelmeyecek olsaydı her namazdan önce misvak kullanmalarını emrederdim' (Buhârî 887)."
+authentic_ref = "Sahih al-Bukhari 887; Sunan an-Nasa'i 5"

@@ -1,0 +1,28 @@
+id = "MWD-2026-0003"
+title = "Shahmaran Dua (Şahmeran Duası) — Folkloric Formula Circulated as Islamic Prayer"
+title_tr = "Şahmeran Duası — Folklorik Metnin İslami/Nebevî Dua Gibi Yayılması"
+verdict = "fabricated_mawdu"
+category = "dua"
+severity = "high"
+
+summary_en = "Derived from Anatolian/Persian folklore (the mythical serpent-queen Shahmaran) and circulated on social media with fabricated claims of guaranteed wish-fulfillment or 7-day miracles. It has zero grounding in the Quran or Sunnah."
+summary_tr = "Anadolu/İran mitolojisindeki Şahmeran efsanesinden türetilip sosyal medyada '7 gün okuyanın her dileği olur' gibi iddialarla yayılan bu metnin Kur'an ve Sünnet ile hiçbir ilgisi yoktur."
+
+arabic_patterns = []
+latin_patterns = [
+    "sahmeran duasi",
+    "şahmeran duası",
+    "shahmaran dua",
+    "sahmeran duasi 7 gun",
+]
+keyword_groups = [
+    ["sahmeran", "dua"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Asılsız dua metinleri uyarısı",
+]
+
+authentic_alternative_en = "Call upon Allah directly using His Beautiful Names and authentic prophetic prayers such as Sahih al-Bukhari 6369 or Jami' at-Tirmidhi 3505."
+authentic_alternative_tr = "Doğrudan Allah'ın güzel isimleriyle ve sahih nebevî dualarla (Buhârî 6369, Tirmizî 3505) dua edin."
+authentic_ref = "Quran 7:180; Sahih al-Bukhari 6369"

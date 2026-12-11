@@ -1,0 +1,32 @@
+id = "MWD-2026-0032"
+title = "'Consult Women and Do the Opposite' (Shawiruhunna wa Khalifuhunna)"
+title_tr = "'Kadınlara Danışın, Aksini Yapın' Uydurma Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly classified as fabricated / baseless (mawdu' / la asla lahu) by al-Sakhawi, al-Ajluni, and al-Albani — and directly contradicts the Prophet's own Sunnah (such as acting on Umm Salamah's wise counsel at Hudaybiyyah, Sahih al-Bukhari 2731)."
+summary_tr = "'Kadınlara danışın ve aksini yapın' sözü Sehâvî, Aclûnî ve hadis münekkitlerince kesinlikle mevzû (uydurma) kabul edilmiştir; üstelik Hz. Peygamber'in Hudeybiye'de Hz. Ümmü Seleme ile istişare edip onun görüşüyle amel ettiği sahih sünnete (Buhârî 2731) taban tabana zıttır."
+
+arabic_patterns = [
+    "شاوروهن وخالفوهن",
+]
+latin_patterns = [
+    "kadinlara danisin aksini yapin",
+    "kadınlara danışın aksini yapın",
+    "consult women and do the opposite",
+    "shawiruhunna wa khalifuhunna",
+]
+keyword_groups = [
+    ["kadinlara", "danisin", "aksini"],
+    ["consult", "women", "opposite"],
+]
+
+citations = [
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#593 — la asla lahu)",
+    "Al-Ajluni, Kashf al-Khafa (#1548); Al-Albani, Silsilah al-Da'ifah (#430)",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 2731 (the Prophet following Umm Salamah's counsel at al-Hudaybiyyah) and Quran 42:38."
+authentic_alternative_tr = "Hz. Peygamber'in Hz. Ümmü Seleme'nin fikriyle amel ettiği Hudeybiye hadisini (Buhârî 2731) nakledin."
+authentic_ref = "Sahih al-Bukhari 2731"

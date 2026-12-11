@@ -1,0 +1,34 @@
+id = "MWD-2026-0016"
+title = "'Seek Knowledge Even Unto China' (Utlubu al-'Ilm wa law bi'l-Sin)"
+title_tr = "'İlim Çin'de de Olsa Arayınız' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "One of the most famous sayings circulated as a hadith. Classical critics including Ibn Hibban, Ibn al-Jawzi, and al-Dhahabi graded it batil/fabricated (or severely weak with no sound chain). Seeking knowledge is undeniably established via authentic hadiths instead."
+summary_tr = "En yaygın hadis sanılan sözlerden biri olan 'İlim Çin'de de olsa gidip alınız' rivayeti İbn Hibbân, İbnü'l-Cevzî ve Zehebî gibi hadis münekkitlerince bâtıl/mevzû (veya asılsız derecede zayıf) sayılmıştır. İlim talebinin fazileti çok sayıda sahih hadisle sabittir."
+
+arabic_patterns = [
+    "اطلبوا العلم ولو بالصين",
+]
+latin_patterns = [
+    "ilim cinde de olsa",
+    "ilim çin'de de olsa",
+    "seek knowledge even in china",
+    "seek knowledge even unto china",
+    "utlubul ilme ve lev bis sin",
+]
+keyword_groups = [
+    ["ilim", "cin", "arayin"],
+    ["seek", "knowledge", "china"],
+]
+
+citations = [
+    "Ibn Hibban, al-Majruhin (batil, no basis)",
+    "Ibn al-Jawzi, al-Mawdu'at (Vol. 1, p. 215)",
+    "Al-Albani, Silsilah al-Da'ifah (#416)",
+]
+
+authentic_alternative_en = "Cite Sahih Muslim 2699 ('Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise') or Sunan Ibn Majah 224."
+authentic_alternative_tr = "Sahih hadisleri nakledin: Müslim 2699 ('Kim ilim aramak için bir yola girerse Allah ona cennet yolunu kolaylaştırır') veya İbn Mâce 224."
+authentic_ref = "Sahih Muslim 2699; Sunan Ibn Majah 224"

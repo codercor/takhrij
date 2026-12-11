@@ -1,0 +1,36 @@
+id = "MWD-2026-0042"
+title = "'Prayer with a Turban Equals 25 or 70 Prayers Without One'"
+title_tr = "'Sarıklı Kılınan Namaz Sarıksız 25 / 70 Namazdan Üstündür' Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Narrations claiming prayer wearing a turban carries 25x or 70x greater reward are graded fabricated (mawdu') by Ibn Hajar al-Asqalani, al-Sakhawi, and al-Suyuti."
+summary_tr = "Sarıkla kılınan namazın sarıksız kılınan 25 veya 70 namazdan daha faziletli olduğu yönündeki rivayetler İbn Hacer, Sehâvî ve Süyûtî tarafından mevzû (uydurma) kabul edilmiştir."
+
+arabic_patterns = [
+    "صلاة بعمامة تعدل خمسا وعشرين صلاة",
+    "ركعتان بعمامة خير من سبعين ركعة",
+]
+latin_patterns = [
+    "sarikli namaz 70 kat",
+    "sarıklı namaz 70",
+    "sarikli namaz 25",
+    "prayer with turban 70 times",
+    "prayer with turban 25",
+]
+keyword_groups = [
+    ["sarikli", "namaz", "70"],
+    ["sarikli", "namaz", "25"],
+    ["turban", "prayer", "70"],
+]
+
+citations = [
+    "Ibn Hajar al-Asqalani, Lisan al-Mizan (fabricated)",
+    "Al-Sakhawi, al-Maqasid al-Hasanah (#628 — mawdu')",
+    "Al-Albani, Silsilah al-Da'ifah (#128)",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 645 (congregational prayer exceeds individual prayer by 27 degrees)."
+authentic_alternative_tr = "Namaz fazileti için sahih rivayeti nakledin: Cemaatle namazın 27 derece üstünlüğü (Buhârî 645)."
+authentic_ref = "Sahih al-Bukhari 645"

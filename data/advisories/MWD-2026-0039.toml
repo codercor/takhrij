@@ -1,0 +1,31 @@
+id = "MWD-2026-0039"
+title = "'Sleeping After Fajr Cuts Off Sustenance' Attributed as Sahih Hadith"
+title_tr = "'Sabah Namazından Sonra Uyumak Rızkı Keser' Sözünün Sahih Hadis Nispeti"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "medium"
+
+summary_en = "No authentic prophetic hadith states literally that sleeping after Fajr 'cuts off sustenance'. While the Prophet did pray for blessing in the early morning hours (Abu Dawud 2606), attributing a direct prohibition/rizq-cutoff threat to him is inaccurate."
+summary_tr = "'Sabah namazından sonra uyumak rızkı keser' şeklinde doğrudan bir sahih hadis yoktur. Hz. Peygamber erken saatlerin bereketi için dua etmiştir (Ebû Dâvûd 2606); ancak uykunun rızkı kestiğine dair hadis nispeti sahih değildir."
+
+arabic_patterns = [
+    "نوم الصبحة يمنع الرزق",
+]
+latin_patterns = [
+    "sabah namazindan sonra uyumak rizki keser",
+    "sabah uykusu rizki keser",
+    "sleeping after fajr prevents rizq",
+    "sleeping after fajr cuts sustenance",
+]
+keyword_groups = [
+    ["sabah", "uyumak", "rizki", "keser"],
+    ["sleeping", "fajr", "prevents", "rizq"],
+]
+
+citations = [
+    "Al-Albani, Silsilah al-Da'ifah (#3647 — very weak/unestablished)",
+]
+
+authentic_alternative_en = "Cite Sunan Abi Dawud 2606 ('O Allah, bless my Ummah in its early mornings')."
+authentic_alternative_tr = "Sahih hadisi nakledin: 'Allah'ım, ümmetimin erken saatlerini bereketli kıl' (Ebû Dâvûd 2606)."
+authentic_ref = "Sunan Abi Dawud 2606"

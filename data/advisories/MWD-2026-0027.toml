@@ -1,0 +1,34 @@
+id = "MWD-2026-0027"
+title = "'Poverty Is My Pride' (Al-Faqru Fakhri)"
+title_tr = "'Fakirlik Övüncümdür' (El-Fakru Fahrî) Rivayeti"
+verdict = "fabricated_mawdu"
+category = "hadith"
+severity = "high"
+
+summary_en = "Explicitly classified as fabricated/batil by Ibn Hajar al-Asqalani, al-Sakhawi, and Ali al-Qari. In fact, authentic prophetic prayers explicitly seek refuge in Allah from poverty (Sunan Abi Dawud 5090)."
+summary_tr = "'Fakirlik övüncümdür' (el-Fakru fahrî) sözü İbn Hacer, Sehâvî ve Ali el-Kârî tarafından bâtıl/mevzû kabul edilmiştir. Bilakis sahih hadislerde Hz. Peygamber fakirlikten Allah'a sığınmıştır (Ebû Dâvûd 5090)."
+
+arabic_patterns = [
+    "الفقر فخري وبه أفتخر",
+    "الفقر فخري",
+]
+latin_patterns = [
+    "fakirlik ovuncumdur",
+    "fakirlik övüncümdür",
+    "el fakru fahri",
+    "al-faqru fakhri",
+    "poverty is my pride",
+]
+keyword_groups = [
+    ["fakirlik", "ovuncumdur"],
+    ["poverty", "my", "pride", "hadith"],
+]
+
+citations = [
+    "Ibn Hajar al-Asqalani (quoted in al-Sakhawi, al-Maqasid al-Hasanah #747 — batil/mawdu')",
+    "Ali al-Qari, al-Asrar al-Marfu'ah (#255)",
+]
+
+authentic_alternative_en = "Cite Sahih al-Bukhari 6446 ('True richness is the richness of the soul') and Sunan Abi Dawud 5090."
+authentic_alternative_tr = "Sahih hadisi nakledin: 'Asıl zenginlik gönül zenginliğidir' (Buhârî 6446)."
+authentic_ref = "Sahih al-Bukhari 6446; Sunan Abi Dawud 5090"

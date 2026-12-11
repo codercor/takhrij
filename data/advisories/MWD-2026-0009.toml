@@ -1,0 +1,36 @@
+id = "MWD-2026-0009"
+title = "Unverified 'Guaranteed Debt/Wish Formula' (41 / 100 / 4444 Specific Count Guarantees)"
+title_tr = "'41 / 4444 Kere Okuyan Garantili Borçtan Kurtulur / Dileği Kesin Olur' Formülleri"
+verdict = "viral_chain_hoax"
+category = "dua"
+severity = "medium"
+
+summary_en = "Viral social media posts prescribing fixed numerical rituals (e.g., 'recite X exactly 41 times on Friday and all debts/wishes are guaranteed within 3 days') attributed as guaranteed prophetic formulas. No canonical hadith establishes guaranteed worldly outcomes tied to arbitrary numbers like 41 or 4444."
+summary_tr = "'Cuma günü 41 kere okuyanın tüm borçları kesin silinir' veya '4444 kere okursan dileğin garantili kabul olur' şeklinde kesin sonuç garantisiyle sunulan sayısal reçetelerin Kur'an ve sahih sünnette bağlayıcı bir dayanağı yoktur."
+
+arabic_patterns = [
+    "اقرأها 41 مرة",
+    "تقرأ 4444 مرة",
+]
+latin_patterns = [
+    "41 kere okuyanin tum borclari",
+    "41 kere okuyan kesin",
+    "4444 kere salati tefriciye kesin",
+    "dilegin kesin kabul olur",
+    "garantili zenginlik duasi",
+    "borclari aninda silen dua",
+]
+keyword_groups = [
+    ["41", "kere", "borc", "kesin"],
+    ["41", "kere", "garanti", "dua"],
+    ["4444", "kesin", "dilek"],
+    ["garantili", "zenginlik", "dua"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — Sayısal dua reçeteleri değerlendirmesi",
+]
+
+authentic_alternative_en = "Recite the authentic prophetic supplication for debt relief: Jami' at-Tirmidhi 3563 ('Allahummakfini bi-halalika an haramika...') and Sahih al-Bukhari 6369."
+authentic_alternative_tr = "Borç ve sıkıntı için sahih nebevî duaları okuyun: Tirmizî 3563 ('Allahümme'kfinî bi-halâlike an harâmike...') ve Buhârî 6369."
+authentic_ref = "Jami' at-Tirmidhi 3563; Sahih al-Bukhari 6369"

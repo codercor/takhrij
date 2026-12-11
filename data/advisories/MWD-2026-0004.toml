@@ -1,0 +1,36 @@
+id = "MWD-2026-0004"
+title = "Sheikh Ahmad's Dream / Letter from Madinah Chain Hoax (Şeyh Ahmed'in Vasiyeti)"
+title_tr = "Şeyh Ahmed'in Vasiyeti / Medine'den Gelen Mektup Zincir Aldatmacası"
+verdict = "viral_chain_hoax"
+category = "chain_hoax"
+severity = "high"
+
+summary_en = "A notorious centuries-old chain letter claiming the keeper of the Prophet's Mosque saw the Prophet in a dream commanding recipients to copy/forward the message to N people for instant fortune, while warning that those who ignored it died or lost their wealth. Explicitly denounced as a fabricated hoax by scholars worldwide."
+summary_tr = "Mescid-i Nebevî türbedarı Şeyh Ahmed'in rüyasında Peygamberimizi gördüğü, bu mesajı belirli sayıda kişiye gönderenin zengin olduğu, göndermezsen başına felaket geleceği şeklindeki meşhur zincir mektup/WhatsApp mesajı tamamen uydurma bir aldatmacadır."
+
+arabic_patterns = [
+    "وصية الشيخ أحمد",
+    "الشيخ أحمد خادم الحرم",
+]
+latin_patterns = [
+    "seyh ahmedin vasiyeti",
+    "şeyh ahmed'in vasiyeti",
+    "sheikh ahmad dream",
+    "letter from madinah",
+    "medineden gelen mektup",
+    "turbeler bekcisi seyh ahmed",
+]
+keyword_groups = [
+    ["seyh", "ahmed", "vasiyet"],
+    ["sheikh", "ahmad", "madinah", "copies"],
+    ["medine", "mektup", "dagit"],
+]
+
+citations = [
+    "Shaykh Ibn Baz, Majmu' Fatawa (explicit refutation of Wasiyyat al-Shaykh Ahmad)",
+    "Diyanet İşleri Başkanlığı & Al-Azhar public warnings against chain letters",
+]
+
+authentic_alternative_en = "Sharing genuine reminders is virtuous without superstitious threats or guaranteed worldly rewards."
+authentic_alternative_tr = "Batıl tehditler veya uydurma mucize vaatleri olmadan sahih bir ayet/hadis paylaşmak yeterlidir."
+authentic_ref = "Sahih al-Bukhari 107 (warning against attributing falsehood to the Prophet)"

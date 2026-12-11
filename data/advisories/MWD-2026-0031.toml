@@ -1,0 +1,32 @@
+id = "MWD-2026-0031"
+title = "'Neither My Earth Nor My Heavens Contained Me, Only the Heart of My Believing Servant'"
+title_tr = "'Yere Göğe Sığmadım, Mümin Kulumun Kalbine Sığdım' Rivayeti"
+verdict = "baseless_la_asla"
+category = "hadith"
+severity = "high"
+
+summary_en = "Widely quoted as a Hadith Qudsi, yet Ibn Taymiyyah, al-Zarkashi, al-Sakhawi, al-Ajluni, and al-Albani confirm it has no authentic chain from the Prophet and stems from Isra'iliyyat literature."
+summary_tr = "Kudsî hadis olarak yayılan 'Yere göğe sığmadım, mümin kulumun kalbine sığdım' sözü İbn Teymiyye, Zerkeşî, Sehâvî ve Aclûnî'nin tespitiyle Hz. Peygamber'den sahih bir rivayet değildir (asılsız / İsrâiliyyât kaynaklıdır). Allah yaratılmış mekânlardan münezzehtir."
+
+arabic_patterns = [
+    "ما وسعني أرضي ولا سمائي ولكن وسعني قلب عبدي المؤمن",
+]
+latin_patterns = [
+    "yere goge sigmadim mumin kulumun kalbine",
+    "yere göğe sığmadım mümin kulumun kalbine",
+    "neither my earth nor my heavens contained me",
+    "heavens and earth cannot contain me heart of believer",
+]
+keyword_groups = [
+    ["yere", "goge", "sigmadim", "kalbine"],
+    ["earth", "heavens", "contain", "heart", "believer"],
+]
+
+citations = [
+    "Al-Zarkashi, al-La'ali al-Manthurah; Al-Sakhawi, al-Maqasid (#988)",
+    "Al-Ajluni, Kashf al-Khafa (#2256 — Isra'iliyyat, no prophetic chain)",
+]
+
+authentic_alternative_en = "Cite Quran 50:16 ('We are closer to him than his jugular vein') and Quran 13:28 ('In the remembrance of Allah do hearts find rest')."
+authentic_alternative_tr = "Kâf 50:16 ve Ra'd 13:28 ('Kalpler ancak Allah'ı anmakla huzur bulur') ayetlerini referans gösterin."
+authentic_ref = "Quran 50:16; Quran 13:28"

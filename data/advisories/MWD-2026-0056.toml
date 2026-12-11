@@ -1,0 +1,31 @@
+id = "MWD-2026-0056"
+title = "Claiming Fixed 7th / 40th / 52nd Night Memorial Rituals Are Mandatory Prophetic Sunnah"
+title_tr = "Ölümden Sonra 7., 40. ve 52. Gece Merasimlerinin Dini Zorunluluk / Hadis İddiası"
+verdict = "baseless_la_asla"
+category = "ritual"
+severity = "info"
+
+summary_en = "Praying for the deceased and giving charity on their behalf are deeply rewarded at any time, but claiming that the 7th, 40th, or 52nd night specifically carries a mandatory prophetic hadith command has no chain in the Sunnah."
+summary_tr = "Vefat edenler için her zaman dua etmek, Kur'an okumak ve sadaka vermek elbette çok güzeldir; ancak özellikle 7., 40. veya 52. gecenin hadisle sabit dini bir zorunluluk olduğu iddiasının Sünnet'te dayanağı yoktur."
+
+arabic_patterns = []
+latin_patterns = [
+    "52 gece duasi farz",
+    "52. gece hadis",
+    "elli ikinci gece hadis",
+    "40th day funeral mandatory hadith",
+    "52nd night after death hadith",
+]
+keyword_groups = [
+    ["52", "gece", "hadis"],
+    ["40", "52", "gece", "zorunlu"],
+    ["40th", "day", "deceased", "hadith"],
+]
+
+citations = [
+    "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (DİYK) — 7., 40. ve 52. gece açıklaması",
+]
+
+authentic_alternative_en = "Give ongoing charity (sadaqah jariyah) and pray for deceased loved ones on any day (Sahih Muslim 1631)."
+authentic_alternative_tr = "Belirli gün şartı koşmadan her zaman vefat edenler için dua ve sadaka-i cariye yapabilirsiniz (Müslim 1631)."
+authentic_ref = "Sahih Muslim 1631"
