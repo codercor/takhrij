@@ -1,4 +1,5 @@
 /target
+/dist
 **/*.rs.bk
 web/pkg/
 web/.taste-skill/

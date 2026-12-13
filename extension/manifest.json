@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "takhrij — Offline Quran & Hadith Verifier",
   "version": "2.0.0",
-  "description": "Offline Rust/WASM linter for 6,236 Quran verses, 14,982 classical hadiths, Ma'thur duas, citation bounds, and 75 Mawdu'at advisories.",
+  "description": "Offline Rust/WASM verifier for 6,236 Quran verses, 14,982 classical hadiths, Ma'thur duas, citations & 75 Mawdu'at advisories.",
   "homepage_url": "https://codercor.github.io/takhrij/",
   "icons": {
     "16": "icons/icon16.png",
