@@ -79,6 +79,7 @@ jobs:
       - name: Zip Manifest V3 extension (manifest.json at archive root)
         run: |
           mkdir -p dist
+          rm -f extension/pkg/.gitignore extension/pkg/package.json extension/pkg/README.md extension/pkg/*.d.ts
           (cd extension && zip -qr "../dist/takhrij-extension-${GITHUB_REF_NAME}.zip" .)
       - uses: actions/upload-artifact@v4
         with:

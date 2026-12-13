@@ -5,41 +5,189 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>takhrij — Offline Verifier</title>
   <style>
-    :root { --bg:#faf8f4; --surface:#fff; --ink:#161d19; --muted:#5a655e; --border:#e3ddd1; --accent:#0f5c45; --err:#b42318; --err-bg:#fef3f2; --ok:#0f5c45; --ok-bg:#ecfdf5; --warn:#b45309; --warn-bg:#fffbeb; }
+    :root {
+      --bg: #dfdedb;
+      --paper: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #26251e;
+      --muted: #5a5850;
+      --border: rgba(38, 37, 30, 0.16);
+      --accent: #2456d6;
+      --err: #8c1b12;
+      --err-bg: #fae6e4;
+      --ok: #124c30;
+      --ok-bg: #e2f2e9;
+      --warn: #6e3f04;
+      --warn-bg: #f8edd4;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 14px; width: 420px; min-height: 480px; background: var(--bg); color: var(--ink); font: 13.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .brand { font-family: ui-monospace, monospace; font-weight: 700; font-size: 15px; color: var(--accent); }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 430px;
+      min-height: 500px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 13.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .shell {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 9px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .brand-tag {
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--muted);
+    }
     .lang { display: inline-flex; gap: 4px; }
-    .lang button { border: 1px solid var(--border); background: var(--surface); padding: 2px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-    .lang button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; background: var(--surface); }
-    .row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 10px; gap: 8px; }
-    button.primary { border: 0; background: var(--accent); color: #fff; padding: 7px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; }
-    .status { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
-    .card { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 10px; margin-bottom: 8px; background: var(--surface); }
+    .lang button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 3px 8px;
+      font: 600 11px/1 ui-monospace, monospace;
+      cursor: pointer;
+    }
+    .lang button.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sample-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 4px 8px;
+      font: 500 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+    .sample-btn:hover { color: var(--ink); border-color: var(--ink); }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      font: inherit;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 10px;
+      gap: 8px;
+    }
+    button.primary {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary:hover { filter: brightness(0.93); }
+    .status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
     .card.error { border-left-color: var(--err); background: var(--err-bg); }
     .card.warning { border-left-color: var(--warn); background: var(--warn-bg); }
     .card.verified { border-left-color: var(--ok); background: var(--ok-bg); }
-    .code { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 700; background: rgba(0,0,0,0.07); padding: 1px 6px; border-radius: 4px; }
-    .ar { font-size: 18px; direction: rtl; text-align: right; background: #fff; padding: 6px 8px; border-radius: 6px; margin-top: 6px; border: 1px solid var(--border); }
-    .small { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(38, 37, 30, 0.09);
+      padding: 2px 6px;
+    }
+    .ar {
+      font-size: 17px;
+      line-height: 1.75;
+      direction: rtl;
+      text-align: right;
+      background: #fff;
+      padding: 6px 9px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+    .small { font-size: 12px; color: #3d3b33; margin-top: 4px; }
+    footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <header>
-    <span class="brand">takhrij v2.0 · Offline WASM</span>
-    <div class="lang">
-      <button type="button" data-lang="tr" class="active">TR</button>
-      <button type="button" data-lang="en">EN</button>
+  <div class="shell">
+    <header>
+      <span class="brand">
+        <img src="icons/icon48.png" width="18" height="18" alt="" />
+        takhrij <span class="brand-tag">v2.0 · Offline WASM</span>
+      </span>
+      <div class="lang">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="tr">TR</button>
+      </div>
+    </header>
+    <div class="samples">
+      <button type="button" class="sample-btn" data-sample="corrupt">Sample: Bukhari 7842 + 2:255</button>
+      <button type="button" class="sample-btn" data-sample="hoax">Sample: Ramadan hoax</button>
+      <button type="button" class="sample-btn" data-sample="valid">Sample: Valid 2:255</button>
     </div>
-  </header>
-  <textarea id="txt" rows="5" placeholder="Doğrulamak istediğiniz ayet, dua, hadis veya WhatsApp mesajını yapıştırın..."></textarea>
-  <div class="row">
-    <span class="status" id="st">WASM yükleniyor…</span>
-    <button type="button" class="primary" id="go">Doğrula</button>
+    <textarea id="txt" rows="3" placeholder="Paste any Quran verse, hadith quote, citation, or forwarded prayer to verify offline..."></textarea>
+    <div class="row">
+      <span class="status" id="st">Loading offline WASM…</span>
+      <button type="button" class="primary" id="go">Verify</button>
+    </div>
+    <div id="out"></div>
+    <footer>
+      <span id="foot-note">100% local · 0 network calls</span>
+      <a href="https://codercor.github.io/takhrij/privacy.html" target="_blank" rel="noopener">Privacy &amp; Sources</a>
+    </footer>
   </div>
-  <div id="out"></div>
   <script type="module" src="./popup.js"></script>
 </body>
 </html>
