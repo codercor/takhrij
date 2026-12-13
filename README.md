@@ -23,11 +23,18 @@ LLMs routinely corrupt words inside Arabic Quranic verses, splice non-consecutiv
 ## Install
 
 ```bash
+# Homebrew (macOS & Linux)
+brew install codercor/takhrij/takhrij
+
 # Cargo (Rust 1.85+)
 cargo install takhrij-cli
 
 # Prebuilt macOS / Linux binary (SHA-256 verified)
 curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | sh
+
+# Agent Skill (skills.sh) / Claude Code plugin marketplace
+npx skills add codercor/takhrij
+# or inside Claude Code: /plugin marketplace add codercor/takhrij
 ```
 
 Prebuilt binaries for Linux (`x86_64`), macOS (`arm64` & `x86_64`), Windows (`x86_64`), and the offline Manifest V3 browser extension are published on [GitHub Releases](https://github.com/codercor/takhrij/releases).

@@ -13,11 +13,17 @@ Yapay zekâ modelleri sıkça Kur'an ayetlerinde kelime bozuyor, farklı ayetler
 ## Kurulum
 
 ```bash
+# Homebrew (macOS & Linux)
+brew install codercor/takhrij/takhrij
+
 # Cargo (Rust 1.85+)
 cargo install takhrij-cli
 
 # Hazır macOS / Linux derlemesi (SHA-256 doğrulamalı)
 curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | sh
+
+# Agent Skill (skills.sh) / Claude Code eklentisi
+npx skills add codercor/takhrij
 ```
 
 ## Hızlı Kullanım

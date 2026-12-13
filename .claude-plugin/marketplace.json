@@ -1,0 +1,22 @@
+{
+  "name": "takhrij",
+  "owner": {
+    "name": "codercor",
+    "url": "https://github.com/codercor"
+  },
+  "metadata": {
+    "description": "Offline deterministic Rust linter, SARIF 2.1.0 scanner, and MCP server for Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation checks, and Open Mawdu'at advisories.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "takhrij",
+      "source": "./",
+      "description": "Verify Quranic verses, 14,982 lossless classical Arabic hadiths (Bukhari, Muslim, Nawawi 40), Ma'thur duas, citation bounds, and 75 Open Mawdu'at advisories offline via MCP.",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "https://codercor.github.io/takhrij/",
+      "repository": "https://github.com/codercor/takhrij"
+    }
+  ]
+}
