@@ -1,5 +1,7 @@
 # takhrij
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+
 **Kur'an ve hadis alıntıları, kaynak atfı hataları ve bilinen mevzû/uydurma rivayetler için çevrimdışı, deterministik Rust doğrulama motoru.**
 
 [English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Canlı Çevrimdışı WebAssembly Demo**](https://codercor.github.io/takhrij/)

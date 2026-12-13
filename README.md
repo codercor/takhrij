@@ -9,6 +9,8 @@
 [![Live WASM Demo](https://img.shields.io/badge/Live_Demo-Offline_WASM-2456d6)](https://codercor.github.io/takhrij/)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+
 [English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Live Offline Browser Demo**](https://codercor.github.io/takhrij/)
 
 <p align="center">
