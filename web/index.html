@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>takhrij: Sacred-text and hadith verification engine in Rust</title>
-<meta name="description" content="Deterministic Rust and WebAssembly engine that checks 6,236 Quranic verses, 14,956 Sahih hadiths, and 75 Mawdu'at advisories offline in 2.2 ms.">
+<title>takhrij: Offline Rust linter for Quran, hadith, and Mawdu'at checks</title>
+<meta name="description" content="Offline, deterministic Rust and WebAssembly linter for 6,236 Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation checks, and 75 Mawdu'at advisories.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="takhrij: Sacred-text and hadith verification engine in Rust">
-<meta property="og:description" content="Check Quranic verses, Sahih hadiths, Ma'thur duas, and viral hoax claims offline in Rust and WebAssembly.">
+<meta property="og:title" content="takhrij: Offline Rust linter for Quran, hadith, and Mawdu'at checks">
+<meta property="og:description" content="Check Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation bounds, and known Mawdu'at advisories offline in Rust and WebAssembly.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "takhrij",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux, Windows, WebAssembly",
+  "softwareVersion": "2.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://codercor.github.io/takhrij/",
+  "codeRepository": "https://github.com/codercor/takhrij",
+  "description": "Offline, deterministic Rust linter and reference engine for Quranic verses, 14,982 classical Arabic hadiths (Bukhari, Muslim, Nawawi 40), Ma'thur duas, citation errors, and Open Mawdu'at advisories. Ships as CLI, SARIF 2.1.0 scanner, stdio MCP server, and WebAssembly."
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#dfdedb">
 <meta name="site-kind" content="software">
@@ -337,17 +351,17 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Sacred-text verifier for developers</h1>
-        <p class="hero__lead">Takhrij verifies 6,236 Quranic verses, 14,956 Sahih hadiths, and 75 Mawdu'at advisories offline in Rust and WebAssembly. Median latency is 2.2&nbsp;ms with zero model weights.</p>
+        <h1 id="hero-h">Offline Rust linter for scripture</h1>
+        <p class="hero__lead">Takhrij checks 6,236 Quran verses, 14,982 lossless hadiths, and 75 Mawdu'at advisories offline in Rust and WASM in 0.43&nbsp;ms.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#verify">Verify text now<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="https://github.com/codercor/takhrij" target="_blank" rel="noopener">Read source on GitHub</a>
         </div>
-        <p class="hero__proof">MIT Rust core · Tanzil verbatim Quran · CLI, MCP server, and 2.4&nbsp;MB WASM.</p>
+        <p class="hero__proof">MIT Rust core · Tanzil verbatim Quran · CLI, MCP server, and 4.0&nbsp;MB WASM.</p>
       </div>
       <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="42" role="img" aria-label="Takhrij diagnostic window catching corrupted Quran text, a fabricated Bukhari citation, and a viral Ramadan hoax">
         <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>takhrij check · v1.0.0</span></div>
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>takhrij check · v2.0.0</span></div>
           <div class="d-win__body">
             <div class="d-side">
               <span class="is-on">Inspector</span><span>Phonetic</span><span>Lookup</span><span>Advisories</span>
@@ -367,7 +381,7 @@
           <div class="d-card__row"><span class="d-card__title">takhrij check</span><span class="d-chip d-chip--err" data-step data-step-at="4">Flagged</span></div>
           <div class="d-note__line" data-step><i class="err">!</i><span><b>Bukhari #7842</b> out of bounds</span></div>
           <div class="d-note__line" data-step><i class="err">!</i><span><b>2:255</b> word substitution caught</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Completed in <b>2.16 ms</b> offline</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Completed in <b>0.43 ms</b> offline</span></div>
         </div>
       </div>
     </div></div>
@@ -440,14 +454,14 @@
 
           <div class="pane-body" id="mode-lookup" hidden>
             <div class="wasm-field">
-              <label for="direct-ref" id="lookup-label">Reference (67:16, 2:255, bukhari:6306, muslim:1, nawawi40:1)</label>
-              <input id="direct-ref" type="text" value="bukhari:6306" autocomplete="off">
+              <label for="direct-ref" id="lookup-label">Reference (67:16, 2:255, bukhari:6306, muslim:2699, muslim:seq:6853, nawawi40:1)</label>
+              <input id="direct-ref" type="text" value="muslim:2699" autocomplete="off">
             </div>
             <div class="preset-list">
               <button type="button" class="preset-btn" data-ref="67:16">Quran 67:16</button>
               <button type="button" class="preset-btn" data-ref="2:255">Quran 2:255</button>
               <button type="button" class="preset-btn" data-ref="bukhari:1">Bukhari #1</button>
-              <button type="button" class="preset-btn" data-ref="bukhari:6306">Bukhari #6306</button>
+              <button type="button" class="preset-btn" data-ref="muslim:2699">Muslim #2699</button>
               <button type="button" class="preset-btn" data-ref="nawawi40:1">Nawawi #1</button>
             </div>
             <div class="wasm-field">
@@ -457,7 +471,7 @@
           </div>
 
           <div class="pane-foot">
-            <span class="wasm-meta" id="corpus-summary">6,236 verses · 14,956 hadiths · 75 CVEs</span>
+            <span class="wasm-meta" id="corpus-summary">6,236 verses · 14,982 hadiths · 75 CVEs</span>
             <button type="button" class="btn btn--primary" id="run-action-btn">Check text</button>
           </div>
         </div>
@@ -471,7 +485,13 @@
             </div>
           </div>
           <div class="pane-body" id="output-list">
-            <p class="wasm-meta">Waiting for WebAssembly module…</p>
+            <article class="diag-item error">
+              <div class="diag-head">
+                <span class="diag-code">[HAD-FAKE-REF]</span>
+                <span class="diag-title">Impossible Hadith citation: Sahih al-Bukhari #7842</span>
+              </div>
+              <p class="diag-msg">Bukhari #7842 exceeds the canonical range (1..=7563). Click Check text or edit any preset to run the live offline Rust/WASM verifier.</p>
+            </article>
           </div>
           <div class="pane-foot" id="diag-pager" hidden>
             <span class="wasm-meta" id="diag-page-info">1–2 of 2</span>
@@ -493,9 +513,9 @@
           <h2 id="engine-h">Four-stage verification engine</h2>
           <p class="t-lead">Every input passes through Uthmani normalization, phonetic alignment, splice detection, and the TOML advisory index.</p>
           <ul class="fact-list">
-            <li><b>6,236</b> Tanzil Quran verses (Arabic, Turkish, English)</li>
-            <li><b>14,956</b> Bukhari, Muslim, and Nawawi 40 Arabic matns</li>
-            <li><b>150 / 150</b> CrossLingual-Takhrij-Bench accuracy, 0% benign FP</li>
+            <li><b>6,236</b> Tanzil Quran verses (6,236/6,236 round-trip verified)</li>
+            <li><b>14,982</b> Lossless Bukhari, Muslim, and Nawawi 40 Arabic records</li>
+            <li><b>202 / 202</b> Standard + adversarial bench, 0% false verification</li>
           </ul>
           <a class="link" href="#advisories">Inspect the 75 advisories</a>
         </div>
@@ -510,7 +530,7 @@
               "input": { "label": "Input", "icon": "ui:file-text", "kind": "pill" },
               "core": { "label": "takhrij", "icon": "ui:box", "kind": "core-pill" },
               "lanes": [
-                { "label": "Quran", "icon": "ui:database", "meta": "21,192", "kind": "pill" },
+                { "label": "Quran", "icon": "ui:database", "meta": "21,218", "kind": "pill" },
                 { "label": "Phonetic", "icon": "ui:search", "meta": "AR/TR", "kind": "pill" },
                 { "label": "Mawdu'at", "icon": "ui:git-branch", "meta": "75", "kind": "pill" }
               ]
@@ -530,24 +550,24 @@
       </div>
       <div class="grid">
         <div class="span-5">
-          <p class="statement-copy">Wrapping a second LLM around scripture checks still hallucinates hadith numbers. Takhrij ships as one 3.5&nbsp;MB Rust binary for Claude Desktop, Cursor, Antigravity, and CI pipelines via stdio MCP and SARIF 2.1.0.</p>
-          <p class="statement-note">Current limit: unindexed claims outside the 75 advisories stay silent until added by pull request.</p>
+          <p class="statement-copy">Wrapping a second LLM around scripture checks still hallucinates hadith numbers. Takhrij ships as one 5.1&nbsp;MB Rust binary for Claude Desktop, Cursor, Antigravity, and CI pipelines via stdio MCP and SARIF 2.1.0.</p>
+          <p class="statement-note">Explicit scope: textual provenance only. Unindexed hadith collections and uncatalogued claims outside the 75 advisories remain unchecked.</p>
         </div>
         <div class="span-6 start-7">
-<pre class="code-slab"><code># Start stdio MCP server
+<pre class="code-slab"><code># Start stdio MCP server (2025-11-25)
 takhrij mcp
 
-# CI lint with SARIF 2.1.0
-takhrij check --sarif doc.md
+# CI lint with schema-valid SARIF 2.1.0
+takhrij check --sarif --file doc.md
 
-# Offline Quran &amp; Sahih lookup
-takhrij lookup bukhari:6306</code></pre>
+# Edition-aware offline lookup
+takhrij lookup muslim:2699</code></pre>
         </div>
       </div>
       <dl class="stats statement-stats">
         <div><dt>Stdio JSON-RPC tools</dt><dd class="t-stat">6 MCP</dd></div>
         <div><dt>GitHub Code Scanning</dt><dd class="t-stat">SARIF 2.1</dd></div>
-        <div><dt>Offline release binary</dt><dd class="t-stat">3.5&nbsp;MB</dd></div>
+        <div><dt>Offline release binary</dt><dd class="t-stat">5.1&nbsp;MB</dd></div>
       </dl>
     </div>
   </section>
@@ -558,15 +578,15 @@ takhrij lookup bukhari:6306</code></pre>
       <div class="grid">
         <div class="span-5">
           <h2 id="advisories-h">Open Mawdu'at advisories and FAQ</h2>
-          <p class="adv-intro">Seventy-five PR-reviewed TOML advisories citing Ibn al-Jawzi, al-Suyuti, al-Sakhawi, al-Ajluni, Ali al-Qari, and Diyanet DİYK. Entries stay strictly textual and neutral on fiqh debates.</p>
+          <p class="adv-intro">Seventy-five structured TOML advisories citing Ibn al-Jawzi, al-Suyuti, al-Sakhawi, al-Ajluni, Ali al-Qari, and Diyanet DİYK. Entries stay strictly textual and neutral on fiqh debates.</p>
           <div class="faq">
             <div class="faq__item">
               <h3>Does takhrij flag personal Turkish prayers?</h3>
               <p>No. Unattributed personal supplications return personal_or_unattributed with zero errors.</p>
             </div>
             <div class="faq__item">
-              <h3>Does takhrij send text off this browser?</h3>
-              <p>No. The 2.4&nbsp;MB WebAssembly binary runs entirely offline inside your browser tab.</p>
+              <h3>Does takhrij send my checked text off this browser?</h3>
+              <p>No. The 4.0&nbsp;MB WebAssembly engine runs locally in your tab; checked text never leaves your device (webfonts load from Google Fonts on the demo site).</p>
             </div>
             <div class="faq__item">
               <h3>How do I submit a Mawdu'at advisory?</h3>
@@ -601,7 +621,24 @@ takhrij lookup bukhari:6306</code></pre>
               </div>
             </div>
             <div class="adv-list" id="adv-list">
-              <p class="wasm-meta">Loading 75 advisories…</p>
+              <article class="adv-row">
+                <div class="diag-head">
+                  <span class="diag-code">MWD-2026-0001</span>
+                  <span class="d-chip d-chip--err">fabricated_mawdu</span>
+                </div>
+                <h4>Kenzü'l-Arş (Kanz al-Arsh) Prayer</h4>
+                <p>Widely circulated devotional prayer with fabricated reward promises not traced to any canonical hadith collection.</p>
+                <div class="diag-cite">Diyanet İşleri Yüksek Kurulu (DİYK) · TDV İslam Ansiklopedisi</div>
+              </article>
+              <article class="adv-row">
+                <div class="diag-head">
+                  <span class="diag-code">MWD-2026-0006</span>
+                  <span class="d-chip d-chip--err">fabricated_mawdu</span>
+                </div>
+                <h4>"Whoever Announces Ramadan First Is Protected from Hellfire"</h4>
+                <p>Viral seasonal forward falsely attributed to the Prophet; has no authentic chain in any canonical hadith compilation.</p>
+                <div class="diag-cite">Diyanet DİYK · Classical Hadith Verification Reviews</div>
+              </article>
             </div>
             <div class="adv-foot">
               <span class="wasm-meta" id="adv-page-info">1–2 of 75</span>

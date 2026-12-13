@@ -1,0 +1,36 @@
+name: Bug Report / False Positive / False Negative
+description: Report a verification bug, false flag, missed corruption, citation parser issue, or CLI/MCP/WASM problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - takhrij-core (Quran / Hadith / Dua / Advisory / Citation)
+        - takhrij-cli / SARIF
+        - takhrij mcp server
+        - takhrij-wasm / Web Demo
+        - Browser Extension
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal Input Text / Command
+      description: Exact input string or CLI command to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Output
+      description: What verdict / diagnostic code did you expect, and what did `takhrij` return?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: takhrij Version & OS
+      placeholder: e.g. takhrij 2.0.0 on macOS arm64

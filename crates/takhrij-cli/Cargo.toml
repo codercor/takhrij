@@ -17,7 +17,7 @@ name = "takhrij"
 path = "src/main.rs"
 
 [dependencies]
-takhrij-core = { version = "1.0.1", path = "../takhrij-core" }
+takhrij-core = { version = "2.0.0", path = "../takhrij-core" }
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true

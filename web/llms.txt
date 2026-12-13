@@ -1,0 +1,35 @@
+# takhrij
+
+> Offline, deterministic Rust linter and reference engine for Quranic verses, 14,982 lossless classical Arabic hadiths, Ma'thur duas, citation errors, and Open Mawdu'at advisories. Ships as a single native CLI, OASIS SARIF 2.1.0 scanner, stdio MCP server (2025-11-25), WebAssembly library, and Manifest V3 browser extension.
+
+## Primary Links
+
+- Repository: https://github.com/codercor/takhrij
+- Live Offline WASM Demo: https://codercor.github.io/takhrij/
+- Rust Library Crate (`takhrij-core` v2.0.0): https://crates.io/crates/takhrij-core
+- CLI & MCP Binary Crate (`takhrij-cli` v2.0.0): https://crates.io/crates/takhrij-cli
+- Data Licenses & Provenance Manifest: https://github.com/codercor/takhrij/blob/main/DATA_LICENSES.md
+- Benchmarks & Limitations: https://github.com/codercor/takhrij/blob/main/bench/RESULTS.md
+
+## Embedded Offline Corpus
+
+- Quran: 6,236 verbatim Uthmani verses from Tanzil Project (CC BY 3.0) with English (Pickthall) and Turkish (Elmalili) translations; 6,236/6,236 round-trip verified.
+- Classical Arabic Hadiths: 14,982 lossless, untruncated records via fawazahmed0/hadith-api@1 (Sahih al-Bukhari: 7,580; Sahih Muslim: 7,360 preserving both `arabic_number` and sequential `hadith_number`; Forty Hadith of al-Nawawi: 42).
+- Ma'thur Duas: 60 Quranic Rabbana and prophetic supplications with cross-lingual Arabic/Turkish/English phonetic alignment.
+- Hadith Citation Bounds: 12 canonical collections with Latin, Turkish, English, and Arabic alias support.
+- Open Mawdu'at Advisory Database: 75 structured TOML advisories (`MWD-2026-0001` .. `MWD-2026-0075`) with sentence-level polarity checks and scholarly citations.
+
+## CLI & MCP Usage
+
+- Install via Cargo: `cargo install takhrij-cli`
+- Verify text: `takhrij check --text "Sahih al-Bukhari 7842"`
+- Lint a file to SARIF 2.1.0: `takhrij check --sarif --file doc.md --fail-on-error`
+- Edition-aware offline lookup: `takhrij lookup 2:255`, `takhrij lookup bukhari:6306`, `takhrij lookup muslim:2699`, `takhrij lookup muslim:seq:6853`
+- Start stdio MCP server: `takhrij mcp` (6 read-only tools: `takhrij_verify`, `takhrij_lookup_quran`, `takhrij_lookup_hadith`, `takhrij_search_dua`, `takhrij_get_advisory`, `takhrij_stats`)
+
+## Explicit Scope & Limitations
+
+- Performs textual provenance and citation-bounds checks only; never issues religious rulings (fatwa).
+- Full-text Arabic hadith verification covers Bukhari, Muslim, and Nawawi 40 only; other collections receive citation-bounds checks only.
+- Latin transliteration alignment returns `suggested_match` (`PHONETIC-MATCH`), never verbatim Arabic verification.
+- Uncatalogued fabrications outside the 75 TOML advisories remain unchecked until contributed via pull request.

@@ -5,16 +5,16 @@ use clap::{Parser, Subcommand};
 use std::collections::HashSet;
 use std::fs;
 use std::io::{self, Read};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use takhrij_core::TakhrijEngine;
-use takhrij_core::types::{Advisory, OverallVerdict};
+use takhrij_core::types::{Advisory, HadithNumberScheme, OverallVerdict};
 
 #[derive(Parser)]
 #[command(
     name = "takhrij",
     version,
-    about = "Cross-lingual Rust verification firewall for Quranic verses, Ma'thur duas, Hadith citations, and Open Mawdu'at advisories"
+    about = "Offline, deterministic Rust linter and reference engine for Quran & hadith quotations, citation errors, and Open Mawdu'at advisories"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -25,15 +25,18 @@ struct Cli {
 enum Commands {
     /// Verify or lint text (Arabic, Turkish, English, transliteration, WhatsApp forward, or LLM output)
     Check {
-        /// Text to inspect (use `-` to read from stdin)
-        text: Option<String>,
+        /// Literal text to inspect (use `-` for stdin; use `--file PATH` for files; use `--text` to force literal text)
+        positional: Option<String>,
+        /// Force literal text interpretation (even if it matches a filename on disk)
+        #[arg(short = 't', long = "text")]
+        literal_text: Option<String>,
         /// Read input from a file path
         #[arg(short, long)]
         file: Option<PathBuf>,
         /// Output machine-readable JSON
         #[arg(long)]
         json: bool,
-        /// Output SARIF 2.1.0 JSON for GitHub Code Scanning & CI integration
+        /// Output SARIF 2.1.0 JSON for GitHub Code Scanning & CI integration (requires `--file`, `--text`, or `-`)
         #[arg(long)]
         sarif: bool,
         /// Language for diagnostic messages (en or tr)
@@ -46,9 +49,9 @@ enum Commands {
         #[arg(long)]
         fail_on_error: bool,
     },
-    /// Look up a verbatim Tanzil Quran verse (`2:255`) or Sahih Hadith (`bukhari:6306`, `muslim:1`, `nawawi40:1`)
+    /// Look up a verbatim Tanzil Quran verse (`2:255`) or classical Arabic Hadith (`bukhari:6306`, `muslim:2699`, `muslim:seq:6853`, `nawawi40:1`)
     Lookup {
-        /// Reference in `surah:ayah` (e.g. `67:16`) or `collection:number` (e.g. `bukhari:1`) format
+        /// Reference in `surah:ayah`, `collection:number`, or `collection:seq:number` format
         reference: String,
         #[arg(long)]
         json: bool,
@@ -104,7 +107,8 @@ fn main() -> ExitCode {
 
     match cli.command {
         Commands::Check {
-            text,
+            positional,
+            literal_text,
             file,
             json,
             sarif,
@@ -112,6 +116,33 @@ fn main() -> ExitCode {
             no_color,
             fail_on_error,
         } => {
+            if json && sarif {
+                eprintln!("error: `--json` and `--sarif` cannot be combined");
+                return ExitCode::from(2);
+            }
+
+            let mode_count = usize::from(file.is_some())
+                + usize::from(literal_text.is_some())
+                + usize::from(positional.is_some());
+            if mode_count > 1 {
+                eprintln!(
+                    "error: conflicting input modes; specify only one of `--file`, `--text`, or a positional argument"
+                );
+                return ExitCode::from(2);
+            }
+
+            // Require explicit input mode for SARIF CI runs so a missing filename never silently passes as literal text
+            if sarif
+                && file.is_none()
+                && literal_text.is_none()
+                && positional.as_deref() != Some("-")
+            {
+                eprintln!(
+                    "error: `--sarif` requires an explicit input mode (`--file PATH`, `--text TEXT`, or `-` for stdin)"
+                );
+                return ExitCode::from(2);
+            }
+
             let (input, label) = if let Some(path) = file {
                 match fs::read_to_string(&path) {
                     Ok(s) => (s, path.display().to_string()),
@@ -120,7 +151,9 @@ fn main() -> ExitCode {
                         return ExitCode::from(2);
                     }
                 }
-            } else if let Some(t) = text {
+            } else if let Some(t) = literal_text {
+                (t, "<input>".to_string())
+            } else if let Some(t) = positional {
                 if t == "-" {
                     let mut buf = String::new();
                     if let Err(e) = io::stdin().read_to_string(&mut buf) {
@@ -129,6 +162,14 @@ fn main() -> ExitCode {
                     }
                     (buf, "<stdin>".to_string())
                 } else {
+                    // Option A guard: never implicitly open a positional path, and never silently
+                    // lint an existing filename as literal text!
+                    if Path::new(&t).is_file() {
+                        eprintln!(
+                            "error: '{t}' is an existing file on disk. Pass `--file \"{t}\"` to scan the file, or `--text \"{t}\"` to scan it as literal text."
+                        );
+                        return ExitCode::from(2);
+                    }
                     (t, "<input>".to_string())
                 }
             } else {
@@ -167,63 +208,7 @@ fn main() -> ExitCode {
                 ExitCode::SUCCESS
             }
         }
-        Commands::Lookup { reference, json } => {
-            let engine = TakhrijEngine::global();
-            let mut parts = reference.split(':');
-            let left = parts.next().unwrap_or("").trim();
-            let right = parts.next().unwrap_or("").trim();
-
-            if let (Ok(s), Ok(a)) = (left.parse::<u16>(), right.parse::<u16>()) {
-                let Some(v) = engine.lookup_quran(s, a) else {
-                    eprintln!("error: verse {s}:{a} is out of bounds");
-                    return ExitCode::from(1);
-                };
-                let meta = engine.lookup_surah(&s.to_string()).unwrap();
-
-                if json {
-                    println!(
-                        "{}",
-                        serde_json::to_string_pretty(&serde_json::json!({
-                            "verse": v,
-                            "surah": meta,
-                        }))
-                        .unwrap_or_default()
-                    );
-                } else {
-                    println!(
-                        "Quran {}:{} — {} / {} ({})",
-                        s, a, meta.name_en, meta.name_tr, meta.name_ar
-                    );
-                    println!("AR: {}", v.text_ar);
-                    println!("TR: {}", v.text_tr);
-                    println!("EN: {}", v.text_en);
-                    println!("Source: Tanzil Project (tanzil.net) — verbatim Uthmani text");
-                }
-                return ExitCode::SUCCESS;
-            }
-
-            if let Ok(num) = right.parse::<u32>() {
-                if let Some(h) = engine.lookup_hadith(left, num) {
-                    if json {
-                        println!("{}", serde_json::to_string_pretty(h).unwrap_or_default());
-                    } else {
-                        println!("{} #{}", h.collection, h.number);
-                        println!("AR: {}", h.text_ar);
-                        println!("Source: Classical Arabic Matn (public domain)");
-                    }
-                    return ExitCode::SUCCESS;
-                }
-                eprintln!(
-                    "error: hadith '{left}:{num}' not found (supported offline collections: bukhari, muslim, nawawi40)"
-                );
-                return ExitCode::from(1);
-            }
-
-            eprintln!(
-                "error: expected `surah:ayah` (e.g. `2:255`) or `collection:number` (e.g. `bukhari:6306`)"
-            );
-            ExitCode::from(2)
-        }
+        Commands::Lookup { reference, json } => handle_lookup(&reference, json),
         Commands::Dua { query, json } => {
             let engine = TakhrijEngine::global();
             let matches = engine.search_mathur(&query);
@@ -331,7 +316,7 @@ fn main() -> ExitCode {
                     stats.quran_verses, stats.surahs
                 );
                 println!(
-                    "  Sahih Hadiths (AR)    : {} (Bukhari / Muslim / Nawawi 40)",
+                    "  Classical Hadiths (AR): {} (Bukhari / Muslim / Nawawi 40, lossless)",
                     stats.sahih_hadiths
                 );
                 println!("  Canonical Ma'thur duas: {}", stats.mathur_duas);
@@ -344,6 +329,135 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
     }
+}
+
+fn handle_lookup(reference: &str, json: bool) -> ExitCode {
+    let engine = TakhrijEngine::global();
+    let parts: Vec<&str> = reference.split(':').map(str::trim).collect();
+
+    if parts.len() == 2 {
+        let (left, right) = (parts[0], parts[1]);
+        if let (Ok(s), Ok(a)) = (left.parse::<u16>(), right.parse::<u16>()) {
+            let Some(v) = engine.lookup_quran(s, a) else {
+                eprintln!("error: verse {s}:{a} is out of bounds");
+                return ExitCode::from(1);
+            };
+            let meta = engine.lookup_surah(&s.to_string()).unwrap();
+
+            if json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&serde_json::json!({
+                        "verse": v,
+                        "surah": meta,
+                    }))
+                    .unwrap_or_default()
+                );
+            } else {
+                println!(
+                    "Quran {}:{} — {} / {} ({})",
+                    s, a, meta.name_en, meta.name_tr, meta.name_ar
+                );
+                println!("AR: {}", v.text_ar);
+                println!("TR: {}", v.text_tr);
+                println!("EN: {}", v.text_en);
+                println!("Source: Tanzil Project (tanzil.net) — verbatim Uthmani text");
+            }
+            return ExitCode::SUCCESS;
+        }
+
+        if is_valid_hadith_num_token(right) {
+            return print_hadith_lookup(engine, left, right, HadithNumberScheme::Default, json);
+        }
+    } else if parts.len() == 3 {
+        let (coll, scheme_str, num) = (parts[0], parts[1].to_ascii_lowercase(), parts[2]);
+        let scheme = match scheme_str.as_str() {
+            "seq" | "sequential" => HadithNumberScheme::Sequential,
+            "ar" | "arabic" => HadithNumberScheme::Arabic,
+            _ => {
+                eprintln!(
+                    "error: unknown numbering scheme '{scheme_str}'. Use `collection:number`, `collection:arabic:number`, or `collection:seq:number`."
+                );
+                return ExitCode::from(2);
+            }
+        };
+        if is_valid_hadith_num_token(num) {
+            return print_hadith_lookup(engine, coll, num, scheme, json);
+        }
+    }
+
+    eprintln!(
+        "error: expected `surah:ayah` (e.g. `2:255`), `collection:number` (e.g. `bukhari:6306`, `muslim:2699`), or `collection:seq:number` (e.g. `muslim:seq:6853`)"
+    );
+    ExitCode::from(2)
+}
+
+fn is_valid_hadith_num_token(s: &str) -> bool {
+    !s.is_empty()
+        && s.chars().next().is_some_and(|c| c.is_ascii_digit())
+        && s.chars()
+            .all(|c| c.is_ascii_digit() || c == '.' || c.is_ascii_alphabetic())
+}
+
+fn print_hadith_lookup(
+    engine: &TakhrijEngine,
+    coll: &str,
+    num: &str,
+    scheme: HadithNumberScheme,
+    json: bool,
+) -> ExitCode {
+    let records = engine.lookup_hadith_records(coll, num, scheme);
+    if records.is_empty() {
+        eprintln!(
+            "error: hadith '{coll}:{num}' not found under {:?} numbering (offline collections: bukhari, muslim, nawawi40; for Muslim sequential numbering use `muslim:seq:<N>`)",
+            scheme
+        );
+        return ExitCode::from(1);
+    }
+
+    if json {
+        if records.len() == 1 {
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "collection": records[0].collection,
+                    "hadith_number": records[0].hadith_number,
+                    "arabic_number": records[0].arabic_number,
+                    "text_ar": records[0].text_ar,
+                    "records": records,
+                }))
+                .unwrap_or_default()
+            );
+        } else {
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "count": records.len(),
+                    "records": records,
+                }))
+                .unwrap_or_default()
+            );
+        }
+    } else {
+        for (i, h) in records.iter().enumerate() {
+            if i > 0 {
+                println!("---");
+            }
+            if !h.arabic_number.is_empty() && h.arabic_number != h.hadith_number {
+                println!(
+                    "{} #{} (seq #{})",
+                    h.collection, h.arabic_number, h.hadith_number
+                );
+            } else {
+                println!("{} #{}", h.collection, h.display_number());
+            }
+            println!("AR: {}", h.text_ar);
+        }
+        println!(
+            "Source: Classical Arabic Matn via fawazahmed0/hadith-api@1 (public domain / Unlicense)"
+        );
+    }
+    ExitCode::SUCCESS
 }
 
 fn validate_advisory_dir(dir: &PathBuf) -> ExitCode {
@@ -361,15 +475,19 @@ fn validate_advisory_dir(dir: &PathBuf) -> ExitCode {
         "viral_chain_hoax",
         "weak_with_authentic_alt",
     ];
+    let valid_severities = ["high", "medium", "info"];
     let mut ids = HashSet::new();
     let mut count = 0usize;
     let mut errors = 0usize;
 
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.extension().and_then(|s| s.to_str()) != Some("toml") {
-            continue;
-        }
+    let mut paths: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("toml"))
+        .collect();
+    paths.sort();
+
+    for path in paths {
         count += 1;
         let text = match fs::read_to_string(&path) {
             Ok(t) => t,
@@ -387,12 +505,23 @@ fn validate_advisory_dir(dir: &PathBuf) -> ExitCode {
                 continue;
             }
         };
-        if !ids.insert(adv.id.clone()) {
+        if adv.id.trim().is_empty() {
+            eprintln!("FAIL {}: empty advisory ID", path.display());
+            errors += 1;
+        } else if !ids.insert(adv.id.clone()) {
             eprintln!("FAIL {}: duplicate advisory ID {}", path.display(), adv.id);
             errors += 1;
         }
         if !valid_verdicts.contains(&adv.verdict.as_str()) {
             eprintln!("FAIL {}: invalid verdict '{}'", path.display(), adv.verdict);
+            errors += 1;
+        }
+        if !valid_severities.contains(&adv.severity.as_str()) {
+            eprintln!(
+                "FAIL {}: invalid severity '{}'",
+                path.display(),
+                adv.severity
+            );
             errors += 1;
         }
         if adv.citations.is_empty() {
@@ -406,6 +535,14 @@ fn validate_advisory_dir(dir: &PathBuf) -> ExitCode {
             eprintln!("FAIL {}: missing detection patterns", path.display());
             errors += 1;
         }
+    }
+
+    if count == 0 {
+        eprintln!(
+            "error: no `.toml` advisory files found in {}",
+            dir.display()
+        );
+        return ExitCode::from(2);
     }
 
     if errors == 0 {

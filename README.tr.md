@@ -1,81 +1,62 @@
-# takhrij (تخريج)
+# takhrij
 
-**Kur’an ayetleri (6.236), Sahih Hadis metinleri (14.956), Me’sûr (nebevî) dualar (60), hadis atıfları ve Açık Mevzûât (CVE) Kayıt Defteri (75) için çapraz-dilli, deterministik Rust doğrulama güvenlik duvarı.**
+**Kur'an ve hadis alıntıları, kaynak atfı hataları ve bilinen mevzû/uydurma rivayetler için çevrimdışı, deterministik Rust doğrulama motoru.**
 
-*Kutsal metinler, yapay zekâ çıktıları ve viral WhatsApp/sosyal medya paylaşımları için `clippy` + `osv-scanner` — 3.5 MB tek binary CLI, SARIF 2.1.0 CI tarayıcı, 6 araçlı stdio MCP sunucusu, Chrome/Edge eklentisi ve %100 çevrimdışı WebAssembly motoru.*
-
-**Dil:** [English](README.md) · **Türkçe** · [العربية](README.ar.md) · **[Canlı Çevrimdışı Web Demo](https://codercor.github.io/takhrij/)**
+[English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Canlı Çevrimdışı WebAssembly Demo**](https://codercor.github.io/takhrij/)
 
 <p align="center">
-  <a href="https://codercor.github.io/takhrij/">
-    <img src="web/share.jpg" alt="takhrij çevrimdışı Rust ve WebAssembly doğrulama motoru" width="900">
-  </a>
+  <img src="docs/demo.svg" alt="takhrij CLI tanı çıktısı" width="860" />
 </p>
 
----
+Yapay zekâ modelleri sıkça Kur'an ayetlerinde kelime bozuyor, farklı ayetleri birbirine yapıştırıyor (splicing), var olmayan hadis numaraları (`Sahih-i Buhârî 7842`) uyduruyor veya WhatsApp zincir hurafelerini tekrar ediyor. `takhrij`, hiçbir harici modele veya ağ çağrısına bağlı kalmadan tek bir **5.1 MB Rust ikili dosyası** veya **4.0 MB WebAssembly** modülü içinde yerel doğrulama yapar.
 
-## Neden `takhrij`?
-
-Günümüzde dini bilgi kirliliği iki koldan hızla yayılıyor:
-1. **Yapay Zekâ (LLM) Halüsinasyonları:** Dil modelleri Kur’an ayetlerinde kelime düşürüp/değiştirebiliyor, ardışık olmayan iki farklı ayeti birbirine yapıştırabiliyor, sure-ayet numarasını yanlış verebiliyor veya gerçekte var olmayan hadis numaraları (`Sahih-i Buhârî 7842` gibi — standart üst sınır `7563`) uydurabiliyor.
-2. **Viral Uydurma Dualar ve Sahte Hadisler (Mevzûât):** WhatsApp, Instagram ve X’te *"10 kişiye göndermezsen..."* zincir mesajları, *"41 kere okuyanın tüm borçları kesin silinir"* formülleri ve hadis olmayan meşhur sözler — çoğu zaman Arapça değil, bozuk Latin harfli Türkçe/İngilizce okunuşlarla yayılıyor.
-
-**`takhrij`**, başka bir LLM’i sarıp yeni halüsinasyon üretmek yerine, tamamı **saf Rust** ile yazılmış deterministik bir motorla milisaniyeler içinde kaynak ve metin doğrulaması yapar. **Model ağırlığı yok, internet çağrısı yok, halüsinasyon yok.**
-
----
-
-## Öne Çıkan Mühendislik Özellikleri (`v1.0.0`)
-
-1. **Osmanî ↔ İmlâî Arapça Normalizatör:** Harekeleri, tenvinleri ve gizli Unicode karakterlerini temizlerken orijinal UTF-8 byte konumlarını korur; Osmanî hat `U+0670` (çengel elif) ve `ءا`/`ـٔ` farklılıklarını modern klavye Arapçasına sorunsuz eşler (Tanzil kaynak metni %100 değiştirilmeden korunur).
-2. **Çevrimdışı 14.956 Sahih Hadis Metni (Buhârî, Müslim, Nevevî 40):** Kamu malı klasik Arapça metinler üzerinde ters indeksle Arapça hadis doğrulaması (`HAD-VERIFIED`) ve çevrimdışı `takhrij lookup bukhari:6306` sorgulaması (`986.5 KB` sıkıştırılmış paket).
-3. **Çapraz-Dilli Fonetik Latin → Arapça Hizalayıcı:** *"Kul huvallahu ehad"*, *"Hasbinallah ve nimel vekil"*, *"Rabbena atina fiddünya..."* gibi kısa veya uzun Türkçe/İngilizce Latin okunuşları şemsî harf kaynaşmalarını da çözerek Arapça aslıyla **aynı ASCII ünsüz iskeletinde** hizalar — sıfır AI modeliyle!
-4. **Çoklu Ayet, Kelime Diff ve Birleştirilmiş Ayet (Splice) Tespiti:** 6.236 Kur’an ayeti üzerinde tek ayet, ayet bölümü ve 2–4 ardışık ayet alıntısını doğrular; bozulmuş kelimeleri `[hatalı]->[doğru]` şeklinde gösterir ve farklı surelerden yapıştırılan halüsinasyonları (`QUR-SPLICED`) yakalar.
-5. **Açık Mevzûât (CVE Tarzı) Kayıt Defteri (75 Kayıt):** RustSec/OSV modelinden ilhamla `data/advisories/MWD-2026-0001.toml` .. `0075.toml` arasında **75 adet kaynaklı, topluluk PR’ına açık TOML kaydı** (Kenzü’l-Arş, Karınca Duası, Şahmeran, Şeyh Ahmed’in Vasiyeti, WhatsApp zincir duaları, *İlim Çin’de de olsa*, *Ramazan müjdeleme uydurması*, İsm-i Azam tılsımları vb.) — her biri klasik hadis münekkitleri ve/veya DİYK/TDV İA atıfları + sahih dua alternatifi içerir.
-6. **Şahsi Dualara Saygılı Sıfır Yanlış Alarm:** *"Allah’ım aileme sağlık, huzur ve hayırlı iş nasip et"* gibi samimi şahsi Türkçe dualar asla "uydurma" diye işaretlenmez; dürüstçe `personal_or_unattributed` (`DUA-PERSONAL`) olarak sınıflandırılır (**%0.0 yanlış pozitif**).
-7. **SARIF 2.1.0 CI + Chrome/Edge Eklentisi + 6 Araçlı MCP:** GitHub Code Scanning için `--sarif`, Claude/Cursor/Antigravity için `takhrij mcp`, tarayıcıda sağ-tık doğrulama için çevrimdışı Manifest V3 `extension/` paketi.
-
----
-
-## Ölçülen Benchmark Sonuçları (`CrossLingual-Takhrij-Bench` — 150 Vaka)
-
-| Kategori | Skor | Doğruluk |
-|---|---:|---:|
-| `corrupted_spliced_quran` (Bozuk/birleştirilmiş ayet & yanlış atıf) | 18 / 18 | **%100.0** |
-| `fabricated_citations` (Uydurma hadis numarası / geçersiz ayet) | 16 / 16 | **%100.0** |
-| `mawdu_and_hoaxes` (Viral TR/EN/AR uydurma dua & hadisler) | 50 / 50 | **%100.0** |
-| `transliterated_authentic` (Türkçe/İngilizce Latin okunuşlu sahih dualar & kısa ayetler) | 24 / 24 | **%100.0** |
-| `authentic_arabic` (Sahih Arapça ayetler & me’sûr dualar) | 14 / 14 | **%100.0** |
-| `sahih_arabic_hadith` (Buhârî, Müslim, Nevevî 40 Arapça metinleri) | 12 / 12 | **%100.0** |
-| `benign_personal_prayers` (Şahsi dualar — yanlış pozitif kontrolü) | 16 / 16 | **%100.0** |
-| **Toplam** | **150 / 150** | **%100.0 (p50: 2.16 ms)** |
-
----
-
-## Hızlı Kurulum
+## Kurulum
 
 ```bash
-# 1. Tek komutta crates.io'dan kur (veya GitHub Releases'ten hazır binary indir)
+# Cargo (Rust 1.85+)
 cargo install takhrij-cli
 
-# 2. Türkçe tanılama ile metin kontrol et
-takhrij check --lang tr "Kenzü'l-Arş duasını taşıyana ateş dokunmaz"
-takhrij check --lang tr "Kul huvallahu ehad"
+# Hazır macOS / Linux derlemesi (SHA-256 doğrulamalı)
+curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | sh
+```
 
-# 3. Ayet veya Sahih Hadis sorgula (çevrimdışı)
-takhrij lookup 67:16
+## Hızlı Kullanım
+
+```bash
+# Metin doğrulama (Arapça, Türkçe, İngilizce veya Latin okunuş)
+takhrij check --lang tr --text "Sahih-i Buhârî 7842: الله لا اله الا هو العزيز الحكيم"
+
+# Dosya tarama + CI çıkışı (--fail-on-error) ve SARIF 2.1.0 üretimi
+takhrij check --sarif --lang tr --file makale.md --fail-on-error > takhrij.sarif
+
+# Çevrimdışı ayet ve baskı-farkındalıklı hadis sorgusu
+takhrij lookup 2:255
 takhrij lookup bukhari:6306
+takhrij lookup muslim:2699        # Arapça baskı numarası (2699.01 ve 2699.02 döner)
+takhrij lookup muslim:seq:6853    # Açık sıralı kayıt numarası
 
-# 4. CI için SARIF 2.1.0 raporu üret
-takhrij check --sarif --fail-on-error doc.md
+# 60 me'sûr dua içinde arama
+takhrij dua "sıkıntı"
 
-# 5. MCP sunucusu olarak çalıştır (Claude Desktop / Cursor / Antigravity / OpenCode)
+# Açık Mevzûât Kayıt Defteri (75 TOML kaydı)
+takhrij advisory show MWD-2026-0006
+takhrij advisory validate data/advisories
+
+# Claude Desktop, Cursor, Antigravity ve Gemini CLI için MCP sunucusu
 takhrij mcp
 ```
 
----
+## Neleri Doğrular? (v2.0.0)
 
-## Bilimsel Tarafsızlık ve Lisans
+- **Kur'an-ı Kerim (6.236 / 6.236 ayet):** Tanzil Osmanî asıl metniyle tam eşleşme, 10 ayete kadar ardışık alıntı, kelime bazlı bozulma diff'i (`QUR-CORRUPT`), ayet yapıştırma tespiti (`QUR-SPLICED`), muhafazakâr hareke kontrolü (`QUR-HARAKAT-DIFF`) ve eksik olumsuzluk/bağlam uyarısı (`CONTEXT-OMITTED`).
+- **Klasik Arapça Hadisler (14.982 eksiksiz kayıt):** Sahih-i Buhârî (7.580), Sahih-i Müslim (7.360, hem `arabic_number` hem sıralı `hadith_number` korunur) ve Nevevî Kırk Hadis (42). Değiştirilmiş metinler asla `verified` dönmez (`HAD-CORRUPT` uyarısı ve diff verir); sade sened/ravi zincirleri doğrulanmaz.
+- **Kaynak Atfı & Sınır Kontrolü:** 12 hadis koleksiyonu ve 114 sure (Arapça/Türkçe/İngilizce ve Arapça-Hint rakamları `٢:٢٩٥`) için sınır ve çapraz uyuşmazlık denetimi; `80:443`, `blood pressure 120:80`, `src/lib.rs:123:45` gibi metinlerde sıfır yanlış alarm.
+- **Açık Mevzûât Kayıt Defteri (75 TOML):** Cümle düzeyinde bağlam analizi; reddiye cümleleri (`Kenzü'l-Arş duası uydurmadır`) bilgi (`MWD-MENTION`) olarak ayrılırken, uydurmayı savunan veya zincir paylaşım isteyen ifadeler işaretlenir.
+- **Latin Okunuş Fonetik Hizalama:** Türkçe/İngilizce/Endonezce Latin okunuşlar (`Rabbena atina...`, `Kul huvallahu ehad`) kesin doğrulama değil **`suggested_match`** (`PHONETIC-MATCH`) olarak Arapça aslıyla birlikte önerilir.
+- **Şahsi Dualar:** Nispetsiz kişisel Türkçe dualar (`Allah'ım aileme sağlık ver`) asla hatalı işaretlenmez.
 
-* `takhrij` mezhep veya itikadi ihtilaflarda taraf tutmaz; yalnızca **metin bütünlüğü, kaynak numara sınırları ve hadis usulü (tahriç) ittifaklarını** denetler.
-* Kod **MIT** lisanslıdır ([`LICENSE`](LICENSE)). Kur’an Arapça metni [Tanzil Projesi](https://tanzil.net/) kaynaklıdır (CC BY 3.0, değiştirilmeden birebir); klasik Arapça hadis metinleri kamu malıdır. Tüm veri lisansları için [`DATA_LICENSES.md`](DATA_LICENSES.md) dosyasına bakın.
-* Yeni bir viral uydurma dua/hadis kaydı eklemek için [`CONTRIBUTING.md`](CONTRIBUTING.md) rehberini izleyerek PR açabilirsiniz.
+## Kapsam ve Sınırlar
+
+`takhrij` yalnızca metin ve kaynak doğrulaması yapar; dinî hüküm (fetva) vermez. Tam metin Arapça hadis araması Buhârî, Müslim ve Nevevî Kırk Hadis ile sınırlıdır (diğer 9 koleksiyonda yalnızca numara aralığı kontrol edilir). Ayrıntılı ölçümler için [bench/RESULTS.md](bench/RESULTS.md) ve veri lisansları için [DATA_LICENSES.md](DATA_LICENSES.md) dosyalarına bakın.
+
+MCP Registry kimliği: `mcp-name: io.github.codercor/takhrij`

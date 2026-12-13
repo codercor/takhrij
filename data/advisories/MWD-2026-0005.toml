@@ -20,9 +20,6 @@ latin_patterns = [
     "21 kisiye gonder",
     "kisiye gondermezsen",
     "kişiye göndermezsen",
-    "send this to 10 people",
-    "forward this to 7",
-    "forward this to 10",
     "forward to 10 muslims",
     "gondermeyen pisman olur",
     "silersen basina",
@@ -32,8 +29,14 @@ keyword_groups = [
     ["kisiye", "gonder", "dua"],
     ["kisiye", "gonder", "mujde"],
     ["forward", "people", "good news", "allah"],
+    ["forward", "people", "miracle"],
+    ["forward", "people", "bless", "allah"],
+    ["forward", "people", "dua"],
     ["forward", "muslims", "miracle"],
     ["send", "people", "miracle", "allah"],
+    ["send", "people", "good news", "allah"],
+    ["send", "people", "bad luck"],
+    ["send", "people", "dua", "allah"],
 ]
 
 citations = [

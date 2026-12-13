@@ -1,0 +1,47 @@
+name: New Mawdu'at Advisory (MWD-YYYY-NNNN)
+description: Propose a new scholar-cited entry for the Open Mawdu'at Advisory Database.
+title: "[Advisory] "
+labels: ["advisory", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to the Open Mawdu'at Advisory Database!
+        Every advisory requires at least one named classical or institutional citation (e.g. Ibn al-Jawzi, al-Suyuti, al-Sakhawi, al-Ajluni, Ali al-Qari, Diyanet DİYK, TDV İA) and stays strictly textual (no fiqh-debate polemics).
+  - type: input
+    id: claim
+    attributes:
+      label: Claim / Fake Dua / Hoax Wording
+      description: Exact Arabic, Turkish, English, or transliterated text circulating online.
+      placeholder: e.g. "Whoever shares this message to 10 people..."
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Proposed Verdict
+      options:
+        - fabricated_mawdu
+        - baseless_la_asla
+        - misattributed
+        - viral_chain_hoax
+        - weak_with_authentic_alt
+    validations:
+      required: true
+  - type: textarea
+    id: citations
+    attributes:
+      label: Primary Scholarly Citations
+      description: Cite book title, author, volume/page or entry number, or official institutional ruling URL.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Authentic Alternative (Optional)
+      description: Verified Quranic verse or Sahih/Hasan prophetic alternative if applicable.
+  - type: textarea
+    id: tests
+    attributes:
+      label: Positive & Negative Test Cases
+      description: Give at least one sentence that SHOULD match and one refutation or benign sentence that MUST NOT match.

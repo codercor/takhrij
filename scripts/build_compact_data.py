@@ -2,16 +2,16 @@
 """
 Builds compact, lossless, SHA-256-verified assets for takhrij-core from:
   1. Verbatim Tanzil Quran Uthmani + Pickthall EN + Elmalili TR (6,236 verses)
-  2. Public-domain classical Arabic Hadith matns (Sahih al-Bukhari, Sahih Muslim,
-     Forty Hadith of al-Nawawi — ~14,956 narrations via fawazahmed0/hadith-api Unlicense)
+  2. Lossless public-domain classical Arabic Hadith records (Sahih al-Bukhari,
+     Sahih Muslim, Forty Hadith of al-Nawawi — 14,982 complete records via
+     fawazahmed0/hadith-api@1 The Unlicense), preserving BOTH `hadithnumber`
+     and `arabicnumber` as exact strings with zero truncation.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import re
-import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
@@ -20,44 +20,45 @@ QURAN_DIR = ROOT / "data" / "quran"
 HADITH_DIR = ROOT / "data" / "hadith"
 ASSETS_DIR = ROOT / "crates" / "takhrij-core" / "assets"
 
-EXPECTED_SHA256 = {
+EXPECTED_QURAN_SHA256 = {
     "quran-uthmani.txt": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8",
     "en.pickthall.txt": "4aabbfa9d96796f5a6b0217d2c39dce1a3084f772bf6f2650e37082a774e3cc7",
     "tr.yazir.txt": "4c9a6bea6a1a093dde296c60fe22b7c5c06cdaedf808fb052c0589bd9910f926",
 }
 
-DIAC_RE = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200B-\u200F\uFEFF]")
-MATN_TRIGGERS = [
-    "قال رسول الله صلى الله عليه وسلم",
-    "ان رسول الله صلى الله عليه وسلم",
-    "عن النبي صلى الله عليه وسلم",
-    "ان النبي صلى الله عليه وسلم",
-    "سمعت رسول الله صلى الله عليه وسلم",
-    "سمعت النبي صلى الله عليه وسلم",
-    "صلى الله عليه وسلم قال",
-    "صلى الله عليه وسلم يقول",
-    "صلى الله عليه وسلم",
-]
-
-
-def strip_diac(s: str) -> str:
-    s = DIAC_RE.sub("", s)
-    s = re.sub(r"[أإآٱ]", "ا", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    return s
-
-
-def extract_matn(raw: str) -> str:
-    norm = strip_diac(raw)
-    for trig in MATN_TRIGGERS:
-        idx = norm.find(trig)
-        if idx != -1 and len(norm) - (idx + len(trig)) >= 20:
-            return norm[idx + len(trig) :].lstrip(" :،؛-»«\".").strip()[:360]
-    return norm[:360]
+EXPECTED_HADITH_SHA256 = {
+    "ara-bukhari.min.json": "f887d8724f75fb6e1d5d29342a173af5346ad9b933173c85e6e3cb570063ea33",
+    "ara-muslim.min.json": "2cb296f3455ff8a3da9f6a0ca3de75da675788b2fb446ad316df297838e48217",
+    "ara-nawawi.min.json": "862c35fbc6af4bc8c1e50e776d37b67a7f6720ee540b30d2747987ec22047b6b",
+}
 
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def escape_tsv(s: str) -> str:
+    return (
+        s.replace("\\", "\\\\")
+        .replace("\t", "\\t")
+        .replace("\r", "\\r")
+        .replace("\n", "\\n")
+    )
+
+
+def format_num_str(val: object) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, bool):
+        return ""
+    if isinstance(val, int):
+        return str(val)
+    if isinstance(val, float):
+        if val.is_integer():
+            return str(int(val))
+        return format(val, "g")
+    s = str(val).strip()
+    return s
 
 
 def parse_tanzil_txt(path: Path) -> dict[tuple[int, int], str]:
@@ -74,7 +75,7 @@ def parse_tanzil_txt(path: Path) -> dict[tuple[int, int], str]:
 
 
 def build_compressed_quran() -> None:
-    for fname, expected in EXPECTED_SHA256.items():
+    for fname, expected in EXPECTED_QURAN_SHA256.items():
         actual = sha256_file(QURAN_DIR / fname)
         assert actual == expected, f"SHA-256 mismatch for {fname}: {actual} != {expected}"
 
@@ -107,27 +108,25 @@ def build_compressed_sahih_hadith() -> None:
         fpath = HADITH_DIR / fname
         if not fpath.exists():
             raise FileNotFoundError(f"Missing {fpath}; fetch from fawazahmed0/hadith-api@1 first")
+        actual = sha256_file(fpath)
+        expected = EXPECTED_HADITH_SHA256[fname]
+        assert actual == expected, f"SHA-256 mismatch for {fname}: {actual} != {expected}"
+
         data = json.loads(fpath.read_text(encoding="utf-8"))
-        seen: set[int] = set()
+        count = 0
         for h in data.get("hadiths", []):
-            num = h.get("hadithnumber")
-            txt = (h.get("text") or "").strip().replace("\t", " ").replace("\n", " ")
-            if not txt or num is None:
+            raw_txt = h.get("text")
+            if not raw_txt or not raw_txt.strip():
                 continue
-            try:
-                fnum = float(num)
-            except (TypeError, ValueError):
+            hadith_num = format_num_str(h.get("hadithnumber"))
+            arabic_num = format_num_str(h.get("arabicnumber"))
+            if not hadith_num and not arabic_num:
                 continue
-            if not fnum.is_integer():
-                continue
-            inum = int(fnum)
-            if inum <= 0 or inum in seen:
-                continue
-            seen.add(inum)
-            matn = extract_matn(txt)
-            if len(matn) >= 12:
-                lines.append(f"{coll}\t{inum}\t{matn}")
-        counts[coll] = len(seen)
+            lines.append(
+                f"{coll}\t{escape_tsv(hadith_num)}\t{escape_tsv(arabic_num)}\t{escape_tsv(raw_txt)}"
+            )
+            count += 1
+        counts[coll] = count
 
     raw_bytes = ("\n".join(lines) + "\n").encode("utf-8")
     compressed = zlib.compress(raw_bytes, level=9)
@@ -135,8 +134,9 @@ def build_compressed_sahih_hadith() -> None:
     out = ASSETS_DIR / "sahih_hadith.tsv.zlib"
     out.write_bytes(compressed)
     print(
-        f"Built {out.relative_to(ROOT)}: {len(lines)} hadiths {counts} | "
-        f"raw={len(raw_bytes)/1024:.1f} KB | zlib={len(compressed)/1024:.1f} KB"
+        f"Built {out.relative_to(ROOT)}: {len(lines)} lossless hadiths {counts} | "
+        f"raw={len(raw_bytes)/1024:.1f} KB | zlib={len(compressed)/1024:.1f} KB | "
+        f"sha256={hashlib.sha256(compressed).hexdigest()}"
     )
 
 

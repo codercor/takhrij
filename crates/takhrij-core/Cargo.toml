@@ -10,7 +10,7 @@ repository.workspace = true
 keywords.workspace = true
 categories.workspace = true
 readme = "../../README.md"
-description = "Cross-lingual deterministic verification engine for Quranic verses, 14,956 Sahih hadiths, Ma'thur duas, Hadith citations, and Open Mawdu'at advisories."
+description = "Offline, deterministic Rust linter and reference engine for Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation checks, and Open Mawdu'at advisories."
 
 [dependencies]
 serde.workspace = true

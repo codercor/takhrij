@@ -19,7 +19,8 @@ latin_patterns = [
 ]
 keyword_groups = [
     ["ramazan", "rahmet", "magfiret", "sonu"],
-    ["ramadan", "mercy", "forgiveness", "fire"],
+    ["ramadan", "first", "mercy", "forgiveness"],
+    ["ramadan", "middle", "forgiveness", "fire"],
 ]
 
 citations = [

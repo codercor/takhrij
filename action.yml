@@ -1,0 +1,73 @@
+name: "Takhrij Sacred-Text & Citation Linter"
+description: "Offline deterministic Rust linter for Quran & hadith quotations, citation bounds, and Open Mawdu'at advisories with SARIF 2.1.0 output."
+author: "codercor"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  file:
+    description: "Path to a Markdown, text, or documentation file to scan"
+    required: true
+  lang:
+    description: "Diagnostic message language (`en` or `tr`)"
+    required: false
+    default: "en"
+  sarif-file:
+    description: "Optional path to write OASIS SARIF 2.1.0 output for GitHub Code Scanning"
+    required: false
+    default: "takhrij.sarif"
+  fail-on-error:
+    description: "Exit with code 1 when any Error-severity diagnostic is found"
+    required: false
+    default: "true"
+  version:
+    description: "takhrij GitHub release tag to download (e.g. `v2.0.0`)"
+    required: false
+    default: "v2.0.0"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 file"
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install takhrij release binary
+      shell: bash
+      run: |
+        set -euo pipefail
+        ARCH="$(uname -m)"
+        OS="$(uname -s)"
+        case "${OS}:${ARCH}" in
+          Linux:x86_64)  TARGET="x86_64-unknown-linux-gnu" ;;
+          Darwin:arm64)  TARGET="aarch64-apple-darwin" ;;
+          Darwin:x86_64) TARGET="x86_64-apple-darwin" ;;
+          *) echo "Unsupported runner ${OS}:${ARCH}" >&2; exit 2 ;;
+        esac
+        TAG="${{ inputs.version }}"
+        ARCHIVE="takhrij-${TAG}-${TARGET}.tar.gz"
+        BASE="https://github.com/codercor/takhrij/releases/download/${TAG}"
+        TMPDIR="$(mktemp -d)"
+        curl -fsSL "${BASE}/${ARCHIVE}" -o "${TMPDIR}/${ARCHIVE}"
+        curl -fsSL "${BASE}/SHA256SUMS.txt" -o "${TMPDIR}/SHA256SUMS.txt"
+        (cd "${TMPDIR}" && grep " ${ARCHIVE}$" SHA256SUMS.txt | (sha256sum -c - || shasum -a 256 -c -))
+        tar -xzf "${TMPDIR}/${ARCHIVE}" -C "${TMPDIR}"
+        install -m 0755 "${TMPDIR}/takhrij" "${RUNNER_TEMP}/takhrij"
+        rm -rf "${TMPDIR}"
+
+    - name: Run takhrij check (SARIF 2.1.0)
+      shell: bash
+      run: |
+        set -euo pipefail
+        ARGS=(check --sarif --lang "${{ inputs.lang }}" --file "${{ inputs.file }}")
+        if [ "${{ inputs.fail-on-error }}" = "true" ]; then
+          ARGS+=(--fail-on-error)
+        fi
+        set +e
+        "${RUNNER_TEMP}/takhrij" "${ARGS[@]}" > "${{ inputs.sarif-file }}"
+        STATUS=$?
+        set -e
+        "${RUNNER_TEMP}/takhrij" check --no-color --lang "${{ inputs.lang }}" --file "${{ inputs.file }}" || true
+        exit "${STATUS}"

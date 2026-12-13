@@ -27,7 +27,7 @@ name_ar = "صحيح مسلم"
 name_tr = "Sahih-i Müslim"
 author = "Imam Muslim ibn al-Hajjaj (d. 261 AH)"
 soft_max = 3033
-hard_max = 7563 # Darussalam / Sunnah.com sequential numbering reaches 7563
+hard_max = 7700 # Darussalam / Sunnah.com sequential reaches 7563; Alam al-Kutub reaches 7666
 books = 56
 aliases = [
     "sahih muslim", "sahih-i muslim", "sahih-i müslim", "muslim", "müslim",

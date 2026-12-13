@@ -137,6 +137,17 @@ pub fn best_word_window_match(
         return (sim, 0, clen, diffs);
     }
 
+    // Precompute O(1) prefix-sum of query-word hits across `canonical_words`
+    // so scanning 1,000-word lossless hadiths skips non-overlapping windows in nanoseconds.
+    let mut prefix_hits = vec![0usize; clen + 1];
+    for (idx, cw) in canonical_words.iter().enumerate() {
+        let is_hit = usize::from(query_words.contains(cw));
+        prefix_hits[idx + 1] = prefix_hits[idx] + is_hit;
+    }
+    if prefix_hits[clen] == 0 {
+        return (0.0, 0, 0, Vec::new());
+    }
+
     let mut best_sim = -1.0f32;
     let mut best_range = (0usize, clen);
     let mut best_diffs = Vec::new();
@@ -144,11 +155,15 @@ pub fn best_word_window_match(
     // Candidate window lengths around qlen (handles 1–2 missing or extra words!)
     let min_w = qlen.saturating_sub(2).max(1);
     let max_w = (qlen + 2).min(clen);
+    let min_hits = qlen.div_ceil(3);
 
     for wlen in min_w..=max_w {
         for start in 0..=(clen - wlen) {
+            // O(1) hit bound before allocating or running DP
+            if prefix_hits[start + wlen] - prefix_hits[start] < min_hits {
+                continue;
+            }
             let slice = &canonical_words[start..start + wlen];
-            // Quick shared-token bound to avoid running DP on unrelated windows
             let shared = query_words.iter().filter(|w| slice.contains(w)).count();
             if shared * 3 < qlen {
                 continue;
@@ -163,8 +178,7 @@ pub fn best_word_window_match(
     }
 
     if best_sim < 0.0 {
-        let (sim, diffs) = compute_word_diff(canonical_words, query_words);
-        (sim, 0, clen, diffs)
+        (0.0, 0, 0, Vec::new())
     } else {
         (best_sim, best_range.0, best_range.1, best_diffs)
     }

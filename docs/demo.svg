@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="takhrij CLI diagnostic output catching a corrupted Quran verse, an out-of-bounds Bukhari citation, and an omitted negation">
+  <rect width="880" height="420" rx="12" fill="#181815"/>
+  <rect x="0.5" y="0.5" width="879" height="419" rx="11.5" fill="none" stroke="#313029"/>
+  <rect width="880" height="36" rx="12" fill="#23221d"/>
+  <rect y="24" width="880" height="12" fill="#23221d"/>
+  <circle cx="22" cy="18" r="5.5" fill="#e05a4f"/>
+  <circle cx="40" cy="18" r="5.5" fill="#d9a441"/>
+  <circle cx="58" cy="18" r="5.5" fill="#3da66d"/>
+  <text x="440" y="22" text-anchor="middle" fill="#a8a69d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">takhrij v2.0.0 — offline Rust linter (6,236 Quran verses · 14,982 lossless hadiths · 75 Mawdu'at CVEs)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <text x="24" y="66" fill="#8b949e">$ takhrij check --file llm-response.md --fail-on-error</text>
+
+    <text x="24" y="102" fill="#f87171" font-weight="700">error[HAD-FAKE-REF]</text>
+    <text x="180" y="102" fill="#f3f2ee" font-weight="700">: Impossible Hadith citation: Sahih al-Bukhari #7842</text>
+    <text x="36" y="122" fill="#60a5fa">--&gt;</text>
+    <text x="66" y="122" fill="#a8a69d">llm-response.md:1:14</text>
+    <text x="36" y="142" fill="#60a5fa">1 |</text>
+    <text x="68" y="142" fill="#e5e4df">According to Sahih al-Bukhari 7842, recite this verse daily:</text>
+    <text x="36" y="160" fill="#60a5fa">  |</text>
+    <text x="172" y="160" fill="#f87171" font-weight="700">^^^^^^^^^^^^^^^^^^^^^</text>
+    <text x="36" y="180" fill="#60a5fa">=</text>
+    <text x="52" y="180" fill="#d3d2ce">cites #7842, outside canonical range of Sahih al-Bukhari (1..=7563; max 7590).</text>
+
+    <text x="24" y="216" fill="#f87171" font-weight="700">error[QUR-CORRUPT]</text>
+    <text x="172" y="216" fill="#f3f2ee" font-weight="700">: Corrupted Quranic text near Al-Baqara (2:255) — 2 word discrepancies</text>
+    <text x="36" y="236" fill="#60a5fa">--&gt;</text>
+    <text x="66" y="236" fill="#a8a69d">llm-response.md:2:1</text>
+    <text x="36" y="256" fill="#60a5fa">=</text>
+    <text x="52" y="256" fill="#d3d2ce">diff: ... </text>
+    <text x="132" y="256" fill="#f87171">[العزيز]</text>
+    <text x="192" y="256" fill="#a8a69d">-&gt;</text>
+    <text x="212" y="256" fill="#4ade80">[الحي]</text>
+    <text x="268" y="256" fill="#f87171">[الحكيم]</text>
+    <text x="330" y="256" fill="#a8a69d">-&gt;</text>
+    <text x="350" y="256" fill="#4ade80">[القيوم]</text>
+    <text x="415" y="256" fill="#d3d2ce"> (Tanzil Uthmani 1.1)</text>
+
+    <text x="24" y="292" fill="#fbbf24" font-weight="700">warning[CONTEXT-OMITTED]</text>
+    <text x="220" y="292" fill="#f3f2ee" font-weight="700">: Hadith excerpt omits preceding negation: Bukhari #13</text>
+    <text x="36" y="312" fill="#60a5fa">=</text>
+    <text x="52" y="312" fill="#d3d2ce">excerpt omits leading negation (لا) before يؤمن أحدكم — verification withheld.</text>
+
+    <line x1="24" y1="340" x2="856" y2="340" stroke="#313029"/>
+    <text x="24" y="368" fill="#f87171" font-weight="700">FLAGGED</text>
+    <text x="86" y="368" fill="#e5e4df">: 2 error(s), 1 warning(s), 0 verified</text>
+    <text x="410" y="368" fill="#8b949e">(finished in 0.43 ms · 100% offline)</text>
+    <text x="24" y="394" fill="#8b949e">exit code: 1  |  SARIF 2.1.0 &amp; MCP 2025-11-25 stdio ready</text>
+  </g>
+</svg>

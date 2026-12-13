@@ -1,5 +1,5 @@
-//! `takhrij-core` — Cross-lingual deterministic verification engine for Quranic verses,
-//! canonical Ma'thur duas, Hadith citations, and the Open Mawdu'at Advisory Database.
+//! `takhrij-core` — Offline, deterministic Rust linter and reference engine for Quranic verses,
+//! 14,982 classical Arabic hadiths, Ma'thur duas, citation checks, and the Open Mawdu'at Advisory Database.
 //!
 //! Zero external model weights, zero network calls, native + WebAssembly ready.
 
@@ -15,9 +15,10 @@ pub mod types;
 use std::sync::OnceLock;
 
 use crate::corpus::Corpus;
-use crate::normalize::normalize_latin;
+use crate::normalize::{normalize_arabic, normalize_latin};
 use crate::types::{
-    Advisory, CorpusStats, MathurDua, QuranVerse, SahihHadith, SurahMeta, VerifyReport,
+    Advisory, CorpusStats, HadithNumberScheme, MathurDua, QuranVerse, SahihHadith, SurahMeta,
+    VerifyReport,
 };
 
 /// Primary entry point for all native, CLI, MCP, and WASM consumers.
@@ -60,18 +61,37 @@ impl TakhrijEngine {
         self.corpus.get_verse(surah, ayah).map(|iv| &iv.verse)
     }
 
-    /// Looks up a classical public-domain Arabic Sahih Hadith from Bukhari, Muslim, or Nawawi 40.
-    pub fn lookup_hadith(&self, collection: &str, number: u32) -> Option<&SahihHadith> {
+    /// Looks up all matching classical Arabic hadith records using the specified numbering scheme.
+    ///
+    /// For `muslim`, `HadithNumberScheme::Default` uses `arabic_number` (e.g. `"2699"` returns
+    /// `2699.01` and `2699.02` in deterministic order). Pass `HadithNumberScheme::Sequential`
+    /// to query sequential `hadith_number` explicitly (e.g. `"6853"`). Never silently switches schemes.
+    pub fn lookup_hadith_records(
+        &self,
+        collection: &str,
+        number: &str,
+        scheme: HadithNumberScheme,
+    ) -> Vec<&SahihHadith> {
+        self.corpus
+            .lookup_hadith_records(collection, number, scheme)
+    }
+
+    /// Convenience lookup returning the first matching classical Arabic hadith under the default scheme.
+    pub fn lookup_hadith(&self, collection: &str, number: &str) -> Option<&SahihHadith> {
         self.corpus.get_hadith(collection, number)
     }
 
-    /// Looks up surah metadata by number (`1..=114`) or multilingual name/alias.
+    /// Looks up surah metadata by number (`1..=114`) or multilingual name/alias (Latin or Arabic).
     pub fn lookup_surah(&self, query: &str) -> Option<&SurahMeta> {
         if let Ok(n) = query.trim().parse::<u16>() {
             return self.corpus.get_surah(n);
         }
-        let norm = normalize_latin(query);
-        let s = *self.corpus.surah_alias_map.get(&norm)?;
+        let norm_lat = normalize_latin(query);
+        if let Some(&s) = self.corpus.surah_alias_map.get(&norm_lat) {
+            return self.corpus.get_surah(s);
+        }
+        let norm_ar = normalize_arabic(query);
+        let s = *self.corpus.surah_alias_map.get(&norm_ar)?;
         self.corpus.get_surah(s)
     }
 
@@ -81,40 +101,44 @@ impl TakhrijEngine {
         if q.is_empty() {
             return self.corpus.duas.iter().map(|d| &d.dua).collect();
         }
-        let mut hits: Vec<(f32, &MathurDua)> = Vec::new();
-        for indexed in &self.corpus.duas {
+        // Hoist phonetic alignment outside the loop (O(1) instead of O(N^2)!)
+        let phonetic_hit = self.corpus.match_latin_phonetic_dua(query);
+
+        let mut hits: Vec<(f32, usize, &MathurDua)> = Vec::new();
+        let q_words: Vec<&str> = q.split_whitespace().collect();
+
+        for (idx, indexed) in self.corpus.duas.iter().enumerate() {
             let d = &indexed.dua;
             let hay = normalize_latin(&format!(
-                "{} {} {} {} {} {}",
+                "{} {} {} {} {} {} {}",
                 d.title_en,
                 d.title_tr,
+                d.titles.join(" "),
                 d.meaning_en,
                 d.meaning_tr,
                 d.source,
                 d.occasion.join(" ")
             ));
             let mut score = 0.0f32;
-            if hay.contains(&q) {
+            if indexed.norm_titles.iter().any(|t| t == &q) || hay.contains(&q) {
                 score = 1.0;
-            } else {
-                let q_words: Vec<&str> = q.split_whitespace().collect();
+            } else if !q_words.is_empty() {
                 let matched = q_words.iter().filter(|&&w| hay.contains(w)).count();
                 if matched > 0 {
                     score = (matched as f32) / (q_words.len() as f32);
                 }
             }
-            // Also boost phonetic transliteration match
-            if let Some(dm) = self.corpus.match_latin_phonetic_dua(query) {
-                if self.corpus.duas[dm.dua_idx].dua.id == d.id {
+            if let Some(ref dm) = phonetic_hit {
+                if dm.dua_idx == idx {
                     score = score.max(dm.similarity + 0.2);
                 }
             }
             if score >= 0.5 {
-                hits.push((score, d));
+                hits.push((score, idx, d));
             }
         }
-        hits.sort_by(|a, b| b.0.total_cmp(&a.0));
-        hits.into_iter().map(|(_, d)| d).collect()
+        hits.sort_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+        hits.into_iter().map(|(_, _, d)| d).collect()
     }
 
     /// Returns all compiled Open Mawdu'at advisories.

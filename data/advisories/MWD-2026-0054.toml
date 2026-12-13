@@ -17,8 +17,13 @@ latin_patterns = [
     "no marriage between eid al-fitr and eid al-adha",
 ]
 keyword_groups = [
-    ["iki", "bayram", "arasi", "nikah"],
-    ["between", "two", "eids", "marriage"],
+    ["iki", "bayram", "arasi", "nikah", "kiyilmaz"],
+    ["iki", "bayram", "arasi", "nikah", "haram"],
+    ["iki", "bayram", "arasi", "nikah", "ugursuz"],
+    ["iki", "bayram", "arasi", "evlenilmez"],
+    ["between", "two", "eids", "marriage", "haram"],
+    ["between", "two", "eids", "marriage", "forbidden"],
+    ["between", "two", "eids", "marriage", "unlucky"],
 ]
 
 citations = [

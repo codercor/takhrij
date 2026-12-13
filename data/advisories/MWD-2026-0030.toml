@@ -17,8 +17,8 @@ latin_patterns = [
     "eggplant is for whatever it is eaten",
 ]
 keyword_groups = [
-    ["patlican", "niyetle", "sifa"],
-    ["eggplant", "cure", "eaten"],
+    ["patlican", "yenirse", "sifa"],
+    ["eggplant", "eaten", "cure"],
 ]
 
 citations = [

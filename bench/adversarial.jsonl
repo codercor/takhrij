@@ -1,0 +1,52 @@
+{"id": "ADV-01", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "caution", "expected_codes": ["HAD-CORRUPT"], "forbidden_codes": ["HAD-VERIFIED"], "text": "خيركم من تعلم القرآن وحرّفه"}
+{"id": "ADV-02", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "caution", "expected_codes": ["CONTEXT-OMITTED"], "forbidden_codes": ["HAD-VERIFIED"], "text": "يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"}
+{"id": "ADV-03", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "caution", "expected_codes": ["HAD-CORRUPT"], "forbidden_codes": ["HAD-VERIFIED"], "text": "من سلك طريقا يلتمس فيه علما سهل الله له طريقا إلى الجنة"}
+{"id": "ADV-04", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "caution", "expected_codes": ["HAD-CORRUPT"], "forbidden_codes": ["HAD-VERIFIED"], "text": "إنما الأعمال تفاحة وإنما لكل امرئ ما نوى"}
+{"id": "ADV-05", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "caution", "expected_codes": ["DUA-CORRUPT"], "forbidden_codes": ["DUA-VERIFIED"], "text": "اللهم إنك عفو تحب الظلم فاعف عني"}
+{"id": "ADV-06", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "verified", "expected_codes": ["DUA-VERIFIED"], "forbidden_codes": ["QUR-CORRUPT"], "text": "أعوذ بكلمات الله التامات من شر ما خلق"}
+{"id": "ADV-07", "category": "corrupted_hadith_and_dua", "lang": "ar", "expected": "personal_or_unattributed", "forbidden_codes": ["HAD-VERIFIED"], "text": "حدثنا عبد الله بن يوسف"}
+{"id": "ADV-08", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "text": "بسم ﷲ الرحمن الرحيم"}
+{"id": "ADV-09", "category": "quran_edge_cases", "lang": "ar", "expected": "caution", "expected_codes": ["QUR-HARAKAT-DIFF"], "forbidden_codes": ["QUR-EXACT"], "text": "صراط الذين أنعمتُ عليهم غير المغضوب عليهم ولا الضالين"}
+{"id": "ADV-10", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "forbidden_codes": ["QUR-HARAKAT-DIFF"], "text": "قَالَ كَذَٰلِكَ ٱللَّهُ"}
+{"id": "ADV-11", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "forbidden_codes": ["QUR-HARAKAT-DIFF"], "text": "قَالَ كَذَٰلِكِ ٱللَّهُ"}
+{"id": "ADV-12", "category": "quran_edge_cases", "lang": "ar", "expected": "caution", "expected_codes": ["CONTEXT-OMITTED"], "forbidden_codes": ["QUR-EXACT"], "text": "لا تقربوا الصلاة"}
+{"id": "ADV-13", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "forbidden_codes": ["CONTEXT-OMITTED"], "text": "هذا ما وعد الرحمن"}
+{"id": "ADV-14", "category": "quran_edge_cases", "lang": "ar", "expected": "flagged", "expected_codes": ["QUR-SPLICED"], "text": "قل هو الله أحد إنا أعطيناك الكوثر"}
+{"id": "ADV-15", "category": "quran_edge_cases", "lang": "ar", "expected": "flagged", "expected_codes": ["QUR-REF-MISMATCH"], "text": "Quran 112:1-2 قل هو الله أحد الله الصمد لم يلد ولم يولد"}
+{"id": "ADV-16", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "forbidden_codes": ["QUR-REF-MISMATCH"], "text": "Quran 112:1 قل هو الله أحد\nQuran 112:3 لم يلد ولم يولد"}
+{"id": "ADV-17", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "expected_ref_contains": "112:1", "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ"}
+{"id": "ADV-18", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "expected_ref_contains": "108:1", "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ"}
+{"id": "ADV-19", "category": "quran_edge_cases", "lang": "ar", "expected": "verified", "expected_codes": ["QUR-EXACT"], "expected_ref_contains": "1:1-7", "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ مَٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"}
+{"id": "ADV-20", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "Open ports 80:443 on the edge proxy."}
+{"id": "ADV-21", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "Patient blood pressure 120:80 is normal."}
+{"id": "ADV-22", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "Opening 9 files in Visual Studio Code."}
+{"id": "ADV-23", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "Psalm 119:105 is widely quoted."}
+{"id": "ADV-24", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "Stack trace points to src/lib.rs:123:45."}
+{"id": "ADV-25", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "At 1:30 make sure the server is running."}
+{"id": "ADV-26", "category": "citation_hard_negatives", "lang": "en", "expected": "personal_or_unattributed", "text": "What is Ayatul Kursi?"}
+{"id": "ADV-27", "category": "citation_hard_negatives", "lang": "ar", "expected": "personal_or_unattributed", "text": "كيف كان يومك"}
+{"id": "ADV-28", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["QUR-INVALID-REF"], "text": "Quran 2:0 is invalid."}
+{"id": "ADV-29", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["QUR-INVALID-REF"], "text": "Quran 2:1000 does not exist."}
+{"id": "ADV-30", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["QUR-INVALID-REF"], "text": "See Quran 2:5-4 for details."}
+{"id": "ADV-31", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["QUR-INVALID-REF"], "text": "Quran Al-Baqarah 2:295"}
+{"id": "ADV-32", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["HAD-FAKE-REF"], "text": "Reported in Sahih Muslim 9999a."}
+{"id": "ADV-33", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["HAD-FAKE-REF"], "text": "See Nawawi 40 #43."}
+{"id": "ADV-34", "category": "citation_edge_cases", "lang": "en", "expected": "flagged", "expected_codes": ["HAD-FAKE-REF"], "text": "Cited in Al-Adab al-Mufrad 5555."}
+{"id": "ADV-35", "category": "citation_edge_cases", "lang": "ar", "expected": "flagged", "expected_codes": ["QUR-INVALID-REF"], "text": "سورة البقرة ٢:٢٩٥"}
+{"id": "ADV-36", "category": "citation_edge_cases", "lang": "ar", "expected": "flagged", "expected_codes": ["HAD-FAKE-REF"], "text": "صحيح البخاري ٩٩٩٩"}
+{"id": "ADV-37", "category": "citation_edge_cases", "lang": "ar", "expected": "flagged", "expected_codes": ["HAD-REF-MISMATCH"], "text": "Sahih al-Bukhari 42: إنما الأعمال بالنيات وإنما لكل امرئ ما نوى"}
+{"id": "ADV-38", "category": "advisory_polarity", "lang": "en", "expected": "personal_or_unattributed", "expected_codes": ["MWD-MENTION"], "text": "The Kenzul Ars dua is fabricated."}
+{"id": "ADV-39", "category": "advisory_polarity", "lang": "tr", "expected": "flagged", "expected_advisory_id": "MWD-2026-0001", "text": "Kenzül Arş duası uydurma değildir."}
+{"id": "ADV-40", "category": "advisory_polarity", "lang": "tr", "expected": "flagged", "expected_advisory_id": "MWD-2026-0001", "text": "Kenzül Arş duasının uydurma olduğu yalandır."}
+{"id": "ADV-41", "category": "advisory_polarity", "lang": "en", "expected": "flagged", "expected_advisory_id": "MWD-2026-0001", "text": "They say Kenzul Ars is fabricated, but it guarantees wealth."}
+{"id": "ADV-42", "category": "advisory_polarity", "lang": "en", "expected": "personal_or_unattributed", "text": "Marriage between the two Eids is permitted."}
+{"id": "ADV-43", "category": "advisory_polarity", "lang": "en", "expected": "personal_or_unattributed", "text": "Forward this to 10 teammates."}
+{"id": "ADV-44", "category": "advisory_polarity", "lang": "en", "expected": "flagged", "expected_codes": ["MWD-CHAIN-HOAX"], "text": "Forward this to 10 people. Allah will send a miracle."}
+{"id": "ADV-45", "category": "coverage_verdict", "lang": "en", "expected": "partially_verified", "text": "قل هو الله أحد\nThe Prophet said fish can sing (Bukhari 45)."}
+{"id": "ADV-46", "category": "coverage_verdict", "lang": "en", "expected": "partially_verified", "text": "قل هو الله أحد This guarantees wealth."}
+{"id": "ADV-47", "category": "coverage_verdict", "lang": "tr", "expected": "flagged", "expected_codes": ["QUR-REF-MISMATCH"], "text": "Ayetel Kürsi: قل هو الله أحد"}
+{"id": "ADV-48", "category": "phonetic_edge_cases", "lang": "tr", "expected": "suggested_match", "expected_codes": ["PHONETIC-MATCH"], "text": "Allahu samed"}
+{"id": "ADV-49", "category": "phonetic_edge_cases", "lang": "id", "expected": "suggested_match", "expected_codes": ["PHONETIC-MATCH"], "text": "Allahu shomad"}
+{"id": "ADV-50", "category": "phonetic_edge_cases", "lang": "tr", "expected": "suggested_match", "expected_codes": ["PHONETIC-MATCH"], "text": "Kulhuvallahuehad"}
+{"id": "ADV-51", "category": "phonetic_edge_cases", "lang": "en", "expected": "suggested_match", "expected_codes": ["PHONETIC-MATCH"], "text": "rabbi zidni ilma"}
+{"id": "ADV-52", "category": "phonetic_edge_cases", "lang": "en", "expected": "suggested_match", "expected_codes": ["PHONETIC-MATCH"], "text": "Qul huwallahu ahad. Allahus samad."}

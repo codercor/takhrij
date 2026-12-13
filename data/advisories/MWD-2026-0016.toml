@@ -20,7 +20,9 @@ latin_patterns = [
 ]
 keyword_groups = [
     ["ilim", "cin", "arayin"],
-    ["seek", "knowledge", "china"],
+    ["seek", "knowledge", "even", "china"],
+    ["seek", "knowledge", "china", "hadith"],
+    ["seek", "knowledge", "china", "prophet"],
 ]
 
 citations = [

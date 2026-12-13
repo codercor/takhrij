@@ -1,9 +1,14 @@
 //! Standards-compliant JSON-RPC 2.0 Model Context Protocol (MCP) stdio server.
-//! Plugs directly into Claude Desktop, Cursor, Antigravity, Codex, OpenCode, etc.
+//! Supports protocol version negotiation (2025-11-25, 2025-03-26, 2024-11-05),
+//! read-only tool annotations, strict JSON-RPC validation, and checked numeric parsing.
 
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};
 use takhrij_core::TakhrijEngine;
+use takhrij_core::types::HadithNumberScheme;
+
+const SUPPORTED_VERSIONS: &[&str] = &["2025-11-25", "2025-03-26", "2024-11-05"];
+const LATEST_VERSION: &str = "2025-11-25";
 
 pub fn run_mcp_stdio() -> io::Result<()> {
     let engine = TakhrijEngine::global();
@@ -31,21 +36,56 @@ pub fn run_mcp_stdio() -> io::Result<()> {
             }
         };
 
-        let id = req.get("id").cloned();
-        let method = req.get("method").and_then(Value::as_str).unwrap_or("");
-
-        // JSON-RPC notifications (no `id`) must not receive a response
-        if id.is_none() {
-            continue;
+        if let Some(response) = handle_mcp_request(engine, &req) {
+            writeln!(out, "{response}")?;
+            out.flush()?;
         }
-        let id = id.unwrap();
+    }
 
-        let response = match method {
-            "initialize" => json!({
+    Ok(())
+}
+
+/// Processes a single JSON-RPC 2.0 MCP message. Returns `None` for notifications (no `id`).
+pub fn handle_mcp_request(engine: &TakhrijEngine, req: &Value) -> Option<Value> {
+    let Some(obj) = req.as_object() else {
+        return Some(json!({
+            "jsonrpc": "2.0",
+            "id": Value::Null,
+            "error": { "code": -32600, "message": "Invalid Request: expected JSON object" }
+        }));
+    };
+
+    let id = obj.get("id").cloned();
+    let is_jsonrpc_2 = obj.get("jsonrpc").and_then(Value::as_str) == Some("2.0");
+    let method_opt = obj.get("method").and_then(Value::as_str);
+
+    if !is_jsonrpc_2 || method_opt.is_none() {
+        return Some(json!({
+            "jsonrpc": "2.0",
+            "id": id.unwrap_or(Value::Null),
+            "error": { "code": -32600, "message": "Invalid Request: missing \"jsonrpc\": \"2.0\" or string \"method\"" }
+        }));
+    }
+
+    let method = method_opt.unwrap();
+
+    // JSON-RPC notifications (no `id`) MUST NOT receive a response
+    let id = id?;
+
+    let response = match method {
+        "initialize" => {
+            let requested = obj
+                .get("params")
+                .and_then(|p| p.get("protocolVersion"))
+                .and_then(Value::as_str);
+            let negotiated = requested
+                .filter(|v| SUPPORTED_VERSIONS.contains(v))
+                .unwrap_or(LATEST_VERSION);
+            json!({
                 "jsonrpc": "2.0",
                 "id": id,
                 "result": {
-                    "protocolVersion": "2024-11-05",
+                    "protocolVersion": negotiated,
                     "capabilities": {
                         "tools": {}
                     },
@@ -54,201 +94,317 @@ pub fn run_mcp_stdio() -> io::Result<()> {
                         "version": env!("CARGO_PKG_VERSION")
                     }
                 }
-            }),
-            "ping" => json!({
-                "jsonrpc": "2.0",
-                "id": id,
-                "result": {}
-            }),
-            "tools/list" => json!({
-                "jsonrpc": "2.0",
-                "id": id,
-                "result": {
-                    "tools": [
-                        {
-                            "name": "takhrij_verify",
-                            "description": "Deterministically verify any Arabic, Turkish, English, or transliterated text (Quranic verses, Ma'thur duas, Hadith citations, or full LLM output) for corrupted scripture, spliced verses, fabricated citations, and known Mawdu'at/viral fake duas.",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "text": {
-                                        "type": "string",
-                                        "description": "Text to verify or lint."
-                                    }
-                                },
-                                "required": ["text"]
-                            }
-                        },
-                        {
-                            "name": "takhrij_lookup_quran",
-                            "description": "Look up a verbatim Tanzil Uthmani Quran verse by surah (1-114) and ayah number, returning Arabic text plus English (Pickthall) and Turkish (Elmalili) translations.",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "surah": { "type": "integer", "minimum": 1, "maximum": 114 },
-                                    "ayah": { "type": "integer", "minimum": 1 }
-                                },
-                                "required": ["surah", "ayah"]
-                            }
-                        },
-                        {
-                            "name": "takhrij_lookup_hadith",
-                            "description": "Look up a classical public-domain Arabic Sahih Hadith matn offline from Sahih al-Bukhari ('bukhari'), Sahih Muslim ('muslim'), or Forty Hadith of al-Nawawi ('nawawi40').",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "collection": { "type": "string", "description": "Collection ID or alias: bukhari, muslim, or nawawi40" },
-                                    "number": { "type": "integer", "minimum": 1 }
-                                },
-                                "required": ["collection", "number"]
-                            }
-                        },
-                        {
-                            "name": "takhrij_search_dua",
-                            "description": "Search verified canonical Ma'thur duas (Quranic Rabbana & Sahih/Hasan prophetic supplications) by occasion, meaning, or phonetic Latin transliteration.",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "query": {
-                                        "type": "string",
-                                        "description": "Topic, occasion (e.g. 'anxiety', 'debt', 'morning'), meaning, or transliteration."
-                                    }
-                                },
-                                "required": ["query"]
-                            }
-                        },
-                        {
-                            "name": "takhrij_get_advisory",
-                            "description": "Retrieve full scholarly details, citations, and authentic alternatives for a CVE-style Open Mawdu'at advisory ID (e.g. MWD-2026-0006).",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "id": { "type": "string", "description": "Advisory ID such as MWD-2026-0006" }
-                                },
-                                "required": ["id"]
-                            }
-                        },
-                        {
-                            "name": "takhrij_stats",
-                            "description": "Return statistics about the embedded Quran, Ma'thur dua, Hadith collection, and Open Mawdu'at advisory corpus.",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {}
-                            }
-                        }
-                    ]
-                }
-            }),
-            "tools/call" => {
-                let params = req.get("params").cloned().unwrap_or(Value::Null);
-                let tool_name = params.get("name").and_then(Value::as_str).unwrap_or("");
-                let args = params.get("arguments").cloned().unwrap_or(json!({}));
-                let result_val = dispatch_tool(engine, tool_name, &args);
-                match result_val {
-                    Ok(payload) => json!({
-                        "jsonrpc": "2.0",
-                        "id": id,
-                        "result": {
-                            "content": [{
-                                "type": "text",
-                                "text": serde_json::to_string_pretty(&payload).unwrap_or_default()
-                            }]
-                        }
-                    }),
-                    Err(err_msg) => json!({
-                        "jsonrpc": "2.0",
-                        "id": id,
-                        "result": {
-                            "isError": true,
-                            "content": [{
-                                "type": "text",
-                                "text": err_msg
-                            }]
-                        }
-                    }),
-                }
+            })
+        }
+        "ping" => json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "result": {}
+        }),
+        "tools/list" => json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "result": {
+                "tools": tool_definitions()
             }
-            _ => json!({
-                "jsonrpc": "2.0",
-                "id": id,
-                "error": { "code": -32601, "message": format!("Method not found: {method}") }
-            }),
-        };
+        }),
+        "tools/call" => {
+            let Some(params) = obj.get("params").and_then(Value::as_object) else {
+                return Some(json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "error": { "code": -32602, "message": "Invalid params: expected object" }
+                }));
+            };
+            let Some(tool_name) = params.get("name").and_then(Value::as_str) else {
+                return Some(json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "error": { "code": -32602, "message": "Invalid params: missing string `name`" }
+                }));
+            };
+            let args = params
+                .get("arguments")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
+            if !args.is_object() {
+                return Some(json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "error": { "code": -32602, "message": "Invalid params: `arguments` must be an object" }
+                }));
+            }
+            match dispatch_tool(engine, tool_name, &args) {
+                ToolDispatch::Ok(payload) => json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "result": {
+                        "content": [{
+                            "type": "text",
+                            "text": serde_json::to_string_pretty(&payload).unwrap_or_default()
+                        }]
+                    }
+                }),
+                ToolDispatch::ToolError(err_msg) => json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "result": {
+                        "isError": true,
+                        "content": [{
+                            "type": "text",
+                            "text": err_msg
+                        }]
+                    }
+                }),
+                ToolDispatch::UnknownTool(unknown) => json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "error": {
+                        "code": -32602,
+                        "message": format!("Unknown tool: {unknown}")
+                    }
+                }),
+            }
+        }
+        _ => json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "error": { "code": -32601, "message": format!("Method not found: {method}") }
+        }),
+    };
 
-        writeln!(out, "{response}")?;
-        out.flush()?;
-    }
-
-    Ok(())
+    Some(response)
 }
 
-fn dispatch_tool(engine: &TakhrijEngine, name: &str, args: &Value) -> Result<Value, String> {
+enum ToolDispatch {
+    Ok(Value),
+    ToolError(String),
+    UnknownTool(String),
+}
+
+fn tool_definitions() -> Value {
+    let ro = json!({
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+    });
+    json!([
+        {
+            "name": "takhrij_verify",
+            "description": "Offline deterministic linter for Quranic verses, 14,982 classical Arabic hadiths (Bukhari, Muslim, Nawawi 40), Ma'thur duas, citation bounds, and Open Mawdu'at advisories.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "description": "Text to verify or lint (Arabic, Turkish, English, transliteration, or LLM Markdown)."
+                    }
+                },
+                "required": ["text"]
+            }
+        },
+        {
+            "name": "takhrij_lookup_quran",
+            "description": "Look up a verbatim Tanzil Uthmani Quran verse by surah (1-114) and ayah number, returning Arabic text plus English (Pickthall) and Turkish (Elmalili) translations.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "surah": { "type": "integer", "minimum": 1, "maximum": 114 },
+                    "ayah": { "type": "integer", "minimum": 1, "maximum": 286 }
+                },
+                "required": ["surah", "ayah"]
+            }
+        },
+        {
+            "name": "takhrij_lookup_hadith",
+            "description": "Look up lossless classical Arabic hadith record(s) offline from Sahih al-Bukhari ('bukhari'), Sahih Muslim ('muslim'), or Forty Hadith of al-Nawawi ('nawawi40'). For Muslim, defaults to Arabic edition numbering ('2699' returns 2699.01 & 2699.02); pass scheme='sequential' for sequential IDs (e.g. 6853).",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "collection": {
+                        "type": "string",
+                        "description": "Collection ID or alias: bukhari, muslim, or nawawi40"
+                    },
+                    "number": {
+                        "description": "Hadith identifier as string or integer (e.g. '2699', '2699.01', 6306)."
+                    },
+                    "scheme": {
+                        "type": "string",
+                        "enum": ["default", "arabic", "sequential"],
+                        "description": "Optional numbering scheme (default: arabic for muslim, sequential for bukhari/nawawi40)."
+                    }
+                },
+                "required": ["collection", "number"]
+            }
+        },
+        {
+            "name": "takhrij_search_dua",
+            "description": "Search canonical Ma'thur duas (Quranic Rabbana & prophetic supplications) by occasion, title, meaning, or phonetic Latin transliteration.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Topic, occasion (e.g. 'anxiety', 'debt', 'morning'), title, meaning, or transliteration."
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        {
+            "name": "takhrij_get_advisory",
+            "description": "Retrieve full scholarly details, citations, and authentic alternatives for a CVE-style Open Mawdu'at advisory ID (e.g. MWD-2026-0006).",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string", "description": "Advisory ID such as MWD-2026-0006" }
+                },
+                "required": ["id"]
+            }
+        },
+        {
+            "name": "takhrij_stats",
+            "description": "Return statistics about the embedded Quran, hadith, Ma'thur dua, and Open Mawdu'at advisory corpus.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            }
+        }
+    ])
+}
+
+fn dispatch_tool(engine: &TakhrijEngine, name: &str, args: &Value) -> ToolDispatch {
     match name {
         "takhrij_verify" => {
-            let text = args
-                .get("text")
-                .and_then(Value::as_str)
-                .ok_or_else(|| "Missing required string parameter `text`".to_string())?;
+            let Some(text) = args.get("text").and_then(Value::as_str) else {
+                return ToolDispatch::ToolError("Missing required string parameter `text`".into());
+            };
             let report = engine.verify(text);
-            Ok(serde_json::to_value(report).map_err(|e| e.to_string())?)
+            match serde_json::to_value(report) {
+                Ok(v) => ToolDispatch::Ok(v),
+                Err(e) => ToolDispatch::ToolError(e.to_string()),
+            }
         }
         "takhrij_lookup_quran" => {
-            let surah = args
-                .get("surah")
-                .and_then(Value::as_u64)
-                .ok_or_else(|| "Missing integer parameter `surah`".to_string())?
-                as u16;
-            let ayah = args
-                .get("ayah")
-                .and_then(Value::as_u64)
-                .ok_or_else(|| "Missing integer parameter `ayah`".to_string())?
-                as u16;
-            let verse = engine
-                .lookup_quran(surah, ayah)
-                .ok_or_else(|| format!("Verse {surah}:{ayah} not found (out of bounds)"))?;
+            let Some(surah_u64) = args.get("surah").and_then(Value::as_u64) else {
+                return ToolDispatch::ToolError(
+                    "Missing non-negative integer parameter `surah`".into(),
+                );
+            };
+            let Some(ayah_u64) = args.get("ayah").and_then(Value::as_u64) else {
+                return ToolDispatch::ToolError(
+                    "Missing non-negative integer parameter `ayah`".into(),
+                );
+            };
+            let Ok(surah) = u16::try_from(surah_u64) else {
+                return ToolDispatch::ToolError(format!(
+                    "Surah {surah_u64} is out of bounds (valid range: 1..=114)"
+                ));
+            };
+            let Ok(ayah) = u16::try_from(ayah_u64) else {
+                return ToolDispatch::ToolError(format!("Ayah {ayah_u64} is out of bounds"));
+            };
+            let Some(verse) = engine.lookup_quran(surah, ayah) else {
+                return ToolDispatch::ToolError(format!(
+                    "Verse {surah}:{ayah} not found (out of bounds)"
+                ));
+            };
             let meta = engine.lookup_surah(&surah.to_string());
-            Ok(json!({
+            ToolDispatch::Ok(json!({
                 "verse": verse,
                 "surah_meta": meta,
                 "source": "Tanzil Project (tanzil.net) — CC BY 3.0 verbatim"
             }))
         }
         "takhrij_lookup_hadith" => {
-            let collection = args
-                .get("collection")
-                .and_then(Value::as_str)
-                .ok_or_else(|| "Missing string parameter `collection`".to_string())?;
-            let number = args
-                .get("number")
-                .and_then(Value::as_u64)
-                .ok_or_else(|| "Missing integer parameter `number`".to_string())?
-                as u32;
-            let hadith = engine.lookup_hadith(collection, number).ok_or_else(|| {
-                format!(
-                    "Hadith {collection} #{number} not found in offline Sahihayn/Nawawi40 index"
-                )
-            })?;
-            Ok(serde_json::to_value(hadith).map_err(|e| e.to_string())?)
+            let Some(collection) = args.get("collection").and_then(Value::as_str) else {
+                return ToolDispatch::ToolError("Missing string parameter `collection`".into());
+            };
+            let num_str: String = match args.get("number") {
+                Some(Value::String(s)) if !s.trim().is_empty() => s.trim().to_string(),
+                Some(Value::Number(n)) => {
+                    if let Some(u) = n.as_u64() {
+                        match u32::try_from(u) {
+                            Ok(valid) => valid.to_string(),
+                            Err(_) => {
+                                return ToolDispatch::ToolError(format!(
+                                    "Hadith number {u} exceeds supported integer range"
+                                ));
+                            }
+                        }
+                    } else {
+                        return ToolDispatch::ToolError(
+                            "Parameter `number` must be a non-negative integer or string identifier"
+                                .into(),
+                        );
+                    }
+                }
+                _ => {
+                    return ToolDispatch::ToolError(
+                        "Missing required parameter `number` (integer or string)".into(),
+                    );
+                }
+            };
+            let scheme = match args.get("scheme").and_then(Value::as_str) {
+                None | Some("default") => HadithNumberScheme::Default,
+                Some("arabic") => HadithNumberScheme::Arabic,
+                Some("sequential") => HadithNumberScheme::Sequential,
+                Some(other) => {
+                    return ToolDispatch::ToolError(format!(
+                        "Invalid `scheme` '{other}'; expected 'default', 'arabic', or 'sequential'"
+                    ));
+                }
+            };
+            let records = engine.lookup_hadith_records(collection, &num_str, scheme);
+            if records.is_empty() {
+                return ToolDispatch::ToolError(format!(
+                    "Hadith {collection} #{num_str} not found under {:?} numbering in offline Bukhari/Muslim/Nawawi40 index",
+                    scheme
+                ));
+            }
+            ToolDispatch::Ok(json!({
+                "count": records.len(),
+                "collection": records[0].collection,
+                "hadith_number": records[0].hadith_number,
+                "arabic_number": records[0].arabic_number,
+                "text_ar": records[0].text_ar,
+                "records": records,
+                "source": "fawazahmed0/hadith-api@1 (Classical Arabic, public domain / Unlicense)"
+            }))
         }
         "takhrij_search_dua" => {
-            let query = args.get("query").and_then(Value::as_str).unwrap_or("");
+            let Some(query) = args.get("query").and_then(Value::as_str) else {
+                return ToolDispatch::ToolError("Missing required string parameter `query`".into());
+            };
             let matches = engine.search_mathur(query);
-            Ok(json!({
+            ToolDispatch::Ok(json!({
                 "count": matches.len(),
                 "duas": matches.into_iter().take(10).collect::<Vec<_>>()
             }))
         }
         "takhrij_get_advisory" => {
-            let id = args
-                .get("id")
-                .and_then(Value::as_str)
-                .ok_or_else(|| "Missing string parameter `id`".to_string())?;
-            let adv = engine
-                .get_advisory(id)
-                .ok_or_else(|| format!("Advisory '{id}' not found"))?;
-            Ok(serde_json::to_value(adv).map_err(|e| e.to_string())?)
+            let Some(id) = args.get("id").and_then(Value::as_str) else {
+                return ToolDispatch::ToolError("Missing required string parameter `id`".into());
+            };
+            let Some(adv) = engine.get_advisory(id) else {
+                return ToolDispatch::ToolError(format!("Advisory '{id}' not found"));
+            };
+            match serde_json::to_value(adv) {
+                Ok(v) => ToolDispatch::Ok(v),
+                Err(e) => ToolDispatch::ToolError(e.to_string()),
+            }
         }
-        "takhrij_stats" => Ok(serde_json::to_value(engine.stats()).map_err(|e| e.to_string())?),
-        other => Err(format!("Unknown MCP tool: {other}")),
+        "takhrij_stats" => match serde_json::to_value(engine.stats()) {
+            Ok(v) => ToolDispatch::Ok(v),
+            Err(e) => ToolDispatch::ToolError(e.to_string()),
+        },
+        other => ToolDispatch::UnknownTool(other.to_string()),
     }
 }

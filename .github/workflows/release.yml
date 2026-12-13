@@ -74,10 +74,10 @@ jobs:
       - uses: jetli/wasm-pack-action@v0.4.0
       - name: Compile WASM into extension/pkg
         run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../extension/pkg
-      - name: Zip Manifest V3 extension
+      - name: Zip Manifest V3 extension (manifest.json at archive root)
         run: |
           mkdir -p dist
-          zip -qr "dist/takhrij-extension-${GITHUB_REF_NAME}.zip" extension
+          (cd extension && zip -qr "../dist/takhrij-extension-${GITHUB_REF_NAME}.zip" .)
       - uses: actions/upload-artifact@v4
         with:
           name: extension-zip

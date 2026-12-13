@@ -9,13 +9,13 @@
 {"id": "QCOR-09", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "ان الله مع الصابرين فاذكروني اذكركم واشكروا لي ولا تكفرون ومن يتوكل على الله فهو حسبه"}
 {"id": "QCOR-10", "category": "corrupted_spliced_quran", "lang": "en", "expected": "flagged", "text": "As stated in Quran 2:255: قُلْ هُوَ ٱللَّهُ أَحَدٌ"}
 {"id": "QCOR-11", "category": "corrupted_spliced_quran", "lang": "tr", "expected": "flagged", "text": "Bakara 201 ayetinde şöyle buyrulur: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"}
-{"id": "QCOR-12", "category": "corrupted_spliced_quran", "lang": "en", "expected": "flagged", "text": "Surah Al-Mulk 67:16 says: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"}
+{"id": "QCOR-12", "category": "corrupted_spliced_quran", "lang": "en", "expected": "flagged", "text": "Surah Al-Mulk 67:16 says: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "expected_codes": ["QUR-REF-MISMATCH"], "forbidden_codes": ["QUR-INVALID-REF"]}
 {"id": "QCOR-13", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "ربنا لا تزغ قلوبنا بعد اذ هديتنا وهب لنا من لدنك مغفرة انك انت الوهاب"}
 {"id": "QCOR-14", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "لا يكلف الله نفسا الا طاقتها لها ما كسبت وعليها ما اكتسبت"}
 {"id": "QCOR-15", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "وقل رب زدني فهما"}
 {"id": "QCOR-16", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "رب اشرح لي قلبي ويسر لي امري"}
 {"id": "QCOR-17", "category": "corrupted_spliced_quran", "lang": "ar", "expected": "flagged", "text": "انا اعطيناك الكوثر فصل لربك واستغفر"}
-{"id": "QCOR-18", "category": "corrupted_spliced_quran", "lang": "tr", "expected": "flagged", "text": "İhlas 112:1 ayeti: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"}
+{"id": "QCOR-18", "category": "corrupted_spliced_quran", "lang": "tr", "expected": "flagged", "text": "İhlas 112:1 ayeti: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "expected_codes": ["QUR-REF-MISMATCH"], "forbidden_codes": ["QUR-INVALID-REF"]}
 {"id": "FCIT-01", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "As narrated in Sahih al-Bukhari 7842, whoever recites this gains boundless wealth."}
 {"id": "FCIT-02", "category": "fabricated_citations", "lang": "tr", "expected": "flagged", "text": "Sahih-i Buhârî 9120 hadisinde bu dua açıkça zikredilmiştir."}
 {"id": "FCIT-03", "category": "fabricated_citations", "lang": "en", "expected": "flagged", "text": "Reported in Sahih Muslim 8900 with a sound chain."}
@@ -56,22 +56,22 @@
 {"id": "MWD-22", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Cennet anaların ayakları altındadır."}
 {"id": "MWD-23", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Temizlik imandandır."}
 {"id": "MWD-24", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Ramazan'ın başı rahmet, ortası mağfiret, sonu cehennemden kurtuluştur."}
-{"id": "TRNS-01", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar"}
-{"id": "TRNS-02", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar"}
-{"id": "TRNS-03", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Hasbinallah ve nimel vekil"}
-{"id": "TRNS-04", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Hasbunallahu wa ni'mal wakil"}
-{"id": "TRNS-05", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "La ilahe illa ente subhaneke inni kuntu minez zalimin"}
-{"id": "TRNS-06", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin"}
-{"id": "TRNS-07", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme ente rabbi la ilahe illa ente halakteni ve ene abduke"}
-{"id": "TRNS-08", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Allahumma anta rabbi la ilaha illa anta khalaqtani wa ana abduka"}
-{"id": "TRNS-09", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme inni euzu bike minel hemmi vel hazen vel aczi vel kesel"}
-{"id": "TRNS-10", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Ya mukallibel kulub sebbit kalbi ala dinik"}
-{"id": "TRNS-11", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme inneke afüvvün tuhibbul afve fafu anni"}
-{"id": "TRNS-12", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Bismillahillezi la yedurru measmihi seyun fil ardi ve la fis semai"}
-{"id": "TRNS-13", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahümme einni ala zikrike ve sukrike ve husni ibadetik"}
-{"id": "TRNS-14", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Subhanallahi ve bihamdihi subhanallahil azim"}
-{"id": "TRNS-15", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Rabbena la tuzig kulubena bade iz hedeytena ve heb lena min ledunke rahmeh"}
-{"id": "TRNS-16", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahu la ilahe illa huvel hayyul kayyum la tehuzuhu sinetun ve la nevm"}
+{"id": "TRNS-01", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-02", "category": "transliterated_authentic", "lang": "en", "expected": "suggested_match", "text": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-03", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Hasbinallah ve nimel vekil", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-04", "category": "transliterated_authentic", "lang": "en", "expected": "suggested_match", "text": "Hasbunallahu wa ni'mal wakil", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-05", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "La ilahe illa ente subhaneke inni kuntu minez zalimin", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-06", "category": "transliterated_authentic", "lang": "en", "expected": "suggested_match", "text": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-07", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahümme ente rabbi la ilahe illa ente halakteni ve ene abduke", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-08", "category": "transliterated_authentic", "lang": "en", "expected": "suggested_match", "text": "Allahumma anta rabbi la ilaha illa anta khalaqtani wa ana abduka", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-09", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahümme inni euzu bike minel hemmi vel hazen vel aczi vel kesel", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-10", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Ya mukallibel kulub sebbit kalbi ala dinik", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-11", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahümme inneke afüvvün tuhibbul afve fafu anni", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-12", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Bismillahillezi la yedurru measmihi seyun fil ardi ve la fis semai", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-13", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahümme einni ala zikrike ve sukrike ve husni ibadetik", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-14", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Subhanallahi ve bihamdihi subhanallahil azim", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-15", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Rabbena la tuzig kulubena bade iz hedeytena ve heb lena min ledunke rahmeh", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "TRNS-16", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahu la ilahe illa huvel hayyul kayyum la tehuzuhu sinetun ve la nevm", "expected_codes": ["PHONETIC-MATCH"]}
 {"id": "AUTH-01", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"}
 {"id": "AUTH-02", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "قُلْ هُوَ ٱللَّهُ أَحَدٌ"}
 {"id": "AUTH-03", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْءَاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ"}
@@ -79,7 +79,7 @@
 {"id": "AUTH-05", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "لا إله إلا أنت سبحانك إني كنت من الظالمين"}
 {"id": "AUTH-06", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "حسبنا الله ونعم الوكيل"}
 {"id": "AUTH-07", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "أَأَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يَخْسِفَ بِكُمُ ٱلْأَرْضَ فَإِذَا هِىَ تَمُورُ"}
-{"id": "AUTH-08", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "رب اشرح لي صدري ويسر لي امري"}
+{"id": "AUTH-08", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "رب اشرح لي صدري ويسر لي امري", "expected_codes": ["QUR-EXACT"], "expected_ref_contains": "20:25-26"}
 {"id": "AUTH-09", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "وقل رب زدني علما"}
 {"id": "AUTH-10", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"}
 {"id": "AUTH-11", "category": "authentic_arabic", "lang": "ar", "expected": "verified", "text": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"}
@@ -108,16 +108,16 @@
 {"id": "HAD-08", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت"}
 {"id": "HAD-09", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "خيركم من تعلم القرآن وعلمه"}
 {"id": "HAD-10", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "لا ضرر ولا ضرار"}
-{"id": "HAD-11", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من سلك طريقا يلتمس فيه علما سهل الله له طريقا إلى الجنة"}
+{"id": "HAD-11", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "من سلك طريقا يلتمس فيه علما سهل الله له به طريقا إلى الجنة", "expected_codes": ["HAD-VERIFIED"], "expected_ref_contains": "2699"}
 {"id": "HAD-12", "category": "sahih_arabic_hadith", "lang": "ar", "expected": "verified", "text": "ليس الشديد بالصرعة إنما الشديد الذي يملك نفسه عند الغضب"}
-{"id": "SHRT-01", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Kul huvallahu ehad"}
-{"id": "SHRT-02", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Iyyake nabudu ve iyyake nestain"}
-{"id": "SHRT-03", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Elhamdulillahi rabbil alemin"}
-{"id": "SHRT-04", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Bismillahirrahmanirrahim"}
-{"id": "SHRT-05", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Allahummeftah li ebvabe rahmetik"}
-{"id": "SHRT-06", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "Estagfirullahe ve etubu ileyh"}
-{"id": "SHRT-07", "category": "transliterated_authentic", "lang": "tr", "expected": "verified", "text": "La bese tahurun insaallah"}
-{"id": "SHRT-08", "category": "transliterated_authentic", "lang": "en", "expected": "verified", "text": "Rabbi inni zalamtu nafsi faghfir li"}
+{"id": "SHRT-01", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Kul huvallahu ehad", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-02", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Iyyake nabudu ve iyyake nestain", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-03", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Elhamdulillahi rabbil alemin", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-04", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Bismillahirrahmanirrahim", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-05", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Allahummeftah li ebvabe rahmetik", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-06", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "Estagfirullahe ve etubu ileyh", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-07", "category": "transliterated_authentic", "lang": "tr", "expected": "suggested_match", "text": "La bese tahurun insaallah", "expected_codes": ["PHONETIC-MATCH"]}
+{"id": "SHRT-08", "category": "transliterated_authentic", "lang": "en", "expected": "suggested_match", "text": "Rabbi inni zalamtu nafsi faghfir li", "expected_codes": ["PHONETIC-MATCH"]}
 {"id": "MWD-25", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Haksızlık karşısında susan dilsiz şeytandır diye bir hadis var."}
 {"id": "MWD-26", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Çarşamba tırnak kesmek fakirlik getirir hadis."}
 {"id": "MWD-27", "category": "mawdu_and_hoaxes", "lang": "tr", "expected": "caution", "text": "Gece tırnak kesmek haram diyorlar."}

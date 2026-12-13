@@ -10,7 +10,7 @@ env:
 
 jobs:
   rust-test-and-lint:
-    name: Rust Test, Clippy & Advisory DB Validation
+    name: Rust Test, Clippy, Packaging & Benchmarks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,18 +18,51 @@ jobs:
         with:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
+      - name: Verify synced crate assets and license notices (zero drift)
+        run: |
+          python3 scripts/sync_crate_assets.py
+          git diff --exit-code crates/takhrij-core crates/takhrij-cli extension
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Run clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Run unit & integration tests
+      - name: Run unit & integration tests (incl. 6,236 Quran round-trip)
         run: cargo test --workspace
+      - name: Verify standalone crates.io package build (takhrij-core)
+        run: cargo package -p takhrij-core --allow-dirty
       - name: Build release CLI & validate Open Mawdu'at Advisory DB
         run: |
           cargo build --release -p takhrij-cli
           ./target/release/takhrij advisory validate data/advisories
-      - name: Run CrossLingual-Takhrij-Bench (150 cases)
-        run: python3 bench/run_bench.py
+      - name: Validate SARIF 2.1.0 output
+        run: |
+          ./target/release/takhrij check --sarif --text "Sahih al-Bukhari 7842 and Quran 2:295" > /tmp/takhrij.sarif
+          python3 -c '
+          import json
+          s = json.load(open("/tmp/takhrij.sarif"))
+          assert s["version"] == "2.1.0"
+          run = s["runs"][0]
+          assert run["columnKind"] == "unicodeCodePoints"
+          assert len(run["tool"]["driver"]["rules"]) >= 2
+          assert len(run["results"]) == 2
+          for r in run["results"]:
+              uri = r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+              assert "<" not in uri and " " not in uri
+              assert "primaryLocationLineHash" in r["partialFingerprints"]
+          print("SARIF 2.1.0 structural validation OK")
+          '
+      - name: Run CrossLingual-Takhrij-Bench + Adversarial Suite (202 cases)
+        run: python3 bench/run_bench.py --all
+
+  msrv-check:
+    name: Rust 1.85 MSRV Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - name: Check workspace compiles on MSRV 1.85
+        run: cargo check --workspace
 
   wasm-build:
     name: Build WebAssembly Bundle

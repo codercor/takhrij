@@ -30,11 +30,10 @@ quran_ref = "2:255"
 source = "Quran 2:255 (Al-Baqarah); protection before sleep & after obligatory prayers (Sahih al-Bukhari 2311, Sunan an-Nasa'i al-Kubra 9928)"
 grade = "Quranic (Mutawatir)"
 occasion = ["protection", "after_prayer", "sleep", "morning_evening"]
+titles = ["ayetel kursi", "ayatul kursi", "ayat al kursi"]
 transliterations = [
     "allahu la ilahe illa huvel hayyul kayyum la tehuzuhu sinetun ve la nevm",
-    "allahu la ilaha illa huwal hayyul qayyum la ta'khudhuhu sinatun wa la nawm",
-    "ayetel kursi",
-    "ayatul kursi"
+    "allahu la ilaha illa huwal hayyul qayyum la ta'khudhuhu sinatun wa la nawm"
 ]
 meaning_tr = "Allah'tan başka hiçbir ilâh yoktur. O daima diridir (Hayy), bütün varlığın idaresini yürütendir (Kayyûm)..."
 meaning_en = "Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him..."
@@ -48,10 +47,10 @@ quran_ref = "2:286"
 source = "Quran 2:286 (Al-Baqarah); last two verses of Al-Baqarah suffice the night (Sahih al-Bukhari 5009, Sahih Muslim 807)"
 grade = "Quranic (Mutawatir)"
 occasion = ["sleep", "forgiveness", "mercy", "hardship"]
+titles = ["amenerrasulu", "amanar rasulu"]
 transliterations = [
     "rabbena la tuahizna in nesina ev ahtana rabbena ve la tahmil aleyna isran",
     "rabbana la tu'akhidhna in nasina aw akhta'na",
-    "amenerrasulu",
     "la yukellifullahu nefsen illa vusaha"
 ]
 meaning_tr = "Rabbimiz! Unutur ya da yanılırsak bizi sorumlu tutma! Bizden öncekilere yüklediğin gibi bize de ağır bir yük yükleme..."
@@ -183,8 +182,7 @@ grade = "Quranic (Mutawatir)"
 occasion = ["exams", "speech", "ease", "work"]
 transliterations = [
     "rabbisrah li sadri ve yessir li emri vahlul ukdeten min lisani yefkahu kavli",
-    "rabbi ishrah li sadri wa yassir li amri wahlul uqdatan min lisani yafqahu qawli",
-    "rabbi yessir ve la tuassir"
+    "rabbi ishrah li sadri wa yassir li amri wahlul uqdatan min lisani yafqahu qawli"
 ]
 meaning_tr = "Rabbim! Göğsüme genişlik ver, işimi kolaylaştır, dilimden düğümü çöz ki sözümü iyi anlasınlar."
 meaning_en = "My Lord! Relieve my mind and ease my task for me; and loose a knot from my tongue that they may understand my saying."

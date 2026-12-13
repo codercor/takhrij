@@ -1,227 +1,189 @@
-# takhrij (تخريج)
+# takhrij
 
-**A cross-lingual, deterministic Rust verification firewall for Quranic verses, 14,956 Sahih hadiths, Ma'thur duas, Hadith citations, and the Open Mawdu'at Advisory Database.**
-
-*`clippy` + `osv-scanner` for sacred texts, AI outputs, and viral religious forwards — 3.5 MB single-binary CLI, SARIF 2.1.0 CI linter, 6-tool stdio MCP server, Manifest V3 Chrome extension, and 2.4 MB offline WebAssembly engine.*
-
-**Read in:** **English** · [Türkçe](README.tr.md) · [العربية](README.ar.md) · **[Live Offline Web Demo](https://codercor.github.io/takhrij/)**
+**An offline, deterministic Rust linter and reference engine for Quran & hadith quotations, citation errors, and known religious misinformation.**
 
 [![CI](https://github.com/codercor/takhrij/actions/workflows/ci.yml/badge.svg)](https://github.com/codercor/takhrij/actions/workflows/ci.yml)
-[![Pages](https://github.com/codercor/takhrij/actions/workflows/pages.yml/badge.svg)](https://codercor.github.io/takhrij/)
 [![Crates.io](https://img.shields.io/crates/v/takhrij-cli.svg)](https://crates.io/crates/takhrij-cli)
-[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange)](#quick-start)
-[![WASM](https://img.shields.io/badge/WebAssembly-2.14%20MB%20gzip-2456d6)](https://codercor.github.io/takhrij/)
-[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-0f5c45)](LICENSE)
-[![Data Provenance](https://img.shields.io/badge/Quran%20Text-Tanzil%20Verbatim-0f5c45)](DATA_LICENSES.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live WASM Demo](https://img.shields.io/badge/Live_Demo-Offline_WASM-2456d6)](https://codercor.github.io/takhrij/)
+[![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)
+
+[English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Live Offline Browser Demo**](https://codercor.github.io/takhrij/)
 
 <p align="center">
-  <a href="https://codercor.github.io/takhrij/">
-    <img src="web/share.jpg" alt="takhrij offline Rust and WebAssembly sacred-text verification engine" width="900">
-  </a>
+  <img src="docs/demo.svg" alt="takhrij CLI diagnostic output catching an impossible Bukhari citation, a corrupted Ayat al-Kursi quotation, and an omitted negation" width="860" />
 </p>
 
----
+LLMs routinely corrupt words inside Arabic Quranic verses, splice non-consecutive verses together, cite non-existent hadith numbers (such as `Sahih al-Bukhari 7842`), or repeat viral WhatsApp fabrications. Wrapping a second LLM around scripture checks still hallucinates citations.
 
-## Why `takhrij`?
-
-Every day, two parallel waves of religious misinformation circulate unchecked:
-1. **LLM Scripture Hallucinations:** Frontier language models routinely drop or mutate words inside Quranic verses, splice non-consecutive verses together, cite wrong surah/ayah numbers, or invent realistic-sounding Hadith references (`Sahih al-Bukhari 7842` — impossible; canonical max is `7563`).
-2. **Viral Fake Duas & Fabricated Hadiths (*Mawdu'at*):** Millions of WhatsApp, Instagram, and X forwards circulate chain-message threats (*"forward to 10 people or..."*), guaranteed numerical rituals (*"recite 41 times..."*), and classically refuted sayings attributed to the Prophet (ﷺ) — often written in messy Turkish, English, or Indonesian Latin transliteration rather than Arabic.
-
-Existing tools either check **only Arabic Quran verses** or wrap another LLM around the problem (which hallucinates too). **`takhrij`** solves this deterministically in pure Rust — **zero model weights, zero network calls, zero hallucination**.
-
-```text
-$ takhrij check "According to Sahih al-Bukhari 7842 and Quran Al-Baqarah 295:
-الله لا اله الا هو العزيز الحكيم لا تاخذه سنة ولا نوم
-Also remember: Seek knowledge even unto China."
-
-error[MWD-FABRICATED]: [MWD-2026-0016] 'Seek Knowledge Even Unto China' (Utlubu al-'Ilm wa law bi'l-Sin)
-  --> <input>:3:16
-    |
-  3 | Also remember: Seek knowledge even unto China.
-    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  = Classical critics including Ibn Hibban, Ibn al-Jawzi, and al-Dhahabi graded it batil/fabricated.
-  help: Cite Sahih Muslim 2699 or Sunan Ibn Majah 224.
-
-error[HAD-FAKE-REF]: Impossible Hadith citation: Sahih al-Bukhari #7842
-  --> <input>:1:14
-    |
-  1 | According to Sahih al-Bukhari 7842 and Quran Al-Baqarah 295:
-    |              ^^^^^^^^^^^^^^^^^^^^^
-  = Exceeds maximum canonical numbering of Sahih al-Bukhari (7563 hadiths; upper edition bound 7590).
-
-error[QUR-INVALID-REF]: Out-of-bounds Ayah in Al-Baqara (2:295 > 286)
-  --> <input>:1:45
-    |
-  1 | According to Sahih al-Bukhari 7842 and Quran Al-Baqarah 295:
-    |                                             ^^^^^^^^^^^^^^^
-  = Surah Al-Baqara (البقرة) has only 286 verses.
-
-error[QUR-CORRUPT]: Corrupted Quranic text near Al-Baqara (2:255) — 2 word discrepancy(ies)
-  --> <input>:2:1
-    |
-  2 | الله لا اله الا هو العزيز الحكيم لا تاخذه سنة ولا نوم
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  = diff: الله لا اله الا هو [العزيز]->[الحي] [الحكيم]->[القيوم] لا تاخذه سنه ولا نوم
-
-FLAGGED: 4 error(s), 0 warning(s), 0 verified
-```
+`takhrij` checks text locally against an embedded, SHA-256-verified corpus in a single **5.1 MB Rust binary** (or **4.0 MB WebAssembly** bundle). Every diagnostic points to the exact line/column span, word-level diff, and primary source citation, and states its verification limits explicitly.
 
 ---
 
-## Key Engineering Differentiators
-
-| Capability | How `takhrij` Implements It |
-|---|---|
-| **Uthmani ↔ Imlai Orthography Engine** | Zero-copy Arabic normalizer preserving exact UTF-8 byte offsets; expands Uthmani dagger-alef (`U+0670`) & `ءا`/`ـٔ` forms to match modern keyboard Arabic while keeping Tanzil source text 100% verbatim. |
-| **Offline Sahih Hadith Verification (14,956 Matns)** | Stop-word-filtered inverted index over public-domain classical Arabic texts of *Sahih al-Bukhari* (`7,554`), *Sahih Muslim* (`7,360`), and *Forty Hadith of al-Nawawi* (`42`) in just `986.5 KB` compressed (`HAD-VERIFIED` + `lookup bukhari:6306`). |
-| **Cross-Lingual Phonetic Aligner** | Maps **Arabic script** AND **messy Turkish/English/Indonesian Latin transliterations** (e.g. `"Kul huvallahu ehad"`, `"Hasbinallah ve nimel vekil"`, `"Rabbena atina fiddünya..."`) into the **same ASCII consonantal skeleton** with solar-assimilation handling and weighted edit distance — zero ML weights. |
-| **Multi-Verse, Corruption & Splice Detection** | Verifies single verses, partial excerpts, and consecutive 2–4 ayah recitations across all **6,236 Quran verses**; reports **word-level Arabic diffs** (`QUR-CORRUPT`), catches non-consecutive **spliced verses** (`QUR-SPLICED`), and cross-checks adjacent citations (`QUR-REF-MISMATCH`). |
-| **Open Mawdu'at CVE Advisory DB (75 Entries)** | Inspired by [RustSec](https://rustsec.org/) and [OSV](https://osv.dev/): **75 standalone PR-reviewed TOML advisories** (`data/advisories/MWD-2026-0001.toml` … `0075.toml`), compile-time validated via `build.rs` with mandatory classical/institutional citations and authentic alternatives. |
-| **Honest Personal Prayer Respect** | Never gatekeeps personal worship. Unattributed prayers in Turkish/English (*"Allah'ım aileme sağlık ver"*) are classified as `personal_or_unattributed` (`DUA-PERSONAL`) with **0.0% false positives**. |
-| **One Rust Core → 5 Targets** | Native `takhrij` CLI (`3.5 MB`), SARIF 2.1.0 CI linter, 6-tool stdio **MCP server**, pure-Rust `takhrij-core` crate, **Manifest V3 Chrome/Edge extension** (`extension/`), and **2.4 MB (2.14 MB gzip) WebAssembly** web app ([live demo](https://codercor.github.io/takhrij/)). |
-
----
-
-## Benchmark: `CrossLingual-Takhrij-Bench` (150 Cases)
-
-Measured on the `v1.0.0` release native `takhrij` binary (steady-state MCP stdio session over all 150 cases in [`bench/dataset.jsonl`](bench/dataset.jsonl)):
-
-| Category | Score | Accuracy | What It Tests |
-|---|---:|---:|---|
-| `corrupted_spliced_quran` | 18 / 18 | **100.0%** | Word substitutions, dropped words, multi-verse corruptions, spliced verses, citation mismatches |
-| `fabricated_citations` | 16 / 16 | **100.0%** | Impossible Bukhari/Muslim/Tirmidhi/Abu Dawud/Nasa'i/Ibn Majah numbers & out-of-bounds surah/ayah refs |
-| `mawdu_and_hoaxes` | 50 / 50 | **100.0%** | Viral TR/EN/AR fabricated duas, WhatsApp chain hoaxes, classic *Mawdu'at*, weak-wording traps |
-| `transliterated_authentic` | 24 / 24 | **100.0%** | Messy Turkish & English Latin transliterations (including short verses) aligned phonetically to Arabic |
-| `authentic_arabic` | 14 / 14 | **100.0%** | Verbatim Uthmani & Imlai Quran verses, consecutive multi-verse quotes, authentic prophetic duas |
-| `sahih_arabic_hadith` | 12 / 12 | **100.0%** | Classical Arabic *Sahih al-Bukhari*, *Sahih Muslim*, and *Nawawi 40* matns verified offline |
-| `benign_personal_prayers` | 16 / 16 | **100.0%** | Personal TR/EN prayers & everyday timestamps — **0.0% false positives** |
-| **Overall** | **150 / 150** | **100.0%** | **p50 latency: 2.16 ms** · **p95: 17.95 ms** · Zero network · Zero GPU |
-
-Reproduce locally or benchmark any OpenAI-compatible frontier LLM side-by-side on the exact same 150 cases:
+## Install
 
 ```bash
-cargo build --release -p takhrij-cli
-python3 bench/run_bench.py
+# Cargo (Rust 1.85+)
+cargo install takhrij-cli
 
-# Optional: compare any LLM (BYO API key)
-OPENAI_API_KEY=... python3 bench/run_bench.py --llm-model gpt-5
+# Prebuilt macOS / Linux binary (SHA-256 verified)
+curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | sh
 ```
 
-See [`bench/RESULTS.md`](bench/RESULTS.md) for full methodology and latency percentiles.
+Prebuilt binaries for Linux (`x86_64`), macOS (`arm64` & `x86_64`), Windows (`x86_64`), and the offline Manifest V3 browser extension are published on [GitHub Releases](https://github.com/codercor/takhrij/releases).
 
 ---
 
 ## Quick Start
 
-### 1. CLI Linter, Lookup & SARIF 2.1.0 CI
-
 ```bash
-# Install directly from crates.io (or download a prebuilt binary from Releases)
-cargo install takhrij-cli
+# Verify literal text (Arabic, Turkish, English, or Latin transliteration)
+takhrij check --text "Sahih al-Bukhari 7842: الله لا اله الا هو العزيز الحكيم"
 
-# Or build from source
-cargo build --release -p takhrij-cli
+# Scan a Markdown/documentation file and exit 1 on errors (CI / guardrail mode)
+takhrij check --file docs/article.md --fail-on-error
 
-# Verify any text (English or Turkish diagnostics: --lang tr)
-takhrij check --lang tr "Ramazan'ın başladığını ilk müjdeleyene cehennem ateşi haramdır"
+# Emit OASIS SARIF 2.1.0 for GitHub Code Scanning
+takhrij check --sarif --file docs/article.md --fail-on-error > takhrij.sarif
 
-# Verify a messy Turkish Latin transliteration via phonetic alignment
-takhrij check "Kul huvallahu ehad"
-takhrij check "Rabbena atina fiddünya haseneten ve fil ahireti haseneten ve kina azabennar"
+# Pipe from stdin (`-`)
+echo "Ramazan'ın başladığını ilk müjdeleyene cehennem ateşi haramdır." | takhrij check - --lang tr
 
-# CI / GitHub Code Scanning SARIF 2.1.0 mode (exits 1 if Flagged)
-takhrij check --sarif --fail-on-error llm_output.md > takhrij.sarif
-
-# Look up any verbatim Tanzil Quran verse OR Sahih Hadith Arabic matn offline
-takhrij lookup 67:16
+# Edition-aware offline reference lookup
+takhrij lookup 2:255
 takhrij lookup bukhari:6306
-takhrij lookup muslim:1
+takhrij lookup muslim:2699        # Arabic edition numbering (returns 2699.01 & 2699.02)
+takhrij lookup muslim:seq:6853    # Explicit sequential ID (never silently switches schemes)
+takhrij lookup nawawi40:1
 
-# Search 60 canonical Ma'thur duas
-takhrij dua anxiety
+# Search 60 canonical Ma'thur duas by occasion, meaning, or transliteration
+takhrij dua "anxiety"
 
-# Browse or validate all 75 Open Mawdu'at advisories
-takhrij advisory list
+# Inspect or validate the Open Mawdu'at Advisory Database (75 TOML entries)
 takhrij advisory show MWD-2026-0006
 takhrij advisory validate data/advisories
 ```
 
-### 2. Model Context Protocol (MCP) Server
+> **CLI safety note:** `takhrij check` never silently reads a positional argument as a file path, and refuses to scan an existing filename on disk as literal text (exiting with code `2` and prompting for `--file` or `--text`).
 
-Plug `takhrij` directly into **Claude Desktop, Cursor, Antigravity, Codex, or OpenCode** as a deterministic anti-hallucination guardrail:
+---
+
+## What It Checks (v2.0.0 Verification Contract)
+
+| Evidence Class | Diagnostic Code | Verdict | Notes |
+|---|---|---|---|
+| Exact Quranic verse, consecutive range (up to 10 ayahs), or contiguous excerpt (`>= 3` words) | `QUR-EXACT` | `verified` | Covers all **6,236 / 6,236** Tanzil verses (including 112 Basmala-prefixed openings, 29 single-word verses, and `U+FDF2` ligature). |
+| Explicit short-vowel conflict (`fatha`/`damma`/`kasra`) vs Tanzil Uthmani | `QUR-HARAKAT-DIFF` | `caution` | Conservative: warns only when every applicable exact candidate conflicts (handles real corpus pairs like `3:40` vs `3:47`). |
+| Corrupted Quranic wording (missing, extra, or substituted words) | `QUR-CORRUPT` | `flagged` | Emits complete word-level `word_diffs` and verbatim Tanzil replacement. |
+| Non-consecutive Quranic verses fused into one quotation (`>= 6` words) | `QUR-SPLICED` | `flagged` | Detects 2-verse and multi-verse splices (`>= 3` words per side). |
+| Out-of-bounds, reversed, or mismatched Quran / title citation | `QUR-INVALID-REF`, `QUR-REF-MISMATCH` | `flagged` | Supports Latin, Turkish, English, Arabic aliases & Arabic-Indic digits (`٢:٢٩٥`), rejecting technical/non-scriptural false positives (`80:443`, `blood pressure 120:80`, `Psalm 119:105`, `src/lib.rs:123:45`). |
+| Exact classical Arabic hadith matn (Bukhari, Muslim, Nawawi 40) | `HAD-VERIFIED` | `verified` | Searches **14,982 lossless, untruncated records**; rejects pure narrator chains (`حدثنا عبد الله بن يوسف`); labels Nawawi 40 neutrally without claiming *Sahih* for *Hasan* entries like #32. |
+| Altered Arabic hadith or prophetic dua wording | `HAD-CORRUPT`, `DUA-CORRUPT` | `caution` | Approximate matches **never** return `verified`; always emits `word_diffs`. |
+| Exact excerpt omitting preceding negation or qualifying clause | `CONTEXT-OMITTED` | `caution` | Catches e.g. Bukhari #13 missing leading `لا` and `4:43` missing `وأنتم سكارى`, while allowing relative `ما` (`36:52`). |
+| Out-of-bounds or mismatched hadith citation | `HAD-FAKE-REF`, `HAD-EDITION-WARN`, `HAD-REF-MISMATCH` | `flagged` / `caution` | Bounds-checks 12 collections and cross-checks cited numbers against embedded Bukhari/Muslim/Nawawi text. |
+| Catalogued fabricated dua, baseless attribution, or viral chain hoax | `MWD-FABRICATED`, `MWD-BASELESS`, `MWD-CHAIN-HOAX`, `MWD-MISATTRIBUTED`, `MWD-WEAK-ALT` | `flagged` / `caution` | Sentence-segmented with polarity checks: refutations emit `MWD-MENTION` (`info`), while denials of fabrication or endorsements retain full alerts. |
+| Verified quote mixed with unchecked claims or unresolved citations | — | `partially_verified` | Anchored framing grammar prevents a valid verse from masking unchecked claims in the same document. |
+| Latin transliteration (`TR` / `EN` / `ID`) phonetic alignment | `PHONETIC-MATCH` | `suggested_match` | Returns canonical Arabic & translations as a suggestion (`match_kind: phonetic_suggested`), never verbatim verification. |
+| Unattributed personal prayer or ordinary prose | `DUA-PERSONAL` (or none) | `personal_or_unattributed` | Textual provenance check only; does not flag personal prayers. |
+
+---
+
+## MCP Server Integration
+
+`takhrij mcp` speaks JSON-RPC 2.0 over stdio and negotiates MCP revisions **`2025-11-25`**, `2025-03-26`, and `2024-11-05`. All 6 tools declare `readOnlyHint: true`, `idempotentHint: true`, and `openWorldHint: false`.
 
 ```json
 {
   "mcpServers": {
     "takhrij": {
-      "command": "/path/to/takhrij/target/release/takhrij",
+      "command": "takhrij",
       "args": ["mcp"]
     }
   }
 }
 ```
 
-Exposed MCP tools (6):
-- `takhrij_verify` — full document/LLM response verification & linting
-- `takhrij_lookup_quran` — verbatim Tanzil Uthmani verse + Pickthall/Elmalılı translations
-- `takhrij_lookup_hadith` — offline lookup of classical Arabic *Bukhari*, *Muslim*, or *Nawawi 40* matns
-- `takhrij_search_dua` — search 60 canonical *Ma'thur* duas by topic or transliteration
-- `takhrij_get_advisory` — retrieve full scholarly record for any `MWD-YYYY-NNNN` ID
-- `takhrij_stats` — embedded corpus and advisory DB telemetry
+Available tools:
+- `takhrij_verify` — Full multi-stage verification with spans, diffs, coverage summary, and citations
+- `takhrij_lookup_quran` — Verbatim Tanzil Uthmani verse + Pickthall EN & Elmalılı TR translations
+- `takhrij_lookup_hadith` — Edition-aware lossless Bukhari / Muslim / Nawawi 40 lookup (`scheme`: `default`, `arabic`, `sequential`)
+- `takhrij_search_dua` — Search 60 canonical Ma'thur duas by occasion, title, meaning, or transliteration
+- `takhrij_get_advisory` — Fetch scholarly citations and authentic alternatives by `MWD-YYYY-NNNN` ID
+- `takhrij_stats` — Embedded corpus and advisory database counts
 
-### 3. Rust Library (`takhrij-core`)
+Official MCP Registry verification token: `mcp-name: io.github.codercor/takhrij`
+
+---
+
+## GitHub Action (CI & Code Scanning)
+
+Lint documentation, translations, or LLM-generated fixtures in pull requests and upload SARIF 2.1.0 diagnostics directly to GitHub Code Scanning:
+
+```yaml
+- name: Lint religious citations with takhrij
+  uses: codercor/takhrij@v2
+  with:
+    file: docs/guide.md
+    sarif-file: takhrij.sarif
+    fail-on-error: true
+```
+
+---
+
+## Rust Library (`takhrij-core`)
+
+```toml
+[dependencies]
+takhrij-core = "2.0"
+```
 
 ```rust
 use takhrij_core::TakhrijEngine;
+use takhrij_core::types::{HadithNumberScheme, OverallVerdict};
 
-fn main() {
-    let engine = TakhrijEngine::global();
-    let report = engine.verify("Hasbinallah ve nimel vekil");
-    println!("verdict={:?} diagnostics={}", report.verdict, report.diagnostics.len());
-}
-```
+let engine = TakhrijEngine::global();
+let report = engine.verify("Quran 2:255: قُلْ هُوَ ٱللَّهُ أَحَدٌ");
+assert_eq!(report.verdict, OverallVerdict::Flagged);
 
-### 4. Offline WASM Web Demo & Chrome/Edge Extension
-
-Try it live with zero server calls at **[codercor.github.io/takhrij](https://codercor.github.io/takhrij/)**, or build locally:
-
-```bash
-wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
-python3 -m http.server 8080 --directory web
-```
-
-To install the offline **Manifest V3 Chrome/Edge/Brave Extension** (`extension/`):
-1. Download `takhrij-extension-v1.0.0.zip` from [GitHub Releases](https://github.com/codercor/takhrij/releases/tag/v1.0.0) (or copy `web/pkg` into `extension/pkg`).
-2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder.
-3. Highlight any text on WhatsApp Web, X, or ChatGPT → right-click → **Verify selected text with takhrij**.
-
----
-
-## Workspace Architecture
-
-```text
-takhrij/
-├── crates/
-│   ├── takhrij-core/     # Pure Rust engine + build.rs advisory validator + embedded zlib corpora
-│   ├── takhrij-cli/      # `takhrij` CLI (clippy ANSI, JSON, SARIF 2.1.0, 6-tool stdio MCP server)
-│   └── takhrij-wasm/     # wasm-bindgen bindings for offline browser & extension execution
-├── data/
-│   ├── quran/            # Verbatim Tanzil Uthmani (6,236 verses), Pickthall, Elmalılı, 114-surah metadata
-│   ├── mathur/           # 60 canonical Quranic + Sahih/Hasan prophetic duas (core_duas.toml)
-│   ├── citations/        # Canonical Hadith collection numbering bounds (12 collections)
-│   └── advisories/       # 75 standalone CVE-style Open Mawdu'at advisories (MWD-2026-0001..0075.toml)
-├── extension/            # Offline Manifest V3 Chrome/Edge/Brave browser extension
-├── web/                  # Offline WebAssembly web app deployed to GitHub Pages
-├── bench/                # 150-case CrossLingual-Takhrij-Bench dataset & reproducible runner
-└── scripts/              # Verbatim Tanzil SHA-256 verification & asset packers
+let muslim_2699 = engine.lookup_hadith_records("muslim", "2699", HadithNumberScheme::Default);
+assert_eq!(muslim_2699.len(), 2); // 2699.01 (seq 6853) & 2699.02 (seq 6854)
 ```
 
 ---
 
-## Scholarly Integrity & Licensing
+## Measured Benchmarks & Scope
 
-- **Non-Sectarian Scope:** `takhrij` strictly verifies **textual integrity, bibliographic citation bounds, and consensus *takhrij* provenance** — never taking sides in legitimate *fiqh* (*madhhab*) or theological disputes.
-- **License Hygiene:** Source code is **MIT Licensed** ([`LICENSE`](LICENSE)). Scriptural texts, classical Arabic hadith matns, and scholarly metadata follow strict separation and attribution documented in [`DATA_LICENSES.md`](DATA_LICENSES.md).
-- **Tanzil Attribution:** The Arabic Quranic text is distributed verbatim from the [Tanzil Project](https://tanzil.net/) (CC BY 3.0, unmodified).
-- **Contribute an Advisory:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit a new `MWD-YYYY-NNNN.toml` advisory via Pull Request.
+Reproduce locally with `cargo test --workspace` and `python3 bench/run_bench.py --all` (full details in [bench/RESULTS.md](bench/RESULTS.md)):
+
+- **Exhaustive Quran Round-Trip:** `6,236 / 6,236` (100.0%)
+- **Standard Suite (`bench/dataset.jsonl`):** `150 / 150` | Benign false-accusation: `0.00%` | False-verification: `0.00%` | Steady-state p50: **`0.43 ms`**
+- **Adversarial Regression Suite (`bench/adversarial.jsonl`):** `52 / 52` | Benign false-accusation: `0.00%` | False-verification: `0.00%` | Steady-state p50: **`1.08 ms`**
+- **WebAssembly (Microsoft Edge headless):** `4.0 MB` `.wasm` | Init: `16–38 ms` | JS heap: `2.2 MB` | Manifest V3 extension verified offline with `0` runtime errors
+
+### Explicit Limitations
+
+- **Textual provenance only:** `takhrij` checks wording and citations against embedded texts; it does not evaluate isnad chains or issue religious rulings (fatwa).
+- **Hadith full-text coverage:** Full-text Arabic matching covers **Sahih al-Bukhari** (7,580), **Sahih Muslim** (7,360), and **Forty Hadith of al-Nawawi** (42). The other 9 collections in `data/citations/hadith_collections.toml` receive citation-bounds checks only.
+- **Advisory database bounds:** Fabrications outside the 75 TOML entries in `data/advisories/` are not flagged unless they contain corrupted Arabic scripture or invalid citations. Contributions with primary scholarly citations are welcome via pull request.
+
+---
+
+## Live Demo Preview
+
+<p align="center">
+  <a href="https://codercor.github.io/takhrij/">
+    <img src="web/share.jpg" alt="takhrij offline WebAssembly verifier demo" width="860" />
+  </a>
+</p>
+
+---
+
+## Data Licenses & Attribution
+
+Code is licensed under the **MIT License** ([LICENSE](LICENSE)). Bundled datasets carry explicit upstream attributions and SHA-256 hashes in [DATA_LICENSES.md](DATA_LICENSES.md):
+
+- **Quran Uthmani Text (6,236 verses):** Verbatim from [Tanzil Project (`tanzil.net`)](https://tanzil.net/), **CC BY 3.0** — modification of the Quranic text is prohibited.
+- **Surah Metadata:** Derived from Tanzil Metadata (`quran-data.xml`, CC BY 3.0) + multilingual alias extensions.
+- **Quran Translations:** Pickthall (EN, 1930) and Elmalılı Hamdi Yazır (TR) obtained via [Tanzil Translations](https://tanzil.net/trans/). Note that Tanzil's translation portal specifies personal/non-commercial distribution; commercial redistributors should review [DATA_LICENSES.md](DATA_LICENSES.md#translation-redistribution-notice).
+- **Classical Arabic Hadiths (14,982 records):** Public-domain classical Arabic matns via [`fawazahmed0/hadith-api@1`](https://github.com/fawazahmed0/hadith-api) (The Unlicense).
+- **Open Mawdu'at Advisory Database (75 entries):** Original structured TOML records (CC BY 4.0 / MIT) referencing classical *Mawdu'at* literature and institutional scholarly sources.

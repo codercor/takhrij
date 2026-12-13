@@ -1,7 +1,7 @@
 import init, {
   corpus_stats,
   list_advisories,
-  lookup_hadith,
+  lookup_hadith_all,
   lookup_quran,
   phonetic_skeleton,
   search_mathur,
@@ -49,6 +49,7 @@ let activeMode = "inspect";
 let wasmReady = false;
 let allAdvisories = [];
 let lastReport = null;
+let lastLookupText = "";
 let diagPage = 0;
 let advPage = 0;
 let currentBlocks = [];
@@ -81,7 +82,7 @@ function setChip(kind, text) {
   chip.className =
     kind === "flagged"
       ? "d-chip d-chip--err"
-      : kind === "caution"
+      : kind === "caution" || kind === "partially_verified"
       ? "d-chip d-chip--warn"
       : "d-chip";
 }
@@ -132,8 +133,10 @@ function runVerify() {
 
   const labels = {
     verified: lang === "tr" ? "Doğrulandı" : "Verified",
+    partially_verified: lang === "tr" ? "Kısmen Doğrulandı" : "Partially Verified",
     flagged: lang === "tr" ? "Hatalı / Uydurma" : "Flagged",
-    caution: lang === "tr" ? "Zayıf Lafız" : "Caution",
+    caution: lang === "tr" ? "Uyarı / Dikkat" : "Caution",
+    suggested_match: lang === "tr" ? "Fonetik Öneri" : "Suggested Match",
     personal_or_unattributed: lang === "tr" ? "Şahsi / Nispetsiz" : "Personal",
   };
   setChip(report.verdict, labels[report.verdict] || report.verdict);
@@ -165,14 +168,20 @@ function runVerify() {
             .join("")}</div>`
         : "";
 
+    const altHtml =
+      d.alternative_references && d.alternative_references.length
+        ? `<div class="diag-cite">${lang === "tr" ? "Diğer kayıtlar: " : "Also in: "}${esc(d.alternative_references.join(", "))}</div>`
+        : "";
+
     return `<article class="diag-item ${esc(d.severity)}">
       <div class="diag-head">
         <span class="diag-code">[${esc(d.code)}]</span>
         <span class="diag-title">${esc(title)}</span>
       </div>
       <p class="diag-msg">${esc(msg)}</p>
-      ${d.canonical_arabic ? `<div class="diag-ar">${esc(d.canonical_arabic.slice(0, 160))}${d.canonical_arabic.length > 160 ? "…" : ""}</div>` : ""}
+      ${d.canonical_arabic ? `<div class="diag-ar">${esc(d.canonical_arabic.slice(0, 180))}${d.canonical_arabic.length > 180 ? "…" : ""}</div>` : ""}
       ${diffHtml}
+      ${altHtml}
       ${sug ? `<div class="diag-cite">${esc(sug)}</div>` : ""}
     </article>`;
   });
@@ -187,6 +196,7 @@ function updatePhonetic() {
   $("skel-lat").textContent = lat;
   setChip("verified", lang === "tr" ? "Fonetik Lab" : "Phonetic Lab");
   $("verdict-meta").textContent = `${ar.length} vs ${lat.length} consonants`;
+  lastLookupText = `Arabic skeleton: ${ar}\nLatin skeleton: ${lat}`;
   diagPage = 0;
   currentBlocks = [
     `<article class="diag-item verified">
@@ -206,40 +216,79 @@ function runLookupOrDua() {
   const qDua = $("dua-search").value.trim();
   const rawRef = $("direct-ref").value.trim();
   const blocks = [];
+  const plainLines = [];
+  let hadRefError = false;
 
-  if (rawRef && rawRef.includes(":")) {
-    const [left, right] = rawRef.split(":").map((s) => s.trim());
-    if (/^\d+$/.test(left) && /^\d+$/.test(right)) {
-      const res = lookup_quran(Number(left), Number(right));
-      if (res) {
+  if (rawRef) {
+    const parts = rawRef.split(":").map((s) => s.trim());
+    if (parts.length === 2 && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1])) {
+      const s = Number(parts[0]);
+      const a = Number(parts[1]);
+      const res = s <= 65535 && a <= 65535 ? lookup_quran(s, a) : null;
+      if (res && res.verse && res.surah) {
         blocks.push(`<article class="diag-item verified">
           <div class="diag-head"><span class="diag-code">[QURAN ${res.verse.surah}:${res.verse.ayah}]</span><span class="diag-title">${esc(lang === "tr" ? res.surah.name_tr : res.surah.name_en)} (${esc(res.surah.name_ar)})</span></div>
           <div class="diag-ar">${esc(res.verse.text_ar)}</div>
           <p class="diag-msg">${esc(lang === "tr" ? res.verse.text_tr : res.verse.text_en)}</p>
         </article>`);
-      }
-    } else if (/^\d+$/.test(right)) {
-      const h = lookup_hadith(left, Number(right));
-      if (h) {
-        blocks.push(`<article class="diag-item verified">
-          <div class="diag-head"><span class="diag-code">[${esc(h.collection.toUpperCase())} #${h.number}]</span><span class="diag-title">${lang === "tr" ? "Klasik Arapça Sahih Hadis Metni" : "Classical Arabic Sahih Hadith Matn"}</span></div>
-          <div class="diag-ar">${esc(h.text_ar.slice(0, 220))}${h.text_ar.length > 220 ? "…" : ""}</div>
+        plainLines.push(`Quran ${res.verse.surah}:${res.verse.ayah} (${res.surah.name_en})\n${res.verse.text_ar}\n${lang === "tr" ? res.verse.text_tr : res.verse.text_en}`);
+      } else {
+        hadRefError = true;
+        blocks.push(`<article class="diag-item error">
+          <div class="diag-head"><span class="diag-code">[QUR-INVALID-REF]</span><span class="diag-title">${lang === "tr" ? "Geçersiz Ayet Referansı" : "Out-of-bounds Quran Reference"}</span></div>
+          <p class="diag-msg">${esc(rawRef)} — ${lang === "tr" ? "Kur'an'da bu sure/ayet bulunamadı." : "Surah or ayah is out of bounds."}</p>
         </article>`);
       }
+    } else if (
+      (parts.length === 2 && /^[0-9]+(?:\.[0-9]+|[a-zA-Z])?$/.test(parts[1])) ||
+      (parts.length === 3 && /^(seq|sequential|ar|arabic)$/i.test(parts[1]) && /^[0-9]+(?:\.[0-9]+|[a-zA-Z])?$/.test(parts[2]))
+    ) {
+      const coll = parts[0];
+      const scheme = parts.length === 3 ? parts[1] : "default";
+      const num = parts.length === 3 ? parts[2] : parts[1];
+      const res = lookup_hadith_all(coll, num, scheme);
+      if (res && res.records && res.records.length) {
+        for (const h of res.records) {
+          const disp = h.arabic_number || h.hadith_number;
+          const sub = h.arabic_number && h.arabic_number !== h.hadith_number ? ` (seq #${h.hadith_number})` : "";
+          const label = h.collection === "nawawi40" ? "Forty Hadith of al-Nawawi" : h.collection.toUpperCase();
+          blocks.push(`<article class="diag-item verified">
+            <div class="diag-head"><span class="diag-code">[${esc(label)} #${esc(disp)}${esc(sub)}]</span><span class="diag-title">${lang === "tr" ? "Klasik Arapça Hadis Metni" : "Classical Arabic Hadith Matn"}</span></div>
+            <div class="diag-ar">${esc(h.text_ar.slice(0, 260))}${h.text_ar.length > 260 ? "…" : ""}</div>
+          </article>`);
+          plainLines.push(`${label} #${disp}${sub}\n${h.text_ar}`);
+        }
+      } else {
+        hadRefError = true;
+        blocks.push(`<article class="diag-item error">
+          <div class="diag-head"><span class="diag-code">[HAD-NOT-FOUND]</span><span class="diag-title">${lang === "tr" ? "Hadis Kaydı Bulunamadı" : "Hadith Not Found"}</span></div>
+          <p class="diag-msg">${esc(rawRef)} — ${lang === "tr" ? "Desteklenen çevrimdışı koleksiyonlar: bukhari, muslim, nawawi40 (sıralı Müslim için muslim:seq:6853)." : "Supported offline collections: bukhari, muslim, nawawi40 (use muslim:seq:6853 for sequential Muslim IDs)."}</p>
+        </article>`);
+      }
+    } else {
+      hadRefError = true;
+      blocks.push(`<article class="diag-item error">
+        <div class="diag-head"><span class="diag-code">[INVALID-FORMAT]</span><span class="diag-title">${lang === "tr" ? "Geçersiz Sorgu Biçimi" : "Invalid Reference Format"}</span></div>
+        <p class="diag-msg">${lang === "tr" ? "Örnek biçimler: 2:255, bukhari:6306, muslim:2699, muslim:seq:6853, nawawi40:1" : "Expected formats: 2:255, bukhari:6306, muslim:2699, muslim:seq:6853, nawawi40:1"}</p>
+      </article>`);
     }
   }
 
-  const duas = search_mathur(qDua).slice(0, 6);
-  for (const d of duas) {
-    blocks.push(`<article class="diag-item info">
-      <div class="diag-head"><span class="diag-code">[${esc(d.id)}]</span><span class="diag-title">${esc(lang === "tr" ? d.title_tr : d.title_en)}</span></div>
-      <div class="diag-ar">${esc(d.arabic)}</div>
-      <p class="diag-msg">${esc(lang === "tr" ? d.meaning_tr : d.meaning_en)}</p>
-      <div class="diag-cite">${esc(d.source)} · ${esc(d.grade)}</div>
-    </article>`);
+  if (qDua || (!rawRef && !hadRefError)) {
+    const duas = search_mathur(qDua).slice(0, 6);
+    for (const d of duas) {
+      blocks.push(`<article class="diag-item info">
+        <div class="diag-head"><span class="diag-code">[${esc(d.id)}]</span><span class="diag-title">${esc(lang === "tr" ? d.title_tr : d.title_en)}</span></div>
+        <div class="diag-ar">${esc(d.arabic)}</div>
+        <p class="diag-msg">${esc(lang === "tr" ? d.meaning_tr : d.meaning_en)}</p>
+        <div class="diag-cite">${esc(d.source)} · ${esc(d.grade)}</div>
+      </article>`);
+      plainLines.push(`[${d.id}] ${d.title_en}\n${d.arabic}\n${d.source}`);
+    }
   }
 
-  setChip("verified", lang === "tr" ? "Çevrimdışı Sorgu" : "Offline Lookup");
+  lastLookupText = plainLines.join("\n\n");
+  setChip(hadRefError ? "flagged" : "verified", hadRefError ? (lang === "tr" ? "Bulunamadı" : "Not Found") : (lang === "tr" ? "Çevrimdışı Sorgu" : "Offline Lookup"));
   $("verdict-meta").textContent = `${blocks.length} results`;
   diagPage = 0;
   currentBlocks = blocks;
@@ -309,6 +358,9 @@ function switchMode(mode) {
 }
 
 function buildReplyText() {
+  if (activeMode !== "inspect") {
+    return lastLookupText ? `${lastLookupText}\n\nRetrieved offline with takhrij (https://github.com/codercor/takhrij)` : "";
+  }
   if (!lastReport || !lastReport.diagnostics.length) return "";
   const lines = [
     lang === "tr"
@@ -349,23 +401,50 @@ function initNavHighlight() {
   update();
 }
 
-async function boot() {
+let wasmBootPromise = null;
+
+async function ensureWasm() {
+  if (wasmReady) return;
+  if (wasmBootPromise) return wasmBootPromise;
+  wasmBootPromise = (async () => {
+    const t0 = performance.now();
+    try {
+      await init();
+      wasmReady = true;
+      const ms = Math.round(performance.now() - t0);
+      const st = corpus_stats();
+      $("wasm-status").textContent = `WASM ready (${ms} ms)`;
+      $("corpus-summary").textContent = `${st.quran_verses.toLocaleString()} verses · ${st.sahih_hadiths.toLocaleString()} hadiths · ${st.mawdu_advisories} CVEs`;
+      allAdvisories = list_advisories();
+      renderAdvisories();
+      if (!$("input-text").value.trim()) {
+        $("input-text").value = PRESETS.llm_hallucination;
+      }
+      if (activeMode === "inspect") runVerify();
+      else if (activeMode === "phonetic") updatePhonetic();
+      else runLookupOrDua();
+    } catch (err) {
+      $("wasm-status").textContent = "WASM unavailable";
+      $("output-list").innerHTML = `<p class="wasm-meta">Failed to load WASM: ${esc(err)}</p>`;
+    }
+  })();
+  return wasmBootPromise;
+}
+
+function boot() {
   initNavHighlight();
-  const t0 = performance.now();
-  try {
-    await init();
-    wasmReady = true;
-    const ms = Math.round(performance.now() - t0);
-    const st = corpus_stats();
-    $("wasm-status").textContent = `WASM ready (${ms} ms)`;
-    $("corpus-summary").textContent = `${st.quran_verses.toLocaleString()} verses · ${st.sahih_hadiths.toLocaleString()} hadiths · ${st.mawdu_advisories} CVEs`;
-    allAdvisories = list_advisories();
-    renderAdvisories();
-    $("input-text").value = PRESETS.llm_hallucination;
-    runVerify();
-  } catch (err) {
-    $("wasm-status").textContent = "WASM unavailable";
-    $("output-list").innerHTML = `<p class="wasm-meta">Failed to load WASM: ${esc(err)}</p>`;
+  $("input-text").value = PRESETS.llm_hallucination;
+  $("wasm-status").textContent = "Offline WASM · click to verify locally";
+
+  const triggerBoot = () => {
+    ensureWasm();
+  };
+
+  for (const ev of ["pointerdown", "click", "keydown", "focusin"]) {
+    window.addEventListener(ev, triggerBoot, { once: true, passive: true });
+  }
+  if (window.location.hash === "#verify" || window.location.hash === "#advisories") {
+    triggerBoot();
   }
 }
 
@@ -395,7 +474,8 @@ document.querySelectorAll(".preset-btn[data-ref]").forEach((b) => {
   });
 });
 
-$("run-action-btn").addEventListener("click", () => {
+$("run-action-btn").addEventListener("click", async () => {
+  await ensureWasm();
   if (activeMode === "inspect") runVerify();
   else if (activeMode === "phonetic") updatePhonetic();
   else runLookupOrDua();

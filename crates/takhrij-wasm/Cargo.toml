@@ -13,6 +13,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 takhrij-core = { path = "../takhrij-core" }
+serde.workspace = true
 wasm-bindgen.workspace = true
 serde-wasm-bindgen.workspace = true
 serde_json.workspace = true

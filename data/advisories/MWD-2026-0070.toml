@@ -1,12 +1,12 @@
 id = "MWD-2026-0070"
-title = "'Haste Is from Satan' (Weak Chain Context vs. Authentic Praise of Deliberation)"
-title_tr = "'Acele Şeytandandır / Acele İşe Şeytan Karışır' (Zayıf Senet vs. Sahih Teenni)"
+title = "'Haste Is from Satan' (Disputed Chain Routes vs. Unanimously Agreed Sahih Muslim 17)"
+title_tr = "'Acele Şeytandandır' (Farklı Tariklerde İhtilaf vs. Müslim 17'deki Sahih Teenni)"
 verdict = "weak_with_authentic_alt"
 category = "hadith"
 severity = "info"
 
-summary_en = "The narration 'al-ta'anni min Allah wal-'ajalah min al-shaytan' (Tirmidhi 2012 / Bayhaqi) has weak chains according to several hadith critics, whereas the virtue of calmness, gentleness, and deliberation is authentically established in Sahih Muslim 17."
-summary_tr = "'Teenni Allah'tan, acele şeytandandır' rivayetinin (Tirmizî 2012) senedi zayıf değerlendirilmiştir; ancak vakar, yumuşaklık ve teenninin (ağırbaşlılığın) fazileti Sahih-i Müslim 17'de kesin olarak sabittir."
+summary_en = "The narration 'al-ta'anni min Allah wal-'ajalah min al-shaytan' has a weak chain in Jami' at-Tirmidhi #2012 (via Sahl ibn Sa'd), though a separate transmission via Anas (Abu Ya'la / al-Bayhaqi) was graded hasan by al-Albani (al-Silsilah al-Sahihah #1795). For unanimously agreed wording, cite Sahih Muslim #17."
+summary_tr = "'Teenni Allah'tan, acele şeytandandır' rivayetinin Tirmizî #2012 tariki zayıf değerlendirilmiştir; ancak Enes (r.a.) tariki (Ebû Ya'lâ / Beyhakî) bazı muhaddislerce hasen sayılmıştır (Elbânî, es-Silsiletü's-Sahîha #1795). İttifakla sahih lafız için Sahih-i Müslim #17 nakledilebilir."
 
 arabic_patterns = [
     "العجلة من الشيطان والتأني من الله",
@@ -24,8 +24,9 @@ keyword_groups = [
 ]
 
 citations = [
-    "Al-Albani, Silsilah al-Da'ifah (#1795 — da'if chain)",
-    "Authentic counterpart: Sahih Muslim 17 ('Indeed you have two qualities that Allah loves: forbearance and deliberation')",
+    "Jami' at-Tirmidhi #2012 (Sahl ibn Sa'd route graded da'if in Tirmidhi's transmission)",
+    "Al-Albani, al-Silsilah al-Sahihah (#1795 — grades the separate Anas route in Abu Ya'la / al-Bayhaqi hasan)",
+    "Unanimously agreed counterpart: Sahih Muslim #17 ('Indeed you have two qualities that Allah loves: forbearance and deliberation')",
 ]
 
 authentic_alternative_en = "Cite Sahih Muslim 17 ('Allah loves forbearance [hilm] and deliberation [anah]')."

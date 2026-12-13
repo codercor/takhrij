@@ -20,7 +20,7 @@ latin_patterns = [
 keyword_groups = [
     ["cennet", "analarin", "ayaklari"],
     ["cennet", "annelerin", "ayaklari"],
-    ["paradise", "feet", "mothers"],
+    ["paradise", "under", "feet", "mothers"],
 ]
 
 citations = [

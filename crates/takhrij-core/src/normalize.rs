@@ -8,6 +8,60 @@ pub struct NormalizedArabic {
     pub orig_byte_offsets: Vec<usize>,
 }
 
+/// Precomputed line-start byte offsets for O(log N) boundary-safe `Span` construction.
+#[derive(Debug, Clone)]
+pub struct LineIndex {
+    line_starts: Vec<usize>,
+}
+
+impl LineIndex {
+    pub fn new(source: &str) -> Self {
+        let mut line_starts = vec![0usize];
+        for (i, b) in source.bytes().enumerate() {
+            if b == b'\n' {
+                line_starts.push(i + 1);
+            }
+        }
+        Self { line_starts }
+    }
+
+    pub fn line_col(&self, source: &str, byte_idx: usize) -> (usize, usize) {
+        let clamped = floor_char_boundary(source, byte_idx);
+        let line_idx = match self.line_starts.binary_search(&clamped) {
+            Ok(i) => i,
+            Err(i) => i.saturating_sub(1),
+        };
+        let line_start = self.line_starts[line_idx];
+        let col = source[line_start..clamped].chars().count() + 1;
+        (line_idx + 1, col)
+    }
+
+    pub fn make_span(&self, source: &str, start: usize, end: usize) -> Span {
+        let clamped_start = floor_char_boundary(source, start);
+        let clamped_end = floor_char_boundary(source, end.max(clamped_start));
+        let (line, column) = self.line_col(source, clamped_start);
+        let (end_line, end_column) = self.line_col(source, clamped_end);
+        Span {
+            start: clamped_start,
+            end: clamped_end,
+            line,
+            column,
+            end_line,
+            end_column,
+        }
+    }
+}
+
+/// MSRV-1.85-safe floor char boundary helper.
+#[inline]
+pub fn floor_char_boundary(s: &str, mut idx: usize) -> usize {
+    idx = idx.min(s.len());
+    while idx > 0 && !s.is_char_boundary(idx) {
+        idx -= 1;
+    }
+    idx
+}
+
 /// Returns true if `c` is an Arabic diacritic, Quranic annotation sign, tatweel,
 /// or zero-width invisible character that should be stripped during orthography normalization.
 #[inline]
@@ -29,7 +83,10 @@ pub fn is_arabic_ignorable(c: char) -> bool {
 #[inline]
 pub fn is_arabic_letter(c: char) -> bool {
     let u = c as u32;
-    matches!(u, 0x0621..=0x063A | 0x0641..=0x064A | 0x0671 | 0x06A9 | 0x06CC | 0x06C1 | 0x06BE)
+    matches!(
+        u,
+        0x0621..=0x063A | 0x0641..=0x064A | 0x0671 | 0x06A9 | 0x06CC | 0x06C1 | 0x06BE | 0xFDF2
+    )
 }
 
 #[inline]
@@ -58,21 +115,29 @@ pub fn normalize_arabic_char(c: char) -> Option<char> {
         'ة' | 'ہ' | 'ھ' => Some('ه'),
         'ؤ' => Some('و'),
         'ک' => Some('ك'),
-        // Drop standalone hamza only if it's purely orthographic? Keep 'ء' for words like ماء/دعاء
-        c if is_arabic_letter(c) => Some(c),
+        c if is_arabic_letter(c) && c != '\u{FDF2}' => Some(c),
         c if c.is_whitespace() => Some(' '),
         _ => None,
     }
 }
 
 /// Normalizes Arabic text while tracking exact byte offsets into the source string.
-/// Collapses consecutive spaces and trims leading/trailing whitespace.
+/// Expands the Allah ligature `U+FDF2` (`ﷲ`) into `الله`, collapses consecutive spaces,
+/// and trims leading/trailing whitespace.
 pub fn normalize_arabic_with_offsets(input: &str) -> NormalizedArabic {
     let mut text = String::with_capacity(input.len());
     let mut offsets = Vec::with_capacity(input.len() / 2);
     let mut last_was_space = true;
 
     for (byte_idx, c) in input.char_indices() {
+        if c == '\u{FDF2}' {
+            for ch in ['ا', 'ل', 'ل', 'ه'] {
+                text.push(ch);
+                offsets.push(byte_idx);
+            }
+            last_was_space = false;
+            continue;
+        }
         if let Some(norm) = normalize_arabic_char(c) {
             if norm == ' ' {
                 if !last_was_space {
@@ -105,20 +170,22 @@ pub fn normalize_arabic(input: &str) -> String {
 }
 
 /// Normalizes Uthmani Quranic script into modern Imlai-compatible Arabic so user/LLM
-/// quotations in standard Arabic keyboard spelling match Tanzil Uthmani cleanly:
-/// - Expands Uthmani dagger-alef (`U+0670`) to full `ا` (e.g. `ٱلْعَٰلَمِينَ` -> `العالمين`,
-///   `ٱلسَّلَٰمُ` -> `السلام`, `ٱلسَّمَٰوَٰتِ` -> `السماوات`, `ٱلْكِتَٰبُ` -> `الكتاب`),
-///   except for the small closed set of Arabic words that omit alef in standard Imlai
-///   (`الله`, `الرحمن`, `اله`, `ذلك`, `هذا`, `هذه`, `هؤلاء`, `لكن`, `اولئك`, `طه`).
-/// - Maps Uthmani waw-for-alef spellings (`الصلوة` -> `الصلاة`, `الزكوة`, `الحيوة`).
+/// quotations in standard Arabic keyboard spelling match Tanzil Uthmani cleanly.
 pub fn normalize_arabic_imla_tolerant(input: &str) -> String {
-    let mut expanded = String::with_capacity(input.len());
-    for raw_word in input.split_whitespace() {
+    let pre = if input.contains('\u{FDF2}') {
+        std::borrow::Cow::Owned(input.replace('\u{FDF2}', "الله"))
+    } else {
+        std::borrow::Cow::Borrowed(input)
+    };
+    let mut expanded = String::with_capacity(pre.len());
+    for raw_word in pre.split_whitespace() {
+        let stripped = normalize_arabic(raw_word);
+        if stripped.is_empty() {
+            continue;
+        }
         if !expanded.is_empty() {
             expanded.push(' ');
         }
-        // Check stripped form against the closed Imlai alef-omitting list
-        let stripped = normalize_arabic(raw_word);
         let omit_dagger = matches!(
             stripped.as_str(),
             "الله"
@@ -167,8 +234,6 @@ pub fn normalize_arabic_imla_tolerant(input: &str) -> String {
         let chars: Vec<char> = raw_word.chars().collect();
         for (idx, &c) in chars.iter().enumerate() {
             if c == '\u{0670}' {
-                // Skip dagger alef on omitted-alef words OR when sitting directly over alif maqsura `ىٰ`
-                // (e.g. مُوسَىٰ / عَلَىٰ / هُدًى) or directly after `ا`
                 let prev = idx.checked_sub(1).and_then(|p| chars.get(p)).copied();
                 let is_on_maqsura_or_alef =
                     matches!(prev, Some('ى' | 'ا' | 'أ' | 'إ' | 'آ' | 'ٱ' | 'و'));
@@ -220,6 +285,185 @@ pub fn normalize_arabic_imla_tolerant(input: &str) -> String {
     expanded
 }
 
+/// Conservative Quran vocalization (harakat) conflict detector.
+///
+/// Compares explicitly supplied short vowels (fatha `U+064E`, damma `U+064F`, kasra `U+0650`)
+/// against the bundled Tanzil Uthmani reference on unambiguously aligned 1-to-1 base letters only.
+/// Ignores missing marks, ambiguous alignments (e.g. Uthmani vs Imlai letter counts),
+/// dagger alif, recitation annotations, tanwin, shadda, and sukun.
+pub fn has_quran_harakat_conflict(input: &str, canonical_uthmani: &str) -> bool {
+    let has_short_vowel = input
+        .chars()
+        .any(|c| matches!(c, '\u{064E}' | '\u{064F}' | '\u{0650}'));
+    if !has_short_vowel {
+        return false;
+    }
+
+    let in_pre = if input.contains('\u{FDF2}') {
+        input.replace('\u{FDF2}', "الله")
+    } else {
+        input.to_string()
+    };
+    let in_tokens: Vec<(&str, String)> = in_pre
+        .split_whitespace()
+        .map(|w| (w, normalize_arabic_imla_tolerant(w)))
+        .filter(|(_, n)| !n.is_empty())
+        .collect();
+    let canon_tokens: Vec<(&str, String)> = canonical_uthmani
+        .split_whitespace()
+        .map(|w| (w, normalize_arabic_imla_tolerant(w)))
+        .filter(|(_, n)| !n.is_empty())
+        .collect();
+
+    if in_tokens.is_empty() || canon_tokens.is_empty() {
+        return false;
+    }
+
+    // Strip leading Basmala from input if canonical does not start with it (or vice versa)
+    let in_slice = strip_leading_basmala_tokens(&in_tokens);
+    let canon_slice = strip_leading_basmala_tokens(&canon_tokens);
+
+    // Try aligned contiguous window on full tokens first, then on Basmala-stripped tokens
+    let check_slices = |a: &[(&str, String)], b: &[(&str, String)]| -> Option<bool> {
+        if a.is_empty() || a.len() > b.len() {
+            return None;
+        }
+        let mut found_alignment = false;
+        let mut all_conflict = true;
+        for start in 0..=(b.len() - a.len()) {
+            let matches_norm = a
+                .iter()
+                .zip(&b[start..start + a.len()])
+                .all(|((_, na), (_, nb))| na == nb);
+            if !matches_norm {
+                continue;
+            }
+            found_alignment = true;
+            let mut this_conflict = false;
+            for ((raw_in, _), (raw_canon, _)) in a.iter().zip(&b[start..start + a.len()]) {
+                if word_harakat_conflicts(raw_in, raw_canon) {
+                    this_conflict = true;
+                    break;
+                }
+            }
+            if !this_conflict {
+                all_conflict = false;
+                break;
+            }
+        }
+        if found_alignment {
+            Some(all_conflict)
+        } else {
+            None
+        }
+    };
+
+    if let Some(res) = check_slices(&in_tokens, &canon_tokens) {
+        return res;
+    }
+    if let Some(res) = check_slices(in_slice, canon_slice) {
+        return res;
+    }
+    false
+}
+
+fn strip_leading_basmala_tokens<'a>(tokens: &'a [(&'a str, String)]) -> &'a [(&'a str, String)] {
+    if tokens.len() > 4
+        && tokens[0].1 == "بسم"
+        && tokens[1].1 == "الله"
+        && tokens[2].1 == "الرحمن"
+        && tokens[3].1 == "الرحيم"
+    {
+        &tokens[4..]
+    } else {
+        tokens
+    }
+}
+
+fn extract_base_vowels(word: &str) -> Vec<(char, Option<u8>)> {
+    let mut seq: Vec<(char, Option<u8>)> = Vec::new();
+    for c in word.chars() {
+        match c {
+            '\u{064E}' => {
+                if let Some(last) = seq.last_mut() {
+                    last.1 = Some(1); // Fatha
+                }
+            }
+            '\u{064F}' => {
+                if let Some(last) = seq.last_mut() {
+                    last.1 = Some(2); // Damma
+                }
+            }
+            '\u{0650}' => {
+                if let Some(last) = seq.last_mut() {
+                    last.1 = Some(3); // Kasra
+                }
+            }
+            // Ignore tanwin, shadda, sukun, dagger alif, waqf, tatweel, etc.
+            ch if is_arabic_ignorable(ch) => {}
+            ch => {
+                if let Some(base) = normalize_arabic_char(ch) {
+                    if base != ' ' {
+                        seq.push((base, None));
+                    }
+                }
+            }
+        }
+    }
+    seq
+}
+
+fn word_harakat_conflicts(raw_in: &str, raw_canon: &str) -> bool {
+    let in_seq = extract_base_vowels(raw_in);
+    let canon_seq = extract_base_vowels(raw_canon);
+    if in_seq.is_empty() || in_seq.len() != canon_seq.len() {
+        return false;
+    }
+    if !in_seq
+        .iter()
+        .zip(&canon_seq)
+        .all(|((b1, _), (b2, _))| b1 == b2)
+    {
+        return false;
+    }
+    for ((_, v_in), (_, v_canon)) in in_seq.iter().zip(&canon_seq) {
+        if let (Some(a), Some(b)) = (v_in, v_canon) {
+            if a != b {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Converts Arabic-Indic (`٠-٩`) and Extended Arabic-Indic (`۰-۹`) digits into ASCII `0-9`,
+/// returning the converted string plus a byte-offset table mapping each byte of the output
+/// back to its starting UTF-8 byte offset in `input` (with a trailing sentinel `input.len()`).
+pub fn convert_arabic_indic_digits(input: &str) -> (String, Vec<usize>) {
+    let mut out = String::with_capacity(input.len());
+    let mut byte_map = Vec::with_capacity(input.len() + 1);
+
+    for (orig_idx, c) in input.char_indices() {
+        let mapped = match c {
+            '\u{0660}'..='\u{0669}' => {
+                char::from_u32(('0' as u32) + (c as u32 - 0x0660)).unwrap_or(c)
+            }
+            '\u{06F0}'..='\u{06F9}' => {
+                char::from_u32(('0' as u32) + (c as u32 - 0x06F0)).unwrap_or(c)
+            }
+            other => other,
+        };
+        let mut buf = [0u8; 4];
+        let encoded = mapped.encode_utf8(&mut buf);
+        for _ in 0..encoded.len() {
+            byte_map.push(orig_idx);
+        }
+        out.push_str(encoded);
+    }
+    byte_map.push(input.len());
+    (out, byte_map)
+}
+
 /// Turkish + English + general Latin ASCII folding & lowercasing.
 /// Preserves single spaces between alphanumeric tokens.
 pub fn normalize_latin(input: &str) -> String {
@@ -243,9 +487,10 @@ pub fn normalize_latin(input: &str) -> String {
             'ẓ' | 'Ẓ' => Some('z'),
             'a'..='z' | '0'..='9' => Some(c),
             'A'..='Z' => Some(c.to_ascii_lowercase()),
-            // Apostrophes inside Arabic transliterations (in'am, ra'd, al-'arsh, kur'an): skip without breaking word!
+            '\u{0660}'..='\u{0669}' => char::from_u32(('0' as u32) + (c as u32 - 0x0660)),
+            '\u{06F0}'..='\u{06F9}' => char::from_u32(('0' as u32) + (c as u32 - 0x06F0)),
+            // Apostrophes inside Arabic transliterations (in'am, ra'd, al-'arsh, kur'an): skip without breaking word
             '\'' | '’' | '‘' | '`' | 'ʿ' | 'ʾ' => continue,
-            // Hyphens become space so "al-baqarah" and "al baqarah" match identically
             '-' | '_' | '/' | ':' | ';' | ',' | '.' | '!' | '?' | '(' | ')' | '[' | ']' | '"'
             | '“' | '”' | '\n' | '\r' | '\t' | ' ' => Some(' '),
             _ => Some(' '),
@@ -270,20 +515,9 @@ pub fn normalize_latin(input: &str) -> String {
     out
 }
 
-/// Computes 1-based line and column for a UTF-8 byte span inside `source`.
+/// Computes 1-based line and column (start + end) for a UTF-8 byte span inside `source`.
 pub fn make_span(source: &str, start: usize, end: usize) -> Span {
-    let clamped_start = start.min(source.len());
-    let clamped_end = end.clamp(clamped_start, source.len());
-    let prefix = &source[..clamped_start];
-    let line = prefix.bytes().filter(|&b| b == b'\n').count() + 1;
-    let last_nl = prefix.rfind('\n').map(|i| i + 1).unwrap_or(0);
-    let column = prefix[last_nl..].chars().count() + 1;
-    Span {
-        start: clamped_start,
-        end: clamped_end,
-        line,
-        column,
-    }
+    LineIndex::new(source).make_span(source, start, end)
 }
 
 /// Extracts contiguous Arabic text spans (with at least `min_arabic_chars` Arabic letters)
@@ -302,13 +536,14 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
                 current_start = Some(idx);
                 arabic_count = 0;
             }
-            if is_arabic_letter(c) {
+            if c == '\u{FDF2}' {
+                arabic_count += 4;
+            } else if is_arabic_letter(c) {
                 arabic_count += 1;
             }
             last_arabic_end = char_end;
             non_arabic_gap = 0;
         } else if current_start.is_some() {
-            // Allow spaces, punctuation, Quranic decorative brackets ﴿ ﴾, quotes inside an Arabic span
             let allowed_bridge = matches!(
                 c,
                 ' ' | '\t'
@@ -321,6 +556,7 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
                     | '﴾'
                     | '('
                     | ')'
+                    | ':'
                     | '.'
                     | ','
                     | '-'
@@ -362,6 +598,35 @@ mod tests {
         let n = normalize_arabic_with_offsets(s);
         assert_eq!(n.text, "بسم الله الرحمن الرحيم");
         assert_eq!(n.text.chars().count(), n.orig_byte_offsets.len());
+    }
+
+    #[test]
+    fn expands_allah_ligature() {
+        assert_eq!(
+            normalize_arabic("بسم ﷲ الرحمن الرحيم"),
+            "بسم الله الرحمن الرحيم"
+        );
+        assert_eq!(
+            normalize_arabic_imla_tolerant("بسم ﷲ الرحمن الرحيم"),
+            "بسم الله الرحمن الرحيم"
+        );
+    }
+
+    #[test]
+    fn conservative_harakat_conflict_catches_anamtu_and_allows_unvocalized() {
+        let canon = "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ";
+        assert!(has_quran_harakat_conflict(
+            "صراط الذين أنعمتُ عليهم غير المغضوب عليهم ولا الضالين",
+            canon
+        ));
+        assert!(!has_quran_harakat_conflict(
+            "صراط الذين أنعمتَ عليهم غير المغضوب عليهم ولا الضالين",
+            canon
+        ));
+        assert!(!has_quran_harakat_conflict(
+            "صراط الذين انعمت عليهم غير المغضوب عليهم ولا الضالين",
+            canon
+        ));
     }
 
     #[test]
