@@ -1,5 +1,7 @@
 # takhrij (تخريج)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+
 **أداة تدقيق ومرجع نصي حتمي تعمل دون إنترنت بلغة Rust للتحقق من الآيات القرآنية، والأحاديث النبوية، وأخطاء الإحالة، والروايات الموضوعة المعروفة.**
 
 [English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**التجربة المباشرة عبر WebAssembly دون إنترنت**](https://codercor.github.io/takhrij/)
