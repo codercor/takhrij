@@ -8,6 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live WASM Demo](https://img.shields.io/badge/Live_Demo-Offline_WASM-2456d6)](https://codercor.github.io/takhrij/)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)
+[![Glama MCP Score](https://glama.ai/mcp/servers/codercor/takhrij/badges/score.svg)](https://glama.ai/mcp/servers/codercor/takhrij)
 
 [English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Live Offline Browser Demo**](https://codercor.github.io/takhrij/)
 
@@ -120,6 +121,14 @@ Available tools:
 - `takhrij_stats` — Embedded corpus and advisory database counts
 
 Official MCP Registry verification token: `mcp-name: io.github.codercor/takhrij`
+
+### Glama MCP Server Listing
+
+[![takhrij MCP server](https://glama.ai/mcp/servers/codercor/takhrij/badge)](https://glama.ai/mcp/servers/codercor/takhrij)
+
+On the [Glama MCP server listing for `codercor/takhrij`](https://glama.ai/mcp/servers/codercor/takhrij), you can:
+- browse all 6 read-only verification tools and inspect the server's quality score
+- test the server online before installing it using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
