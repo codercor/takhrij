@@ -1,0 +1,10 @@
+.git
+.github
+target
+web
+extension
+bench
+docs
+scripts
+*.md
+!DATA_LICENSES.md

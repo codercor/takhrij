@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/codercor/takhrij/actions/workflows/ci.yml/badge.svg)](https://github.com/codercor/takhrij/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/takhrij-cli.svg)](https://crates.io/crates/takhrij-cli)
+[![docs.rs](https://docs.rs/takhrij-core/badge.svg)](https://docs.rs/takhrij-core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live WASM Demo](https://img.shields.io/badge/Live_Demo-Offline_WASM-2456d6)](https://codercor.github.io/takhrij/)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)

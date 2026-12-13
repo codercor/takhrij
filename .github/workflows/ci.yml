@@ -79,3 +79,30 @@ jobs:
         run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
       - name: Report WASM bundle size
         run: ls -lh web/pkg/takhrij_wasm_bg.wasm
+
+  docker-mcp-smoke:
+    name: Docker MCP Container Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build takhrij Docker image
+        run: docker build -t takhrij:ci .
+      - name: Verify stdio MCP JSON-RPC inside container
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"takhrij_lookup_quran","arguments":{"surah":2,"ayah":255}}}' \
+            | docker run --rm -i --network=none takhrij:ci > /tmp/mcp_out.jsonl
+          python3 -c '
+          import json
+          lines = [json.loads(l) for l in open("/tmp/mcp_out.jsonl") if l.strip()]
+          assert len(lines) == 3, f"expected 3 responses, got {len(lines)}"
+          assert lines[0]["result"]["protocolVersion"] == "2025-11-25"
+          tools = {t["name"] for t in lines[1]["result"]["tools"]}
+          assert {"takhrij_verify", "takhrij_lookup_quran", "takhrij_lookup_hadith", "takhrij_search_dua", "takhrij_get_advisory", "takhrij_stats"} <= tools
+          payload = json.loads(lines[2]["result"]["content"][0]["text"])
+          assert payload["verse"]["surah"] == 2 and payload["verse"]["ayah"] == 255
+          assert "Tanzil" in payload["source"] and payload["verse"]["text_ar"]
+          print("Docker --network=none MCP smoke test OK")
+          '
