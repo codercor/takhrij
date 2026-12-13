@@ -26,6 +26,8 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: "v0.13.1"
       - name: Build takhrij-wasm into web/pkg
         run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
       - uses: actions/configure-pages@v5
