@@ -8,6 +8,7 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use takhrij_core::TakhrijEngine;
+use takhrij_core::questions::AnswerReport;
 use takhrij_core::types::{Advisory, HadithNumberScheme, OverallVerdict};
 
 #[derive(Parser)]
@@ -19,6 +20,24 @@ use takhrij_core::types::{Advisory, HadithNumberScheme, OverallVerdict};
 struct Cli {
     #[command(subcommand)]
     command: Commands,
+}
+
+#[derive(clap::Args)]
+struct Question {
+    /// Turkish question, e.g. "Gıybet haram mı?"
+    #[arg(value_parser = nonblank)]
+    question: String,
+    /// Use the preceding answer's topic_id for this follow-up only
+    #[arg(long, value_name = "TOPIC_ID", value_parser = nonblank)]
+    topic: Option<String>,
+}
+
+fn nonblank(text: &str) -> Result<String, &'static str> {
+    if text.trim().is_empty() {
+        Err("expected a nonempty value")
+    } else {
+        Ok(text.to_owned())
+    }
 }
 
 #[derive(Subcommand)]
@@ -48,6 +67,28 @@ enum Commands {
         /// Exit with non-zero code (1) if any Error diagnostic is detected (CI / LLM guardrail mode)
         #[arg(long)]
         fail_on_error: bool,
+        /// Exit 1 for every verdict except verified, including incomplete coverage
+        #[arg(long)]
+        require_verified: bool,
+    },
+    /// Answer a supported Turkish question from the offline corpus or explicitly abstain
+    Ask {
+        #[command(flatten)]
+        query: Question,
+        /// Include the answer status and structured evidence
+        #[arg(long)]
+        json: bool,
+    },
+    /// Replay a question against a complete ask JSON report. Prints {"valid":true|false}
+    VerifyAnswer {
+        #[command(flatten)]
+        query: Question,
+        /// Read the answer from stdin (the default)
+        #[arg(value_name = "-", value_parser = ["-"], conflicts_with = "file")]
+        stdin: Option<String>,
+        /// Read the answer JSON from a file
+        #[arg(short, long, value_name = "PATH")]
+        file: Option<PathBuf>,
     },
     /// Look up a verbatim Tanzil Quran verse (`2:255`) or classical Arabic Hadith (`bukhari:6306`, `muslim:2699`, `muslim:seq:6853`, `nawawi40:1`)
     Lookup {
@@ -102,6 +143,30 @@ enum AdvisoryAction {
     },
 }
 
+fn read_answer(path: Option<&Path>) -> Result<AnswerReport, String> {
+    let reader: Box<dyn Read> = match path {
+        Some(path) => Box::new(
+            fs::File::open(path).map_err(|e| format!("cannot open {}: {e}", path.display()))?,
+        ),
+        None => Box::new(io::stdin().lock()),
+    };
+    // Bound the amount of externally supplied data buffered for a single report.
+    const MAX_BYTES: u64 = 8 * 1024 * 1024;
+    let mut bytes = Vec::new();
+    reader
+        .take(MAX_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|e| format!("cannot read answer: {e}"))?;
+    if bytes.len() as u64 > MAX_BYTES {
+        return Err("answer exceeds 8 MiB".into());
+    }
+    // Parse the struct first so duplicate keys are rejected before conversion to Value.
+    serde_json::from_slice::<AnswerReport>(&bytes)
+        .map_err(|e| format!("invalid answer JSON: {e}"))?;
+    let value = serde_json::from_slice(&bytes).map_err(|e| format!("invalid JSON: {e}"))?;
+    AnswerReport::from_wire(&value).ok_or_else(|| "expected a complete ask JSON report".into())
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
 
@@ -115,6 +180,7 @@ fn main() -> ExitCode {
             lang,
             no_color,
             fail_on_error,
+            require_verified,
         } => {
             if json && sarif {
                 eprintln!("error: `--json` and `--sarif` cannot be combined");
@@ -202,11 +268,66 @@ fn main() -> ExitCode {
                 );
             }
 
-            if fail_on_error && report.verdict == OverallVerdict::Flagged {
+            if (require_verified && report.verdict != OverallVerdict::Verified)
+                || (fail_on_error && report.verdict == OverallVerdict::Flagged)
+            {
                 ExitCode::from(1)
             } else {
                 ExitCode::SUCCESS
             }
+        }
+        Commands::VerifyAnswer { query, file, .. } => {
+            let report = match read_answer(file.as_deref()) {
+                Ok(report) => report,
+                Err(error) => {
+                    eprintln!("error: {error}");
+                    return ExitCode::from(2);
+                }
+            };
+            let valid = TakhrijEngine::global().verify_answer(
+                &query.question,
+                query.topic.as_deref().map(str::trim),
+                &report,
+            );
+            println!("{}", serde_json::json!({ "valid": valid }));
+            ExitCode::from(u8::from(!valid))
+        }
+        Commands::Ask { query, json } => {
+            let engine = TakhrijEngine::global();
+            let report = match query.topic {
+                Some(id) => engine.ask_followup(&query.question, id.trim()),
+                None => engine.ask(&query.question),
+            };
+            if json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&report).expect("serialize answer")
+                );
+            } else {
+                println!("{}", report.answer_tr);
+                for (index, evidence) in report.evidence.iter().enumerate() {
+                    println!(
+                        "\n[{}] {}\n{}",
+                        index + 1,
+                        evidence.reference,
+                        evidence.arabic
+                    );
+                    if let Some(meal) = &evidence.translation_tr {
+                        println!("{meal}");
+                    }
+                    println!("Kaynak · {}", evidence.source);
+                }
+                if let Some(id) = &report.topic_id {
+                    println!("\nTakip sorusu için --topic {id} kullanın.");
+                }
+                if !report.suggestions.is_empty() {
+                    println!("\nÖnerilen sorular");
+                    for suggestion in &report.suggestions {
+                        println!("  • {suggestion}");
+                    }
+                }
+            }
+            ExitCode::SUCCESS
         }
         Commands::Lookup { reference, json } => handle_lookup(&reference, json),
         Commands::Dua { query, json } => {

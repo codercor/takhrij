@@ -2,6 +2,22 @@
 
 All notable changes to `takhrij` are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- `check --require-verified` returns exit code 1 for any verdict short of full textual verification.
+- Turkish `ask` uses deterministic language rules and 192 sourced facts across 98 topics. Claims link to exact excerpts. Numbered references and Turkish verse searches return passages without claims. Unsupported requests return `abstained`.
+- Context preserves 76 narrower actions. Turkish descriptions can locate candidate passages without asserting their meaning. [Evaluation](bench/QUESTIONS.md) distinguishes explanations, searches and numbered lookups.
+- Follow-ups take an explicit topic ID. `verify-answer` replays a report to check reproducibility. The source build includes eight MCP tools, including `takhrij_ask` and `takhrij_verify_answer`.
+- WebAssembly exports `ask_question`, `ask_followup`, `verify_answer` and `list_questions`. The offline HTML builder packages questions, sources and quotation checks in one file.
+
+### Fixed
+
+- Cross-check surah names against numeric references, including Turkish slash notation. Recognize Arabic introductory phrases while preserving quotation offsets.
+- Limit a recognized title to its own words and quotation. Unchecked claims, incompatible source labels and phonetic suggestions no longer count toward full verification.
+- Preserve unavailable hadith citations as unresolved with `HAD-REF-UNVERIFIED`. Warn when only the sequential Muslim numbering matches.
+
 ## [1.0.1] - 2026-12-11
 
 ### Fixed & Improved

@@ -10,6 +10,7 @@ pub mod fuzzy;
 pub mod linter;
 pub mod normalize;
 pub mod phonetic;
+pub mod questions;
 pub mod types;
 
 use std::sync::OnceLock;

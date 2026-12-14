@@ -78,6 +78,47 @@ takhrij advisory validate data/advisories
 
 ---
 
+## Strict verification and Turkish questions (source build)
+
+```bash
+cargo build --release -p takhrij-cli
+./target/release/takhrij check --require-verified --json --text "İhlâs, 112/1: قل هو الله أحد"
+./target/release/takhrij ask "Gıybet haram mı?" --json
+./target/release/takhrij ask "Tâhâ 20:25-28 ne diyor?"
+```
+
+Use `check --require-verified` as a textual verification gate. Exit code 0 requires `verified`. Other verdicts return 1 and input errors return 2. A quote found in a different book cannot validate an unavailable attribution (`HAD-REF-UNVERIFIED`). A Muslim citation matching sequential numbering alone gets an edition warning.
+
+The Turkish `ask` engine runs offline without an LLM. It uses Turkish word forms, topic aliases and rules for the question's intent and requested source. It selects statements from [98 topics and 192 authored facts](crates/takhrij-core/assets/facts.tr.json) and checks each supporting excerpt against the local text. The examples in the UI are suggestions. The engine cannot interpret arbitrary prose, issue personal rulings or provide medical advice.
+
+For 76 narrower actions the engine restricts eligible sources and carries that scope into follow-ups. Quoted phrases preserve Turkish spelling. A description can also find a passage through the Turkish translation or a source-linked summary. The hadith collection has no full Turkish translation. See [evaluation results and known limits](bench/QUESTIONS.md) for a breakdown of explanations, passage searches and numbered lookups.
+
+Inspect `status` and `mode` in the JSON output. Both `answered` and `abstained` exit with code 0.
+
+| Mode | Example | Result |
+|---|---|---|
+| `grounded_answer` | Birinin arkasından konuşmak günah mı? | Claims linked to evidence, here Quran 49:12 |
+| `reference` | Tâhâ 20:25-28 ne diyor? | Numbered source texts, no claims |
+| `passage_search` | `ara "karınca"` | Word matches in the Turkish Quran translation, no claims |
+| `abstained` | Hastayım, oruç tutmalı mıyım? | Reason and optional suggestions, empty claims and evidence |
+
+Each claim's `evidence_index` points to a zero-based entry in `evidence`. The visible citation `[1]` points to index 0. Its `anchor` is a verbatim excerpt from the Turkish verse translation or the Arabic hadith. Each source includes its `locator`. An abstention indicates a limit of the engine's coverage.
+
+### Follow up and replay an answer
+
+The engine stores no conversation history. Pass the previous answer's `topic_id` explicitly. In this example the first question returns `kardeslik` and the follow-up selects Bukhari 13.
+
+```bash
+./target/release/takhrij ask "Kardeşlik ile ilgili delil var mı?" --json
+q="Peki bununla ilgili hadis var mı?"
+./target/release/takhrij ask "$q" --topic kardeslik --json |
+  ./target/release/takhrij verify-answer "$q" --topic kardeslik
+```
+
+`verify-answer` accepts the full answer JSON via stdin or `--file PATH`. With the same question and context it recomputes the report and compares every field. A match returns `{"valid":true}` and exits 0. A mismatch or abstention exits 1. Malformed input exits 2. Replay checks reproducibility. It cannot authenticate the original prompt or certify a religious interpretation.
+
+For a standalone offline page, build the web WASM bundle into `web/pkg`, run `python3 scripts/build_offline_ask.py` and open `target/takhrij-cevrimdisi.html`. See [the Turkish guide](README.tr.md) for commands.
+
 ## What It Checks (v2.0.0 Verification Contract)
 
 | Evidence Class | Diagnostic Code | Verdict | Notes |
@@ -100,7 +141,7 @@ takhrij advisory validate data/advisories
 
 ## MCP Server Integration
 
-`takhrij mcp` speaks JSON-RPC 2.0 over stdio and negotiates MCP revisions **`2025-11-25`**, `2025-03-26`, and `2024-11-05`. All 6 tools declare `readOnlyHint: true`, `idempotentHint: true`, and `openWorldHint: false`.
+`takhrij mcp` speaks JSON-RPC 2.0 over stdio and negotiates MCP revisions **`2025-11-25`**, `2025-03-26`, and `2024-11-05`. The source build offers 8 tools. The `v2` tag offers 6 and lacks `takhrij_ask` and `takhrij_verify_answer`. For the full set, run `./target/release/takhrij mcp` after building from source or set `command` below to the absolute path of that binary. All 8 tools declare `readOnlyHint: true`, `idempotentHint: true`, and `openWorldHint: false`.
 
 ```json
 {
@@ -113,8 +154,11 @@ takhrij advisory validate data/advisories
 }
 ```
 
-Available tools:
+Available tools
+
 - `takhrij_verify` — Full multi-stage verification with spans, diffs, coverage summary, and citations
+- `takhrij_ask` — Turkish `question` with optional `previous_topic` for follow-ups
+- `takhrij_verify_answer` — Replay the same `question` and optional `previous_topic` with the full parsed `report` object
 - `takhrij_lookup_quran` — Verbatim Tanzil Uthmani verse + Pickthall EN & Elmalılı TR translations
 - `takhrij_lookup_hadith` — Edition-aware lossless Bukhari / Muslim / Nawawi 40 lookup (`scheme`: `default`, `arabic`, `sequential`)
 - `takhrij_search_dua` — Search 60 canonical Ma'thur duas by occasion, title, meaning, or transliteration
@@ -127,15 +171,13 @@ Official MCP Registry verification token: `mcp-name: io.github.codercor/takhrij`
 
 [![takhrij MCP server](https://glama.ai/mcp/servers/codercor/takhrij/badge)](https://glama.ai/mcp/servers/codercor/takhrij)
 
-On the [Glama MCP server listing for `codercor/takhrij`](https://glama.ai/mcp/servers/codercor/takhrij), you can:
-- browse all 6 read-only verification tools and inspect the server's quality score
-- test the server online before installing it using [MCP Inspector](https://glama.ai/mcp/inspector)
+Browse the project on [Glama](https://glama.ai/mcp/servers/codercor/takhrij) or try [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ---
 
 ## GitHub Action (CI & Code Scanning)
 
-Lint documentation, translations, or LLM-generated fixtures in pull requests and upload SARIF 2.1.0 diagnostics directly to GitHub Code Scanning:
+The action writes a SARIF 2.1.0 file. Uploading that file to GitHub Code Scanning requires a separate workflow step. The action exposes `fail-on-error`. Use the source-built CLI for `--require-verified`.
 
 ```yaml
 - name: Lint religious citations with takhrij
@@ -171,7 +213,9 @@ assert_eq!(muslim_2699.len(), 2); // 2699.01 (seq 6853) & 2699.02 (seq 6854)
 
 ## Measured Benchmarks & Scope
 
-Reproduce locally with `cargo test --workspace` and `python3 bench/run_bench.py --all` (full details in [bench/RESULTS.md](bench/RESULTS.md)):
+The [v2.0.0 measurements](bench/RESULTS.md) below describe our own test suites on Apple Silicon. They do not estimate accuracy on unseen text. Suite latencies are medians from a warmed-up MCP session.
+
+To reproduce, run `cargo test --workspace`, `cargo build --release -p takhrij-cli`, then `python3 bench/run_bench.py --all`.
 
 - **Exhaustive Quran Round-Trip:** `6,236 / 6,236` (100.0%)
 - **Standard Suite (`bench/dataset.jsonl`):** `150 / 150` | Benign false-accusation: `0.00%` | False-verification: `0.00%` | Steady-state p50: **`0.43 ms`**

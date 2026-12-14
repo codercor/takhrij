@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OverallVerdict {
-    /// Every substantive claim/quotation in the input was verified against embedded primary texts
+    /// Matched quotations and references cover the input under the framing rules. This does not certify interpretations.
     Verified,
     /// At least one quotation was verified, but additional unchecked prose or unresolved citations remain
     PartiallyVerified,
@@ -46,6 +46,7 @@ pub enum DiagnosticCode {
     HadEditionWarn,
     HadRefValid,
     HadRefMismatch,
+    HadRefUnverified,
     ContextOmitted,
     PhoneticMatch,
     MwdFabricated,
@@ -74,6 +75,7 @@ impl DiagnosticCode {
             Self::HadEditionWarn => "HAD-EDITION-WARN",
             Self::HadRefValid => "HAD-REF-VALID",
             Self::HadRefMismatch => "HAD-REF-MISMATCH",
+            Self::HadRefUnverified => "HAD-REF-UNVERIFIED",
             Self::ContextOmitted => "CONTEXT-OMITTED",
             Self::PhoneticMatch => "PHONETIC-MATCH",
             Self::MwdFabricated => "MWD-FABRICATED",
@@ -111,6 +113,7 @@ impl DiagnosticCode {
                 "Hadith citation number depends on an alternate sequential print edition."
             }
             Self::HadRefValid => "Hadith citation falls within canonical collection bounds.",
+            Self::HadRefUnverified => "The cited hadith text is unavailable for comparison.",
             Self::HadRefMismatch => {
                 "Cited hadith number does not match the adjacent quoted Arabic hadith."
             }

@@ -19,17 +19,26 @@
 - Hadith Citation Bounds: 12 canonical collections with Latin, Turkish, English, and Arabic alias support.
 - Open Mawdu'at Advisory Database: 75 structured TOML advisories (`MWD-2026-0001` .. `MWD-2026-0075`) with sentence-level polarity checks and scholarly citations.
 
-## CLI & MCP Usage
+## Source build and MCP usage
 
-- Install via Cargo: `cargo install takhrij-cli`
-- Verify text: `takhrij check --text "Sahih al-Bukhari 7842"`
-- Lint a file to SARIF 2.1.0: `takhrij check --sarif --file doc.md --fail-on-error`
-- Edition-aware offline lookup: `takhrij lookup 2:255`, `takhrij lookup bukhari:6306`, `takhrij lookup muslim:2699`, `takhrij lookup muslim:seq:6853`
-- Start stdio MCP server: `takhrij mcp` (6 read-only tools: `takhrij_verify`, `takhrij_lookup_quran`, `takhrij_lookup_hadith`, `takhrij_search_dua`, `takhrij_get_advisory`, `takhrij_stats`)
+Build the current source with `cargo build --release -p takhrij-cli` and use `./target/release/takhrij` for the commands below. Published versions may expose fewer tools.
+
+- Require full textual verification with `takhrij check --require-verified --json --text "İhlâs 112/1: قل هو الله أحد"`. Reject any verdict other than `verified`.
+- Ask with `takhrij ask "Birinin arkasından konuşmak günah mı?" --json`. Inspect `status` and `mode`. Both `answered` and `abstained` exit successfully.
+- For a follow-up, use `takhrij ask "Peki bununla ilgili hadis var mı?" --topic kardeslik --json`. Supply the previous `topic_id` explicitly. The engine stores no history.
+- Replay a complete answer from stdin or a file with `takhrij verify-answer "Peki bununla ilgili hadis var mı?" --topic kardeslik --file answer.json`. A valid result means the report was reproduced. This cannot establish religious truth or authenticate the original question.
+- Start `takhrij mcp` for 8 read-only tools in the source build. These are `takhrij_verify`, `takhrij_ask`, `takhrij_verify_answer`, `takhrij_lookup_quran`, `takhrij_lookup_hadith`, `takhrij_search_dua`, `takhrij_get_advisory` and `takhrij_stats`.
+- Pass `question` and optional `previous_topic` to both answer tools. Preserve the full topic ID including any narrower action. For replay include `report` as the complete JSON object, preserving null fields.
+- Install the published version with `cargo install takhrij-cli`.
+- Lint to SARIF 2.1.0 with `takhrij check --sarif --file doc.md --fail-on-error`.
+- Use edition-aware lookup with `takhrij lookup 2:255`, `takhrij lookup bukhari:6306`, `takhrij lookup muslim:2699` or `takhrij lookup muslim:seq:6853`.
 
 ## Explicit Scope & Limitations
 
-- Performs textual provenance and citation-bounds checks only; never issues religious rulings (fatwa).
+- Rule-based Turkish input selects from 98 topics and 192 authored facts without an LLM. Arbitrary paraphrases may be unsupported. No personal rulings or medical advice.
+- In `grounded_answer` each claim has a literal `anchor` and a zero-based `evidence_index`. Preserve the citation and source locator.
+- `reference` retrieves numbered texts. `passage_search` retrieves candidates from the Turkish Quran translation and source-linked Turkish summaries. A passage hit does not confirm the premise. Both return zero claims.
+- `abstained` has empty evidence and claims. Do not infer that no evidence exists.
 - Full-text Arabic hadith verification covers Bukhari, Muslim, and Nawawi 40 only; other collections receive citation-bounds checks only.
 - Latin transliteration alignment returns `suggested_match` (`PHONETIC-MATCH`), never verbatim Arabic verification.
 - Uncatalogued fabrications outside the 75 TOML advisories remain unchecked until contributed via pull request.

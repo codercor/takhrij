@@ -5,6 +5,7 @@
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};
 use takhrij_core::TakhrijEngine;
+use takhrij_core::questions::AnswerReport;
 use takhrij_core::types::HadithNumberScheme;
 
 const SUPPORTED_VERSIONS: &[&str] = &["2025-11-25", "2025-03-26", "2024-11-05"];
@@ -36,7 +37,7 @@ pub fn run_mcp_stdio() -> io::Result<()> {
             }
         };
 
-        if let Some(response) = handle_mcp_request(engine, &req) {
+        if let Some(response) = handle_mcp_request(engine, &req, trimmed) {
             writeln!(out, "{response}")?;
             out.flush()?;
         }
@@ -45,8 +46,34 @@ pub fn run_mcp_stdio() -> io::Result<()> {
     Ok(())
 }
 
+// A generic Value keeps only the last instance of a repeated JSON key.
+// Parse the original replay envelope as a struct too, so a valid answer
+// cannot conceal duplicate fields at the argument, claim or evidence level.
+fn well_formed_replay(raw: &str) -> bool {
+    #[derive(serde::Deserialize)]
+    struct Call {
+        #[serde(rename = "params")]
+        _params: Params,
+    }
+    #[derive(serde::Deserialize)]
+    struct Params {
+        #[serde(rename = "arguments")]
+        _arguments: Arguments,
+    }
+    #[derive(serde::Deserialize)]
+    struct Arguments {
+        #[serde(rename = "question")]
+        _question: String,
+        #[serde(rename = "previous_topic")]
+        _previous_topic: Option<String>,
+        #[serde(rename = "report")]
+        _report: AnswerReport,
+    }
+    serde_json::from_str::<Call>(raw).is_ok()
+}
+
 /// Processes a single JSON-RPC 2.0 MCP message. Returns `None` for notifications (no `id`).
-pub fn handle_mcp_request(engine: &TakhrijEngine, req: &Value) -> Option<Value> {
+fn handle_mcp_request(engine: &TakhrijEngine, req: &Value, raw: &str) -> Option<Value> {
     let Some(obj) = req.as_object() else {
         return Some(json!({
             "jsonrpc": "2.0",
@@ -134,7 +161,14 @@ pub fn handle_mcp_request(engine: &TakhrijEngine, req: &Value) -> Option<Value> 
                     "error": { "code": -32602, "message": "Invalid params: `arguments` must be an object" }
                 }));
             }
-            match dispatch_tool(engine, tool_name, &args) {
+            let result = if tool_name == "takhrij_verify_answer" && !well_formed_replay(raw) {
+                ToolDispatch::ToolError(
+                    "Expected a valid replay request with unique report fields".into(),
+                )
+            } else {
+                dispatch_tool(engine, tool_name, &args)
+            };
+            match result {
                 ToolDispatch::Ok(payload) => json!({
                     "jsonrpc": "2.0",
                     "id": id,
@@ -189,6 +223,16 @@ fn tool_definitions() -> Value {
         "idempotentHint": true,
         "openWorldHint": false
     });
+    let question = json!({
+        "type": "string",
+        "minLength": 1,
+        "description": "Turkish question, e.g. Gıybet haram mı?"
+    });
+    let previous_topic = json!({
+        "type": "string",
+        "minLength": 1,
+        "description": "For a follow-up use the topic_id returned by the preceding answer. Omit for an independent question."
+    });
     json!([
         {
             "name": "takhrij_verify",
@@ -203,6 +247,36 @@ fn tool_definitions() -> Value {
                     }
                 },
                 "required": ["text"]
+            }
+        },
+        {
+            "name": "takhrij_ask",
+            "description": "Answer a Turkish question from offline sources. Each grounded claim has a zero-based evidence_index and a verbatim anchor. Passage search returns text matches only. An abstained status means no supported answer. No conversation state is saved.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "question": question,
+                    "previous_topic": previous_topic
+                },
+                "required": ["question"]
+            }
+        },
+        {
+            "name": "takhrij_verify_answer",
+            "description": "Replay a Turkish question with its original context and compare the entire report, claims and sources. Returns valid only for a matching answered report. This checks reproducibility, not scholarly interpretation.",
+            "annotations": ro,
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "question": question,
+                    "previous_topic": previous_topic,
+                    "report": {
+                        "type": "object",
+                        "description": "Complete parsed JSON result of takhrij_ask including null fields."
+                    }
+                },
+                "required": ["question", "report"]
             }
         },
         {
@@ -287,6 +361,43 @@ fn dispatch_tool(engine: &TakhrijEngine, name: &str, args: &Value) -> ToolDispat
                 return ToolDispatch::ToolError("Missing required string parameter `text`".into());
             };
             let report = engine.verify(text);
+            match serde_json::to_value(report) {
+                Ok(v) => ToolDispatch::Ok(v),
+                Err(e) => ToolDispatch::ToolError(e.to_string()),
+            }
+        }
+        "takhrij_ask" | "takhrij_verify_answer" => {
+            let Some(question) = args
+                .get("question")
+                .and_then(Value::as_str)
+                .filter(|s| !s.trim().is_empty())
+            else {
+                return ToolDispatch::ToolError(
+                    "Expected a nonempty string parameter `question`".into(),
+                );
+            };
+            let previous = match args.get("previous_topic") {
+                None => None,
+                Some(Value::String(id)) if !id.trim().is_empty() => Some(id.trim()),
+                Some(_) => {
+                    return ToolDispatch::ToolError(
+                        "Expected a nonempty string parameter `previous_topic`".into(),
+                    );
+                }
+            };
+            if name == "takhrij_verify_answer" {
+                let Some(report) = args.get("report").and_then(AnswerReport::from_wire) else {
+                    return ToolDispatch::ToolError(
+                        "Expected a complete takhrij_ask JSON object for `report`".into(),
+                    );
+                };
+                let valid = engine.verify_answer(question, previous, &report);
+                return ToolDispatch::Ok(json!({ "valid": valid }));
+            }
+            let report = match previous {
+                Some(id) => engine.ask_followup(question, id),
+                None => engine.ask(question),
+            };
             match serde_json::to_value(report) {
                 Ok(v) => ToolDispatch::Ok(v),
                 Err(e) => ToolDispatch::ToolError(e.to_string()),

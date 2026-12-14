@@ -322,6 +322,7 @@
             <div class="menu-col span-3">
               <p class="t-label">Verifier</p>
               <a href="#verify">Live Rust verifier<span>Check Arabic, Turkish, or English text</span></a>
+              <a href="ask.html" lang="tr">Kaynaklı soru-cevap<span>Türkçe soru sor, ayet ve hadisleri oku</span></a>
               <a href="#engine">Verification engine<span>4-stage Rust pipeline and bounds</span></a>
             </div>
             <div class="menu-col span-3">
@@ -396,6 +397,7 @@
         </div>
         <div class="span-6 start-7 verify-sub">
           <p class="verify-intro" id="verify-intro">Paste an AI response, an Arabic verse or hadith, a WhatsApp forward, or Turkish transliteration.</p>
+          <a class="link" href="ask.html" lang="tr">Türkçe soru sor, kaynakları incele →</a>
           <div class="verify-meta-row">
             <span class="wasm-meta" id="wasm-status">Loading WebAssembly…</span>
             <div class="lang-bar" role="group" aria-label="Diagnostic language">
@@ -550,22 +552,22 @@
       </div>
       <div class="grid">
         <div class="span-5">
-          <p class="statement-copy">Wrapping a second LLM around scripture checks still hallucinates hadith numbers. Takhrij ships as one 5.1&nbsp;MB Rust binary for Claude Desktop, Cursor, Antigravity, and CI pipelines via stdio MCP and SARIF 2.1.0.</p>
-          <p class="statement-note">Explicit scope: textual provenance only. Unindexed hadith collections and uncatalogued claims outside the 75 advisories remain unchecked.</p>
+          <p class="statement-copy">Check quotations, ask questions in Turkish and replay answers against local sources. Connect the Rust binary to Claude Desktop or Cursor over MCP, or scan documents in CI and export SARIF.</p>
+          <p class="statement-note">The source build uses Turkish rules and 192 sourced facts across 98 topics without an LLM. Replay checks reproducibility. Takhrij does not assess chains of transmission or issue religious rulings.</p>
         </div>
         <div class="span-6 start-7">
-<pre class="code-slab"><code># Start stdio MCP server (2025-11-25)
-takhrij mcp
+<pre class="code-slab"><code># Start MCP from the source build
+./target/release/takhrij mcp
 
 # CI lint with schema-valid SARIF 2.1.0
-takhrij check --sarif --file doc.md
+./target/release/takhrij check --sarif --file doc.md
 
 # Edition-aware offline lookup
-takhrij lookup muslim:2699</code></pre>
+./target/release/takhrij lookup muslim:2699</code></pre>
         </div>
       </div>
       <dl class="stats statement-stats">
-        <div><dt>Stdio JSON-RPC tools</dt><dd class="t-stat">6 MCP</dd></div>
+        <div><dt>Tools in the source build</dt><dd class="t-stat">8 MCP</dd></div>
         <div><dt>GitHub Code Scanning</dt><dd class="t-stat">SARIF 2.1</dd></div>
         <div><dt>Offline release binary</dt><dd class="t-stat">5.1&nbsp;MB</dd></div>
       </dl>

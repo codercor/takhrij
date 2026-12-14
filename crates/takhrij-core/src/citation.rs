@@ -51,24 +51,79 @@ fn re_hadith_arabic() -> &'static Regex {
 fn re_numeric_quran() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
-        // Explicit word-boundary `\b` on prefixes (kills "blood pressure 120:80"!)
-        // Allows optional named surah before S:A (handles "Surah Al-Mulk 67:16", "İhlas 112:1", "Quran Al-Baqarah 2:295")
-        // Allows 0..9999 so "Quran 2:0" and "Quran 2:1000" are caught!
+        // Only match the numbers here. Resolve multilingual names separately so ASCII
+        // word boundaries don't truncate e.g. İhlâs, Âl-i İmrân or an Arabic alias.
         Regex::new(
-            r"(?i)(?:(?:\b(?:kur'?an|kuran|quran|surah|sura|sûre|sure|q)\b\.?\s+(?:[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû'\-]{2,20}(?:\s+[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû'\-]{2,16})?\s+)?)|(?:\b([A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû'\-]{3,24})\s+(?:(?:suresi|sûresi)\s+)?))?\b([0-9]{1,4})\s*:\s*([0-9]{1,4})(?:\s*[-–]\s*([0-9]{1,4}))?\b",
+            r"\b([0-9]{1,4})[ \t]*([:/])[ \t]*([0-9]{1,4})(?:[ \t]*[-–][ \t]*([0-9]{1,4}))?\b",
         )
         .expect("valid numeric quran regex")
     })
 }
 
-fn re_numeric_quran_arabic() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| {
-        Regex::new(
-            r"(?:(?:القرآن|قرآن|سورة|آية)\s+(?:[\u{0621}-\u{064A}\u{0671}]{2,20}(?:\s+[\u{0621}-\u{064A}\u{0671}]{2,16})?\s+)?)([0-9]{1,4})\s*:\s*([0-9]{1,4})(?:\s*[-–]\s*([0-9]{1,4}))?",
-        )
-        .expect("valid arabic numeric quran regex")
-    })
+/// Returns the start of a recognized prefix and its optional surah number.
+/// Only absorb known words, never arbitrary prose immediately before a citation.
+fn numeric_prefix(s: &str, number_start: usize, corpus: &Corpus) -> (usize, Option<u16>) {
+    let before = s[..number_start].trim_end_matches([' ', '\t', ',', '،', ':']);
+    if before.len() == number_start {
+        return (number_start, None);
+    }
+    let mut best = (number_start, None);
+    let mut cursor = before;
+    // Allow one prefix, a two-word name, and a Turkish suffix. Work within a
+    // single line and preserve offsets into the digit-folded copy of the text.
+    for _ in 0..4 {
+        let word = cursor.rsplit(char::is_whitespace).next().unwrap_or("");
+        if word.is_empty() {
+            break;
+        }
+        let word_end = cursor.len();
+        cursor = cursor[..word_end - word.len()].trim_end_matches([' ', '\t']);
+        let word = word.trim_start_matches(['(', '[', '"', '«', '“', '*']);
+        if word.is_empty() {
+            break;
+        }
+        let start = word_end - word.len();
+        let raw = &before[start..];
+        if !raw.chars().all(|c| {
+            c.is_alphabetic()
+                || is_arabic_char(c)
+                || matches!(c, ' ' | '\t' | '’' | '\'' | '-' | '(' | ')' | '.')
+        }) {
+            break;
+        }
+        let arabic = raw.chars().any(is_arabic_char);
+        let norm = if arabic {
+            if raw.chars().any(|c| c.is_alphabetic() && !is_arabic_char(c)) {
+                break;
+            }
+            normalize_arabic(raw)
+        } else {
+            normalize_latin(raw)
+        };
+        let (first, rest) = norm.split_once(' ').unwrap_or((&norm, ""));
+        let marker = matches!(
+            first,
+            "quran" | "kuran" | "surah" | "sure" | "q" | "القران" | "قران" | "سوره" | "ايه"
+        ) || (first == "sura" && !raw.starts_with(['Ş', 'ş']));
+        let name = if marker { rest } else { norm.as_str() };
+        if marker && name.is_empty() {
+            if first != "sure" || !preceded_by_english_sure_idiom(s, start) {
+                best = (start, None);
+            }
+            continue;
+        }
+        let bare_name = name.strip_suffix(" suresi").unwrap_or(name);
+        if !marker
+            && name == bare_name
+            && (is_ambiguous_english_surah_word(name) || is_bible_book(name))
+        {
+            continue;
+        }
+        if let Some(&id) = corpus.surah_alias_map.get(bare_name) {
+            best = (start, Some(id));
+        }
+    }
+    best
 }
 
 fn re_named_quran() -> &'static Regex {
@@ -154,129 +209,84 @@ pub fn inspect_citations(
         );
     }
 
-    // 2. Numeric `S:A` Quran citations FIRST (before named-only, so "Surah Al-Mulk 67:16" is parsed as 67:16!)
-    // 2a. Arabic numeric ("سورة البقرة ٢:٢٩٥", "القرآن ٢:٢٥٥")
-    for caps in re_numeric_quran_arabic().captures_iter(&norm_digits) {
-        let full = caps.get(0).unwrap();
-        let orig_start = byte_map[full.start()];
-        let orig_end = byte_map[full.end()];
-        if overlaps_any(orig_start, orig_end, &seen_spans) {
-            continue;
-        }
-        if is_followed_by_colon_digit(&norm_digits, full.end()) {
-            continue;
-        }
-        let Ok(surah_num) = caps.get(1).unwrap().as_str().parse::<u16>() else {
-            continue;
-        };
-        let Ok(ayah_start) = caps.get(2).unwrap().as_str().parse::<u16>() else {
-            continue;
-        };
-        let ayah_end = caps.get(3).and_then(|m| m.as_str().parse::<u16>().ok());
-        seen_spans.push((orig_start, orig_end));
-        validate_quran_ref(
-            input,
-            corpus,
-            line_index,
-            surah_num,
-            ayah_start,
-            ayah_end,
-            orig_start,
-            orig_end,
-            &input[orig_start..orig_end],
-            &mut diagnostics,
-            &mut quran_refs,
-        );
-    }
-
-    // 2b. Latin / general numeric `S:A` ("Quran 2:255", "Surah Al-Mulk 67:16", "İhlas 112:1", "(2:255)")
+    // Parse paired numbers before name-only references. Never read the first
+    // number of e.g. "Bakara, 2/255" as a named reference to ayah 2.
     for caps in re_numeric_quran().captures_iter(&norm_digits) {
         let full = caps.get(0).unwrap();
-        let num1_m = caps.get(2).unwrap();
-        let num2_m = caps.get(3).unwrap();
-        let mut match_start_nd = full.start();
-        let match_end_nd = full.end();
+        let (start, named_surah) = numeric_prefix(&norm_digits, full.start(), corpus);
+        let orig_start = byte_map[start];
+        let orig_end = byte_map[full.end()];
+        if overlaps_any(orig_start, orig_end, &seen_spans)
+            || has_numeric_continuation(&norm_digits, full.end())
+            || is_preceded_by_path_or_url(&norm_digits, full.start())
+            || preceded_by_bible_or_code_token(&norm_digits, start)
+        {
+            continue;
+        }
 
-        // If group 1 captured a non-surah word before N:M (e.g., "Psalm 119:105" or "ports 80:443"),
-        // verify whether group 1 is a real surah alias; if not, trim the match back to num1_m.start()!
-        let mut has_named_surah_prefix: Option<u16> = None;
-        if let Some(word_m) = caps.get(1) {
-            let norm_w = normalize_latin(word_m.as_str());
-            if is_bible_book(&norm_w) {
-                continue; // Explicitly skip Bible citations like "Psalm 119:105" or "John 3:16"!
+        if caps.get(2).unwrap().as_str() == "/" {
+            // Bare fractions need stronger evidence than a nearby topic word.
+            if norm_digits[full.end()..]
+                .strip_prefix('.')
+                .is_some_and(|tail| tail.starts_with(char::is_alphanumeric))
+                || (start == full.start() && !next_to_arabic_quote(&norm_digits, start, full.end()))
+            {
+                continue;
             }
-            if let Some(&snum) = corpus.surah_alias_map.get(&norm_w) {
-                if !is_ambiguous_english_surah_word(&norm_w) {
-                    has_named_surah_prefix = Some(snum);
-                } else {
-                    match_start_nd = num1_m.start();
-                }
-            } else {
-                match_start_nd = num1_m.start();
-            }
-        }
-
-        let orig_start = byte_map[match_start_nd];
-        let orig_end = byte_map[match_end_nd];
-        if overlaps_any(orig_start, orig_end, &seen_spans) {
-            continue;
-        }
-
-        // Skip timestamps ("12:30:45"), file:line:col ("src/lib.rs:123:45"), URLs ("http://...:8080")
-        if is_followed_by_colon_digit(&norm_digits, match_end_nd)
-            || is_preceded_by_path_or_url(&norm_digits, num1_m.start())
+        } else if start == full.start()
+            && !has_local_quranic_context(&norm_digits, start, full.end())
         {
             continue;
         }
 
-        // Check for Bible book immediately preceding match_start_nd (e.g. "1 Corinthians 13:4", "Psalm 119:105")
-        if preceded_by_bible_or_code_token(&norm_digits, match_start_nd) {
-            continue;
-        }
-
-        let raw_nd = &norm_digits[match_start_nd..match_end_nd];
-        let lower_raw = normalize_latin(raw_nd);
-        let has_explicit_prefix = has_named_surah_prefix.is_some()
-            || lower_raw.starts_with("quran ")
-            || lower_raw.starts_with("kuran ")
-            || lower_raw.starts_with("surah ")
-            || lower_raw.starts_with("sura ")
-            || lower_raw.starts_with("sure ")
-            || lower_raw.starts_with("q ");
-
-        // Reject English idioms "make sure 1:30" / "for sure 1:30" / "be sure 1:30"
-        if lower_raw.starts_with("sure ")
-            && preceded_by_english_sure_idiom(&norm_digits, match_start_nd)
-        {
-            continue;
-        }
-
-        // For bare `N:M` without explicit Quran/Surah prefix, require LOCAL Quranic context!
-        if !has_explicit_prefix
-            && !has_local_quranic_context(&norm_digits, match_start_nd, match_end_nd)
-        {
-            continue;
-        }
-
-        let Ok(surah_num) = num1_m.as_str().parse::<u16>() else {
-            continue;
-        };
-        let Ok(ayah_start) = num2_m.as_str().parse::<u16>() else {
-            continue;
-        };
+        let surah = caps.get(1).unwrap().as_str().parse::<u16>().unwrap();
+        let ayah_start = caps.get(3).unwrap().as_str().parse::<u16>().unwrap();
         let ayah_end = caps.get(4).and_then(|m| m.as_str().parse::<u16>().ok());
-
         seen_spans.push((orig_start, orig_end));
+        let raw = &input[orig_start..orig_end];
+        if let Some(named) = named_surah.filter(|&id| id != surah) {
+            diagnostics.push(Diagnostic {
+                code: DiagnosticCode::QurRefMismatch,
+                severity: Severity::Error,
+                span: line_index.make_span(input, orig_start, orig_end),
+                matched_text: raw.to_string(),
+                title: "Surah name and number disagree".to_string(),
+                title_tr: "Sure adı ile numarası uyuşmuyor".to_string(),
+                message_en: format!(
+                    "The name in “{raw}” denotes surah {named}, but the citation gives {surah}."
+                ),
+                message_tr: format!(
+                    "“{raw}” atfındaki sure adının numarası {named} iken metinde {surah} yazıyor."
+                ),
+                reference: Some(format!("Surah {named} ≠ {surah}")),
+                advisory_id: None,
+                canonical_arabic: None,
+                translation_en: None,
+                translation_tr: None,
+                suggestion_en: Some(
+                    "Check both the surah name and number against the intended verse.".to_string(),
+                ),
+                suggestion_tr: Some(
+                    "Alıntının kaynağından sure adını ve numarasını kontrol edin.".to_string(),
+                ),
+                citations: vec!["Tanzil Quran Metadata".to_string()],
+                word_diffs: Vec::new(),
+                match_kind: None,
+                alternative_references: Vec::new(),
+                edition: None,
+                confidence: 1.0,
+            });
+        }
         validate_quran_ref(
             input,
             corpus,
             line_index,
-            surah_num,
+            surah,
             ayah_start,
             ayah_end,
             orig_start,
             orig_end,
-            &input[orig_start..orig_end],
+            raw,
             &mut diagnostics,
             &mut quran_refs,
         );
@@ -290,7 +300,7 @@ pub fn inspect_citations(
         if overlaps_any(orig_start, orig_end, &seen_spans) {
             continue;
         }
-        if is_followed_by_colon_digit(&norm_digits, full.end()) {
+        if has_numeric_continuation(&norm_digits, full.end()) {
             continue;
         }
         let s_raw = caps.get(1).unwrap().as_str();
@@ -329,20 +339,21 @@ pub fn inspect_citations(
             })
             .map_or(0, char::len_utf8);
         let match_start_nd = full.start() + leading_trim;
-        let orig_start = byte_map[match_start_nd];
+        let mut orig_start = byte_map[match_start_nd];
         let orig_end = byte_map[full.end()];
         if overlaps_any(orig_start, orig_end, &seen_spans) {
             continue;
         }
         // Never misparse the surah number of `Surah Al-Mulk 67:16`!
-        if is_followed_by_colon_digit(&norm_digits, full.end()) {
+        if has_numeric_continuation(&norm_digits, full.end()) {
             continue;
         }
         let mut has_surah_marker = caps.get(1).is_some()
             || caps.get(3).is_some()
             || caps.get(4).is_some()
             || caps.get(7).is_some();
-        let surah_raw = caps.get(2).unwrap().as_str();
+        let name_match = caps.get(2).unwrap();
+        let surah_raw = name_match.as_str();
         let norm_s = normalize_latin(surah_raw);
 
         // Try full captured surah name first; handle greedy second word swallowing `suresi|sura|surah`
@@ -357,6 +368,14 @@ pub fn inspect_citations(
                     continue;
                 }
             } else if let Some(&n) = corpus.surah_alias_map.get(second) {
+                // The two-word capture may begin in prose, as in "Yalan Bakara 255".
+                // Locate the accepted alias in the original spelling, not the folded string.
+                let separator = |c: char| c.is_whitespace() || c == '-';
+                let Some((_, suffix)) = surah_raw.split_once(separator) else {
+                    continue;
+                };
+                orig_start =
+                    byte_map[name_match.end() - suffix.trim_start_matches(separator).len()];
                 (n, second)
             } else {
                 continue;
@@ -709,13 +728,26 @@ fn resolve_arabic_surah_name(corpus: &Corpus, raw: &str) -> Option<u16> {
             return Some(s);
         }
     }
-    let first = norm.split_whitespace().next()?;
-    corpus.surah_alias_map.get(first).copied()
+    // Only an explicit "ayah" marker may follow a recognized Arabic name.
+    corpus
+        .surah_alias_map
+        .get(norm.strip_suffix(" ايه")?)
+        .copied()
 }
 
-fn is_followed_by_colon_digit(s: &str, end: usize) -> bool {
-    s.as_bytes().get(end) == Some(&b':')
-        && s.as_bytes().get(end + 1).is_some_and(u8::is_ascii_digit)
+fn has_numeric_continuation(s: &str, end: usize) -> bool {
+    let tail = s[end..].trim_start_matches([' ', '\t']);
+    tail.starts_with('/')
+        || tail
+            .strip_prefix(':')
+            .is_some_and(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
+}
+
+fn next_to_arabic_quote(s: &str, start: usize, end: usize) -> bool {
+    let after = s[end..].trim_start_matches([' ', '\t', ':', '﴿', '«', '"']);
+    let before = s[..start].trim_end_matches([' ', '\t', '(', '[', '﴾', '»', '"']);
+    after.starts_with(crate::normalize::is_arabic_letter)
+        || before.ends_with(crate::normalize::is_arabic_letter)
 }
 
 fn is_preceded_by_path_or_url(s: &str, num_start: usize) -> bool {

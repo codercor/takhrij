@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dfdedb">
+  <meta name="description" content="Desteklenen Türkçe soruların yanıtlarını ve dayandıkları ayet veya hadis metinlerini tarayıcında incele.">
+  <title>Kaynaklı sohbet · takhrij</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ask.css">
+  <script type="module" src="ask.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./?lang=tr"><img src="favicon.svg" width="25" height="25" alt="">takhrij</a>
+    <a href="./?lang=tr#verify">Alıntı doğrula <span aria-hidden="true">→</span></a>
+  </header>
+  <main>
+    <section id="chat" aria-labelledby="title">
+      <h1 id="title">Soru sor, <span>kaynağı oku.</span></h1>
+      <p id="scope">Bir konu sor veya ayet ya da hadis numarası yaz. Yanıttaki numaraya dokunarak ilgili ifadeyi kaynakta gör.</p>
+      <div id="turns" aria-label="Sohbet geçmişi" role="region"></div>
+      <div id="suggestions" role="group" aria-label="Devam soruları"></div>
+      <form id="ask-form" autocomplete="off">
+        <div class="row">
+          <label for="question">Sorunu Türkçe yaz</label>
+          <button type="button" id="new" hidden>+ Yeni sohbet</button>
+        </div>
+        <fieldset disabled>
+          <button id="topic" type="button" hidden>
+            <span>Konu · <b id="subject"></b></span><span aria-hidden="true">×</span>
+          </button>
+          <div class="entry">
+            <input id="question" type="text" required pattern=".*\S.*" title="Lütfen bir soru yaz." spellcheck="false" aria-describedby="limitations" placeholder="Gıybet haram mı?" enterkeyhint="send">
+            <button type="submit" aria-label="Soruyu gönder">
+              <span>Gönder</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg>
+            </button>
+          </div>
+        </fieldset>
+        <span id="status" role="status">Kaynaklar yükleniyor…</span>
+        <noscript>Bu sayfada soru sormak için JavaScript’i etkinleştir.</noscript>
+      </form>
+      <div id="examples" role="group" aria-label="Örnek sorular" hidden>
+        <button type="button">Gıybet haram mı?</button>
+        <button type="button">Oruç farz mı?</button>
+        <button type="button">Ameller niyetlere göre midir?</button>
+        <button type="button">Bakara 2/255 ne diyor?</button>
+      </div>
+    </section>
+    <p id="limitations">Yanıtlar belirli konularla sınırlıdır. Takhrij kişisel fetva vermez. Sohbet yalnızca bu sayfada kalır.</p>
+    <details id="topics" hidden>
+      <summary>Her konudan bir örnek gör</summary>
+      <div id="catalog"></div>
+    </details>
+    <details id="check">
+      <summary>Bir alıntıyı doğrula</summary>
+      <form id="check-form">
+        <label for="quote">Arapça metin ve varsa kaynak numarası</label>
+        <fieldset disabled>
+          <textarea id="quote" rows="3" dir="auto" required>İhlâs, 112/1: قل هو الله أحد</textarea>
+          <button type="submit">Alıntıyı kontrol et</button>
+        </fieldset>
+        <div id="verdict" role="status"></div>
+      </form>
+    </details>
+    <footer>
+      Soru ve alıntılar cihazında işlenir. Takhrij dil modeli kullanmaz.
+      Ayetler <a href="https://tanzil.net/">Tanzil</a> metninden, mealler Elmalılı Hamdi Yazır’dan, Arapça hadisler <a href="https://github.com/fawazahmed0/hadith-api">hadith-api</a> derlemesinden gelir.
+    </footer>
+  </main>
+</body>
+</html>

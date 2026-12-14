@@ -1,0 +1,97 @@
+{
+  "giybet": [
+    "Gıybet haram mı?",
+    "Gıybet etmek haram mı?",
+    "Gıybet günah mı?",
+    "Gıybet yasak mı?",
+    "Gıybet hangi ayette geçiyor?"
+  ],
+  "oruc": [
+    "Oruç farz mı?",
+    "Oruç tutmak farz mıdır?",
+    "Ramazan orucu farz mı?",
+    "Oruç hangi ayette farz kılındı?",
+    "Oruç neden farz kılındı?"
+  ],
+  "niyet": [
+    "Ameller niyetlere göre midir?",
+    "Ameller niyetlere göredir hadisi nerede geçiyor?",
+    "Niyetle ilgili hadis var mı?",
+    "Ameller neye göredir?"
+  ],
+  "namaz": [
+    "Namaz farz mı?",
+    "Namaz kılmak farz mı?",
+    "Namaz kılmak farz mıdır?",
+    "Namaz hangi ayette emrediliyor?"
+  ],
+  "zekat": [
+    "Zekât farz mı?",
+    "Zekât vermek farz mıdır?",
+    "Zekat hangi ayette geçiyor?"
+  ],
+  "faiz": [
+    "Faiz haram mı?",
+    "Faiz haram mıdır?",
+    "Faiz Kur’an’da nerede geçiyor?",
+    "Faiz hangi ayette yasaklanmıştır?",
+    "Faizin haram olduğuna dair delil nedir?",
+    "Riba haram mı?"
+  ],
+  "icki-kumar": [
+    "İçki haram mı?",
+    "Kumar haram mı?",
+    "Kumar oynamak günah mı?",
+    "İçki ve kumar hangi ayette geçiyor?"
+  ],
+  "anne-baba": [
+    "Anne babaya nasıl davranmalıyız?",
+    "Anne babaya öf demek günah mı?",
+    "Anne babaya iyilik hangi ayette geçiyor?"
+  ],
+  "sabir": [
+    "Sabırla ilgili ayet var mı?",
+    "Allah sabredenlerle beraber mi?",
+    "Sabır ve namazla yardım istemek hangi ayette geçiyor?"
+  ],
+  "dua": [
+    "Allah duaları kabul eder mi?",
+    "Allah duaya cevap verir mi?",
+    "Dua hangi ayette geçiyor?"
+  ],
+  "adalet": [
+    "Adalet hangi ayette emrediliyor?",
+    "Emanet kime verilmelidir?"
+  ],
+  "rahmet": [
+    "Allah'ın rahmetinden ümit kesilir mi?",
+    "Allah’ın rahmetinden ümit kesmeyin hangi ayet?"
+  ],
+  "zorluk": [
+    "Zorlukla beraber kolaylık var mı?",
+    "Her zorlukla beraber bir kolaylık vardır hangi ayet?"
+  ],
+  "musa-duasi": [
+    "Hz. Musa'nın duası nedir?",
+    "Musa peygamberin duası hangi ayette?",
+    "Rabbim işimi kolaylaştır duası nerede geçiyor?"
+  ],
+  "ayetel-kursi": [
+    "Ayetel Kürsi hangi ayet?",
+    "Ayetel Kürsi hangi surede?",
+    "Ayetel Kürsi nerede geçiyor?",
+    "Ayetel Kürsi'nin meali nedir?"
+  ],
+  "kardeslik": [
+    "Müminler kardeş midir?",
+    "Kardeşlik ile ilgili delil var mı?"
+  ],
+  "kuran-ogrenmek": [
+    "Sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir hadisi nerede geçiyor?",
+    "Kur'an öğretmekle ilgili hadis var mı?"
+  ],
+  "komsu": [
+    "Komşu hakkıyla ilgili hadis var mı?",
+    "Ya hayır söyle ya sus hadisi nerede geçiyor?"
+  ]
+}

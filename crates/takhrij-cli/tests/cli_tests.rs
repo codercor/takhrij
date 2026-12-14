@@ -166,7 +166,64 @@ fn cli_lookup_edition_contract_and_empty_advisory_dir_fails() {
 }
 
 #[test]
-fn mcp_stdio_protocol_conformance_and_checked_integers() {
+fn cli_ask_returns_evidence_or_abstains() {
+    let question = "Gıybet haram mı?";
+    let run = bin().args(["ask", question, "--json"]).output().unwrap();
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let report: Value = serde_json::from_slice(&run.stdout).unwrap();
+    assert_eq!(report["status"], "answered");
+    let evidence = report["evidence"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["locator"]["quran"] == json!([49, 12]))
+        .expect("A direct verse for gıybet");
+
+    let plain = bin().args(["ask", question]).output().unwrap();
+    assert!(plain.status.success());
+    let text = String::from_utf8(plain.stdout).unwrap();
+    for (index, item) in report["evidence"].as_array().unwrap().iter().enumerate() {
+        let label = format!("[{}] {}", index + 1, item["reference"].as_str().unwrap());
+        assert!(text.contains(&label));
+    }
+    assert_eq!(
+        text.matches(report["answer_tr"].as_str().unwrap()).count(),
+        1
+    );
+    for field in [
+        &report["answer_tr"],
+        &evidence["reference"],
+        &evidence["arabic"],
+        &evidence["translation_tr"],
+        &evidence["source"],
+    ] {
+        let part = field.as_str().unwrap();
+        assert!(!part.is_empty() && text.contains(part));
+    }
+
+    let unsupported = bin()
+        .args(["ask", "Özel durumumda ne yapmalıyım?", "--json"])
+        .output()
+        .unwrap();
+    assert!(unsupported.status.success());
+    let report: Value = serde_json::from_slice(&unsupported.stdout).unwrap();
+    assert_eq!(report["status"], "abstained");
+    assert_eq!(report["mode"], "abstained");
+    assert_eq!(report["evidence"], json!([]));
+    assert_eq!(report["claims"], json!([]));
+    assert!(report["reason"].is_string());
+    let abstained = verify_stdin(&["Özel durumumda ne yapmalıyım?"], &unsupported.stdout);
+    assert_eq!(abstained.status.code(), Some(1));
+
+    let blank = bin().args(["ask", "   "]).output().unwrap();
+    assert_eq!(blank.status.code(), Some(2));
+}
+
+fn mcp_responses(requests: &[impl std::fmt::Display]) -> Vec<Value> {
     let mut child = bin()
         .arg("mcp")
         .stdin(Stdio::piped())
@@ -174,6 +231,195 @@ fn mcp_stdio_protocol_conformance_and_checked_integers() {
         .spawn()
         .expect("spawn takhrij mcp");
 
+    {
+        let stdin = child.stdin.as_mut().unwrap();
+        for req in requests {
+            writeln!(stdin, "{req}").unwrap();
+        }
+    }
+
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    stdout
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| serde_json::from_str(l).expect("valid JSON-RPC line"))
+        .collect()
+}
+
+#[test]
+fn cli_and_mcp_agree_on_followups_without_persisting_context() {
+    let first = "Kardeşlik ile ilgili delil var mı?";
+    let next = "Peki bununla ilgili hadis var mı?";
+    let output = bin().args(["ask", first, "--json"]).output().unwrap();
+    assert!(output.status.success());
+    let first_report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let topic = first_report["topic_id"].as_str().unwrap();
+    assert_eq!(topic, "kardeslik");
+
+    let followup = bin()
+        .args(["ask", next, "--topic", topic, "--json"])
+        .output()
+        .unwrap();
+    assert!(followup.status.success());
+    let report: Value = serde_json::from_slice(&followup.stdout).unwrap();
+    assert_eq!(report["status"], "answered");
+    assert_eq!(report["mode"], "grounded_answer");
+    assert_eq!(report["topic_id"], topic);
+    assert_eq!(report["evidence"].as_array().unwrap().len(), 1);
+    let hadith = &report["evidence"][0];
+    assert_eq!(hadith["locator"]["hadith"], json!(["bukhari", "13"]));
+    let claims = report["claims"].as_array().unwrap();
+    assert!(!claims.is_empty());
+    for claim in claims {
+        assert_eq!(claim["evidence_index"], 0);
+        let anchor = claim["anchor"].as_str().unwrap();
+        assert!(!anchor.trim().is_empty() && hadith["arabic"].as_str().unwrap().contains(anchor));
+    }
+    assert!(report["answer_tr"].as_str().unwrap().contains("[1]"));
+    let valid = verify_stdin(&[next, "--topic", topic], &followup.stdout);
+    assert_eq!(valid.status.code(), Some(0));
+    let no_context = verify_stdin(&[next], &followup.stdout);
+    assert_eq!(no_context.status.code(), Some(1));
+
+    let blank = bin().args(["ask", next, "--topic", "  "]).output().unwrap();
+    assert_eq!(blank.status.code(), Some(2));
+
+    let ask = |id: i32, args: Value| {
+        json!({
+            "jsonrpc":"2.0","id":id,"method":"tools/call",
+            "params":{"name":"takhrij_ask","arguments":args}
+        })
+    };
+    let requests = [
+        json!({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        ask(1, json!({"question":first})),
+        ask(2, json!({"question":next, "previous_topic":topic})),
+        ask(3, json!({"question":next})),
+        ask(4, json!({"question":next, "previous_topic":"  "})),
+        ask(5, json!({"question":next, "previous_topic":3})),
+        ask(6, json!({"question":next, "previous_topic":null})),
+        json!({"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"takhrij_verify_answer","arguments":{"question":next, "previous_topic":topic, "report":report}}}),
+    ];
+    let lines = mcp_responses(&requests);
+    assert_eq!(lines.len(), 8);
+    let payload = |i: usize| -> Value {
+        serde_json::from_str(lines[i]["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    assert_eq!(payload(1), first_report);
+    assert_eq!(payload(2), report);
+    assert_eq!(payload(3)["status"], "abstained");
+    assert_eq!(payload(7), json!({"valid":true}));
+    for line in &lines[4..7] {
+        assert_eq!(line["result"]["isError"], true);
+    }
+}
+
+fn verify_stdin(args: &[&str], bytes: &[u8]) -> std::process::Output {
+    let mut child = bin()
+        .arg("verify-answer")
+        .args(args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child.stdin.take().unwrap().write_all(bytes).unwrap();
+    child.wait_with_output().unwrap()
+}
+
+#[test]
+fn verify_answer_replays_and_fails_closed_for_tampered_or_incomplete_input() {
+    let question = "İhlâs 112:1";
+    let answer = bin().args(["ask", question, "--json"]).output().unwrap();
+    assert!(answer.status.success());
+    let report: Value = serde_json::from_slice(&answer.stdout).unwrap();
+    assert_eq!(report["mode"], "reference");
+
+    let valid = verify_stdin(&[question, "-"], &answer.stdout);
+    assert_eq!(
+        valid.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&valid.stderr)
+    );
+    assert_eq!(
+        serde_json::from_slice::<Value>(&valid.stdout).unwrap(),
+        json!({"valid":true})
+    );
+
+    let mut altered = report.clone();
+    altered["evidence"][0]["arabic"] = json!("altered");
+    let path = std::env::temp_dir().join(format!("takhrij-replay-{}.json", std::process::id()));
+    fs::write(&path, altered.to_string()).unwrap();
+    let invalid = bin()
+        .args(["verify-answer", question, "--file"])
+        .arg(&path)
+        .output()
+        .unwrap();
+    fs::remove_file(&path).unwrap();
+    assert_eq!(invalid.status.code(), Some(1));
+    assert_eq!(
+        serde_json::from_slice::<Value>(&invalid.stdout).unwrap(),
+        json!({"valid":false})
+    );
+
+    let mut incomplete = report.clone();
+    incomplete.as_object_mut().unwrap().remove("reason");
+    let mut extra = report.clone();
+    extra["evidence"][0]["extra"] = json!("untrusted");
+    let repeated = format!(r#"{{"status":"answered",{}"#, &report.to_string()[1..]);
+    for malformed in [
+        "not json",
+        &incomplete.to_string(),
+        &extra.to_string(),
+        &repeated,
+    ] {
+        let output = verify_stdin(&[question], malformed.as_bytes());
+        assert_eq!(output.status.code(), Some(2));
+        assert!(output.stdout.is_empty());
+    }
+
+    let check = |id: usize, data: &Value| {
+        json!({
+            "jsonrpc":"2.0","id":id,"method":"tools/call",
+            "params":{"name":"takhrij_verify_answer","arguments":{"question":question, "report":data}}
+        })
+    };
+    let original = check(1, &report).to_string();
+    let duplicate = original.replacen(r#""answer_tr":"#, r#""answer_tr":"forged","answer_tr":"#, 1);
+    assert_ne!(original, duplicate);
+    let lines = mcp_responses(&[
+        json!({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}).to_string(),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}).to_string(),
+        check(1, &report).to_string(),
+        check(2, &altered).to_string(),
+        check(3, &incomplete).to_string(),
+        check(4, &extra).to_string(),
+        check(5, &Value::Null).to_string(),
+        duplicate,
+    ]);
+    assert_eq!(lines.len(), 7);
+    for (index, valid) in [(1, true), (2, false)] {
+        let result: Value = serde_json::from_str(
+            lines[index]["result"]["content"][0]["text"]
+                .as_str()
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(result, json!({"valid":valid}));
+    }
+    assert!(
+        lines[3..]
+            .iter()
+            .all(|line| line["result"]["isError"] == true)
+    );
+}
+
+#[test]
+fn mcp_stdio_protocol_conformance_and_checked_integers() {
     let requests = [
         // 1. Initialize negotiating 2025-11-25
         json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
@@ -191,32 +437,16 @@ fn mcp_stdio_protocol_conformance_and_checked_integers() {
         json!({"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"takhrij_search_dua","arguments":{}}}),
         // 8. Muslim 2699 lookup -> 2 variants
         json!({"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"takhrij_lookup_hadith","arguments":{"collection":"muslim","number":"2699"}}}),
+        json!({"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"takhrij_ask","arguments":{"question":"Gıybet haram mı?"}}}),
+        json!({"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"takhrij_ask","arguments":{"question":"  "}}}),
+        json!({"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"takhrij_ask","arguments":{"question":"Özel durumumda ne yapmalıyım?"}}}),
+        json!({"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"takhrij_ask","arguments":{"question":"Gıybet haram mı?"}}}),
+        json!({"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"takhrij_ask","arguments":{"question":49}}}),
     ];
 
-    {
-        let stdin = child.stdin.as_mut().unwrap();
-        for req in &requests {
-            writeln!(stdin, "{req}").unwrap();
-        }
-    }
-
-    let output = child.wait_with_output().unwrap();
-    assert!(output.status.success());
-    let stdout = String::from_utf8(output.stdout).unwrap();
-    let lines: Vec<Value> = stdout
-        .lines()
-        .filter(|l| !l.trim().is_empty())
-        .map(|l| serde_json::from_str(l).expect("valid JSON-RPC line"))
-        .collect();
-
-    // 8 messages sent, 1 notification -> exactly 7 responses!
-    assert_eq!(
-        lines.len(),
-        7,
-        "Expected 7 responses, got {}: {:?}",
-        lines.len(),
-        lines
-    );
+    let lines = mcp_responses(&requests);
+    // Only the initialized notification has no response.
+    assert_eq!(lines.len(), requests.len() - 1);
 
     assert_eq!(lines[0]["id"], 1);
     assert_eq!(lines[0]["result"]["protocolVersion"], "2025-11-25");
@@ -226,7 +456,28 @@ fn mcp_stdio_protocol_conformance_and_checked_integers() {
 
     assert_eq!(lines[2]["id"], 3);
     let tools = lines[2]["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 6);
+    assert_eq!(tools.len(), 8);
+    let replay = tools
+        .iter()
+        .find(|tool| tool["name"] == "takhrij_verify_answer")
+        .unwrap();
+    assert_eq!(
+        replay["inputSchema"]["required"],
+        json!(["question", "report"])
+    );
+    assert_eq!(
+        replay["inputSchema"]["properties"]["report"]["type"],
+        "object"
+    );
+    let ask = tools
+        .iter()
+        .find(|tool| tool["name"] == "takhrij_ask")
+        .unwrap();
+    assert_eq!(ask["inputSchema"]["required"], json!(["question"]));
+    assert_eq!(
+        ask["inputSchema"]["properties"]["previous_topic"]["type"],
+        "string"
+    );
     for t in tools {
         assert_eq!(t["annotations"]["readOnlyHint"], true);
         assert_eq!(t["annotations"]["idempotentHint"], true);
@@ -247,4 +498,42 @@ fn mcp_stdio_protocol_conformance_and_checked_integers() {
     let payload: Value =
         serde_json::from_str(lines[6]["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(payload["count"], 2);
+
+    for (index, status) in [(7, "answered"), (9, "abstained")] {
+        let result = &lines[index]["result"];
+        assert!(result.get("isError").is_none());
+        let report: Value =
+            serde_json::from_str(result["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(report["status"], status);
+        assert_eq!(
+            report["evidence"].as_array().unwrap().is_empty(),
+            status == "abstained"
+        );
+    }
+    assert_eq!(lines[8]["result"]["isError"], true);
+    assert_eq!(lines[10]["result"], lines[7]["result"]);
+    assert_eq!(lines[11]["result"]["isError"], true);
+}
+
+#[test]
+fn strict_verification_requires_full_coverage_and_keeps_the_json_report() {
+    for (text, exit_code, verdict) in [
+        ("İhlas, 112/1: قل هو الله أحد", 0, "verified"),
+        ("Bakara 112:1 قل هو الله أحد", 1, "flagged"),
+        (
+            "Bu kesin zenginlik getirir. قل هو الله أحد",
+            1,
+            "partially_verified",
+        ),
+        ("Kul huvallahu ehad", 1, "suggested_match"),
+        ("Tanımsız metin", 1, "personal_or_unattributed"),
+    ] {
+        let out = bin()
+            .args(["check", "--require-verified", "--json", "--text", text])
+            .output()
+            .unwrap();
+        assert_eq!(out.status.code(), Some(exit_code), "{text}");
+        let report: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(report["verdict"], verdict, "{text}");
+    }
 }

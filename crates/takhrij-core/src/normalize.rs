@@ -520,6 +520,37 @@ pub fn make_span(source: &str, start: usize, end: usize) -> Span {
     LineIndex::new(source).make_span(source, start, end)
 }
 
+/// Only allow a complete introductory formula. Other languages in the
+/// remaining text are checked independently by the caller.
+pub(crate) fn is_arabic_framing(text: &str) -> bool {
+    let normalized = normalize_arabic(text);
+    let mut words = normalized.split_whitespace().peekable();
+    while let Some(verb) = words.next() {
+        if !matches!(verb, "قال" | "وقال" | "يقول" | "ويقول") {
+            return false;
+        }
+        let named = words.next_if_eq(&"الله").is_some();
+        match words.peek() {
+            Some(&"تعالي") => {
+                words.next();
+            }
+            Some(&"عز") => {
+                words.next();
+                if words.next() != Some("وجل") {
+                    return false;
+                }
+            }
+            Some(&"سبحانه") => {
+                words.next();
+                words.next_if_eq(&"وتعالي");
+            }
+            _ if named => {}
+            _ => return false,
+        }
+    }
+    true
+}
+
 /// Extracts contiguous Arabic text spans (with at least `min_arabic_chars` Arabic letters)
 /// from a mixed-language document (e.g. a ChatGPT Markdown response).
 pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize, usize, &str)> {
@@ -528,13 +559,43 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
     let mut last_arabic_end: usize = 0;
     let mut arabic_count: usize = 0;
     let mut non_arabic_gap: usize = 0;
+    let mut intro_possible = false;
 
     for (idx, c) in source.char_indices() {
         let char_end = idx + c.len_utf8();
-        if is_arabic_char(c) {
+        // The ornamental brackets and Arabic-Indic digits are inside the
+        // Arabic Unicode blocks. Treat them as boundaries before testing
+        // script membership, so neither captions nor numbers enter the quote.
+        let boundary = matches!(
+            c,
+            '﴿' | '﴾' | '«' | '»' | '“' | '”' | '٠'..='٩' | '۰'..='۹'
+        );
+        if let Some(start) = current_start {
+            // Preserve punctuation inside hadith records. A colon or comma
+            // only separates a known lead-in, never an arbitrary sentence.
+            if intro_possible
+                && arabic_count > 0
+                && matches!(
+                    c,
+                    '﴿' | '«' | '“' | ':' | '،' | '؛' | ',' | '(' | '"' | '\n'
+                )
+            {
+                // Check at most once per span, including in long prose
+                // with many commas.
+                intro_possible = false;
+                if is_arabic_framing(&source[start..idx]) {
+                    current_start = None;
+                    arabic_count = 0;
+                    non_arabic_gap = 0;
+                    continue;
+                }
+            }
+        }
+        if !boundary && is_arabic_char(c) {
             if current_start.is_none() {
                 current_start = Some(idx);
                 arabic_count = 0;
+                intro_possible = true;
             }
             if c == '\u{FDF2}' {
                 arabic_count += 4;
@@ -546,23 +607,7 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
         } else if current_start.is_some() {
             let allowed_bridge = matches!(
                 c,
-                ' ' | '\t'
-                    | '،'
-                    | '؛'
-                    | '؟'
-                    | '«'
-                    | '»'
-                    | '﴿'
-                    | '﴾'
-                    | '('
-                    | ')'
-                    | ':'
-                    | '.'
-                    | ','
-                    | '-'
-                    | '"'
-                    | '\''
-                    | '*'
+                ' ' | '\t' | '(' | ')' | ':' | '.' | ',' | '-' | '"' | '\'' | '*'
             );
             if allowed_bridge && non_arabic_gap < 6 {
                 non_arabic_gap += 1;

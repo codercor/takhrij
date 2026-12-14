@@ -53,6 +53,10 @@ jobs:
           '
       - name: Run CrossLingual-Takhrij-Bench + Adversarial Suite (202 cases)
         run: python3 bench/run_bench.py --all
+      - name: Check source retrieval, abstention and replay stability in Turkish
+        run: |
+          python3 bench/run_questions.py --min-hits 51 --details
+          python3 bench/run_questions.py --dataset bench/questions-holdout.tr.jsonl --min-hits 26 --details
 
   msrv-check:
     name: Rust 1.85 MSRV Check
@@ -77,6 +81,11 @@ jobs:
           version: "v0.13.1"
       - name: Compile takhrij-wasm
         run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
+      - name: Verify WASM citations, questions and offline packaging
+        run: |
+          cargo build --locked --release -p takhrij-cli
+          node scripts/check_wasm.mjs ./target/release/takhrij
+          python3 scripts/build_offline_ask.py
       - name: Report WASM bundle size
         run: ls -lh web/pkg/takhrij_wasm_bg.wasm
 
@@ -100,7 +109,7 @@ jobs:
           assert len(lines) == 3, f"expected 3 responses, got {len(lines)}"
           assert lines[0]["result"]["protocolVersion"] == "2025-11-25"
           tools = {t["name"] for t in lines[1]["result"]["tools"]}
-          assert {"takhrij_verify", "takhrij_lookup_quran", "takhrij_lookup_hadith", "takhrij_search_dua", "takhrij_get_advisory", "takhrij_stats"} <= tools
+          assert {"takhrij_verify", "takhrij_ask", "takhrij_verify_answer", "takhrij_lookup_quran", "takhrij_lookup_hadith", "takhrij_search_dua", "takhrij_get_advisory", "takhrij_stats"} <= tools
           payload = json.loads(lines[2]["result"]["content"][0]["text"])
           assert payload["verse"]["surah"] == 2 and payload["verse"]["ayah"] == 255
           assert "Tanzil" in payload["source"] and payload["verse"]["text_ar"]

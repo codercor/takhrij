@@ -1,7 +1,12 @@
 use crate::advisory::match_advisories;
 use crate::citation::inspect_citations;
-use crate::corpus::{Corpus, collection_label_en, collection_label_tr, hadith_matches_number};
-use crate::normalize::{LineIndex, extract_arabic_spans, normalize_arabic, normalize_latin};
+use crate::corpus::{
+    Corpus, IndexedDua, collection_label_en, collection_label_tr, hadith_matches_number,
+};
+use crate::normalize::{
+    LineIndex, extract_arabic_spans, is_arabic_char, is_arabic_framing, normalize_arabic,
+    normalize_latin,
+};
 use crate::types::{
     CoverageSummary, Diagnostic, DiagnosticCode, DiffOp, MatchKind, OverallVerdict, Severity,
     VerifyReport,
@@ -16,9 +21,6 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
 
     // Stage 1: Open Mawdu'at (CVE-style) Advisory Database scan across all languages
     let advisory_diags = match_advisories(input, &corpus.advisories, &line_index);
-    for d in &advisory_diags {
-        covered_ranges.push((d.span.start, d.span.end));
-    }
     let actionable_advisory_spans: Vec<(usize, usize)> = advisory_diags
         .iter()
         .filter(|d| matches!(d.severity, Severity::Error | Severity::Warning))
@@ -36,14 +38,28 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
 
     // Stage 3: Extract & verify every Arabic span (exact-first across Quran -> Dua -> Hadith,
     // then splice detection, then fuzzy corruption detection)
-    let arabic_spans = extract_arabic_spans(input, 2);
+    // A surah name such as طه in a reference must not act as its own quoted evidence.
+    let mut arabic_spans = extract_arabic_spans(input, 2);
+    arabic_spans.retain(|&(start, end, _)| {
+        !valid_quran_refs
+            .iter()
+            .any(|q| q.start <= start && end <= q.end)
+            && !valid_hadith_refs
+                .iter()
+                .any(|h| h.start <= start && end <= h.end)
+            && !covered_ranges.iter().any(|&(s, e)| s <= start && end <= e)
+    });
 
     // Full-range matched Quran spans: (start, end, surah, ayah_start, ayah_end)
     let mut matched_quran_spans: Vec<(usize, usize, u16, u16, u16)> = Vec::new();
     // Matched exact Hadith spans: (start, end, all_matched_hadith_indices)
     let mut matched_hadith_spans: Vec<(usize, usize, Vec<usize>)> = Vec::new();
 
+    let mut titled_quotes = Vec::new();
+    let mut previous_end = 0;
     for &(start, end, span_text) in &arabic_spans {
+        let prefix_start = previous_end.max(floor_utf8(input, start.saturating_sub(120)));
+        previous_end = end;
         let already_flagged_advisory = actionable_advisory_spans
             .iter()
             .any(|&(as_, ae)| as_ <= end && ae >= start);
@@ -52,9 +68,12 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
         }
 
         // Find nearest adjacent valid Quran/Hadith citation to respect bound-citation preference
+        // Titles may disambiguate a recurring excerpt but never override a numeric citation.
+        let title = find_title(input, prefix_start, start, corpus);
         let bound_quran: Option<(u16, u16)> =
             find_nearest_quran_ref(input, &line_index, start, end, &valid_quran_refs)
-                .map(|q| (q.surah, q.ayah_start));
+                .map(|q| (q.surah, q.ayah_start))
+                .or_else(|| title.as_ref().map(|t| (t.expected.0, t.expected.1)));
         let bound_hadith: Option<(&str, &str)> =
             find_nearest_hadith_ref(input, &line_index, start, end, &valid_hadith_refs)
                 .map(|h| (h.collection_id.as_str(), h.number_raw.as_str()));
@@ -84,6 +103,9 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
                 .collect::<Vec<_>>()
                 .join(" ");
 
+            if let Some(t) = title {
+                titled_quotes.push((t, v.surah, v.ayah, v_end.ayah));
+            }
             matched_quran_spans.push((start, end, v.surah, v.ayah, v_end.ayah));
             covered_ranges.push((start, end));
 
@@ -501,6 +523,9 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
                 .iter()
                 .filter(|d| d.op != DiffOp::Equal)
                 .count();
+            if let Some(t) = title {
+                titled_quotes.push((t, v.surah, v.ayah, v_end.ayah));
+            }
             matched_quran_spans.push((start, end, v.surah, v.ayah, v_end.ayah));
             covered_ranges.push((start, end));
 
@@ -732,7 +757,7 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
         input,
         corpus,
         &line_index,
-        &matched_quran_spans,
+        titled_quotes,
         &mut diagnostics,
         &mut covered_ranges,
     );
@@ -740,6 +765,37 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
     // === Stage 4c: Cross-check valid Hadith citations against matched Arabic hadiths ===
     let mut bound_hadith_ref_indices = vec![false; valid_hadith_refs.len()];
     for (hi, href) in valid_hadith_refs.iter().enumerate() {
+        // A valid number is not evidence of a quotation. Preserve an unresolved
+        // citation even when the same text occurs in another collection.
+        let key = (href.collection_id.clone(), href.number_raw.clone());
+        if !corpus.hadith_arabic_lookup.contains_key(&key)
+            && !corpus.hadith_seq_lookup.contains_key(&key)
+        {
+            diagnostics.push(Diagnostic {
+                code: DiagnosticCode::HadRefUnverified,
+                severity: Severity::Info,
+                span: line_index.make_span(input, href.start, href.end),
+                matched_text: href.raw.clone(),
+                title: format!("Unverified citation: {}", href.raw),
+                title_tr: format!("Doğrulanamayan atıf: {}", href.raw),
+                message_en: "Only the number range was checked. This record is unavailable in the local corpus. A match elsewhere cannot confirm the cited source.".into(),
+                message_tr: "Yalnızca numara aralığı kontrol edildi. Bu kaydın metni yerel derlemde yok. Başka bir eserdeki eşleşme bu atfı doğrulamaz.".into(),
+                reference: None,
+                advisory_id: None,
+                canonical_arabic: None,
+                translation_en: None,
+                translation_tr: None,
+                suggestion_en: None,
+                suggestion_tr: None,
+                citations: Vec::new(),
+                word_diffs: Vec::new(),
+                match_kind: None,
+                alternative_references: Vec::new(),
+                edition: None,
+                confidence: 0.0,
+            });
+            continue;
+        }
         let href_line = line_index.line_col(input, href.start).0;
         let mut nearest: Option<(u8, usize, &Vec<usize>)> = None;
         for (s_start, s_end, matched_indices) in &matched_hadith_spans {
@@ -764,23 +820,50 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             }
         }
         if let Some((_, _, matched_indices)) = nearest {
+            let any_matches_ref = matched_indices.iter().any(|&hidx| {
+                let h = &corpus.hadiths[hidx];
+                h.collection == href.collection_id && hadith_matches_number(h, &href.number_raw)
+            });
+            // Muslim's sequential index can point at a different narration than
+            // the Arabic edition used for plain-number lookups and questions.
+            if href.collection_id == "muslim"
+                && any_matches_ref
+                && !corpus
+                    .hadith_arabic_lookup
+                    .get(&key)
+                    .is_some_and(|ids| ids.iter().any(|idx| matched_indices.contains(idx)))
+            {
+                if !diagnostics
+                    .iter()
+                    .any(|d| d.code == DiagnosticCode::HadEditionWarn && d.span.start == href.start)
+                {
+                    diagnostics.push(Diagnostic {
+                        code: DiagnosticCode::HadEditionWarn,
+                        severity: Severity::Warning,
+                        span: line_index.make_span(input, href.start, href.end),
+                        matched_text: href.raw.clone(),
+                        title: "Muslim citation matches sequential numbering only".into(),
+                        title_tr: "Müslim atfı yalnızca sıralı kayıtta eşleşiyor".into(),
+                        message_en: "The quotation matches the sequential record but cannot be confirmed under the default Arabic number. Specify the edition.".into(),
+                        message_tr: "Alıntı sıralı kayıtta eşleşiyor. Varsayılan Arapça baskı numarasıyla doğrulanamadı. Lütfen baskıyı kontrol edin.".into(),
+                        reference: Some(href.raw.clone()), advisory_id: None,
+                        canonical_arabic: None, translation_en: None, translation_tr: None,
+                        suggestion_en: None, suggestion_tr: None,
+                        citations: vec![href.collection_name.clone()],
+                        word_diffs: Vec::new(), match_kind: None, alternative_references: Vec::new(),
+                        edition: Some("alternate_sequential".to_owned()), confidence: 1.0,
+                    });
+                }
+                continue;
+            }
             bound_hadith_ref_indices[hi] = true;
             covered_ranges.push((href.start, href.end));
-            // Only cross-check collections we actually bundle in full text (bukhari, muslim, nawawi40)
-            if matches!(
-                href.collection_id.as_str(),
-                "bukhari" | "muslim" | "nawawi40"
-            ) {
-                let any_matches_ref = matched_indices.iter().any(|&hidx| {
-                    let h = &corpus.hadiths[hidx];
-                    h.collection == href.collection_id && hadith_matches_number(h, &href.number_raw)
-                });
-                if !any_matches_ref {
-                    let primary = &corpus.hadiths[matched_indices[0]];
-                    let pcoll_en = collection_label_en(&primary.collection);
-                    let pcoll_tr = collection_label_tr(&primary.collection);
-                    let pnum = primary.display_number();
-                    diagnostics.push(Diagnostic {
+            if !any_matches_ref {
+                let primary = &corpus.hadiths[matched_indices[0]];
+                let pcoll_en = collection_label_en(&primary.collection);
+                let pcoll_tr = collection_label_tr(&primary.collection);
+                let pnum = primary.display_number();
+                diagnostics.push(Diagnostic {
                         code: DiagnosticCode::HadRefMismatch,
                         severity: Severity::Error,
                         span: line_index.make_span(input, href.start, href.end),
@@ -815,7 +898,6 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
                         edition: None,
                         confidence: 0.96,
                     });
-                }
             }
         }
     }
@@ -853,7 +935,6 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             line_end,
             trimmed,
             &mut diagnostics,
-            &mut covered_ranges,
         ) {
             phonetic_count += 1;
             Vec::new()
@@ -871,7 +952,6 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
                     seg_e,
                     seg_txt,
                     &mut diagnostics,
-                    &mut covered_ranges,
                 )
             {
                 phonetic_count += 1;
@@ -951,7 +1031,7 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
     let unresolved_citations = unresolved_quran + unresolved_hadith;
 
     let uncovered_non_trivial_text = if verified_count > 0 {
-        has_substantive_uncovered_text(input, &covered_ranges)
+        has_substantive_uncovered_text(input, &covered_ranges, &diagnostics)
     } else {
         false
     };
@@ -985,7 +1065,7 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+// A phonetic suggestion never contributes to verified document coverage.
 fn try_emit_phonetic(
     input: &str,
     corpus: &Corpus,
@@ -994,11 +1074,9 @@ fn try_emit_phonetic(
     seg_end: usize,
     seg: &str,
     diagnostics: &mut Vec<Diagnostic>,
-    covered_ranges: &mut Vec<(usize, usize)>,
 ) -> bool {
     if let Some(dm) = corpus.match_latin_phonetic_dua(seg) {
         let d = &corpus.duas[dm.dua_idx].dua;
-        covered_ranges.push((seg_start, seg_end));
         diagnostics.push(Diagnostic {
             code: DiagnosticCode::PhoneticMatch,
             severity: Severity::Info,
@@ -1038,7 +1116,6 @@ fn try_emit_phonetic(
     if let Some(qm) = corpus.match_latin_phonetic_quran(seg) {
         let v = &corpus.verses[qm.verse_idx].verse;
         let s = corpus.get_surah(v.surah).unwrap();
-        covered_ranges.push((seg_start, seg_end));
         diagnostics.push(Diagnostic {
             code: DiagnosticCode::PhoneticMatch,
             severity: Severity::Info,
@@ -1107,93 +1184,110 @@ fn split_latin_sentences(raw_line: &str, line_start: usize) -> Vec<(usize, usize
     out
 }
 
-/// Checks whether a famous Quranic dua title (e.g. `Ayetel Kürsi`, `Ayatul Kursi`, `Amenerrasulu`)
-/// sits adjacent to a matched Arabic verse — marking it covered when it matches, or emitting
-/// `QUR-REF-MISMATCH` (`Flagged`) when it contradicts the quoted verse (e.g. `Ayetel Kürsi: قل هو الله أحد`).
+struct Title<'a> {
+    entry: &'a IndexedDua,
+    reference: &'a str,
+    expected: (u16, u16, u16),
+    start: usize,
+    end: usize,
+}
+
+fn find_title<'a>(input: &str, from: usize, to: usize, corpus: &'a Corpus) -> Option<Title<'a>> {
+    let prefix = &input[from..to];
+    if !prefix
+        .chars()
+        .any(|c| c.is_alphabetic() && !is_arabic_char(c))
+    {
+        return None;
+    }
+    corpus
+        .duas
+        .iter()
+        .filter_map(|entry| {
+            let reference = entry.dua.quran_ref.as_deref()?;
+            let expected = parse_ref_range(reference)?;
+            let (start, end) = entry
+                .norm_titles
+                .iter()
+                .filter_map(|name| title_span(prefix, name))
+                .max_by_key(|&(s, e)| (e, e - s))?;
+            Some(Title {
+                entry,
+                reference,
+                expected,
+                start: from + start,
+                end: from + end,
+            })
+        })
+        .max_by_key(|t| (t.end, t.end - t.start))
+}
+
+/// A recognized title accounts for its own words, never the entire prefix.
 fn check_known_title_cross_refs(
     input: &str,
     corpus: &Corpus,
     line_index: &LineIndex,
-    matched_quran_spans: &[(usize, usize, u16, u16, u16)],
+    titled_quotes: Vec<(Title<'_>, u16, u16, u16)>,
     diagnostics: &mut Vec<Diagnostic>,
     covered_ranges: &mut Vec<(usize, usize)>,
 ) {
-    if matched_quran_spans.is_empty() {
-        return;
-    }
-
-    // Scan lines/prefixes before matched Quran spans for known titles in `corpus.duas`
-    for &(s_start, s_end, actual_s, actual_a_start, actual_a_end) in matched_quran_spans {
-        let ctx_start = floor_utf8(input, s_start.saturating_sub(120));
-        let prefix = &input[ctx_start..s_start];
-        let norm_prefix = normalize_latin(prefix);
-        if norm_prefix.is_empty() {
-            continue;
-        }
-        for idua in &corpus.duas {
-            let Some(qref) = &idua.dua.quran_ref else {
-                continue;
-            };
-            let Some((exp_s, exp_a_start, exp_a_end)) = parse_ref_range(qref) else {
-                continue;
-            };
-            for title_norm in &idua.norm_titles {
-                if title_norm.is_empty() || !contains_token_phrase(&norm_prefix, title_norm) {
-                    continue;
-                }
-                let matches_expected =
-                    actual_s == exp_s && actual_a_start >= exp_a_start && actual_a_end <= exp_a_end;
-                if matches_expected {
-                    // Mark the matched title region inside prefix as covered framing!
-                    covered_ranges.push((ctx_start, s_start));
-                } else {
-                    let actual_meta = corpus.get_surah(actual_s).unwrap();
-                    diagnostics.push(Diagnostic {
-                        code: DiagnosticCode::QurRefMismatch,
-                        severity: Severity::Error,
-                        span: line_index.make_span(input, ctx_start, s_end),
-                        matched_text: prefix.trim().to_string(),
-                        title: format!(
-                            "Title mismatch: labeled \"{}\" ({qref}) but quoted Arabic is {}:{actual_a_start}",
-                            idua.dua.title_en, actual_s
-                        ),
-                        title_tr: format!(
-                            "Başlık Uyuşmazlığı: \"{}\" ({qref}) denilmiş ancak ayet {}:{actual_a_start}",
-                            idua.dua.title_tr, actual_s
-                        ),
-                        message_en: format!(
-                            "The label refers to {} (Quran {qref}), whereas the adjacent quoted Arabic verse is {} {actual_s}:{actual_a_start}.",
-                            idua.dua.title_en, actual_meta.name_en
-                        ),
-                        message_tr: format!(
-                            "Metindeki başlık {} (Kur'an {qref}) ayetine işaret ediyor; ancak yanındaki Arapça ayet {} {actual_s}:{actual_a_start} ayetidir.",
-                            idua.dua.title_tr, actual_meta.name_tr
-                        ),
-                        reference: Some(format!("Actual verse: {actual_s}:{actual_a_start}")),
-                        advisory_id: None,
-                        canonical_arabic: corpus
-                            .get_verse(exp_s, exp_a_start)
-                            .map(|v| v.verse.text_ar.clone()),
-                        translation_en: None,
-                        translation_tr: None,
-                        suggestion_en: Some(format!(
-                            "Either replace the Arabic text with {} ({qref}) or update the label to {} {actual_s}:{actual_a_start}.",
-                            idua.dua.title_en, actual_meta.name_en
-                        )),
-                        suggestion_tr: Some(format!(
-                            "Arapça metni {} ({qref}) ile değiştirin veya başlığı {} {actual_s}:{actual_a_start} olarak düzeltin.",
-                            idua.dua.title_tr, actual_meta.name_tr
-                        )),
-                        citations: vec!["Tanzil Quran Cross-Reference Check".to_string()],
-                        word_diffs: Vec::new(),
-                        match_kind: None,
-                        alternative_references: Vec::new(),
-                        edition: None,
-                        confidence: 0.98,
-                    });
-                }
-                break;
-            }
+    for (title, actual_s, actual_a_start, actual_a_end) in titled_quotes {
+        let Title {
+            entry: idua,
+            reference: qref,
+            expected: (exp_s, exp_a_start, exp_a_end),
+            start: title_start,
+            end: title_end,
+        } = title;
+        let matches_expected =
+            actual_s == exp_s && actual_a_start >= exp_a_start && actual_a_end <= exp_a_end;
+        if matches_expected {
+            covered_ranges.push((title_start, title_end));
+        } else {
+            let actual_meta = corpus.get_surah(actual_s).unwrap();
+            diagnostics.push(Diagnostic {
+                code: DiagnosticCode::QurRefMismatch,
+                severity: Severity::Error,
+                span: line_index.make_span(input, title_start, title_end),
+                matched_text: input[title_start..title_end].to_string(),
+                title: format!(
+                    "Title mismatch: labeled \"{}\" ({qref}) but quoted Arabic is {}:{actual_a_start}",
+                    idua.dua.title_en, actual_s
+                ),
+                title_tr: format!(
+                    "Başlık Uyuşmazlığı: \"{}\" ({qref}) denilmiş ancak ayet {}:{actual_a_start}",
+                    idua.dua.title_tr, actual_s
+                ),
+                message_en: format!(
+                    "The label refers to {} (Quran {qref}), whereas the adjacent quoted Arabic verse is {} {actual_s}:{actual_a_start}.",
+                    idua.dua.title_en, actual_meta.name_en
+                ),
+                message_tr: format!(
+                    "Metindeki başlık {} (Kur'an {qref}) ayetine işaret ediyor; ancak yanındaki Arapça ayet {} {actual_s}:{actual_a_start} ayetidir.",
+                    idua.dua.title_tr, actual_meta.name_tr
+                ),
+                reference: Some(format!("Actual verse: {actual_s}:{actual_a_start}")),
+                advisory_id: None,
+                canonical_arabic: corpus
+                    .get_verse(exp_s, exp_a_start)
+                    .map(|v| v.verse.text_ar.clone()),
+                translation_en: None,
+                translation_tr: None,
+                suggestion_en: Some(format!(
+                    "Either replace the Arabic text with {} ({qref}) or update the label to {} {actual_s}:{actual_a_start}.",
+                    idua.dua.title_en, actual_meta.name_en
+                )),
+                suggestion_tr: Some(format!(
+                    "Arapça metni {} ({qref}) ile değiştirin veya başlığı {} {actual_s}:{actual_a_start} olarak düzeltin.",
+                    idua.dua.title_tr, actual_meta.name_tr
+                )),
+                citations: vec!["Tanzil Quran Cross-Reference Check".to_string()],
+                word_diffs: Vec::new(),
+                match_kind: None,
+                alternative_references: Vec::new(),
+                edition: None,
+                confidence: 0.98,
+            });
         }
     }
 }
@@ -1201,47 +1295,66 @@ fn check_known_title_cross_refs(
 /// Anchored residual coverage check (NO arbitrary N-word allowance!).
 /// Strips covered spans and recognized benign lead-in/framing grammar; any remaining
 /// substantive claim/prose causes `OverallVerdict::PartiallyVerified`.
-fn has_substantive_uncovered_text(input: &str, covered_ranges: &[(usize, usize)]) -> bool {
-    if covered_ranges.is_empty() {
-        return !input.trim().is_empty();
-    }
+fn has_substantive_uncovered_text(
+    input: &str,
+    covered_ranges: &[(usize, usize)],
+    diagnostics: &[Diagnostic],
+) -> bool {
     let mut ranges = covered_ranges.to_vec();
     ranges.sort_unstable();
-    let mut merged: Vec<(usize, usize)> = Vec::new();
-    for (s, e) in ranges {
-        if s >= e {
-            continue;
-        }
-        if let Some(last) = merged.last_mut() {
-            if s <= last.1 {
-                last.1 = last.1.max(e);
-                continue;
+    let mut quotes = diagnostics
+        .iter()
+        .filter(|d| d.severity == Severity::Verified)
+        .peekable();
+    let mut previous = None;
+    let mut cursor = 0;
+    for (start, end) in ranges.into_iter().chain([(input.len(), input.len())]) {
+        if start > cursor {
+            while quotes.peek().is_some_and(|d| d.span.end <= cursor) {
+                previous = quotes.next();
+            }
+            // A label belongs to the following quotation, or to the final one
+            // if the label is a suffix. Never pool labels across quotations.
+            let code = quotes.peek().copied().or(previous).map(|d| d.code);
+            if !is_framing(&input[cursor..start], code) {
+                return true;
             }
         }
-        merged.push((s, e));
+        cursor = cursor.max(end);
     }
+    false
+}
 
-    let mut uncovered = String::new();
-    let mut cursor = 0usize;
-    for (s, e) in merged {
-        if s > cursor {
-            uncovered.push_str(&input[cursor..s]);
-            uncovered.push(' ');
-        }
-        cursor = cursor.max(e);
-    }
-    if cursor < input.len() {
-        uncovered.push_str(&input[cursor..]);
-    }
+fn has_unrecognized_letters(text: &str) -> bool {
+    text.chars().any(|c| {
+        !c.is_ascii()
+            && !is_arabic_char(c)
+            && c.is_alphanumeric()
+            && normalize_latin(c.encode_utf8(&mut [0; 4])).is_empty()
+    })
+}
 
-    // Any residual Arabic letters outside covered spans -> substantive uncovered text!
-    if !normalize_arabic(&uncovered).is_empty() {
+fn is_framing(uncovered: &str, code: Option<DiagnosticCode>) -> bool {
+    if has_unrecognized_letters(uncovered)
+        || !(normalize_arabic(uncovered).is_empty()
+            || (code == Some(DiagnosticCode::QurExact) && is_arabic_framing(uncovered)))
+    {
+        return false;
+    }
+    let mut norm = normalize_latin(uncovered);
+    if norm.is_empty() {
         return true;
     }
-
-    let mut norm = normalize_latin(&uncovered);
-    if norm.is_empty() {
-        return false;
+    for word in norm.split_whitespace() {
+        let expected = match word {
+            "quran" | "kuran" | "surah" | "sura" | "sure" | "suresi" | "ayah" | "ayet"
+            | "ayeti" | "ayetinde" | "verse" | "quranic" => DiagnosticCode::QurExact,
+            "hadith" | "hadis" | "hadisi" | "hadisinde" | "narrated" => DiagnosticCode::HadVerified,
+            _ => continue,
+        };
+        if code != Some(expected) {
+            return false;
+        }
     }
 
     // Strip anchored recognized lead-in / framing clauses ONLY
@@ -1261,10 +1374,6 @@ fn has_substantive_uncovered_text(input: &str, covered_ranges: &[(usize, usize)]
         "from the quran",
         "in the quran",
         "quranic verse",
-        "ayat al kursi",
-        "ayatul kursi",
-        "ayetel kursi",
-        "amenerrasulu",
         "yatmadan once oku",
         "uyumadan once oku",
         "yatmadan once",
@@ -1318,11 +1427,11 @@ fn has_substantive_uncovered_text(input: &str, covered_ranges: &[(usize, usize)]
                 | "ile"
         );
         if !is_framing_tok {
-            return true;
+            return false;
         }
     }
 
-    false
+    true
 }
 
 fn remove_phrase(haystack: &str, needle: &str) -> String {
@@ -1350,22 +1459,33 @@ fn remove_phrase(haystack: &str, needle: &str) -> String {
     cur.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-fn contains_token_phrase(haystack: &str, needle: &str) -> bool {
-    if haystack == needle {
-        return true;
-    }
-    let mut start = 0;
-    while let Some(pos) = haystack[start..].find(needle) {
-        let abs = start + pos;
-        let left_ok = abs == 0 || haystack.as_bytes()[abs - 1] == b' ';
-        let end = abs + needle.len();
-        let right_ok = end == haystack.len() || haystack.as_bytes()[end] == b' ';
-        if left_ok && right_ok {
-            return true;
+/// Match contiguous title words, keeping the source byte offsets. A title
+/// cannot absorb an intervening claim, even in mixed-script text.
+fn title_span(prefix: &str, title: &str) -> Option<(usize, usize)> {
+    let mut tokens = title.split_whitespace().rev();
+    let mut expected = tokens.next()?;
+    let mut end = None;
+    let is_word = |c: char| c.is_alphanumeric() || c == '’' || c == '\'';
+    let mut rest = prefix;
+    while !rest.is_empty() {
+        rest = rest.trim_end_matches(|c| !is_word(c));
+        let word_end = rest.len();
+        rest = rest.trim_end_matches(is_word);
+        let start = rest.len();
+        let word = &prefix[start..word_end];
+        if has_unrecognized_letters(word) || normalize_latin(word) != expected {
+            if end.is_some() {
+                return None;
+            }
+            continue;
         }
-        start = abs + 1;
+        let last = *end.get_or_insert(start + word.len());
+        let Some(next) = tokens.next() else {
+            return Some((start, last));
+        };
+        expected = next;
     }
-    false
+    None
 }
 
 fn find_nearest_quran_ref<'a>(
