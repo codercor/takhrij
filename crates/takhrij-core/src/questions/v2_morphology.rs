@@ -1376,9 +1376,10 @@ pub fn tr_analyze_verb(norm: &str) -> Vec<TrVerbParse> {
                     if st.len() >= 2 && st != "na" {
                         candidates.push((st.to_string(), true, false));
                     }
-                } else if (!tam_suf.is_empty() || !p_suf.is_empty())
-                    && let Some(st) = s.strip_suffix("ma").or_else(|| s.strip_suffix("me"))
-                    && st.len() >= 2
+                } else if let Some(st) = (!tam_suf.is_empty() || !p_suf.is_empty())
+                    .then(|| s.strip_suffix("ma").or_else(|| s.strip_suffix("me")))
+                    .flatten()
+                    .filter(|st| st.len() >= 2)
                 {
                     candidates.push((st.to_string(), true, false));
                 }
