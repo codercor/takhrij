@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Takhrij · AskRequestV2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536,
+      "pattern": "\\S"
+    },
+    "input_locale": {
+      "type": "string",
+      "enum": [
+        "tr",
+        "en",
+        "ar"
+      ]
+    },
+    "output_locale": {
+      "type": "string",
+      "enum": [
+        "tr",
+        "en",
+        "ar"
+      ]
+    },
+    "previous_topic": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "question",
+    "input_locale",
+    "output_locale",
+    "previous_topic"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "input_locale": "tr",
+  "output_locale": "tr",
+  "request_sha256": "f9ddbf66a82cea2ec7becf9074053a1b20159a4c0aff870d50559db051a59415",
+  "bundle_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "rules_version": "illustration",
+  "status": "abstained",
+  "mode": "abstained",
+  "topic_id": null,
+  "topic_label": null,
+  "answer": "Faizin kendisini mi, onu yasaklama kararını mı soruyorsun?",
+  "claims": [],
+  "evidence": [],
+  "reason": "unclear_premise",
+  "suggestions": [
+    "Faiz haram mı?"
+  ]
+}

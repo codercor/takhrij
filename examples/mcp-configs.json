@@ -1,0 +1,34 @@
+{
+  "claude_desktop": {
+    "mcpServers": {
+      "takhrij": {
+        "command": "takhrij",
+        "args": ["mcp"]
+      }
+    }
+  },
+  "cursor": {
+    "mcpServers": {
+      "takhrij": {
+        "command": "takhrij",
+        "args": ["mcp"]
+      }
+    }
+  },
+  "claude_code_or_gemini_cli": {
+    "mcpServers": {
+      "takhrij": {
+        "command": "takhrij",
+        "args": ["mcp"]
+      }
+    }
+  },
+  "source_build_absolute_path": {
+    "mcpServers": {
+      "takhrij": {
+        "command": "/abs/path/to/takhrij/target/release/takhrij",
+        "args": ["mcp"]
+      }
+    }
+  }
+}

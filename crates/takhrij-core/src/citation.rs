@@ -5,7 +5,7 @@ use crate::corpus::Corpus;
 use crate::normalize::{
     LineIndex, convert_arabic_indic_digits, is_arabic_char, normalize_arabic, normalize_latin,
 };
-use crate::types::{Diagnostic, DiagnosticCode, Severity};
+use crate::types::{Diagnostic, DiagnosticCode, HadithNumberScheme, Severity};
 
 #[derive(Debug, Clone)]
 pub struct ExtractedQuranCitation {
@@ -23,16 +23,47 @@ pub struct ExtractedHadithCitation {
     pub collection_name: String,
     pub number_raw: String,
     pub number_stem: u32,
+    pub scheme: Option<HadithNumberScheme>,
     pub start: usize,
     pub end: usize,
     pub raw: String,
+}
+
+fn re_hadith_canonical_id() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)\bhadith:(bukhari|muslim|nawawi40):(arabic|seq):([0-9]{1,6}(?:\.[0-9]{1,2})?)\b",
+        )
+        .expect("valid canonical hadith id regex")
+    })
+}
+
+fn re_hadith_scheme_latin() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)\b((?:sahih[\s\-]+(?:al[\s\-]+|i[\s\-]+)?)?(?:bukhari|buhari|buhârî|muslim|müslim)|k[ıi]rk\s+hadis(?:\s*\(nevev[iî]\))?|forty\s+hadith(?:\s+of\s+(?:al[\s\-]+|an[\s\-]+)?nawawi)?|nawawi(?:\s+40|\s+forty)?)\s*\u{200e}*\u{200f}*\s*\(\s*(s[ıi]ra\s+no\s*:?|seq(?:uential)?\s*#?:?|arap[cç]a\s+no\s*:?|arabic\s*#?:?)\s*([0-9]{1,6}(?:\.[0-9]{1,2})?)\s*\)",
+        )
+        .expect("valid latin scheme hadith regex")
+    })
+}
+
+fn re_hadith_scheme_arabic() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(
+            r"(صحيح\s+البخاري|البخاري|صحيح\s+مسلم|مسلم|الأربعون\s+النووية)[\s\u{200e}\u{200f}]*\(\s*(تسلسلي|التسلسلي|الترقيم\s+العربي|ترقيم\s+عربي)\s*[:#]?\s*([0-9]{1,6}(?:\.[0-9]{1,2})?)\s*\)",
+        )
+        .expect("valid arabic scheme hadith regex")
+    })
 }
 
 fn re_hadith_latin() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(
-            r"(?i)\b((?:sahih[\s\-]+(?:al[\s\-]+|i[\s\-]+)?)?(?:bukhari|buhari|buhârî|muslim|müslim)|(?:sunan|sünen[\s\-]+i|jami'?|câmi'?|cami'?)\s+(?:abi\s+dawud|abu\s+dawud|ebu\s+davud|ebû\s+dâvûd|at[\s\-]+tirmidhi|tirmidhi|tirmizi|tirmizî|an[\s\-]+nasa'?i|nasai|nesai|nesâî|ibn\s+majah?|ibn\s+m[aâ]ce)|(?:abi\s+dawud|abu\s+dawud|ebu\s+davud|ebû\s+dâvûd|tirmidhi|tirmizi|tirmizî|an[\s\-]+nasa'?i|nasai|nesai|nesâî|ibn\s+majah?|ibn\s+m[aâ]ce|muwatta(?:\s+malik)?|muvatta|musnad(?:\s+ahmad)?|müsned|riyad\s+as[\s\-]+salihin|riyaz[uü]s[\s\-]+salihin|hisn\s+al[\s\-]+muslim|h[ıi]sn[uü]l[\s\-]+m[uü]slim|(?:al[\s\-]+)?adab\s+al[\s\-]+mufrad|el[\s\-]+edeb[uü]'?l[\s\-]+m[uü]fred|edeb[uü]'?l[\s\-]+m[uü]fred|nawawi(?:\s+40|\s+forty)?|an[\s\-]+nawawi(?:\s+40)?|40\s+hadith(?:\s+of\s+(?:al[\s\-]+|an[\s\-]+)?nawawi)?|forty\s+hadith(?:\s+of\s+(?:al[\s\-]+|an[\s\-]+)?nawawi)?|k[ıi]rk\s+hadis|nevev[iî]\s+k[ıi]rk\s+hadis|bulugh\s+al[\s\-]+maram|bulu[gğ]u'?l[\s\-]+meram|mishkat(?:\s+al[\s\-]+masabih)?|mi[sş]k[aâ]t(?:\s+[uü]l[\s\-]+mes[aâ]b[iî]h)?))[,:\s#]+(?:hadith\s+|hadis\s+|no\.?\s*|#)?([0-9]{1,6}(?:\.[0-9]{1,2}|[a-z])?)\b",
+            r"(?i)\b((?:sahih[\s\-]+(?:al[\s\-]+|i[\s\-]+)?)?(?:bukhari|buhari|buhârî|muslim|müslim)|(?:sunan|sünen[\s\-]+i|jami'?|câmi'?|cami'?)\s+(?:abi\s+dawud|abu\s+dawud|ebu\s+davud|ebû\s+dâvûd|at[\s\-]+tirmidhi|tirmidhi|tirmizi|tirmizî|an[\s\-]+nasa'?i|nasai|nesai|nesâî|ibn\s+majah?|ibn\s+m[aâ]ce)|(?:abi\s+dawud|abu\s+dawud|ebu\s+davud|ebû\s+dâvûd|tirmidhi|tirmizi|tirmizî|an[\s\-]+nasa'?i|nasai|nesai|nesâî|ibn\s+majah?|ibn\s+m[aâ]ce|muwatta(?:\s+malik)?|muvatta|musnad(?:\s+ahmad)?|müsned|riyad\s+as[\s\-]+salihin|riyaz[uü]s[\s\-]+salihin|hisn\s+al[\s\-]+muslim|h[ıi]sn[uü]l[\s\-]+m[uü]slim|(?:al[\s\-]+)?adab\s+al[\s\-]+mufrad|el[\s\-]+edeb[uü]'?l[\s\-]+m[uü]fred|edeb[uü]'?l[\s\-]+m[uü]fred|nawawi(?:\s+40|\s+forty)?|an[\s\-]+nawawi(?:\s+40)?|40\s+hadith(?:\s+of\s+(?:al[\s\-]+|an[\s\-]+)?nawawi)?|forty\s+hadith(?:\s+of\s+(?:al[\s\-]+|an[\s\-]+)?nawawi)?|k[ıi]rk\s+hadis(?:\s*\(nevev[iî]\))?|nevev[iî]\s+k[ıi]rk\s+hadis|bulugh\s+al[\s\-]+maram|bulu[gğ]u'?l[\s\-]+meram|mishkat(?:\s+al[\s\-]+masabih)?|mi[sş]k[aâ]t(?:\s+[uü]l[\s\-]+mes[aâ]b[iî]h)?))[,:\s#]+(?:hadith\s+|hadis\s+|no\.?\s*|#)?([0-9]{1,6}(?:\.[0-9]{1,2}|[a-z])?)\b",
         )
         .expect("valid latin hadith regex")
     })
@@ -165,19 +196,113 @@ pub fn inspect_citations(
     let mut hadith_refs = Vec::new();
     let mut seen_spans: Vec<(usize, usize)> = Vec::new();
 
-    // 1. Hadith citation bounds validation (Latin & Arabic) — retained for cross-checking!
-    for caps in re_hadith_latin().captures_iter(&norm_digits) {
+    // 1a. Canonical hadith source IDs & explicit V2 scheme labels FIRST (preserve exact scheme!)
+    for caps in re_hadith_canonical_id().captures_iter(&norm_digits) {
         let full = caps.get(0).unwrap();
-        let coll_raw = caps.get(1).unwrap().as_str();
-        let num_raw = caps.get(2).unwrap().as_str();
         let orig_start = byte_map[full.start()];
         let orig_end = byte_map[full.end()];
+        if overlaps_any(orig_start, orig_end, &seen_spans) {
+            continue;
+        }
+        let coll_raw = caps.get(1).unwrap().as_str();
+        let scheme = match caps.get(2).unwrap().as_str().to_ascii_lowercase().as_str() {
+            "seq" => Some(HadithNumberScheme::Sequential),
+            "arabic" => Some(HadithNumberScheme::Arabic),
+            _ => None,
+        };
+        let num_raw = caps.get(3).unwrap().as_str();
         handle_hadith_citation(
             input,
             corpus,
             line_index,
             coll_raw,
             num_raw,
+            scheme,
+            orig_start,
+            orig_end,
+            &mut seen_spans,
+            &mut diagnostics,
+            &mut hadith_refs,
+        );
+    }
+
+    for caps in re_hadith_scheme_latin().captures_iter(&norm_digits) {
+        let full = caps.get(0).unwrap();
+        let orig_start = byte_map[full.start()];
+        let orig_end = byte_map[full.end()];
+        if overlaps_any(orig_start, orig_end, &seen_spans) {
+            continue;
+        }
+        let coll_raw = caps.get(1).unwrap().as_str();
+        let scheme_lbl = normalize_latin(caps.get(2).unwrap().as_str());
+        let scheme = if scheme_lbl.starts_with("sira") || scheme_lbl.starts_with("seq") {
+            Some(HadithNumberScheme::Sequential)
+        } else {
+            Some(HadithNumberScheme::Arabic)
+        };
+        let num_raw = caps.get(3).unwrap().as_str();
+        handle_hadith_citation(
+            input,
+            corpus,
+            line_index,
+            coll_raw,
+            num_raw,
+            scheme,
+            orig_start,
+            orig_end,
+            &mut seen_spans,
+            &mut diagnostics,
+            &mut hadith_refs,
+        );
+    }
+
+    for caps in re_hadith_scheme_arabic().captures_iter(&norm_digits) {
+        let full = caps.get(0).unwrap();
+        let orig_start = byte_map[full.start()];
+        let orig_end = byte_map[full.end()];
+        if overlaps_any(orig_start, orig_end, &seen_spans) {
+            continue;
+        }
+        let coll_raw = caps.get(1).unwrap().as_str();
+        let scheme_lbl = normalize_arabic(caps.get(2).unwrap().as_str());
+        let scheme = if scheme_lbl.contains("تسلسلي") {
+            Some(HadithNumberScheme::Sequential)
+        } else {
+            Some(HadithNumberScheme::Arabic)
+        };
+        let num_raw = caps.get(3).unwrap().as_str();
+        handle_hadith_citation(
+            input,
+            corpus,
+            line_index,
+            coll_raw,
+            num_raw,
+            scheme,
+            orig_start,
+            orig_end,
+            &mut seen_spans,
+            &mut diagnostics,
+            &mut hadith_refs,
+        );
+    }
+
+    // 1b. Standard Hadith citation bounds validation (Latin & Arabic) — retained for cross-checking!
+    for caps in re_hadith_latin().captures_iter(&norm_digits) {
+        let full = caps.get(0).unwrap();
+        let orig_start = byte_map[full.start()];
+        let orig_end = byte_map[full.end()];
+        if overlaps_any(orig_start, orig_end, &seen_spans) {
+            continue;
+        }
+        let coll_raw = caps.get(1).unwrap().as_str();
+        let num_raw = caps.get(2).unwrap().as_str();
+        handle_hadith_citation(
+            input,
+            corpus,
+            line_index,
+            coll_raw,
+            num_raw,
+            None,
             orig_start,
             orig_end,
             &mut seen_spans,
@@ -201,6 +326,7 @@ pub fn inspect_citations(
             line_index,
             coll_raw,
             num_raw,
+            None,
             orig_start,
             orig_end,
             &mut seen_spans,
@@ -425,6 +551,7 @@ fn handle_hadith_citation(
     line_index: &LineIndex,
     coll_raw: &str,
     num_raw: &str,
+    scheme: Option<HadithNumberScheme>,
     orig_start: usize,
     orig_end: usize,
     seen_spans: &mut Vec<(usize, usize)>,
@@ -451,6 +578,11 @@ fn handle_hadith_citation(
 
     seen_spans.push((orig_start, orig_end));
     let raw_slice = &input[orig_start..orig_end];
+
+    let explicit_seq_confirmed = scheme == Some(HadithNumberScheme::Sequential)
+        && corpus
+            .hadith_seq_lookup
+            .contains_key(&(coll.id.clone(), num_raw.to_string()));
 
     if num == 0 || num > coll.hard_max {
         diagnostics.push(Diagnostic {
@@ -488,7 +620,7 @@ fn handle_hadith_citation(
             edition: None,
             confidence: 0.99,
         });
-    } else if num > coll.soft_max {
+    } else if num > coll.soft_max && !explicit_seq_confirmed {
         diagnostics.push(Diagnostic {
             code: DiagnosticCode::HadEditionWarn,
             severity: Severity::Warning,
@@ -523,6 +655,7 @@ fn handle_hadith_citation(
             collection_name: coll.name.clone(),
             number_raw: num_raw.to_string(),
             number_stem: num,
+            scheme,
             start: orig_start,
             end: orig_end,
             raw: raw_slice.to_string(),
@@ -534,6 +667,7 @@ fn handle_hadith_citation(
             collection_name: coll.name.clone(),
             number_raw: num_raw.to_string(),
             number_stem: num,
+            scheme,
             start: orig_start,
             end: orig_end,
             raw: raw_slice.to_string(),

@@ -2,7 +2,17 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import init, { ask_question, ask_followup, list_questions, verify_answer, verify_text } from "../web/pkg/takhrij_wasm.js";
+import init, {
+  ask_question,
+  ask_followup,
+  list_questions,
+  verify_answer,
+  verify_text,
+  ask_v2,
+  verify_answer_v2,
+  verify_answer_v2_json,
+  v2_bundle_info,
+} from "../web/pkg/takhrij_wasm.js";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 await init({ module_or_path: read("web/pkg/takhrij_wasm_bg.wasm") });
@@ -101,6 +111,112 @@ if (process.argv[2]) {
     assert.equal(verify_answer(question, browser, previous_topic), browser.status === "answered", question);
   }
   console.log("WASM/native reports identical:", requests.length);
+
+  // V2 CLI / MCP / WASM parity across TR, EN, AR references, exact-quote search,
+  // cross-locale output, live review counts, tamper codes, byte limits, and malformed JS objects.
+  const bundleInfo = v2_bundle_info();
+  assert.equal(bundleInfo.bundle_kind, "production");
+  // Derive expected live active_claim_counts dynamically from the production manifest & review ledger (P1-4)
+  const prodManifest = JSON.parse(read("crates/takhrij-core/assets/questions/manifest.json").toString());
+  const prodReviews = JSON.parse(read("data/questions/reviews/status.json").toString());
+  assert.ok(
+    prodReviews.records.every((r) => !r.synthetic_dev_fixture),
+    "production review ledger must never contain synthetic dev records"
+  );
+  for (const loc of ["tr", "en", "ar"]) {
+    assert.equal(
+      bundleInfo.active_claim_counts[loc],
+      prodManifest.active_claim_counts[loc],
+      `active_claim_counts mismatch for ${loc}`
+    );
+  }
+
+  const v2Reqs = [
+    { schema_version: 2, question: "Bakara 2:183", input_locale: "tr", output_locale: "tr", previous_topic: null },
+    { schema_version: 2, question: "Al-Baqarah 2:183", input_locale: "en", output_locale: "en", previous_topic: null },
+    { schema_version: 2, question: "البقرة ٢:١٨٣", input_locale: "ar", output_locale: "ar", previous_topic: null },
+    { schema_version: 2, question: "طه ٢٠:٢٥–٢٨", input_locale: "ar", output_locale: "en", previous_topic: null },
+    { schema_version: 2, question: "صحيح مسلم ٢٦٩٩.٠١", input_locale: "ar", output_locale: "tr", previous_topic: null },
+    { schema_version: 2, question: "Müslim 2699", input_locale: "tr", output_locale: "tr", previous_topic: null },
+    { schema_version: 2, question: "في أي آية ورد «لَآ إِكْرَاهَ فِى ٱلدِّينِ»؟", input_locale: "ar", output_locale: "ar", previous_topic: null },
+    { schema_version: 2, question: "Which verse contains “There is no compulsion in religion”?", input_locale: "en", output_locale: "tr", previous_topic: null },
+    { schema_version: 2, question: "Gıybet haram mı?", input_locale: "tr", output_locale: "en", previous_topic: null },
+    { schema_version: 2, question: "Benim hastalığımla yarın oruç tutmam gerekir mi?", input_locale: "tr", output_locale: "tr", previous_topic: null },
+  ];
+
+  const v2Calls = [
+    { id: 0, method: "initialize", params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "v2-parity", version: "1" } } },
+    { method: "notifications/initialized" },
+    ...v2Reqs.map((r, i) => ({ id: i + 1, method: "tools/call", params: { name: "takhrij_ask_v2", arguments: r } })),
+  ];
+  const v2Mcp = spawnSync(process.argv[2], ["mcp"], {
+    input: v2Calls.map((c) => JSON.stringify({ jsonrpc: "2.0", ...c })).join("\n") + "\n",
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  assert.equal(v2Mcp.status, 0, v2Mcp.stderr);
+  const v2McpOut = v2Mcp.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l)).slice(1);
+  assert.equal(v2McpOut.length, v2Reqs.length);
+
+  for (const [i, reqObj] of v2Reqs.entries()) {
+    const wasmRep = ask_v2(reqObj);
+    const mcpRep = JSON.parse(v2McpOut[i].result.content[0].text);
+    const cliOut = spawnSync(process.argv[2], ["ask-v2", "--request", "-"], {
+      input: JSON.stringify(reqObj),
+      encoding: "utf8",
+    });
+    assert.equal(cliOut.status, 0, cliOut.stderr);
+    const cliRep = JSON.parse(cliOut.stdout);
+
+    assert.deepEqual(wasmRep, mcpRep, `WASM/MCP V2 mismatch on ${reqObj.question}`);
+    assert.deepEqual(wasmRep, cliRep, `WASM/CLI V2 mismatch on ${reqObj.question}`);
+
+    const verObj = verify_answer_v2(reqObj, wasmRep);
+    const verJson = verify_answer_v2_json(JSON.stringify(reqObj), JSON.stringify(wasmRep));
+    assert.deepEqual(verObj, verJson);
+    if (wasmRep.status === "answered") {
+      assert.deepEqual(verObj, { verified: true, code: "ok" });
+    } else {
+      assert.deepEqual(verObj, { verified: false, code: "not_answered" });
+    }
+  }
+
+  // Tamper tests & malformed JS / duplicate JSON key rejection on WASM V2
+  const refReq = v2Reqs[0];
+  const refRep = ask_v2(refReq);
+  assert.deepEqual(verify_answer_v2({ ...refReq, output_locale: "en" }, refRep), { verified: false, code: "request_mismatch" });
+  assert.deepEqual(verify_answer_v2(refReq, { ...refRep, rules_version: "9.9.9" }), { verified: false, code: "rules_mismatch" });
+  assert.deepEqual(verify_answer_v2(refReq, { ...refRep, bundle_sha256: "0".repeat(64) }), { verified: false, code: "bundle_mismatch" });
+  assert.deepEqual(verify_answer_v2(refReq, { ...refRep, answer: refRep.answer + "!" }), { verified: false, code: "report_mismatch" });
+  const badEv = structuredClone(refRep);
+  badEv.evidence[0].arabic = "tampered";
+  assert.deepEqual(verify_answer_v2(refReq, badEv), { verified: false, code: "evidence_mismatch" });
+
+  // Raw duplicate JSON key & oversized payloads rejected BEFORE JSON.parse (`P1-3`)!
+  const dupReqJson = '{"schema_version":2,"question":"Bakara 2:183","question":"Bakara 2:255","input_locale":"tr","output_locale":"tr","previous_topic":null}';
+  assert.throws(() => verify_answer_v2_json(dupReqJson, JSON.stringify(refRep)));
+  assert.throws(() => verify_answer_v2_json(JSON.stringify(refReq).padEnd(256 * 1024 + 1), JSON.stringify(refRep)));
+  assert.throws(() => verify_answer_v2_json(JSON.stringify(refReq), JSON.stringify(refRep).padEnd(8 * 1024 * 1024 + 1)));
+
+  // Accessor getter (with 0 invocations!), custom toJSON, sparse array, NaN, cycle, and unpaired UTF-16 surrogates rejected by wire_value!
+  const withGetter = structuredClone(refRep);
+  let getterReads = 0;
+  Object.defineProperty(withGetter, "answer", { enumerable: true, get: () => { getterReads++; return refRep.answer; } });
+  assert.throws(() => verify_answer_v2(refReq, withGetter));
+  assert.equal(getterReads, 0, "rejected getter must never be invoked");
+  assert.throws(() => verify_answer_v2(refReq, { ...refRep, toJSON: () => refRep }));
+  assert.throws(() => verify_answer_v2(refReq, { ...refRep, schema_version: NaN }));
+  const cyclic = structuredClone(refRep);
+  cyclic.suggestions = cyclic;
+  assert.throws(() => verify_answer_v2(refReq, cyclic));
+  const sparse = structuredClone(refRep);
+  delete sparse.evidence[0];
+  assert.throws(() => verify_answer_v2(refReq, sparse));
+  assert.throws(() => ask_v2({ ...refReq, question: "Bakara 2:183" + String.fromCharCode(0xd800) }));
+  assert.throws(() => ask_v2({ ...refReq, question: "Bakara 2:183" + String.fromCharCode(0xdc00) }));
+  assert.throws(() => ask_v2({ ...refReq, [String.fromCharCode(0xd800)]: 1 }));
+  assert.throws(() => verify_answer_v2_json(JSON.stringify(refReq).replace("2:183", "2:183" + String.fromCharCode(0xd800)), JSON.stringify(refRep)));
+  console.log("WASM/CLI/MCP V2 parity & tamper checks identical:", v2Reqs.length);
 }
 
 let count = 0;

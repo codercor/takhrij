@@ -1,15 +1,15 @@
 use crate::advisory::match_advisories;
 use crate::citation::inspect_citations;
 use crate::corpus::{
-    Corpus, IndexedDua, collection_label_en, collection_label_tr, hadith_matches_number,
+    Corpus, IndexedDua, collection_label_en, collection_label_tr, hadith_matches_scheme_number,
 };
 use crate::normalize::{
     LineIndex, extract_arabic_spans, is_arabic_char, is_arabic_framing, normalize_arabic,
     normalize_latin,
 };
 use crate::types::{
-    CoverageSummary, Diagnostic, DiagnosticCode, DiffOp, MatchKind, OverallVerdict, Severity,
-    VerifyReport,
+    CoverageSummary, Diagnostic, DiagnosticCode, DiffOp, HadithNumberScheme, MatchKind,
+    OverallVerdict, Severity, VerifyReport,
 };
 
 /// Runs the full multi-stage deterministic verification pipeline over any text
@@ -38,17 +38,19 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
 
     // Stage 3: Extract & verify every Arabic span (exact-first across Quran -> Dua -> Hadith,
     // then splice detection, then fuzzy corruption detection)
-    // A surah name such as طه in a reference must not act as its own quoted evidence.
-    let mut arabic_spans = extract_arabic_spans(input, 2);
-    arabic_spans.retain(|&(start, end, _)| {
-        !valid_quran_refs
-            .iter()
-            .any(|q| q.start <= start && end <= q.end)
-            && !valid_hadith_refs
-                .iter()
-                .any(|h| h.start <= start && end <= h.end)
-            && !covered_ranges.iter().any(|&(s, e)| s <= start && end <= e)
-    });
+    // Carve out valid/invalid citation spans cleanly instead of only dropping fully-contained spans,
+    // so trailing Arabic scheme labels like `صحيح مسلم (الترقيم العربي 1220)` never contaminate the matn.
+    let mut exclusion_ranges: Vec<(usize, usize)> =
+        Vec::with_capacity(valid_quran_refs.len() + valid_hadith_refs.len() + covered_ranges.len());
+    for q in &valid_quran_refs {
+        exclusion_ranges.push((q.start, q.end));
+    }
+    for h in &valid_hadith_refs {
+        exclusion_ranges.push((h.start, h.end));
+    }
+    exclusion_ranges.extend(covered_ranges.iter().copied());
+    let arabic_spans =
+        subtract_citation_spans(input, extract_arabic_spans(input, 2), &exclusion_ranges);
 
     // Full-range matched Quran spans: (start, end, surah, ayah_start, ayah_end)
     let mut matched_quran_spans: Vec<(usize, usize, u16, u16, u16)> = Vec::new();
@@ -74,9 +76,9 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             find_nearest_quran_ref(input, &line_index, start, end, &valid_quran_refs)
                 .map(|q| (q.surah, q.ayah_start))
                 .or_else(|| title.as_ref().map(|t| (t.expected.0, t.expected.1)));
-        let bound_hadith: Option<(&str, &str)> =
+        let bound_hadith: Option<(&str, &str, Option<HadithNumberScheme>)> =
             find_nearest_hadith_ref(input, &line_index, start, end, &valid_hadith_refs)
-                .map(|h| (h.collection_id.as_str(), h.number_raw.as_str()));
+                .map(|h| (h.collection_id.as_str(), h.number_raw.as_str(), h.scheme));
 
         // === 3.1 EXACT-FIRST ACROSS ALL THREE CORPORA ===
         // 3.1a Exact Quran (single, up to 10 consecutive ayahs, or exact contiguous excerpt >= 3 words)
@@ -320,7 +322,7 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
         }
 
         // 3.1c Exact Classical Arabic Hadith (all 14,982 lossless records, deterministic!)
-        if let Some(hm) = corpus.find_exact_arabic_hadith(span_text, bound_hadith) {
+        if let Some(hm) = corpus.find_exact_arabic_hadith_with_scheme(span_text, bound_hadith) {
             let h = &corpus.hadiths[hm.hadith_idx];
             let coll_en = collection_label_en(&h.collection);
             let coll_tr = collection_label_tr(&h.collection);
@@ -668,7 +670,8 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
     let mut bound_quran_ref_indices = vec![false; valid_quran_refs.len()];
     for (qi, qref) in valid_quran_refs.iter().enumerate() {
         let qref_line = line_index.line_col(input, qref.start).0;
-        let mut best_match: Option<(u8, usize, u16, u16, u16)> = None; // (tier, dist, s, a_start, a_end)
+        let mut best_key: Option<(u8, usize)> = None;
+        let mut best_matches: Vec<(u16, u16, u16)> = Vec::new();
         for &(s_start, s_end, ms, ma_start, ma_end) in &matched_quran_spans {
             let dist = if qref.end <= s_start {
                 s_start - qref.end
@@ -687,11 +690,61 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             } else {
                 2
             };
-            if best_match.is_none_or(|b| (tier, dist) < (b.0, b.1)) {
-                best_match = Some((tier, dist, ms, ma_start, ma_end));
+            let key = (tier, dist);
+            match best_key {
+                None => {
+                    best_key = Some(key);
+                    best_matches.push((ms, ma_start, ma_end));
+                }
+                Some(bk) if key < bk => {
+                    best_key = Some(key);
+                    best_matches.clear();
+                    best_matches.push((ms, ma_start, ma_end));
+                }
+                Some(bk) if key == bk && !best_matches.contains(&(ms, ma_start, ma_end)) => {
+                    best_matches.push((ms, ma_start, ma_end));
+                }
+                _ => {}
             }
         }
-        if let Some((_, _, actual_s, actual_a_start, actual_a_end)) = best_match {
+        if best_matches.len() > 1 {
+            bound_quran_ref_indices[qi] = true;
+            covered_ranges.push((qref.start, qref.end));
+            diagnostics.push(Diagnostic {
+                code: DiagnosticCode::HadEditionWarn,
+                severity: Severity::Warning,
+                span: line_index.make_span(input, qref.start, qref.end),
+                matched_text: qref.raw.clone(),
+                title: format!(
+                    "Ambiguous Quran citation proximity for \"{}\"",
+                    qref.raw
+                ),
+                title_tr: format!("Belirsiz Kur'an Atfı Bağı: \"{}\"", qref.raw),
+                message_en: format!(
+                    "The citation \"{}\" is equidistant to multiple distinct Quran quotations. Clarify which quotation it cites.",
+                    qref.raw
+                ),
+                message_tr: format!(
+                    "\"{}\" atfı birden fazla farklı Kur'an alıntısına eşit uzaklıkta; hangi alıntıya ait olduğu belirsiz.",
+                    qref.raw
+                ),
+                reference: Some(qref.raw.clone()),
+                advisory_id: None,
+                canonical_arabic: None,
+                translation_en: None,
+                translation_tr: None,
+                suggestion_en: Some("Place each citation immediately next to its corresponding quotation.".into()),
+                suggestion_tr: Some("Her atfı yalnızca ait olduğu alıntının hemen yanına yerleştirin.".into()),
+                citations: vec!["Tanzil Quran Cross-Reference Check".to_string()],
+                word_diffs: Vec::new(),
+                match_kind: None,
+                alternative_references: Vec::new(),
+                edition: None,
+                confidence: 0.5,
+            });
+            continue;
+        }
+        if let Some(&(actual_s, actual_a_start, actual_a_end)) = best_matches.first() {
             bound_quran_ref_indices[qi] = true;
             covered_ranges.push((qref.start, qref.end));
             let cited_end = qref.ayah_end.unwrap_or(qref.ayah_start);
@@ -768,9 +821,15 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
         // A valid number is not evidence of a quotation. Preserve an unresolved
         // citation even when the same text occurs in another collection.
         let key = (href.collection_id.clone(), href.number_raw.clone());
-        if !corpus.hadith_arabic_lookup.contains_key(&key)
-            && !corpus.hadith_seq_lookup.contains_key(&key)
-        {
+        let exists_under_scheme = match href.scheme {
+            Some(HadithNumberScheme::Arabic) => corpus.hadith_arabic_lookup.contains_key(&key),
+            Some(HadithNumberScheme::Sequential) => corpus.hadith_seq_lookup.contains_key(&key),
+            None | Some(HadithNumberScheme::Default) => {
+                corpus.hadith_arabic_lookup.contains_key(&key)
+                    || corpus.hadith_seq_lookup.contains_key(&key)
+            }
+        };
+        if !exists_under_scheme {
             diagnostics.push(Diagnostic {
                 code: DiagnosticCode::HadRefUnverified,
                 severity: Severity::Info,
@@ -797,16 +856,13 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             continue;
         }
         let href_line = line_index.line_col(input, href.start).0;
-        let mut nearest: Option<(u8, usize, &Vec<usize>)> = None;
-        for (s_start, s_end, matched_indices) in &matched_hadith_spans {
-            let dist = if href.end <= *s_start {
-                s_start - href.end
-            } else {
-                href.start.saturating_sub(*s_end)
-            };
-            if dist > 160 {
+        let mut best_key: Option<(u8, usize)> = None;
+        let mut tied_spans: Vec<(usize, &Vec<usize>)> = Vec::new();
+        for (si, (s_start, s_end, matched_indices)) in matched_hadith_spans.iter().enumerate() {
+            let Some(dist) = effective_prox_dist(input, *s_start, *s_end, href.start, href.end)
+            else {
                 continue;
-            }
+            };
             let span_line = line_index.line_col(input, *s_start).0;
             let tier = if span_line == href_line {
                 0
@@ -815,18 +871,127 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
             } else {
                 2
             };
-            if nearest.is_none_or(|b| (tier, dist) < (b.0, b.1)) {
-                nearest = Some((tier, dist, matched_indices));
+            let key = (tier, dist);
+            match best_key {
+                None => {
+                    best_key = Some(key);
+                    tied_spans.push((si, matched_indices));
+                }
+                Some(bk) if key < bk => {
+                    best_key = Some(key);
+                    tied_spans.clear();
+                    tied_spans.push((si, matched_indices));
+                }
+                Some(bk) if key == bk => {
+                    tied_spans.push((si, matched_indices));
+                }
+                _ => {}
             }
         }
-        if let Some((_, _, matched_indices)) = nearest {
+        if let Some((tied_key, first_tied)) = best_key.zip(tied_spans.first().copied()) {
+            let (bound_span_idx, matched_indices) = first_tied;
+            let (b_start, b_end, _) = &matched_hadith_spans[bound_span_idx];
+            let span_has_conflicting_ref_tie = {
+                let mut ref_best: Option<(u8, usize)> = None;
+                let mut tied_refs: Vec<usize> = Vec::new();
+                for (ri, r) in valid_hadith_refs.iter().enumerate() {
+                    let Some(dist) = effective_prox_dist(input, *b_start, *b_end, r.start, r.end)
+                    else {
+                        continue;
+                    };
+                    let rline = line_index.line_col(input, r.start).0;
+                    let sline = line_index.line_col(input, *b_start).0;
+                    let tier = if rline == sline {
+                        0
+                    } else if r.end <= *b_start {
+                        1
+                    } else {
+                        2
+                    };
+                    let rk = (tier, dist);
+                    match ref_best {
+                        None => {
+                            ref_best = Some(rk);
+                            tied_refs.push(ri);
+                        }
+                        Some(rb) if rk < rb => {
+                            ref_best = Some(rk);
+                            tied_refs.clear();
+                            tied_refs.push(ri);
+                        }
+                        Some(rb) if rk == rb => {
+                            tied_refs.push(ri);
+                        }
+                        _ => {}
+                    }
+                }
+                tied_refs.contains(&hi)
+                    && tied_refs.iter().any(|&other| {
+                        let o = &valid_hadith_refs[other];
+                        (o.collection_id.as_str(), o.number_raw.as_str(), o.scheme)
+                            != (
+                                href.collection_id.as_str(),
+                                href.number_raw.as_str(),
+                                href.scheme,
+                            )
+                    })
+            };
+            let span_tie_ambiguous =
+                tied_spans.len() > 1 && tied_spans.windows(2).any(|w| w[0].1 != w[1].1);
+            if span_tie_ambiguous || span_has_conflicting_ref_tie {
+                let _ = tied_key;
+                bound_hadith_ref_indices[hi] = true;
+                covered_ranges.push((href.start, href.end));
+                diagnostics.push(Diagnostic {
+                    code: DiagnosticCode::HadEditionWarn,
+                    severity: Severity::Warning,
+                    span: line_index.make_span(input, href.start, href.end),
+                    matched_text: href.raw.clone(),
+                    title: format!("Ambiguous hadith citation binding: \"{}\"", href.raw),
+                    title_tr: format!("Belirsiz Hadis Atfı Bağı: \"{}\"", href.raw),
+                    message_en: format!(
+                        "The citation \"{}\" is equidistant to multiple distinct hadith quotations or competes equidistantly with another citation. Clarify the binding.",
+                        href.raw
+                    ),
+                    message_tr: format!(
+                        "\"{}\" atfı birden fazla hadis alıntısına ya da başka bir atfa eşit uzaklıkta; hangi metni gösterdiği belirsiz.",
+                        href.raw
+                    ),
+                    reference: Some(href.raw.clone()),
+                    advisory_id: None,
+                    canonical_arabic: None,
+                    translation_en: None,
+                    translation_tr: None,
+                    suggestion_en: Some("Place each hadith citation directly beside a single quotation.".into()),
+                    suggestion_tr: Some("Her hadis atfını yalnızca ilgili alıntının hemen yanına yerleştirin.".into()),
+                    citations: vec![href.collection_name.clone()],
+                    word_diffs: Vec::new(),
+                    match_kind: None,
+                    alternative_references: Vec::new(),
+                    edition: None,
+                    confidence: 0.5,
+                });
+                continue;
+            }
+            let exact_ar_exists = corpus.hadith_arabic_lookup.get(&key).is_some_and(|ids| {
+                ids.iter()
+                    .any(|&i| corpus.hadiths[i].arabic_number == href.number_raw)
+            });
             let any_matches_ref = matched_indices.iter().any(|&hidx| {
                 let h = &corpus.hadiths[hidx];
-                h.collection == href.collection_id && hadith_matches_number(h, &href.number_raw)
+                h.collection == href.collection_id
+                    && hadith_matches_scheme_number(
+                        h,
+                        &href.number_raw,
+                        href.scheme,
+                        exact_ar_exists,
+                    )
             });
             // Muslim's sequential index can point at a different narration than
             // the Arabic edition used for plain-number lookups and questions.
+            // Only warn when NO explicit scheme was stated by the citation!
             if href.collection_id == "muslim"
+                && href.scheme.is_none()
                 && any_matches_ref
                 && !corpus
                     .hadith_arabic_lookup
@@ -862,36 +1027,58 @@ pub fn lint_document(input: &str, corpus: &Corpus) -> VerifyReport {
                 let primary = &corpus.hadiths[matched_indices[0]];
                 let pcoll_en = collection_label_en(&primary.collection);
                 let pcoll_tr = collection_label_tr(&primary.collection);
-                let pnum = primary.display_number();
+                let (actual_en, actual_tr) =
+                    if primary.collection == "muslim" && primary.arabic_number.is_empty() {
+                        (
+                            format!("{pcoll_en} (seq #{})", primary.hadith_number),
+                            format!("{pcoll_tr} (sıra no: {})", primary.hadith_number),
+                        )
+                    } else if primary.collection == "muslim"
+                        && corpus
+                            .hadith_seq_lookup
+                            .get(&("muslim".to_string(), primary.arabic_number.clone()))
+                            .is_some_and(|ids| {
+                                ids.iter()
+                                    .any(|&i| corpus.hadiths[i].arabic_number.is_empty())
+                            })
+                    {
+                        (
+                            format!("{pcoll_en} (Arabic #{})", primary.arabic_number),
+                            format!("{pcoll_tr} (Arapça no: {})", primary.arabic_number),
+                        )
+                    } else {
+                        let pnum = primary.display_number();
+                        (format!("{pcoll_en} #{pnum}"), format!("{pcoll_tr} #{pnum}"))
+                    };
                 diagnostics.push(Diagnostic {
                         code: DiagnosticCode::HadRefMismatch,
                         severity: Severity::Error,
                         span: line_index.make_span(input, href.start, href.end),
                         matched_text: href.raw.clone(),
                         title: format!(
-                            "Hadith citation mismatch: cited {} #{} but matn matches {pcoll_en} #{pnum}",
-                            href.collection_name, href.number_raw
+                            "Hadith citation mismatch: cited \"{}\" but matn matches {actual_en}",
+                            href.raw
                         ),
                         title_tr: format!(
-                            "Hadis Atfı Uyuşmazlığı: {} #{} yazılmış ancak metin {pcoll_tr} #{pnum}",
-                            href.collection_name, href.number_raw
+                            "Hadis Atfı Uyuşmazlığı: \"{}\" yazılmış ancak metin {actual_tr}",
+                            href.raw
                         ),
                         message_en: format!(
-                            "The citation \"{}\" points to {} #{}, which does not contain the adjacent quoted Arabic matn (matched in {pcoll_en} #{pnum}).",
-                            href.raw, href.collection_name, href.number_raw
+                            "The citation \"{}\" does not match the adjacent quoted Arabic matn (matched in {actual_en}).",
+                            href.raw
                         ),
                         message_tr: format!(
-                            "\"{}\" atfı {} #{} numarasını gösteriyor ancak yanındaki Arapça hadis metni bu numarada değil ({pcoll_tr} #{pnum} ile eşleşti).",
-                            href.raw, href.collection_name, href.number_raw
+                            "\"{}\" atfı yanındaki Arapça hadis metniyle uyuşmuyor (metin {actual_tr} kaydında eşleşti).",
+                            href.raw
                         ),
-                        reference: Some(format!("{pcoll_en} #{pnum}")),
+                        reference: Some(actual_en.clone()),
                         advisory_id: None,
                         canonical_arabic: Some(primary.text_ar.clone()),
                         translation_en: None,
                         translation_tr: None,
-                        suggestion_en: Some(format!("Update citation to {pcoll_en} #{pnum}.")),
-                        suggestion_tr: Some(format!("Atfı {pcoll_tr} #{pnum} olarak düzeltin.")),
-                        citations: vec![format!("{pcoll_en} #{pnum} (Classical Arabic Matn)")],
+                        suggestion_en: Some(format!("Update citation to {actual_en}.")),
+                        suggestion_tr: Some(format!("Atfı {actual_tr} olarak düzeltin.")),
+                        citations: vec![format!("{actual_en} (Classical Arabic Matn)")],
                         word_diffs: Vec::new(),
                         match_kind: None,
                         alternative_references: Vec::new(),
@@ -1334,10 +1521,21 @@ fn has_unrecognized_letters(text: &str) -> bool {
     })
 }
 
+fn is_neutral_source_label(uncovered: &str) -> bool {
+    let ar = normalize_arabic(uncovered);
+    let lat = normalize_latin(uncovered);
+    (!ar.is_empty() && lat.is_empty() && crate::normalize::is_arabic_source_label(uncovered))
+        || (ar.is_empty() && matches!(lat.as_str(), "source" | "reference" | "ref" | "kaynak"))
+}
+
 fn is_framing(uncovered: &str, code: Option<DiagnosticCode>) -> bool {
     if has_unrecognized_letters(uncovered)
         || !(normalize_arabic(uncovered).is_empty()
-            || (code == Some(DiagnosticCode::QurExact) && is_arabic_framing(uncovered)))
+            || (code == Some(DiagnosticCode::QurExact) && is_arabic_framing(uncovered))
+            || (matches!(
+                code,
+                Some(DiagnosticCode::QurExact | DiagnosticCode::HadVerified)
+            ) && is_neutral_source_label(uncovered)))
     {
         return false;
     }
@@ -1496,7 +1694,8 @@ fn find_nearest_quran_ref<'a>(
     refs: &'a [crate::citation::ExtractedQuranCitation],
 ) -> Option<&'a crate::citation::ExtractedQuranCitation> {
     let span_line = line_index.line_col(input, start).0;
-    let mut best: Option<(u8, usize, &'a crate::citation::ExtractedQuranCitation)> = None;
+    let mut best_key: Option<(u8, usize)> = None;
+    let mut tied: Vec<&'a crate::citation::ExtractedQuranCitation> = Vec::new();
     for q in refs {
         let dist = if q.end <= start {
             start - q.end
@@ -1514,11 +1713,30 @@ fn find_nearest_quran_ref<'a>(
         } else {
             2
         };
-        if best.is_none_or(|b| (tier, dist) < (b.0, b.1)) {
-            best = Some((tier, dist, q));
+        let key = (tier, dist);
+        match best_key {
+            None => {
+                best_key = Some(key);
+                tied.push(q);
+            }
+            Some(bk) if key < bk => {
+                best_key = Some(key);
+                tied.clear();
+                tied.push(q);
+            }
+            Some(bk) if key == bk => tied.push(q),
+            _ => {}
         }
     }
-    best.map(|b| b.2)
+    if !tied.is_empty()
+        && tied
+            .windows(2)
+            .all(|w| (w[0].surah, w[0].ayah_start) == (w[1].surah, w[1].ayah_start))
+    {
+        Some(tied[0])
+    } else {
+        None
+    }
 }
 
 fn find_nearest_hadith_ref<'a>(
@@ -1529,7 +1747,8 @@ fn find_nearest_hadith_ref<'a>(
     refs: &'a [crate::citation::ExtractedHadithCitation],
 ) -> Option<&'a crate::citation::ExtractedHadithCitation> {
     let span_line = line_index.line_col(input, start).0;
-    let mut best: Option<(u8, usize, &'a crate::citation::ExtractedHadithCitation)> = None;
+    let mut best_key: Option<(u8, usize)> = None;
+    let mut tied: Vec<&'a crate::citation::ExtractedHadithCitation> = Vec::new();
     for h in refs {
         let dist = if h.end <= start {
             start - h.end
@@ -1547,11 +1766,207 @@ fn find_nearest_hadith_ref<'a>(
         } else {
             2
         };
-        if best.is_none_or(|b| (tier, dist) < (b.0, b.1)) {
-            best = Some((tier, dist, h));
+        let key = (tier, dist);
+        match best_key {
+            None => {
+                best_key = Some(key);
+                tied.push(h);
+            }
+            Some(bk) if key < bk => {
+                best_key = Some(key);
+                tied.clear();
+                tied.push(h);
+            }
+            Some(bk) if key == bk => tied.push(h),
+            _ => {}
         }
     }
-    best.map(|b| b.2)
+    if !tied.is_empty()
+        && tied.windows(2).all(|w| {
+            (
+                w[0].collection_id.as_str(),
+                w[0].number_raw.as_str(),
+                w[0].scheme,
+            ) == (
+                w[1].collection_id.as_str(),
+                w[1].number_raw.as_str(),
+                w[1].scheme,
+            )
+        })
+    {
+        Some(tied[0])
+    } else {
+        None
+    }
+}
+
+fn effective_prox_dist(
+    input: &str,
+    a_start: usize,
+    a_end: usize,
+    b_start: usize,
+    b_end: usize,
+) -> Option<usize> {
+    let raw_dist = if b_end <= a_start {
+        a_start - b_end
+    } else {
+        b_start.saturating_sub(a_end)
+    };
+    if raw_dist > 160 {
+        return None;
+    }
+    let gap = if b_end <= a_start {
+        &input[b_end..a_start]
+    } else if a_end <= b_start {
+        &input[a_end..b_start]
+    } else {
+        ""
+    };
+    // Ignore trailing sentence period / bidi marks adjacent to carved boundary when checking symmetry
+    let effective = gap
+        .bytes()
+        .zip(
+            gap.char_indices()
+                .map(|(_, c)| c)
+                .chain(std::iter::repeat(' ')),
+        )
+        .count();
+    let _ = effective;
+    let sym_len: usize = gap
+        .chars()
+        .filter(|&c| {
+            !matches!(
+                c,
+                '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '.'
+            )
+        })
+        .map(char::len_utf8)
+        .sum();
+    Some(sym_len)
+}
+
+fn subtract_citation_spans<'a>(
+    input: &'a str,
+    raw_spans: Vec<(usize, usize, &'a str)>,
+    exclusions: &[(usize, usize)],
+) -> Vec<(usize, usize, &'a str)> {
+    let mut merged: Vec<(usize, usize)> =
+        exclusions.iter().copied().filter(|&(s, e)| s < e).collect();
+    merged.sort_unstable();
+    let mut compact: Vec<(usize, usize)> = Vec::with_capacity(merged.len());
+    for (s, e) in merged {
+        if let Some(last) = compact.last_mut() {
+            if s <= last.1 {
+                last.1 = last.1.max(e);
+                continue;
+            }
+        }
+        compact.push((s, e));
+    }
+
+    let is_trim_boundary_end = |c: char| {
+        c.is_whitespace()
+            || c.is_ascii_digit()
+            || matches!(
+                c,
+                '٠'..='٩'
+                    | '۰'..='۹'
+                    | '.'
+                    | ','
+                    | ':'
+                    | ';'
+                    | '!'
+                    | '?'
+                    | '،'
+                    | '؛'
+                    | '؟'
+                    | '('
+                    | ')'
+                    | '['
+                    | ']'
+                    | '{'
+                    | '}'
+                    | '«'
+                    | '»'
+                    | '“'
+                    | '”'
+                    | '"'
+                    | '\''
+                    | '-'
+                    | '—'
+                    | '–'
+                    | '/'
+                    | '\\'
+                    | '*'
+                    | '﴿'
+                    | '﴾'
+                    | '\u{200e}'
+                    | '\u{200f}'
+                    | '\u{202a}'..='\u{202e}'
+                    | '\u{2066}'..='\u{2069}'
+            )
+    };
+
+    let mut out = Vec::new();
+    for (orig_s, orig_e, _) in raw_spans {
+        let mut cur = orig_s;
+        let mut parts: Vec<(usize, usize)> = Vec::new();
+        for &(ex_s, ex_e) in &compact {
+            if ex_e <= cur {
+                continue;
+            }
+            if ex_s >= orig_e {
+                break;
+            }
+            if ex_s > cur {
+                parts.push((cur, ex_s.min(orig_e)));
+            }
+            cur = cur.max(ex_e);
+            if cur >= orig_e {
+                break;
+            }
+        }
+        if cur < orig_e {
+            parts.push((cur, orig_e));
+        }
+
+        for (mut ps, mut pe) in parts {
+            while ps < pe {
+                let c = input[ps..pe].chars().next().unwrap();
+                if crate::normalize::is_arabic_letter(c) || c == '\u{FDF2}' {
+                    break;
+                }
+                ps += c.len_utf8();
+            }
+            while pe > ps {
+                let c = input[ps..pe].chars().next_back().unwrap();
+                if is_trim_boundary_end(c) {
+                    pe -= c.len_utf8();
+                } else {
+                    break;
+                }
+            }
+            if ps >= pe {
+                continue;
+            }
+            let letter_count: usize = input[ps..pe]
+                .chars()
+                .map(|c| {
+                    if c == '\u{FDF2}' {
+                        4
+                    } else if crate::normalize::is_arabic_letter(c) {
+                        1
+                    } else {
+                        0
+                    }
+                })
+                .sum();
+            if letter_count >= 2 {
+                out.push((ps, pe, &input[ps..pe]));
+            }
+        }
+    }
+    out
 }
 
 fn parse_ref_range(s: &str) -> Option<(u16, u16, u16)> {

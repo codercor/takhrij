@@ -11,12 +11,14 @@ pub mod linter;
 pub mod normalize;
 pub mod phonetic;
 pub mod questions;
+pub mod sha256;
 pub mod types;
 
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 use crate::corpus::Corpus;
 use crate::normalize::{normalize_arabic, normalize_latin};
+use crate::questions::bundle::QuestionBundle;
 use crate::types::{
     Advisory, CorpusStats, HadithNumberScheme, MathurDua, QuranVerse, SahihHadith, SurahMeta,
     VerifyReport,
@@ -24,15 +26,38 @@ use crate::types::{
 
 /// Primary entry point for all native, CLI, MCP, and WASM consumers.
 pub struct TakhrijEngine {
-    corpus: Corpus,
+    corpus: Arc<Corpus>,
+    question_bundle: Arc<QuestionBundle>,
 }
 
 impl TakhrijEngine {
     /// Initializes a new engine from the embedded, SHA-256-verified corpus & advisory DB.
     pub fn new() -> Self {
         Self {
-            corpus: Corpus::load_embedded(),
+            corpus: Self::shared_corpus(),
+            question_bundle: QuestionBundle::embedded_arc(),
         }
+    }
+
+    fn shared_corpus() -> Arc<Corpus> {
+        static CORPUS: OnceLock<Arc<Corpus>> = OnceLock::new();
+        CORPUS
+            .get_or_init(|| Arc::new(Corpus::load_embedded()))
+            .clone()
+    }
+
+    /// Initializes an engine with a verified custom `QuestionBundle` (used by tests and
+    /// isolated development fixture runners; production binaries always use the embedded bundle).
+    pub fn with_question_bundle(bundle: QuestionBundle) -> Self {
+        Self {
+            corpus: Self::shared_corpus(),
+            question_bundle: Arc::new(bundle),
+        }
+    }
+
+    /// Returns the active verified immutable V2 question bundle snapshot.
+    pub fn question_bundle(&self) -> &QuestionBundle {
+        &self.question_bundle
     }
 
     /// Returns a shared lazily-initialized global engine instance.

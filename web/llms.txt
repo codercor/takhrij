@@ -27,7 +27,8 @@ Build the current source with `cargo build --release -p takhrij-cli` and use `./
 - Ask with `takhrij ask "Birinin arkasından konuşmak günah mı?" --json`. Inspect `status` and `mode`. Both `answered` and `abstained` exit successfully.
 - For a follow-up, use `takhrij ask "Peki bununla ilgili hadis var mı?" --topic kardeslik --json`. Supply the previous `topic_id` explicitly. The engine stores no history.
 - Replay a complete answer from stdin or a file with `takhrij verify-answer "Peki bununla ilgili hadis var mı?" --topic kardeslik --file answer.json`. A valid result means the report was reproduced. This cannot establish religious truth or authenticate the original question.
-- Start `takhrij mcp` for 8 read-only tools in the source build. These are `takhrij_verify`, `takhrij_ask`, `takhrij_verify_answer`, `takhrij_lookup_quran`, `takhrij_lookup_hadith`, `takhrij_search_dua`, `takhrij_get_advisory` and `takhrij_stats`.
+- Start `takhrij mcp` for 10 read-only tools in the source build: `takhrij_verify`, `takhrij_ask`, `takhrij_verify_answer`, `takhrij_ask_v2`, `takhrij_verify_answer_v2`, `takhrij_lookup_quran`, `takhrij_lookup_hadith`, `takhrij_search_dua`, `takhrij_get_advisory`, and `takhrij_stats`.
+- Use `takhrij ask-v2 --request REQUEST.json` and `takhrij verify-answer-v2 --request REQUEST.json --file REPORT.json` for deterministic trilingual (`tr`, `en`, `ar`) references, exact-quote search, and replay verification (see `docs/ASK_V2.md`). In production bundles, V2 grounded explanations abstain with `review_pending` until independent human review completes.
 - Pass `question` and optional `previous_topic` to both answer tools. Preserve the full topic ID including any narrower action. For replay include `report` as the complete JSON object, preserving null fields.
 - Install the published version with `cargo install takhrij-cli`.
 - Lint to SARIF 2.1.0 with `takhrij check --sarif --file doc.md --fail-on-error`.

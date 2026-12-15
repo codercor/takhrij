@@ -11,13 +11,21 @@ keywords.workspace = true
 categories.workspace = true
 readme = "../../README.md"
 description = "CLI diagnostic linter, SARIF 2.1.0 scanner, and stdio MCP server for takhrij sacred-text & Mawdu'at verification."
+include = [
+    "Cargo.toml",
+    "LICENSE",
+    "DATA_LICENSES.md",
+    "README.md",
+    "src/**",
+    "tests/cli_tests.rs",
+]
 
 [[bin]]
 name = "takhrij"
 path = "src/main.rs"
 
 [dependencies]
-takhrij-core = { version = "2.0.0", path = "../takhrij-core" }
+takhrij-core = { version = "2.5.0", path = "../takhrij-core" }
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true

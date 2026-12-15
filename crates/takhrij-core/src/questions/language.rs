@@ -61,6 +61,11 @@ pub(super) enum Request {
         source: Source,
     },
     Search(String),
+    Recall {
+        source: Source,
+        features: std::collections::BTreeSet<String>,
+        fallback_reason: Refusal,
+    },
 }
 
 // A lexeme may be a noun phrase or a particular action. No sentence-level
@@ -150,10 +155,37 @@ fn inflected(root: &str, word: &str) -> bool {
     )
 }
 
+/// Controlled Turkish morphological equivalence for non-final words inside
+/// a multi-word lexeme (specifically third-person indefinite pronoun allomorphs
+/// `biri` / `birisi` and their case-inflected forms).
+fn word_matches_nonfinal(lex_word: &str, input_word: &str) -> bool {
+    if lex_word == input_word {
+        return true;
+    }
+    matches!(
+        (lex_word, input_word),
+        ("biri", "birisi")
+            | ("birisi", "biri")
+            | ("biriyle", "birisiyle")
+            | ("birisiyle", "biriyle")
+            | ("birinin", "birisinin")
+            | ("birisinin", "birinin")
+            | ("birini", "birisini")
+            | ("birisini", "birini")
+            | ("birine", "birisine")
+            | ("birisine", "birine")
+            | ("birinden", "birisinden")
+            | ("birisinden", "birinden")
+    )
+}
+
 fn matches_at(words: &[&str], entry: &Lexeme) -> bool {
     let len = entry.words.len();
     words.len() >= len
-        && entry.words[..len - 1] == words[..len - 1]
+        && entry.words[..len - 1]
+            .iter()
+            .zip(&words[..len - 1])
+            .all(|(lex, w)| word_matches_nonfinal(lex, w))
         && inflected(&entry.words[len - 1], words[len - 1])
 }
 
@@ -865,6 +897,13 @@ fn parse_predicate(state: &ParseState) -> Result<Intent, Refusal> {
         {
             Prohibition
         }
+        "biriyle gunah" | "birisiyle gunah" | "biriyle haram" | "birisiyle haram"
+        | "baskasiyla gunah" | "baskasiyla haram" | "baskalariyla gunah" | "baskalariyla haram"
+        | "insanlarla gunah" | "insanlarla haram"
+            if id == "alay" =>
+        {
+            Prohibition
+        }
         "hangi ayet"
         | "sozu nerede"
         | "sozu nerede geciyor"
@@ -884,6 +923,51 @@ fn parse_predicate(state: &ParseState) -> Result<Intent, Refusal> {
     Ok(intent)
 }
 
+/// True when the matched subject phrase denotes a normative ruling or
+/// meta-proposition (e.g. "faiz yasağı", "faizin haram olması", "namazın farz
+/// oluşu", "yalan söylemenin hükmü") rather than the underlying action itself.
+/// Evidential queries ("... hakkında ayet var mı?") may target a meta-proposition,
+/// but applying a second deontic judgment ("... günah mı / haram mı / farz mı?")
+/// shifts the target to `prohibit(X)` / `require(X)` and must abstain.
+fn is_meta_proposition(action: &str) -> bool {
+    let tokens: Vec<&str> = action.split_whitespace().collect();
+    if tokens.iter().any(|w| {
+        matches!(
+            *w,
+            "yasagi"
+                | "yasaklanmasi"
+                | "haramligi"
+                | "farziyeti"
+                | "farzlari"
+                | "hukmu"
+                | "emri"
+                | "emredilmesi"
+        )
+    }) {
+        return true;
+    }
+    tokens.windows(2).any(|pair| {
+        matches!(
+            pair,
+            ["haram" | "farz" | "yasak", "olmasi" | "olusu" | "kilinmasi"]
+        )
+    })
+}
+
+/// True when the matched subject phrase denotes refraining from or avoiding an
+/// action (polarity reversal relative to the underlying action).
+fn is_avoidance_action(action: &str) -> bool {
+    let tokens: Vec<&str> = action.split_whitespace().collect();
+    tokens.iter().any(|w| {
+        w.starts_with("vazgec")
+            || w.starts_with("sakin")
+            || w.starts_with("kacin")
+            || matches!(*w, "etmeyin" | "yaklasmayin")
+    }) || tokens
+        .windows(2)
+        .any(|pair| matches!(pair, ["uzak", "durmak"] | ["terk", "etmek"]))
+}
+
 // A topic can contain several actions pointing in opposite directions.
 // License obligation and prohibition only for the actual requested action.
 // For example, the warning about spoiling charity does not prohibit charity.
@@ -891,6 +975,16 @@ fn license(t: &Topic, action: &str, intent: Intent, q: &str) -> Result<Intent, R
     use Intent::*;
     let id = t.family();
     let has = |parts: &[&str]| parts.iter().any(|p| action.contains(p));
+    // Structural meta-proposition guard: applying a deontic judgment to a
+    // normative nominalization (e.g. "Faiz yasağı günah mı?", "Namazın farz
+    // olması farz mı?") asks about the ruling itself, not the base action.
+    if is_meta_proposition(action) && matches!(intent, Prohibition | Duty | Purpose | Advice) {
+        return Err(Refusal::Conflict);
+    }
+    // Structural avoidance guard: refraining from an action reverses polarity.
+    if is_avoidance_action(action) && intent == Prohibition {
+        return Err(Refusal::Uncertain);
+    }
     let conditional =
         id == "oruc" && has(&["kaza", "yolcu", "hastalik", "sefer", "tutamamak", "istisna"]);
     if conditional && matches!(intent, Duty | Prohibition | Purpose) {
@@ -1006,10 +1100,10 @@ fn explicit_word(raw: &str) -> Option<String> {
 
 pub(super) fn parse(
     raw: &str,
-    key: &str,
+    orig_key: &str,
     previous: Option<&'static Topic>,
 ) -> Result<Request, Refusal> {
-    let key = split_particles(key);
+    let key = split_particles(orig_key);
     let cleaned = remove_wrappers(&key);
     let words: Vec<_> = cleaned.split_whitespace().collect();
     if words.is_empty() {
@@ -1054,13 +1148,27 @@ pub(super) fn parse(
             .map(Request::Search)
             .ok_or(Refusal::Unsupported);
     }
+    let explicit_recall = |fallback_reason: Refusal| -> Result<Request, Refusal> {
+        if previous.is_none() && !super::references::wants_translation(raw) {
+            if let Some((source, features)) = super::recall::query(orig_key) {
+                return Ok(Request::Recall {
+                    source,
+                    features,
+                    fallback_reason,
+                });
+            }
+        }
+        Err(fallback_reason)
+    };
     let state = match recognize(&words, previous) {
         Ok(s) => s,
         Err(Refusal::Unsupported) => {
-            return passage(raw, cleaned)
-                .map(Request::Search)
-                .ok_or(Refusal::Unsupported);
+            if let Some(search) = passage(raw, cleaned) {
+                return Ok(Request::Search(search));
+            }
+            return explicit_recall(Refusal::Unsupported);
         }
+        Err(Refusal::Ambiguous) => return explicit_recall(Refusal::Ambiguous),
         Err(other) => return Err(other),
     };
     let mut source = state.source.unwrap_or(Source::Any);
@@ -1076,7 +1184,11 @@ pub(super) fn parse(
         }
         source = Source::Quran;
     }
-    let mut intent = parse_predicate(&state)?;
+    let mut intent = match parse_predicate(&state) {
+        Ok(intent) => intent,
+        Err(Refusal::Uncertain) => return explicit_recall(Refusal::Uncertain),
+        Err(other) => return Err(other),
+    };
     if matches!(intent, Intent::Duty | Intent::Prohibition)
         && key
             .split_whitespace()

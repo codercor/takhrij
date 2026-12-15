@@ -1,9 +1,31 @@
 //! Offline Turkish evidence engine. A topic is a set of typed, independently
 //! sourced facts. Examples are for discovery only and never drive dispatch.
+pub mod bundle;
+pub mod contract;
 mod language;
 mod recall;
 mod references;
 mod retrieval;
+pub mod strict_json;
+pub mod v2_discourse;
+pub mod v2_engine;
+pub mod v2_grammar;
+pub mod v2_ir;
+pub mod v2_morphology;
+pub mod v2_references;
+pub mod v2_retrieval;
+pub mod v2_verifier;
+
+pub use bundle::QuestionBundle;
+pub use contract::{
+    AnchorV2, AnswerReportV2, AskError, AskRequestV2, ClaimV2, EvidenceV2, Locale, ReasonV2,
+    TranslationLocale, TranslationV2, VerifyCodeV2, VerifyResultV2,
+};
+pub use strict_json::{
+    parse_report_v2_json, parse_report_value, parse_request_v2_json, parse_request_value,
+    validate_no_duplicate_keys,
+};
+pub use v2_ir::{DecisionStage, DecisionTrace, RequirementBinding, RetrievalStage, RetrievalTrace};
 
 use crate::TakhrijEngine;
 use crate::corpus::collection_label_tr;
@@ -56,7 +78,7 @@ pub struct Claim {
     pub kind: Kind,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     Prohibition,
@@ -292,6 +314,47 @@ impl TakhrijEngine {
         actual == *report
     }
 
+    /// V2 deterministic multilingual (TR/EN/AR) question-answering entry point.
+    pub fn ask_v2(&self, request: &AskRequestV2) -> Result<AnswerReportV2, AskError> {
+        v2_engine::ask_v2_impl(self, request)
+    }
+
+    /// V2 entry point returning both the user-facing report and the test/audit-only
+    /// `DecisionTrace` (zero raw user text).
+    pub fn ask_v2_with_trace(
+        &self,
+        request: &AskRequestV2,
+    ) -> Result<(AnswerReportV2, DecisionTrace), AskError> {
+        v2_engine::ask_v2_with_trace_impl(self, request)
+    }
+
+    /// V2 strict raw-JSON request entry point (rejects duplicate keys at every nesting depth).
+    pub fn ask_v2_json(&self, request_json: &str) -> Result<AnswerReportV2, AskError> {
+        let req = strict_json::parse_request_v2_json(request_json)?;
+        self.ask_v2(&req)
+    }
+
+    /// V2 deterministic replay verifier checking request digest, rules version,
+    /// bundle digest, primary corpus slices, and complete structural equality.
+    pub fn verify_answer_v2(
+        &self,
+        request: &AskRequestV2,
+        report: &AnswerReportV2,
+    ) -> Result<VerifyResultV2, AskError> {
+        v2_engine::verify_answer_v2_impl(self, request, report)
+    }
+
+    /// V2 strict raw-JSON replay verifier (rejects duplicate keys in either payload before parsing).
+    pub fn verify_answer_v2_json(
+        &self,
+        request_json: &str,
+        report_json: &str,
+    ) -> Result<VerifyResultV2, AskError> {
+        let req = strict_json::parse_request_v2_json(request_json)?;
+        let rep = strict_json::parse_report_v2_json(report_json)?;
+        self.verify_answer_v2(&req, &rep)
+    }
+
     fn respond(&self, question: &str, previous: Option<&'static Topic>) -> AnswerReport {
         if question.len() > 2048 {
             return Refusal::TooLong.report(vec![]);
@@ -347,20 +410,19 @@ impl TakhrijEngine {
                         )
                     }
                 }
-                Err(reason) => {
-                    if matches!(
-                        reason,
-                        Refusal::Unsupported | Refusal::Ambiguous | Refusal::Uncertain
-                    ) && !raw.starts_with(['\'', '‘'])
-                        && !raw.contains(['"', '“', '”', '«', '»'])
-                        && !references::wants_translation(raw)
-                    {
-                        if let Some(locator) = recall::find(self, &key) {
-                            return self
-                                .present(vec![locator], AnswerMode::PassageSearch, false)
-                                .unwrap_or_else(|reason| reason.report(vec![]));
-                        }
+                Ok(Request::Recall {
+                    source,
+                    features,
+                    fallback_reason,
+                }) => {
+                    if let Some(locator) = recall::search_features(self, source, &features) {
+                        self.present(vec![locator], AnswerMode::PassageSearch, false)
+                    } else {
+                        return fallback_reason
+                            .report(language::suggestions(&key, fallback_reason));
                     }
+                }
+                Err(reason) => {
                     return reason.report(language::suggestions(&key, reason));
                 }
             }

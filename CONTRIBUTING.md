@@ -34,16 +34,28 @@ For each fact, give the Turkish `text`, its `kind`, one `source` such as `{"qura
 
 Add a paraphrase and a similar unsupported request to [the question tests](crates/takhrij-core/tests/questions.rs). Check source restrictions, negation, personal circumstances, missing follow-up context and altered evidence. A passage search should return zero claims. An abstention should also return zero sources.
 
+## Contributing V2 Multilingual Questions & Reviews
+
+Canonical V2 question data lives under `data/questions/` (validated by `scripts/build_question_data.py --check`). See [docs/ASK_V2.md](docs/ASK_V2.md) and [docs/REVIEW_GUIDE.md](docs/REVIEW_GUIDE.md) for the two-role scholar/linguist review process, UTF-8 byte-span Arabic anchors, and revocation rules. Never mark unreviewed drafts as approved or place synthetic fixture reviews inside production bundles.
+
 ## Contributing Code
 
 ```bash
-cargo fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
-cargo build --locked --release -p takhrij-cli
+python3 scripts/build_question_data.py --check
+python3 scripts/sync_crate_assets.py
+cargo fmt --all -- --check
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace
+cargo package --offline -p takhrij-core --allow-dirty --locked
+wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg -- --locked
+cargo build --locked --release -p takhrij-cli --bin takhrij --example acceptance_fixture
 python3 bench/run_questions.py --min-hits 51
 python3 bench/run_questions.py --dataset bench/questions-holdout.tr.jsonl --min-hits 26
+python3 -m unittest discover -s bench -p 'test_acceptance.py'
+python3 bench/run_acceptance.py --suite development \
+  --dataset docs/antigravity/examples/cases.jsonl \
+  --binary ./target/release/examples/acceptance_fixture
 node scripts/check_wasm.mjs ./target/release/takhrij
 python3 scripts/build_offline_ask.py
+node scripts/check_offline_browser.mjs
 ```

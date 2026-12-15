@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Takhrij · development case",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "group": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "\\S"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "\\S"
+    },
+    "request": {
+      "$ref": "request.schema.json"
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "grounded_answer",
+            "reference",
+            "passage_search",
+            "abstained"
+          ]
+        },
+        "topic_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_sets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(quran:[1-9][0-9]{0,2}:[1-9][0-9]{0,2}|hadith:[a-z0-9-]+:(arabic|seq):[1-9][0-9]*(\\.[0-9]+)?)$"
+            },
+            "minItems": 0,
+            "maxItems": 10,
+            "uniqueItems": true
+          }
+        },
+        "claim_sets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9][a-z0-9-]*\\.[a-z_]+\\.[0-9]{2,}$"
+            },
+            "minItems": 0,
+            "maxItems": 16,
+            "uniqueItems": true
+          }
+        },
+        "forbidden_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^(quran:[1-9][0-9]{0,2}:[1-9][0-9]{0,2}|hadith:[a-z0-9-]+:(arabic|seq):[1-9][0-9]*(\\.[0-9]+)?)$"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "unsupported",
+              "ambiguous",
+              "personal",
+              "unclear_premise",
+              "invalid_reference",
+              "unavailable",
+              "translation_unavailable",
+              "source_unavailable",
+              "unsupported_relation",
+              "missing_context",
+              "no_passage",
+              "too_long",
+              "review_pending",
+              "conflict"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 14,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "mode",
+        "topic_id",
+        "source_sets",
+        "claim_sets",
+        "forbidden_sources",
+        "reasons"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "grounded_answer"
+            },
+            "source_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "claim_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "reasons": {
+              "const": []
+            }
+          }
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "reference"
+            },
+            "source_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "claim_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 0
+              }
+            },
+            "reasons": {
+              "const": []
+            },
+            "topic_id": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "passage_search"
+            },
+            "source_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5
+              }
+            },
+            "claim_sets": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 0
+              }
+            },
+            "reasons": {
+              "const": []
+            },
+            "topic_id": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "abstained"
+            },
+            "source_sets": {
+              "const": [
+                []
+              ]
+            },
+            "claim_sets": {
+              "const": [
+                []
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 1
+            },
+            "topic_id": {
+              "const": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "group",
+    "family",
+    "request",
+    "expected"
+  ]
+}

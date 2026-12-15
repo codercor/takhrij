@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "takhrij-cli"
-version = "2.0.0"
+version = "2.5.0"
 dependencies = [
  "clap",
  "serde",
@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "takhrij-core"
-version = "2.0.0"
+version = "2.5.0"
 dependencies = [
  "miniz_oxide",
  "regex-lite",
@@ -358,7 +358,7 @@ dependencies = [
 
 [[package]]
 name = "takhrij-wasm"
-version = "2.0.0"
+version = "2.5.0"
 dependencies = [
  "serde",
  "serde-wasm-bindgen",

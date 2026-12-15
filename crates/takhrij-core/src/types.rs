@@ -161,7 +161,7 @@ pub enum MatchKind {
 }
 
 #[non_exhaustive]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum HadithNumberScheme {
     /// Collection default (Arabic edition numbering for Sahih Muslim; primary number for Bukhari/Nawawi)

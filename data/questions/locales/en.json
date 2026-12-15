@@ -1,0 +1,338 @@
+{
+  "claims": {
+    "anne-baba.advice.01": "Surah Al-Isra advises speaking to parents with honorable and kind words.",
+    "anne-baba.description.01": "In Sahih al-Bukhari, when asked who is most deserving of good companionship, the Prophet answered 'your mother' three times, then 'your father'.",
+    "anne-baba.duty.01": "Surah Al-Isra commands believers to treat their parents with kindness.",
+    "anne-baba.prayer.01": "Surah Al-Isra teaches believers to pray that Allah have mercy on their parents just as they raised them in childhood.",
+    "anne-baba.prohibition.01": "Surah Al-Isra forbids saying even 'uff' to aging parents or rebuking them.",
+    "borc.advice.01": "Surah Al-Baqarah states that remitting a debt as charity for a debtor in hardship is better.",
+    "borc.duty.01": "Surah Al-Baqarah commands believers to write down a debt contracted for a fixed term.",
+    "borc.duty.02": "Surah Al-Baqarah instructs granting respite to a debtor in hardship until ease arrives.",
+    "faiz.prohibition.01": "Surah Al-Baqarah states that Allah has permitted trade and forbidden usury (riba).",
+    "faiz.prohibition.02": "Surah Al-Baqarah commands believers to fear Allah and give up what remains of usury.",
+    "giybet.definition.01": "In Sahih Muslim, the Prophet defines backbiting as mentioning about your brother what he dislikes; if what you say is true of him, it is backbiting, and if not, it is slander.",
+    "giybet.prohibition.01": "Surah Al-Hujurat prohibits believers from backbiting one another.",
+    "iftira.definition.01": "In Sahih Muslim, the Prophet states that mentioning about your brother what he dislikes when it is not true of him is slander.",
+    "iftira.prohibition.01": "Surah Al-Ahzab states that those who harm believing men and women for what they have not earned bear the burden of slander and a clear sin.",
+    "kardeslik.description.01": "Surah Al-Hujurat states that believers are brothers.",
+    "kardeslik.description.02": "In Sahih al-Bukhari, the Prophet states that none of you truly believes until he loves for his brother what he loves for himself.",
+    "kardeslik.duty.01": "Surah Al-Hujurat commands believers to make peace and reconcile between their brothers.",
+    "namaz.advice.01": "Surah Al-Baqarah advises believers to seek help through patience and prayer.",
+    "namaz.duty.01": "Surah An-Nisa states that prayer has been enjoined upon believers at fixed times.",
+    "namaz.duty.02": "Surah Al-Baqarah commands believers to establish prayer.",
+    "namaz.duty.03": "In Sahih al-Bukhari, when asked which prayers Allah made obligatory, the Prophet answered the five daily prayers.",
+    "niyet.description.01": "In Sahih al-Bukhari, the Prophet states that deeds are judged by intentions and every person receives what they intended.",
+    "oruc.duty.01": "Surah Al-Baqarah states that fasting has been prescribed for believers just as it was prescribed for those before them.",
+    "oruc.duty.02": "Surah Al-Baqarah commands whoever witnesses the month of Ramadan to fast during it.",
+    "oruc.duty.03": "In Sahih al-Bukhari, when asked which fast Allah made obligatory, the Prophet answered the month of Ramadan.",
+    "oruc.exception.01": "Surah Al-Baqarah states that whoever is ill or on a journey should make up the missed days of fasting on other days.",
+    "oruc.purpose.01": "Surah Al-Baqarah states that fasting was prescribed for believers so that they may attain God-consciousness (taqwa).",
+    "sabir.advice.01": "Surah Al-Baqarah advises believers to seek help through patience and prayer.",
+    "sabir.description.01": "Surah Al-Baqarah states that Allah is with those who are patient.",
+    "sabir.description.02": "In Sahih Muslim, the Prophet describes patience as illumination.",
+    "sadaka.advice.01": "Surah Al-Baqarah states that disclosing charity is good, while concealing it and giving it to the poor is better.",
+    "sadaka.description.01": "In Sahih al-Bukhari, the Prophet states that every good deed is charity.",
+    "sadaka.prohibition.01": "Surah Al-Baqarah warns believers not to render their charity worthless by reminders of generosity or hurtful speech.",
+    "zekat.duty.01": "Surah Al-Baqarah commands believers to establish prayer and pay zakat.",
+    "zekat.duty.02": "In Sahih al-Bukhari, the Prophet instructed Mu'adh to inform the people of Yemen that Allah made zakat obligatory upon their wealth to be returned to their poor."
+  },
+  "locale": "en",
+  "schema_version": 2,
+  "topics": {
+    "anne-baba": {
+      "aliases": [
+        "parents",
+        "kindness to parents",
+        "honoring parents",
+        "treating parents kindly",
+        "mother and father"
+      ],
+      "example": "How should we treat parents?",
+      "label": "Kindness to parents"
+    },
+    "anne-baba.merhamet-duasi": {
+      "aliases": [
+        "prayer for mercy for parents",
+        "prayer for parents",
+        "supplication for parents",
+        "mercy for parents",
+        "praying for parents"
+      ],
+      "example": "What does the verse teaching a prayer for mercy for parents ask for?",
+      "label": "Prayer for mercy for parents"
+    },
+    "anne-baba.of-demek": {
+      "aliases": [
+        "saying uff to parents",
+        "snapping at parents",
+        "snapping at one's parents",
+        "rebuking parents",
+        "scolding parents",
+        "disrespecting parents"
+      ],
+      "example": "Is saying 'uff' to parents forbidden?",
+      "label": "Saying 'uff' or rebuking parents"
+    },
+    "borc": {
+      "aliases": [
+        "debt",
+        "loan",
+        "debts",
+        "borrowing",
+        "lending"
+      ],
+      "example": "What does the Quran say about debt?",
+      "label": "Debt"
+    },
+    "borc.borcu-kaydetme": {
+      "aliases": [
+        "recording a debt",
+        "recording a debt due at a fixed time",
+        "writing down a debt",
+        "writing down debt",
+        "fixed term debt",
+        "debt due at a fixed time"
+      ],
+      "example": "What is the instruction about recording a debt due at a fixed time?",
+      "label": "Recording a debt due at a fixed time"
+    },
+    "borc.odeme-kolayligi": {
+      "aliases": [
+        "debtor in hardship",
+        "granting respite to a debtor",
+        "forgiving a debt",
+        "giving time to a debtor"
+      ],
+      "example": "What does the Quran say about a debtor in hardship?",
+      "label": "Granting respite to a debtor in hardship"
+    },
+    "faiz": {
+      "aliases": [
+        "usury",
+        "riba",
+        "taking usury",
+        "charging usury",
+        "consuming usury",
+        "usurious interest"
+      ],
+      "example": "Is usury prohibited?",
+      "label": "Usury (Riba)"
+    },
+    "faiz.vazgecme": {
+      "aliases": [
+        "giving up remaining usury",
+        "giving up usury",
+        "leaving usury",
+        "abandoning usury"
+      ],
+      "example": "Which verse commands giving up remaining usury?",
+      "label": "Giving up remaining usury"
+    },
+    "giybet": {
+      "aliases": [
+        "backbiting",
+        "gossip",
+        "gossiping",
+        "backbite",
+        "speaking behind someone's back",
+        "talking behind someone's back",
+        "speaking ill behind someone's back"
+      ],
+      "example": "Is backbiting forbidden?",
+      "label": "Backbiting"
+    },
+    "iftira": {
+      "aliases": [
+        "slander",
+        "slandering",
+        "calumny",
+        "false accusation",
+        "defamation",
+        "buhtan"
+      ],
+      "example": "How does the hadith define slander?",
+      "label": "Slander"
+    },
+    "kardeslik": {
+      "aliases": [
+        "brotherhood",
+        "brotherhood of believers",
+        "believers are brothers",
+        "fellow believers"
+      ],
+      "example": "Are believers brothers?",
+      "label": "Brotherhood of believers"
+    },
+    "kardeslik.baristirma": {
+      "aliases": [
+        "reconciling fellow believers",
+        "reconciling believers",
+        "making peace between brothers",
+        "reconciling brothers",
+        "reconciliation between believers",
+        "reconciliation"
+      ],
+      "example": "What is commanded about reconciling fellow believers?",
+      "label": "Reconciling fellow believers"
+    },
+    "kardeslik.kardesine-istemek": {
+      "aliases": [
+        "loving for one's brother what one loves for oneself",
+        "loving for one's brother",
+        "wanting for your brother what you want for yourself"
+      ],
+      "example": "What does the hadith say about loving for one's brother what one loves for oneself?",
+      "label": "Loving for one's brother what one loves for oneself"
+    },
+    "namaz": {
+      "aliases": [
+        "prayer",
+        "salah",
+        "salat",
+        "praying",
+        "establishing prayer",
+        "performing prayer"
+      ],
+      "example": "Is prayer obligatory?",
+      "label": "Prayer (Salah)"
+    },
+    "namaz.bes-vakit": {
+      "aliases": [
+        "five daily prayers",
+        "five prayers"
+      ],
+      "example": "What does the hadith say about the five daily prayers?",
+      "label": "Five daily prayers"
+    },
+    "namaz.dosdogru": {
+      "aliases": [
+        "establishing prayer properly",
+        "establish prayer"
+      ],
+      "example": "Which verse commands establishing prayer?",
+      "label": "Establishing prayer properly"
+    },
+    "namaz.farziyet": {
+      "aliases": [
+        "obligation of prayer",
+        "prescribed times of prayer"
+      ],
+      "example": "Which sources state that prayer is obligatory?",
+      "label": "Obligation of prayer"
+    },
+    "niyet": {
+      "aliases": [
+        "intentions",
+        "intention",
+        "deeds and intentions",
+        "actions and intentions",
+        "actions by intentions",
+        "deeds by intentions",
+        "niyyah"
+      ],
+      "example": "What does Bukhari say about deeds and intentions?",
+      "label": "Deeds and intentions"
+    },
+    "oruc": {
+      "aliases": [
+        "fasting",
+        "fast",
+        "ramadan fasting",
+        "fasting in ramadan",
+        "sawm"
+      ],
+      "example": "Why was fasting prescribed?",
+      "label": "Fasting"
+    },
+    "oruc.kaza-orucu": {
+      "aliases": [
+        "fasting exceptions",
+        "exceptions for fasting",
+        "making up fasts",
+        "missed fasts",
+        "fasting while ill",
+        "fasting while sick",
+        "fasting while traveling",
+        "fasting during travel",
+        "on a journey",
+        "fasting on a journey"
+      ],
+      "example": "What are the exceptions for fasting?",
+      "label": "Making up missed fasts (illness and travel)"
+    },
+    "sabir": {
+      "aliases": [
+        "patience",
+        "perseverance",
+        "sabr",
+        "being patient"
+      ],
+      "example": "What does the Quran say about patience?",
+      "label": "Patience"
+    },
+    "sabir.yardim-isteme": {
+      "aliases": [
+        "seeking help through patience",
+        "seeking help through patience and prayer",
+        "seeking help with patience",
+        "help through patience"
+      ],
+      "example": "How does the verse advise seeking help through patience?",
+      "label": "Seeking help through patience and prayer"
+    },
+    "sadaka": {
+      "aliases": [
+        "charity",
+        "sadaqah",
+        "sadaqa",
+        "giving charity",
+        "voluntary charity"
+      ],
+      "example": "What does the Quran say about charity?",
+      "label": "Charity (Sadaqah)"
+    },
+    "sadaka.basa-kakma": {
+      "aliases": [
+        "reminding someone of your charity",
+        "reminding of charity",
+        "reminding others of charity",
+        "spoiling charity",
+        "invalidating charity",
+        "reproach after charity"
+      ],
+      "example": "What does the verse say about reminding someone of your charity?",
+      "label": "Reminding others of charity and causing hurt"
+    },
+    "sadaka.gizli-sadaka": {
+      "aliases": [
+        "secret charity",
+        "giving charity secretly",
+        "discreet charity"
+      ],
+      "example": "What does the verse say about giving charity secretly?",
+      "label": "Giving charity discreetly"
+    },
+    "sadaka.her-iyilik": {
+      "aliases": [
+        "every good deed is charity",
+        "good deed as charity",
+        "every good deed",
+        "good deed"
+      ],
+      "example": "Which hadith says every good deed is charity?",
+      "label": "Every good deed is charity"
+    },
+    "zekat": {
+      "aliases": [
+        "zakat",
+        "zakah",
+        "paying zakat",
+        "giving zakat",
+        "obligatory charity",
+        "alms tax"
+      ],
+      "example": "Is zakat obligatory?",
+      "label": "Zakat"
+    }
+  }
+}

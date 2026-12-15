@@ -180,10 +180,41 @@ fn validate_surahs(surahs: &[SurahMetaRaw]) {
     }
 }
 
+fn validate_embedded_question_bundle(assets_dir: &Path) {
+    let q_dir = assets_dir.join("questions");
+    let manifest_path = q_dir.join("manifest.json");
+    println!("cargo:rerun-if-changed={}", manifest_path.display());
+    let manifest_raw =
+        fs::read_to_string(&manifest_path).expect("read bundled assets/questions/manifest.json");
+    let manifest: serde_json::Value =
+        serde_json::from_str(&manifest_raw).expect("valid assets/questions/manifest.json");
+    assert_eq!(
+        manifest.get("schema_version").and_then(|v| v.as_u64()),
+        Some(2),
+        "questions manifest schema_version must be 2"
+    );
+    assert_eq!(
+        manifest.get("bundle_kind").and_then(|v| v.as_str()),
+        Some("production"),
+        "embedded crates/takhrij-core/assets/questions MUST be production bundle, never dev_fixture!"
+    );
+    for fname in ["bundle.json", "editions.json", "graph.json"] {
+        let p = q_dir.join(fname);
+        println!("cargo:rerun-if-changed={}", p.display());
+        let raw = fs::read_to_string(&p)
+            .unwrap_or_else(|e| panic!("failed reading {}: {e}", p.display()));
+        let _: serde_json::Value = serde_json::from_str(&raw)
+            .unwrap_or_else(|e| panic!("invalid JSON in {}: {e}", p.display()));
+    }
+}
+
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
     let assets_dir = manifest_dir.join("assets");
+
+    // Always validate embedded production V2 question bundle (works standalone in crates.io tarballs)
+    validate_embedded_question_bundle(&assets_dir);
 
     let workspace_data = manifest_dir
         .parent()

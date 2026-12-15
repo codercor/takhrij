@@ -5,6 +5,11 @@ on:
     tags:
       - "v*.*.*"
   workflow_dispatch:
+    inputs:
+      blind_summary_json:
+        description: "Optional post-commit blind evaluation summary JSON (digests/counts/hashed quote verdicts only; never private blind questions)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -40,7 +45,17 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
       - name: Build release CLI
-        run: cargo build --release --target ${{ matrix.target }} -p takhrij-cli
+        run: cargo build --locked --release --target ${{ matrix.target }} -p takhrij-cli
+      - name: Stage external post-commit blind evaluation summary (if provided)
+        if: matrix.target == 'x86_64-unknown-linux-gnu' && inputs.blind_summary_json != ''
+        env:
+          BLIND_SUMMARY_JSON: ${{ inputs.blind_summary_json }}
+        run: |
+          printf '%s\n' "$BLIND_SUMMARY_JSON" > /tmp/takhrij-blind-summary.json
+          echo "TAKHRIJ_BLIND_SUMMARY=/tmp/takhrij-blind-summary.json" >> "$GITHUB_ENV"
+      - name: Verify production bundle & release traceability gate
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: python3 -B scripts/check_release_gate.py --binary "target/${{ matrix.target }}/release/takhrij"
       - name: Package Unix archive
         if: matrix.archive == 'tar.gz'
         shell: bash

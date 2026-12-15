@@ -1,0 +1,141 @@
+{
+  "editions": [
+    {
+      "collection": "quran",
+      "column": 2,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html",
+        "extension"
+      ],
+      "edition_id": "quran.ar.tanzil.1.1",
+      "kind": "primary_arabic",
+      "license": "CC BY 3.0 (Verbatim Only - Tanzil Project)",
+      "locale": "ar",
+      "numbering": "surah:ayah",
+      "packed_asset": "crates/takhrij-core/assets/quran.tsv.zlib",
+      "packed_sha256": "1c1203ad0f4aacd20dba2946ee98532afee47681671f2015dc42ad791c272414",
+      "provider": "Tanzil Project",
+      "raw_file": "data/quran/quran-uthmani.txt",
+      "raw_sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8",
+      "rights_review": "APPROVED_VERBATIM_CC_BY_3_0",
+      "version": "1.1"
+    },
+    {
+      "collection": "quran",
+      "column": 4,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html"
+      ],
+      "edition_id": "quran.tr.yazir.1",
+      "kind": "translation",
+      "license": "Historical author (d. 1942); Tanzil translation file terms (personal/non-commercial notice in DATA_LICENSES.md)",
+      "locale": "tr",
+      "numbering": "surah:ayah",
+      "packed_asset": "crates/takhrij-core/assets/quran.tsv.zlib",
+      "packed_sha256": "1c1203ad0f4aacd20dba2946ee98532afee47681671f2015dc42ad791c272414",
+      "provider": "Tanzil Translations (Elmalılı Hamdi Yazır)",
+      "raw_file": "data/quran/tr.yazir.txt",
+      "raw_sha256": "4c9a6bea6a1a093dde296c60fe22b7c5c06cdaedf808fb052c0589bd9910f926",
+      "rights_review": "PENDING_COMMERCIAL_CLEARANCE",
+      "version": "1"
+    },
+    {
+      "collection": "quran",
+      "column": 3,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html"
+      ],
+      "edition_id": "quran.en.pickthall.1",
+      "kind": "translation",
+      "license": "Historical author (d. 1936); Tanzil translation file terms (personal/non-commercial notice in DATA_LICENSES.md)",
+      "locale": "en",
+      "numbering": "surah:ayah",
+      "packed_asset": "crates/takhrij-core/assets/quran.tsv.zlib",
+      "packed_sha256": "1c1203ad0f4aacd20dba2946ee98532afee47681671f2015dc42ad791c272414",
+      "provider": "Tanzil Translations (M. M. Pickthall)",
+      "raw_file": "data/quran/en.pickthall.txt",
+      "raw_sha256": "4aabbfa9d96796f5a6b0217d2c39dce1a3084f772bf6f2650e37082a774e3cc7",
+      "rights_review": "PENDING_COMMERCIAL_CLEARANCE",
+      "version": "1"
+    },
+    {
+      "collection": "bukhari",
+      "column": 3,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html",
+        "extension"
+      ],
+      "edition_id": "hadith.bukhari.ar.fawaz.1",
+      "kind": "primary_arabic",
+      "license": "Public Domain classical Arabic + The Unlicense",
+      "locale": "ar",
+      "numbering": "seq",
+      "packed_asset": "crates/takhrij-core/assets/sahih_hadith.tsv.zlib",
+      "packed_sha256": "7b90be38ec19fe542fe9a57f4663755b1f701b9d99bdb438f0f31d0895704870",
+      "provider": "fawazahmed0/hadith-api@1",
+      "raw_file": "data/hadith/ara-bukhari.min.json",
+      "raw_sha256": "f887d8724f75fb6e1d5d29342a173af5346ad9b933173c85e6e3cb570063ea33",
+      "rights_review": "APPROVED_PUBLIC_DOMAIN",
+      "version": "1"
+    },
+    {
+      "collection": "muslim",
+      "column": 3,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html",
+        "extension"
+      ],
+      "edition_id": "hadith.muslim.ar.fawaz.1",
+      "kind": "primary_arabic",
+      "license": "Public Domain classical Arabic + The Unlicense",
+      "locale": "ar",
+      "numbering": "arabic",
+      "packed_asset": "crates/takhrij-core/assets/sahih_hadith.tsv.zlib",
+      "packed_sha256": "7b90be38ec19fe542fe9a57f4663755b1f701b9d99bdb438f0f31d0895704870",
+      "provider": "fawazahmed0/hadith-api@1",
+      "raw_file": "data/hadith/ara-muslim.min.json",
+      "raw_sha256": "2cb296f3455ff8a3da9f6a0ca3de75da675788b2fb446ad316df297838e48217",
+      "rights_review": "APPROVED_PUBLIC_DOMAIN",
+      "version": "1"
+    },
+    {
+      "collection": "nawawi40",
+      "column": 3,
+      "distribution_targets": [
+        "cli",
+        "mcp",
+        "wasm",
+        "offline-html",
+        "extension"
+      ],
+      "edition_id": "hadith.nawawi40.ar.fawaz.1",
+      "kind": "primary_arabic",
+      "license": "Public Domain classical Arabic + The Unlicense",
+      "locale": "ar",
+      "numbering": "seq",
+      "packed_asset": "crates/takhrij-core/assets/sahih_hadith.tsv.zlib",
+      "packed_sha256": "7b90be38ec19fe542fe9a57f4663755b1f701b9d99bdb438f0f31d0895704870",
+      "provider": "fawazahmed0/hadith-api@1",
+      "raw_file": "data/hadith/ara-nawawi.min.json",
+      "raw_sha256": "862c35fbc6af4bc8c1e50e776d37b67a7f6720ee540b30d2747987ec22047b6b",
+      "rights_review": "APPROVED_PUBLIC_DOMAIN",
+      "version": "1"
+    }
+  ],
+  "schema_version": 2
+}

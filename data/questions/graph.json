@@ -1,0 +1,5395 @@
+{
+  "claims": [
+    {
+      "claim_id": "giybet.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:49:12",
+      "topic_id": "giybet"
+    },
+    {
+      "claim_id": "giybet.definition.01",
+      "kind": "definition",
+      "order": 1,
+      "source_id": "hadith:muslim:arabic:2589",
+      "topic_id": "giybet"
+    },
+    {
+      "claim_id": "oruc.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:183",
+      "topic_id": "oruc"
+    },
+    {
+      "claim_id": "oruc.purpose.01",
+      "kind": "purpose",
+      "order": 1,
+      "source_id": "quran:2:183",
+      "topic_id": "oruc"
+    },
+    {
+      "claim_id": "oruc.duty.02",
+      "kind": "duty",
+      "order": 2,
+      "source_id": "quran:2:185",
+      "topic_id": "oruc"
+    },
+    {
+      "claim_id": "oruc.exception.01",
+      "kind": "exception",
+      "order": 3,
+      "source_id": "quran:2:185",
+      "topic_id": "oruc"
+    },
+    {
+      "claim_id": "oruc.duty.03",
+      "kind": "duty",
+      "order": 4,
+      "source_id": "hadith:bukhari:seq:1891",
+      "topic_id": "oruc"
+    },
+    {
+      "claim_id": "niyet.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:1",
+      "topic_id": "niyet"
+    },
+    {
+      "claim_id": "namaz.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:4:103",
+      "topic_id": "namaz"
+    },
+    {
+      "claim_id": "namaz.duty.02",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:2:43",
+      "topic_id": "namaz"
+    },
+    {
+      "claim_id": "namaz.advice.01",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "quran:2:153",
+      "topic_id": "namaz"
+    },
+    {
+      "claim_id": "namaz.duty.03",
+      "kind": "duty",
+      "order": 3,
+      "source_id": "hadith:bukhari:seq:1891",
+      "topic_id": "namaz"
+    },
+    {
+      "claim_id": "zekat.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:43",
+      "topic_id": "zekat"
+    },
+    {
+      "claim_id": "zekat.duty.02",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:1458",
+      "topic_id": "zekat"
+    },
+    {
+      "claim_id": "faiz.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:2:275",
+      "topic_id": "faiz"
+    },
+    {
+      "claim_id": "faiz.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:2:278",
+      "topic_id": "faiz"
+    },
+    {
+      "claim_id": "icki-kumar.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:5:90",
+      "topic_id": "icki-kumar"
+    },
+    {
+      "claim_id": "icki-kumar.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:5:91",
+      "topic_id": "icki-kumar"
+    },
+    {
+      "claim_id": "anne-baba.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:17:23",
+      "topic_id": "anne-baba"
+    },
+    {
+      "claim_id": "anne-baba.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:17:23",
+      "topic_id": "anne-baba"
+    },
+    {
+      "claim_id": "anne-baba.advice.01",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "quran:17:23",
+      "topic_id": "anne-baba"
+    },
+    {
+      "claim_id": "anne-baba.prayer.01",
+      "kind": "prayer",
+      "order": 3,
+      "source_id": "quran:17:24",
+      "topic_id": "anne-baba"
+    },
+    {
+      "claim_id": "anne-baba.description.01",
+      "kind": "description",
+      "order": 4,
+      "source_id": "hadith:bukhari:seq:5971",
+      "topic_id": "anne-baba"
+    },
+    {
+      "claim_id": "sabir.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "quran:2:153",
+      "topic_id": "sabir"
+    },
+    {
+      "claim_id": "sabir.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:2:153",
+      "topic_id": "sabir"
+    },
+    {
+      "claim_id": "sabir.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:muslim:arabic:223",
+      "topic_id": "sabir"
+    },
+    {
+      "claim_id": "dua.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:2:186",
+      "topic_id": "dua"
+    },
+    {
+      "claim_id": "dua.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "quran:7:55",
+      "topic_id": "dua"
+    },
+    {
+      "claim_id": "dua.advice.02",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "quran:7:56",
+      "topic_id": "dua"
+    },
+    {
+      "claim_id": "adalet.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:4:58",
+      "topic_id": "adalet"
+    },
+    {
+      "claim_id": "adalet.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:5:8",
+      "topic_id": "adalet"
+    },
+    {
+      "claim_id": "rahmet.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:39:53",
+      "topic_id": "rahmet"
+    },
+    {
+      "claim_id": "zorluk.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:94:5",
+      "topic_id": "zorluk"
+    },
+    {
+      "claim_id": "zorluk.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:94:6",
+      "topic_id": "zorluk"
+    },
+    {
+      "claim_id": "musa-duasi.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:20:25",
+      "topic_id": "musa-duasi"
+    },
+    {
+      "claim_id": "musa-duasi.prayer.02",
+      "kind": "prayer",
+      "order": 1,
+      "source_id": "quran:20:26",
+      "topic_id": "musa-duasi"
+    },
+    {
+      "claim_id": "musa-duasi.prayer.03",
+      "kind": "prayer",
+      "order": 2,
+      "source_id": "quran:20:27",
+      "topic_id": "musa-duasi"
+    },
+    {
+      "claim_id": "musa-duasi.prayer.04",
+      "kind": "prayer",
+      "order": 3,
+      "source_id": "quran:20:28",
+      "topic_id": "musa-duasi"
+    },
+    {
+      "claim_id": "ayetel-kursi.location.01",
+      "kind": "location",
+      "order": 0,
+      "source_id": "quran:2:255",
+      "topic_id": "ayetel-kursi"
+    },
+    {
+      "claim_id": "kardeslik.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:49:10",
+      "topic_id": "kardeslik"
+    },
+    {
+      "claim_id": "kardeslik.duty.01",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:49:10",
+      "topic_id": "kardeslik"
+    },
+    {
+      "claim_id": "kardeslik.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:13",
+      "topic_id": "kardeslik"
+    },
+    {
+      "claim_id": "kuran-ogrenmek.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:5027",
+      "topic_id": "kuran-ogrenmek"
+    },
+    {
+      "claim_id": "komsu.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6018",
+      "topic_id": "komsu"
+    },
+    {
+      "claim_id": "komsu.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6018",
+      "topic_id": "komsu"
+    },
+    {
+      "claim_id": "komsu.advice.02",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:6018",
+      "topic_id": "komsu"
+    },
+    {
+      "claim_id": "abdest.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:5:6",
+      "topic_id": "abdest"
+    },
+    {
+      "claim_id": "abdest.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:135",
+      "topic_id": "abdest"
+    },
+    {
+      "claim_id": "teyemmum.exception.01",
+      "kind": "exception",
+      "order": 0,
+      "source_id": "quran:5:6",
+      "topic_id": "teyemmum"
+    },
+    {
+      "claim_id": "teyemmum.duty.01",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:5:6",
+      "topic_id": "teyemmum"
+    },
+    {
+      "claim_id": "teyemmum.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "quran:4:43",
+      "topic_id": "teyemmum"
+    },
+    {
+      "claim_id": "gusul.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:5:6",
+      "topic_id": "gusul"
+    },
+    {
+      "claim_id": "gusul.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:4:43",
+      "topic_id": "gusul"
+    },
+    {
+      "claim_id": "gusul.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:248",
+      "topic_id": "gusul"
+    },
+    {
+      "claim_id": "yolculuk.exception.01",
+      "kind": "exception",
+      "order": 0,
+      "source_id": "quran:4:101",
+      "topic_id": "yolculuk"
+    },
+    {
+      "claim_id": "yolculuk.exception.02",
+      "kind": "exception",
+      "order": 1,
+      "source_id": "quran:2:185",
+      "topic_id": "yolculuk"
+    },
+    {
+      "claim_id": "yolculuk.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:1947",
+      "topic_id": "yolculuk"
+    },
+    {
+      "claim_id": "imsak.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:2:187",
+      "topic_id": "imsak"
+    },
+    {
+      "claim_id": "sahur.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:1923",
+      "topic_id": "sahur"
+    },
+    {
+      "claim_id": "iftar.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:1957",
+      "topic_id": "iftar"
+    },
+    {
+      "claim_id": "hac.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:3:97",
+      "topic_id": "hac"
+    },
+    {
+      "claim_id": "hac.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:2:197",
+      "topic_id": "hac"
+    },
+    {
+      "claim_id": "hac.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:8",
+      "topic_id": "hac"
+    },
+    {
+      "claim_id": "cuma-namazi.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:62:9",
+      "topic_id": "cuma-namazi"
+    },
+    {
+      "claim_id": "kible.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:144",
+      "topic_id": "kible"
+    },
+    {
+      "claim_id": "kadir-gecesi.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:97:1",
+      "topic_id": "kadir-gecesi"
+    },
+    {
+      "claim_id": "kadir-gecesi.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:97:3",
+      "topic_id": "kadir-gecesi"
+    },
+    {
+      "claim_id": "islamin-sartlari.definition.01",
+      "kind": "definition",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:8",
+      "topic_id": "islamin-sartlari"
+    },
+    {
+      "claim_id": "infak.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:267",
+      "topic_id": "infak"
+    },
+    {
+      "claim_id": "infak.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:2:261",
+      "topic_id": "infak"
+    },
+    {
+      "claim_id": "sadaka.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "quran:2:271",
+      "topic_id": "sadaka"
+    },
+    {
+      "claim_id": "sadaka.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:2:264",
+      "topic_id": "sadaka"
+    },
+    {
+      "claim_id": "sadaka.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:6021",
+      "topic_id": "sadaka"
+    },
+    {
+      "claim_id": "israf.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:7:31",
+      "topic_id": "israf"
+    },
+    {
+      "claim_id": "israf.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:17:26",
+      "topic_id": "israf"
+    },
+    {
+      "claim_id": "israf.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "quran:25:67",
+      "topic_id": "israf"
+    },
+    {
+      "claim_id": "borc.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:282",
+      "topic_id": "borc"
+    },
+    {
+      "claim_id": "borc.duty.02",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:2:280",
+      "topic_id": "borc"
+    },
+    {
+      "claim_id": "borc.advice.01",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "quran:2:280",
+      "topic_id": "borc"
+    },
+    {
+      "claim_id": "rusvet.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:2:188",
+      "topic_id": "rusvet"
+    },
+    {
+      "claim_id": "ticaret.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:4:29",
+      "topic_id": "ticaret"
+    },
+    {
+      "claim_id": "ticaret.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:4:29",
+      "topic_id": "ticaret"
+    },
+    {
+      "claim_id": "ticaret.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:2079",
+      "topic_id": "ticaret"
+    },
+    {
+      "claim_id": "olcu-tarti.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:17:35",
+      "topic_id": "olcu-tarti"
+    },
+    {
+      "claim_id": "olcu-tarti.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:83:1",
+      "topic_id": "olcu-tarti"
+    },
+    {
+      "claim_id": "yalan.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:22:30",
+      "topic_id": "yalan"
+    },
+    {
+      "claim_id": "yalan.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6094",
+      "topic_id": "yalan"
+    },
+    {
+      "claim_id": "dogruluk.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:9:119",
+      "topic_id": "dogruluk"
+    },
+    {
+      "claim_id": "dogruluk.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6094",
+      "topic_id": "dogruluk"
+    },
+    {
+      "claim_id": "iftira.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:33:58",
+      "topic_id": "iftira"
+    },
+    {
+      "claim_id": "iftira.definition.01",
+      "kind": "definition",
+      "order": 1,
+      "source_id": "hadith:muslim:arabic:2589",
+      "topic_id": "iftira"
+    },
+    {
+      "claim_id": "zan.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:49:12",
+      "topic_id": "zan"
+    },
+    {
+      "claim_id": "zan.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6064",
+      "topic_id": "zan"
+    },
+    {
+      "claim_id": "tecessus.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:49:12",
+      "topic_id": "tecessus"
+    },
+    {
+      "claim_id": "tecessus.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6064",
+      "topic_id": "tecessus"
+    },
+    {
+      "claim_id": "alay.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:49:11",
+      "topic_id": "alay"
+    },
+    {
+      "claim_id": "alay.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:49:11",
+      "topic_id": "alay"
+    },
+    {
+      "claim_id": "kibir.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:31:18",
+      "topic_id": "kibir"
+    },
+    {
+      "claim_id": "kibir.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:4:36",
+      "topic_id": "kibir"
+    },
+    {
+      "claim_id": "ofke.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6114",
+      "topic_id": "ofke"
+    },
+    {
+      "claim_id": "ofke.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6116",
+      "topic_id": "ofke"
+    },
+    {
+      "claim_id": "ofke.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "quran:3:134",
+      "topic_id": "ofke"
+    },
+    {
+      "claim_id": "merhamet.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6013",
+      "topic_id": "merhamet"
+    },
+    {
+      "claim_id": "merhamet.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6011",
+      "topic_id": "merhamet"
+    },
+    {
+      "claim_id": "haset.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6065",
+      "topic_id": "haset"
+    },
+    {
+      "claim_id": "soz-tutmak.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:17:34",
+      "topic_id": "soz-tutmak"
+    },
+    {
+      "claim_id": "soz-tutmak.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:33",
+      "topic_id": "soz-tutmak"
+    },
+    {
+      "claim_id": "selam.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:12",
+      "topic_id": "selam"
+    },
+    {
+      "claim_id": "selam.duty.01",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:4:86",
+      "topic_id": "selam"
+    },
+    {
+      "claim_id": "akrabalik.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:16:90",
+      "topic_id": "akrabalik"
+    },
+    {
+      "claim_id": "akrabalik.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:5986",
+      "topic_id": "akrabalik"
+    },
+    {
+      "claim_id": "yetim.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:4:10",
+      "topic_id": "yetim"
+    },
+    {
+      "claim_id": "yetim.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:93:9",
+      "topic_id": "yetim"
+    },
+    {
+      "claim_id": "yardimlasma.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:5:2",
+      "topic_id": "yardimlasma"
+    },
+    {
+      "claim_id": "yardimlasma.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:5:2",
+      "topic_id": "yardimlasma"
+    },
+    {
+      "claim_id": "yardimlasma.description.01",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:muslim:arabic:2699.01",
+      "topic_id": "yardimlasma"
+    },
+    {
+      "claim_id": "zina.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:17:32",
+      "topic_id": "zina"
+    },
+    {
+      "claim_id": "domuz-eti.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:2:173",
+      "topic_id": "domuz-eti"
+    },
+    {
+      "claim_id": "domuz-eti.exception.01",
+      "kind": "exception",
+      "order": 1,
+      "source_id": "quran:2:173",
+      "topic_id": "domuz-eti"
+    },
+    {
+      "claim_id": "tevbe.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:66:8",
+      "topic_id": "tevbe"
+    },
+    {
+      "claim_id": "tevbe.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6307",
+      "topic_id": "tevbe"
+    },
+    {
+      "claim_id": "tevekkul.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:65:3",
+      "topic_id": "tevekkul"
+    },
+    {
+      "claim_id": "tevekkul.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "quran:3:159",
+      "topic_id": "tevekkul"
+    },
+    {
+      "claim_id": "sukur.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:2:152",
+      "topic_id": "sukur"
+    },
+    {
+      "claim_id": "sukur.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:14:7",
+      "topic_id": "sukur"
+    },
+    {
+      "claim_id": "zikir.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:13:28",
+      "topic_id": "zikir"
+    },
+    {
+      "claim_id": "zikir.duty.01",
+      "kind": "duty",
+      "order": 1,
+      "source_id": "quran:2:152",
+      "topic_id": "zikir"
+    },
+    {
+      "claim_id": "tevhid.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:112:1",
+      "topic_id": "tevhid"
+    },
+    {
+      "claim_id": "tevhid.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:112:4",
+      "topic_id": "tevhid"
+    },
+    {
+      "claim_id": "sirk.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:4:36",
+      "topic_id": "sirk"
+    },
+    {
+      "claim_id": "sirk.definition.01",
+      "kind": "definition",
+      "order": 1,
+      "source_id": "quran:31:13",
+      "topic_id": "sirk"
+    },
+    {
+      "claim_id": "ilim.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:2699.01",
+      "topic_id": "ilim"
+    },
+    {
+      "claim_id": "ilim.prayer.01",
+      "kind": "prayer",
+      "order": 1,
+      "source_id": "quran:20:114",
+      "topic_id": "ilim"
+    },
+    {
+      "claim_id": "ilim.description.02",
+      "kind": "description",
+      "order": 2,
+      "source_id": "quran:39:9",
+      "topic_id": "ilim"
+    },
+    {
+      "claim_id": "istisare.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:42:38",
+      "topic_id": "istisare"
+    },
+    {
+      "claim_id": "istisare.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "quran:3:159",
+      "topic_id": "istisare"
+    },
+    {
+      "claim_id": "salavat.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:33:56",
+      "topic_id": "salavat"
+    },
+    {
+      "claim_id": "kuran-dinlemek.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:7:204",
+      "topic_id": "kuran-dinlemek"
+    },
+    {
+      "claim_id": "rabbena-atina.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:2:201",
+      "topic_id": "rabbena-atina"
+    },
+    {
+      "claim_id": "ibrahim-duasi.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:14:40",
+      "topic_id": "ibrahim-duasi"
+    },
+    {
+      "claim_id": "ibrahim-duasi.prayer.02",
+      "kind": "prayer",
+      "order": 1,
+      "source_id": "quran:14:41",
+      "topic_id": "ibrahim-duasi"
+    },
+    {
+      "claim_id": "yolculuk-duasi.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:43:13",
+      "topic_id": "yolculuk-duasi"
+    },
+    {
+      "claim_id": "yolculuk-duasi.prayer.02",
+      "kind": "prayer",
+      "order": 1,
+      "source_id": "quran:43:14",
+      "topic_id": "yolculuk-duasi"
+    },
+    {
+      "claim_id": "kolaylik.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:39",
+      "topic_id": "kolaylik"
+    },
+    {
+      "claim_id": "kolaylik.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:2:185",
+      "topic_id": "kolaylik"
+    },
+    {
+      "claim_id": "guc-yetirmek.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:2:286",
+      "topic_id": "guc-yetirmek"
+    },
+    {
+      "claim_id": "guc-yetirmek.prayer.01",
+      "kind": "prayer",
+      "order": 1,
+      "source_id": "quran:2:286",
+      "topic_id": "guc-yetirmek"
+    },
+    {
+      "claim_id": "amel-devamliligi.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6464",
+      "topic_id": "amel-devamliligi"
+    },
+    {
+      "claim_id": "din-nasihattir.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:55.01",
+      "topic_id": "din-nasihattir"
+    },
+    {
+      "claim_id": "temizlik.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:223",
+      "topic_id": "temizlik"
+    },
+    {
+      "claim_id": "aldatma.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:101",
+      "topic_id": "aldatma"
+    },
+    {
+      "claim_id": "el-ve-dil.definition.01",
+      "kind": "definition",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:10",
+      "topic_id": "el-ve-dil"
+    },
+    {
+      "claim_id": "supheli-seyler.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:52",
+      "topic_id": "supheli-seyler"
+    },
+    {
+      "claim_id": "supheli-seyler.advice.01",
+      "kind": "advice",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:52",
+      "topic_id": "supheli-seyler"
+    },
+    {
+      "claim_id": "kolaylastirmak.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:69",
+      "topic_id": "kolaylastirmak"
+    },
+    {
+      "claim_id": "sahitlik.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:4:135",
+      "topic_id": "sahitlik"
+    },
+    {
+      "claim_id": "sahitlik.prohibition.01",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:2:283",
+      "topic_id": "sahitlik"
+    },
+    {
+      "claim_id": "eve-girerken-izin.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:24:27",
+      "topic_id": "eve-girerken-izin"
+    },
+    {
+      "claim_id": "eve-girerken-izin.prohibition.02",
+      "kind": "prohibition",
+      "order": 1,
+      "source_id": "quran:24:28",
+      "topic_id": "eve-girerken-izin"
+    },
+    {
+      "claim_id": "eve-girerken-izin.advice.01",
+      "kind": "advice",
+      "order": 2,
+      "source_id": "hadith:bukhari:seq:6245",
+      "topic_id": "eve-girerken-izin"
+    },
+    {
+      "claim_id": "haber-dogrulama.duty.01",
+      "kind": "duty",
+      "order": 0,
+      "source_id": "quran:49:6",
+      "topic_id": "haber-dogrulama"
+    },
+    {
+      "claim_id": "haber-dogrulama.purpose.01",
+      "kind": "purpose",
+      "order": 1,
+      "source_id": "quran:49:6",
+      "topic_id": "haber-dogrulama"
+    },
+    {
+      "claim_id": "takva.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "quran:49:13",
+      "topic_id": "takva"
+    },
+    {
+      "claim_id": "takva.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:49:13",
+      "topic_id": "takva"
+    },
+    {
+      "claim_id": "takva.description.03",
+      "kind": "description",
+      "order": 2,
+      "source_id": "hadith:muslim:arabic:2564.01",
+      "topic_id": "takva"
+    },
+    {
+      "claim_id": "ihsan.definition.01",
+      "kind": "definition",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:50",
+      "topic_id": "ihsan"
+    },
+    {
+      "claim_id": "imanin-sartlari.definition.01",
+      "kind": "definition",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:8.01",
+      "topic_id": "imanin-sartlari"
+    },
+    {
+      "claim_id": "imanin-sartlari.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:muslim:arabic:8.01",
+      "topic_id": "imanin-sartlari"
+    },
+    {
+      "claim_id": "haya.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:24",
+      "topic_id": "haya"
+    },
+    {
+      "claim_id": "kul-hakki.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:2449",
+      "topic_id": "kul-hakki"
+    },
+    {
+      "claim_id": "kul-hakki.definition.01",
+      "kind": "definition",
+      "order": 1,
+      "source_id": "hadith:muslim:arabic:2581",
+      "topic_id": "kul-hakki"
+    },
+    {
+      "claim_id": "hayvanlara-davranis.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:2363",
+      "topic_id": "hayvanlara-davranis"
+    },
+    {
+      "claim_id": "hayvanlara-davranis.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:3318",
+      "topic_id": "hayvanlara-davranis"
+    },
+    {
+      "claim_id": "tebessum.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:2626",
+      "topic_id": "tebessum"
+    },
+    {
+      "claim_id": "yoldan-engel-kaldirmak.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:2989",
+      "topic_id": "yoldan-engel-kaldirmak"
+    },
+    {
+      "claim_id": "agac-dikmek.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6012",
+      "topic_id": "agac-dikmek"
+    },
+    {
+      "claim_id": "isci-ucreti.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:2227",
+      "topic_id": "isci-ucreti"
+    },
+    {
+      "claim_id": "sevdigiyle-beraber.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6168",
+      "topic_id": "sevdigiyle-beraber"
+    },
+    {
+      "claim_id": "saglik-ve-zaman.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6412",
+      "topic_id": "saglik-ve-zaman"
+    },
+    {
+      "claim_id": "dunyada-yolcu.advice.01",
+      "kind": "advice",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6416",
+      "topic_id": "dunyada-yolcu"
+    },
+    {
+      "claim_id": "dunyada-yolcu.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:57:20",
+      "topic_id": "dunyada-yolcu"
+    },
+    {
+      "claim_id": "yunus-duasi.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:21:87",
+      "topic_id": "yunus-duasi"
+    },
+    {
+      "claim_id": "yunus-duasi.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:21:88",
+      "topic_id": "yunus-duasi"
+    },
+    {
+      "claim_id": "ashab-i-kehf.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "quran:18:10",
+      "topic_id": "ashab-i-kehf"
+    },
+    {
+      "claim_id": "ashab-i-kehf.description.01",
+      "kind": "description",
+      "order": 1,
+      "source_id": "quran:18:25",
+      "topic_id": "ashab-i-kehf"
+    },
+    {
+      "claim_id": "sikinti-duasi.prayer.01",
+      "kind": "prayer",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:6369",
+      "topic_id": "sikinti-duasi"
+    },
+    {
+      "claim_id": "rifk.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:muslim:arabic:2594.01",
+      "topic_id": "rifk"
+    },
+    {
+      "claim_id": "rifk.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:bukhari:seq:6024",
+      "topic_id": "rifk"
+    },
+    {
+      "claim_id": "rifk.description.03",
+      "kind": "description",
+      "order": 2,
+      "source_id": "quran:3:159",
+      "topic_id": "rifk"
+    },
+    {
+      "claim_id": "kalbin-onemi.description.01",
+      "kind": "description",
+      "order": 0,
+      "source_id": "hadith:bukhari:seq:52",
+      "topic_id": "kalbin-onemi"
+    },
+    {
+      "claim_id": "kalbin-onemi.description.02",
+      "kind": "description",
+      "order": 1,
+      "source_id": "hadith:muslim:arabic:2564.03",
+      "topic_id": "kalbin-onemi"
+    },
+    {
+      "claim_id": "dinde-zorlama.prohibition.01",
+      "kind": "prohibition",
+      "order": 0,
+      "source_id": "quran:2:256",
+      "topic_id": "dinde-zorlama"
+    }
+  ],
+  "edges": [
+    {
+      "from": "giybet",
+      "order": 0,
+      "relation": "allows",
+      "to": "giybet.prohibition.01"
+    },
+    {
+      "from": "ev.giybet.prohibition.01.ar.01",
+      "order": 1,
+      "relation": "supports",
+      "to": "giybet.prohibition.01"
+    },
+    {
+      "from": "giybet",
+      "order": 2,
+      "relation": "allows",
+      "to": "giybet.definition.01"
+    },
+    {
+      "from": "ev.giybet.definition.01.ar.01",
+      "order": 3,
+      "relation": "supports",
+      "to": "giybet.definition.01"
+    },
+    {
+      "from": "oruc",
+      "order": 4,
+      "relation": "allows",
+      "to": "oruc.duty.01"
+    },
+    {
+      "from": "ev.oruc.duty.01.ar.01",
+      "order": 5,
+      "relation": "supports",
+      "to": "oruc.duty.01"
+    },
+    {
+      "from": "oruc",
+      "order": 6,
+      "relation": "allows",
+      "to": "oruc.purpose.01"
+    },
+    {
+      "from": "ev.oruc.purpose.01.ar.01",
+      "order": 7,
+      "relation": "supports",
+      "to": "oruc.purpose.01"
+    },
+    {
+      "from": "oruc",
+      "order": 8,
+      "relation": "allows",
+      "to": "oruc.duty.02"
+    },
+    {
+      "from": "ev.oruc.duty.02.ar.01",
+      "order": 9,
+      "relation": "supports",
+      "to": "oruc.duty.02"
+    },
+    {
+      "from": "oruc",
+      "order": 10,
+      "relation": "allows",
+      "to": "oruc.exception.01"
+    },
+    {
+      "from": "ev.oruc.exception.01.ar.01",
+      "order": 11,
+      "relation": "supports",
+      "to": "oruc.exception.01"
+    },
+    {
+      "from": "oruc",
+      "order": 12,
+      "relation": "allows",
+      "to": "oruc.duty.03"
+    },
+    {
+      "from": "ev.oruc.duty.03.ar.01",
+      "order": 13,
+      "relation": "supports",
+      "to": "oruc.duty.03"
+    },
+    {
+      "from": "oruc.kaza-orucu",
+      "order": 14,
+      "relation": "parent",
+      "to": "oruc"
+    },
+    {
+      "from": "oruc.kaza-orucu",
+      "order": 15,
+      "relation": "allows",
+      "to": "oruc.exception.01"
+    },
+    {
+      "from": "niyet",
+      "order": 16,
+      "relation": "allows",
+      "to": "niyet.description.01"
+    },
+    {
+      "from": "ev.niyet.description.01.ar.01",
+      "order": 17,
+      "relation": "supports",
+      "to": "niyet.description.01"
+    },
+    {
+      "from": "namaz",
+      "order": 18,
+      "relation": "allows",
+      "to": "namaz.duty.01"
+    },
+    {
+      "from": "ev.namaz.duty.01.ar.01",
+      "order": 19,
+      "relation": "supports",
+      "to": "namaz.duty.01"
+    },
+    {
+      "from": "namaz",
+      "order": 20,
+      "relation": "allows",
+      "to": "namaz.duty.02"
+    },
+    {
+      "from": "ev.namaz.duty.02.ar.01",
+      "order": 21,
+      "relation": "supports",
+      "to": "namaz.duty.02"
+    },
+    {
+      "from": "namaz",
+      "order": 22,
+      "relation": "allows",
+      "to": "namaz.advice.01"
+    },
+    {
+      "from": "ev.namaz.advice.01.ar.01",
+      "order": 23,
+      "relation": "supports",
+      "to": "namaz.advice.01"
+    },
+    {
+      "from": "namaz",
+      "order": 24,
+      "relation": "allows",
+      "to": "namaz.duty.03"
+    },
+    {
+      "from": "ev.namaz.duty.03.ar.01",
+      "order": 25,
+      "relation": "supports",
+      "to": "namaz.duty.03"
+    },
+    {
+      "from": "namaz.bes-vakit",
+      "order": 26,
+      "relation": "parent",
+      "to": "namaz"
+    },
+    {
+      "from": "namaz.bes-vakit",
+      "order": 27,
+      "relation": "allows",
+      "to": "namaz.duty.03"
+    },
+    {
+      "from": "namaz.dosdogru",
+      "order": 28,
+      "relation": "parent",
+      "to": "namaz"
+    },
+    {
+      "from": "namaz.dosdogru",
+      "order": 29,
+      "relation": "allows",
+      "to": "namaz.duty.02"
+    },
+    {
+      "from": "namaz.farziyet",
+      "order": 30,
+      "relation": "parent",
+      "to": "namaz"
+    },
+    {
+      "from": "namaz.farziyet",
+      "order": 31,
+      "relation": "allows",
+      "to": "namaz.duty.01"
+    },
+    {
+      "from": "namaz.farziyet",
+      "order": 32,
+      "relation": "allows",
+      "to": "namaz.duty.03"
+    },
+    {
+      "from": "zekat",
+      "order": 33,
+      "relation": "allows",
+      "to": "zekat.duty.01"
+    },
+    {
+      "from": "ev.zekat.duty.01.ar.01",
+      "order": 34,
+      "relation": "supports",
+      "to": "zekat.duty.01"
+    },
+    {
+      "from": "zekat",
+      "order": 35,
+      "relation": "allows",
+      "to": "zekat.duty.02"
+    },
+    {
+      "from": "ev.zekat.duty.02.ar.01",
+      "order": 36,
+      "relation": "supports",
+      "to": "zekat.duty.02"
+    },
+    {
+      "from": "faiz",
+      "order": 37,
+      "relation": "allows",
+      "to": "faiz.prohibition.01"
+    },
+    {
+      "from": "ev.faiz.prohibition.01.ar.01",
+      "order": 38,
+      "relation": "supports",
+      "to": "faiz.prohibition.01"
+    },
+    {
+      "from": "faiz",
+      "order": 39,
+      "relation": "allows",
+      "to": "faiz.prohibition.02"
+    },
+    {
+      "from": "ev.faiz.prohibition.02.ar.01",
+      "order": 40,
+      "relation": "supports",
+      "to": "faiz.prohibition.02"
+    },
+    {
+      "from": "faiz.vazgecme",
+      "order": 41,
+      "relation": "parent",
+      "to": "faiz"
+    },
+    {
+      "from": "faiz.vazgecme",
+      "order": 42,
+      "relation": "allows",
+      "to": "faiz.prohibition.02"
+    },
+    {
+      "from": "icki-kumar",
+      "order": 43,
+      "relation": "allows",
+      "to": "icki-kumar.prohibition.01"
+    },
+    {
+      "from": "icki-kumar",
+      "order": 44,
+      "relation": "allows",
+      "to": "icki-kumar.description.01"
+    },
+    {
+      "from": "anne-baba",
+      "order": 45,
+      "relation": "allows",
+      "to": "anne-baba.duty.01"
+    },
+    {
+      "from": "ev.anne-baba.duty.01.ar.01",
+      "order": 46,
+      "relation": "supports",
+      "to": "anne-baba.duty.01"
+    },
+    {
+      "from": "anne-baba",
+      "order": 47,
+      "relation": "allows",
+      "to": "anne-baba.prohibition.01"
+    },
+    {
+      "from": "ev.anne-baba.prohibition.01.ar.01",
+      "order": 48,
+      "relation": "supports",
+      "to": "anne-baba.prohibition.01"
+    },
+    {
+      "from": "anne-baba",
+      "order": 49,
+      "relation": "allows",
+      "to": "anne-baba.advice.01"
+    },
+    {
+      "from": "ev.anne-baba.advice.01.ar.01",
+      "order": 50,
+      "relation": "supports",
+      "to": "anne-baba.advice.01"
+    },
+    {
+      "from": "anne-baba",
+      "order": 51,
+      "relation": "allows",
+      "to": "anne-baba.prayer.01"
+    },
+    {
+      "from": "ev.anne-baba.prayer.01.ar.01",
+      "order": 52,
+      "relation": "supports",
+      "to": "anne-baba.prayer.01"
+    },
+    {
+      "from": "anne-baba",
+      "order": 53,
+      "relation": "allows",
+      "to": "anne-baba.description.01"
+    },
+    {
+      "from": "ev.anne-baba.description.01.ar.01",
+      "order": 54,
+      "relation": "supports",
+      "to": "anne-baba.description.01"
+    },
+    {
+      "from": "anne-baba.of-demek",
+      "order": 55,
+      "relation": "parent",
+      "to": "anne-baba"
+    },
+    {
+      "from": "anne-baba.of-demek",
+      "order": 56,
+      "relation": "allows",
+      "to": "anne-baba.prohibition.01"
+    },
+    {
+      "from": "anne-baba.merhamet-duasi",
+      "order": 57,
+      "relation": "parent",
+      "to": "anne-baba"
+    },
+    {
+      "from": "anne-baba.merhamet-duasi",
+      "order": 58,
+      "relation": "allows",
+      "to": "anne-baba.prayer.01"
+    },
+    {
+      "from": "sabir",
+      "order": 59,
+      "relation": "allows",
+      "to": "sabir.advice.01"
+    },
+    {
+      "from": "ev.sabir.advice.01.ar.01",
+      "order": 60,
+      "relation": "supports",
+      "to": "sabir.advice.01"
+    },
+    {
+      "from": "sabir",
+      "order": 61,
+      "relation": "allows",
+      "to": "sabir.description.01"
+    },
+    {
+      "from": "ev.sabir.description.01.ar.01",
+      "order": 62,
+      "relation": "supports",
+      "to": "sabir.description.01"
+    },
+    {
+      "from": "sabir",
+      "order": 63,
+      "relation": "allows",
+      "to": "sabir.description.02"
+    },
+    {
+      "from": "ev.sabir.description.02.ar.01",
+      "order": 64,
+      "relation": "supports",
+      "to": "sabir.description.02"
+    },
+    {
+      "from": "sabir.yardim-isteme",
+      "order": 65,
+      "relation": "parent",
+      "to": "sabir"
+    },
+    {
+      "from": "sabir.yardim-isteme",
+      "order": 66,
+      "relation": "allows",
+      "to": "sabir.advice.01"
+    },
+    {
+      "from": "dua",
+      "order": 67,
+      "relation": "allows",
+      "to": "dua.description.01"
+    },
+    {
+      "from": "dua",
+      "order": 68,
+      "relation": "allows",
+      "to": "dua.advice.01"
+    },
+    {
+      "from": "dua",
+      "order": 69,
+      "relation": "allows",
+      "to": "dua.advice.02"
+    },
+    {
+      "from": "dua.kabul",
+      "order": 70,
+      "relation": "parent",
+      "to": "dua"
+    },
+    {
+      "from": "dua.kabul",
+      "order": 71,
+      "relation": "allows",
+      "to": "dua.description.01"
+    },
+    {
+      "from": "dua.adap",
+      "order": 72,
+      "relation": "parent",
+      "to": "dua"
+    },
+    {
+      "from": "dua.adap",
+      "order": 73,
+      "relation": "allows",
+      "to": "dua.advice.01"
+    },
+    {
+      "from": "dua.adap",
+      "order": 74,
+      "relation": "allows",
+      "to": "dua.advice.02"
+    },
+    {
+      "from": "adalet",
+      "order": 75,
+      "relation": "allows",
+      "to": "adalet.duty.01"
+    },
+    {
+      "from": "adalet",
+      "order": 76,
+      "relation": "allows",
+      "to": "adalet.prohibition.01"
+    },
+    {
+      "from": "adalet.emanet",
+      "order": 77,
+      "relation": "parent",
+      "to": "adalet"
+    },
+    {
+      "from": "adalet.emanet",
+      "order": 78,
+      "relation": "allows",
+      "to": "adalet.duty.01"
+    },
+    {
+      "from": "adalet.hukum",
+      "order": 79,
+      "relation": "parent",
+      "to": "adalet"
+    },
+    {
+      "from": "adalet.hukum",
+      "order": 80,
+      "relation": "allows",
+      "to": "adalet.duty.01"
+    },
+    {
+      "from": "rahmet",
+      "order": 81,
+      "relation": "allows",
+      "to": "rahmet.prohibition.01"
+    },
+    {
+      "from": "zorluk",
+      "order": 82,
+      "relation": "allows",
+      "to": "zorluk.description.01"
+    },
+    {
+      "from": "zorluk",
+      "order": 83,
+      "relation": "allows",
+      "to": "zorluk.description.02"
+    },
+    {
+      "from": "musa-duasi",
+      "order": 84,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.01"
+    },
+    {
+      "from": "musa-duasi",
+      "order": 85,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.02"
+    },
+    {
+      "from": "musa-duasi",
+      "order": 86,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.03"
+    },
+    {
+      "from": "musa-duasi",
+      "order": 87,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.04"
+    },
+    {
+      "from": "musa-duasi.gogus-ferahligi",
+      "order": 88,
+      "relation": "parent",
+      "to": "musa-duasi"
+    },
+    {
+      "from": "musa-duasi.gogus-ferahligi",
+      "order": 89,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.01"
+    },
+    {
+      "from": "musa-duasi.dil-dugumu",
+      "order": 90,
+      "relation": "parent",
+      "to": "musa-duasi"
+    },
+    {
+      "from": "musa-duasi.dil-dugumu",
+      "order": 91,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.03"
+    },
+    {
+      "from": "musa-duasi.dil-dugumu",
+      "order": 92,
+      "relation": "allows",
+      "to": "musa-duasi.prayer.04"
+    },
+    {
+      "from": "ayetel-kursi",
+      "order": 93,
+      "relation": "allows",
+      "to": "ayetel-kursi.location.01"
+    },
+    {
+      "from": "kardeslik",
+      "order": 94,
+      "relation": "allows",
+      "to": "kardeslik.description.01"
+    },
+    {
+      "from": "ev.kardeslik.description.01.ar.01",
+      "order": 95,
+      "relation": "supports",
+      "to": "kardeslik.description.01"
+    },
+    {
+      "from": "kardeslik",
+      "order": 96,
+      "relation": "allows",
+      "to": "kardeslik.duty.01"
+    },
+    {
+      "from": "ev.kardeslik.duty.01.ar.01",
+      "order": 97,
+      "relation": "supports",
+      "to": "kardeslik.duty.01"
+    },
+    {
+      "from": "kardeslik",
+      "order": 98,
+      "relation": "allows",
+      "to": "kardeslik.description.02"
+    },
+    {
+      "from": "ev.kardeslik.description.02.ar.01",
+      "order": 99,
+      "relation": "supports",
+      "to": "kardeslik.description.02"
+    },
+    {
+      "from": "kardeslik.baristirma",
+      "order": 100,
+      "relation": "parent",
+      "to": "kardeslik"
+    },
+    {
+      "from": "kardeslik.baristirma",
+      "order": 101,
+      "relation": "allows",
+      "to": "kardeslik.duty.01"
+    },
+    {
+      "from": "kardeslik.kardesine-istemek",
+      "order": 102,
+      "relation": "parent",
+      "to": "kardeslik"
+    },
+    {
+      "from": "kardeslik.kardesine-istemek",
+      "order": 103,
+      "relation": "allows",
+      "to": "kardeslik.description.02"
+    },
+    {
+      "from": "kuran-ogrenmek",
+      "order": 104,
+      "relation": "allows",
+      "to": "kuran-ogrenmek.description.01"
+    },
+    {
+      "from": "ev.kuran-ogrenmek.description.01.ar.01",
+      "order": 105,
+      "relation": "supports",
+      "to": "kuran-ogrenmek.description.01"
+    },
+    {
+      "from": "komsu",
+      "order": 106,
+      "relation": "allows",
+      "to": "komsu.prohibition.01"
+    },
+    {
+      "from": "ev.komsu.prohibition.01.ar.01",
+      "order": 107,
+      "relation": "supports",
+      "to": "komsu.prohibition.01"
+    },
+    {
+      "from": "komsu",
+      "order": 108,
+      "relation": "allows",
+      "to": "komsu.advice.01"
+    },
+    {
+      "from": "ev.komsu.advice.01.ar.01",
+      "order": 109,
+      "relation": "supports",
+      "to": "komsu.advice.01"
+    },
+    {
+      "from": "komsu",
+      "order": 110,
+      "relation": "allows",
+      "to": "komsu.advice.02"
+    },
+    {
+      "from": "ev.komsu.advice.02.ar.01",
+      "order": 111,
+      "relation": "supports",
+      "to": "komsu.advice.02"
+    },
+    {
+      "from": "abdest",
+      "order": 112,
+      "relation": "allows",
+      "to": "abdest.duty.01"
+    },
+    {
+      "from": "abdest",
+      "order": 113,
+      "relation": "allows",
+      "to": "abdest.description.01"
+    },
+    {
+      "from": "ev.abdest.description.01.ar.01",
+      "order": 114,
+      "relation": "supports",
+      "to": "abdest.description.01"
+    },
+    {
+      "from": "abdest.alinisi",
+      "order": 115,
+      "relation": "parent",
+      "to": "abdest"
+    },
+    {
+      "from": "abdest.alinisi",
+      "order": 116,
+      "relation": "allows",
+      "to": "abdest.duty.01"
+    },
+    {
+      "from": "teyemmum",
+      "order": 117,
+      "relation": "allows",
+      "to": "teyemmum.exception.01"
+    },
+    {
+      "from": "teyemmum",
+      "order": 118,
+      "relation": "allows",
+      "to": "teyemmum.duty.01"
+    },
+    {
+      "from": "teyemmum",
+      "order": 119,
+      "relation": "allows",
+      "to": "teyemmum.description.01"
+    },
+    {
+      "from": "gusul",
+      "order": 120,
+      "relation": "allows",
+      "to": "gusul.duty.01"
+    },
+    {
+      "from": "gusul",
+      "order": 121,
+      "relation": "allows",
+      "to": "gusul.prohibition.01"
+    },
+    {
+      "from": "gusul",
+      "order": 122,
+      "relation": "allows",
+      "to": "gusul.description.01"
+    },
+    {
+      "from": "ev.gusul.description.01.ar.01",
+      "order": 123,
+      "relation": "supports",
+      "to": "gusul.description.01"
+    },
+    {
+      "from": "gusul.cunuplukte-namaz",
+      "order": 124,
+      "relation": "parent",
+      "to": "gusul"
+    },
+    {
+      "from": "gusul.cunuplukte-namaz",
+      "order": 125,
+      "relation": "allows",
+      "to": "gusul.prohibition.01"
+    },
+    {
+      "from": "yolculuk",
+      "order": 126,
+      "relation": "allows",
+      "to": "yolculuk.exception.01"
+    },
+    {
+      "from": "yolculuk",
+      "order": 127,
+      "relation": "allows",
+      "to": "yolculuk.exception.02"
+    },
+    {
+      "from": "yolculuk",
+      "order": 128,
+      "relation": "allows",
+      "to": "yolculuk.description.01"
+    },
+    {
+      "from": "ev.yolculuk.description.01.ar.01",
+      "order": 129,
+      "relation": "supports",
+      "to": "yolculuk.description.01"
+    },
+    {
+      "from": "yolculuk.namazi-kisaltma",
+      "order": 130,
+      "relation": "parent",
+      "to": "yolculuk"
+    },
+    {
+      "from": "yolculuk.namazi-kisaltma",
+      "order": 131,
+      "relation": "allows",
+      "to": "yolculuk.exception.01"
+    },
+    {
+      "from": "imsak",
+      "order": 132,
+      "relation": "allows",
+      "to": "imsak.description.01"
+    },
+    {
+      "from": "sahur",
+      "order": 133,
+      "relation": "allows",
+      "to": "sahur.advice.01"
+    },
+    {
+      "from": "ev.sahur.advice.01.ar.01",
+      "order": 134,
+      "relation": "supports",
+      "to": "sahur.advice.01"
+    },
+    {
+      "from": "iftar",
+      "order": 135,
+      "relation": "allows",
+      "to": "iftar.advice.01"
+    },
+    {
+      "from": "ev.iftar.advice.01.ar.01",
+      "order": 136,
+      "relation": "supports",
+      "to": "iftar.advice.01"
+    },
+    {
+      "from": "hac",
+      "order": 137,
+      "relation": "allows",
+      "to": "hac.duty.01"
+    },
+    {
+      "from": "hac",
+      "order": 138,
+      "relation": "allows",
+      "to": "hac.description.01"
+    },
+    {
+      "from": "hac",
+      "order": 139,
+      "relation": "allows",
+      "to": "hac.description.02"
+    },
+    {
+      "from": "ev.hac.description.02.ar.01",
+      "order": 140,
+      "relation": "supports",
+      "to": "hac.description.02"
+    },
+    {
+      "from": "hac.hac-aylari",
+      "order": 141,
+      "relation": "parent",
+      "to": "hac"
+    },
+    {
+      "from": "hac.hac-aylari",
+      "order": 142,
+      "relation": "allows",
+      "to": "hac.description.01"
+    },
+    {
+      "from": "hac.hac-yukumlulugu",
+      "order": 143,
+      "relation": "parent",
+      "to": "hac"
+    },
+    {
+      "from": "hac.hac-yukumlulugu",
+      "order": 144,
+      "relation": "allows",
+      "to": "hac.duty.01"
+    },
+    {
+      "from": "hac.hac-yukumlulugu",
+      "order": 145,
+      "relation": "allows",
+      "to": "hac.description.02"
+    },
+    {
+      "from": "cuma-namazi",
+      "order": 146,
+      "relation": "allows",
+      "to": "cuma-namazi.duty.01"
+    },
+    {
+      "from": "kible",
+      "order": 147,
+      "relation": "allows",
+      "to": "kible.duty.01"
+    },
+    {
+      "from": "kadir-gecesi",
+      "order": 148,
+      "relation": "allows",
+      "to": "kadir-gecesi.description.01"
+    },
+    {
+      "from": "kadir-gecesi",
+      "order": 149,
+      "relation": "allows",
+      "to": "kadir-gecesi.description.02"
+    },
+    {
+      "from": "kadir-gecesi.bin-ay",
+      "order": 150,
+      "relation": "parent",
+      "to": "kadir-gecesi"
+    },
+    {
+      "from": "kadir-gecesi.bin-ay",
+      "order": 151,
+      "relation": "allows",
+      "to": "kadir-gecesi.description.02"
+    },
+    {
+      "from": "islamin-sartlari",
+      "order": 152,
+      "relation": "allows",
+      "to": "islamin-sartlari.definition.01"
+    },
+    {
+      "from": "ev.islamin-sartlari.definition.01.ar.01",
+      "order": 153,
+      "relation": "supports",
+      "to": "islamin-sartlari.definition.01"
+    },
+    {
+      "from": "infak",
+      "order": 154,
+      "relation": "allows",
+      "to": "infak.duty.01"
+    },
+    {
+      "from": "infak",
+      "order": 155,
+      "relation": "allows",
+      "to": "infak.description.01"
+    },
+    {
+      "from": "infak.infakin-fazileti",
+      "order": 156,
+      "relation": "parent",
+      "to": "infak"
+    },
+    {
+      "from": "infak.infakin-fazileti",
+      "order": 157,
+      "relation": "allows",
+      "to": "infak.description.01"
+    },
+    {
+      "from": "sadaka",
+      "order": 158,
+      "relation": "allows",
+      "to": "sadaka.advice.01"
+    },
+    {
+      "from": "ev.sadaka.advice.01.ar.01",
+      "order": 159,
+      "relation": "supports",
+      "to": "sadaka.advice.01"
+    },
+    {
+      "from": "sadaka",
+      "order": 160,
+      "relation": "allows",
+      "to": "sadaka.prohibition.01"
+    },
+    {
+      "from": "ev.sadaka.prohibition.01.ar.01",
+      "order": 161,
+      "relation": "supports",
+      "to": "sadaka.prohibition.01"
+    },
+    {
+      "from": "sadaka",
+      "order": 162,
+      "relation": "allows",
+      "to": "sadaka.description.01"
+    },
+    {
+      "from": "ev.sadaka.description.01.ar.01",
+      "order": 163,
+      "relation": "supports",
+      "to": "sadaka.description.01"
+    },
+    {
+      "from": "sadaka.gizli-sadaka",
+      "order": 164,
+      "relation": "parent",
+      "to": "sadaka"
+    },
+    {
+      "from": "sadaka.gizli-sadaka",
+      "order": 165,
+      "relation": "allows",
+      "to": "sadaka.advice.01"
+    },
+    {
+      "from": "sadaka.basa-kakma",
+      "order": 166,
+      "relation": "parent",
+      "to": "sadaka"
+    },
+    {
+      "from": "sadaka.basa-kakma",
+      "order": 167,
+      "relation": "allows",
+      "to": "sadaka.prohibition.01"
+    },
+    {
+      "from": "sadaka.her-iyilik",
+      "order": 168,
+      "relation": "parent",
+      "to": "sadaka"
+    },
+    {
+      "from": "sadaka.her-iyilik",
+      "order": 169,
+      "relation": "allows",
+      "to": "sadaka.description.01"
+    },
+    {
+      "from": "israf",
+      "order": 170,
+      "relation": "allows",
+      "to": "israf.prohibition.01"
+    },
+    {
+      "from": "israf",
+      "order": 171,
+      "relation": "allows",
+      "to": "israf.prohibition.02"
+    },
+    {
+      "from": "israf",
+      "order": 172,
+      "relation": "allows",
+      "to": "israf.description.01"
+    },
+    {
+      "from": "israf.sacip-savurma",
+      "order": 173,
+      "relation": "parent",
+      "to": "israf"
+    },
+    {
+      "from": "israf.sacip-savurma",
+      "order": 174,
+      "relation": "allows",
+      "to": "israf.prohibition.02"
+    },
+    {
+      "from": "israf.gida-israfi",
+      "order": 175,
+      "relation": "parent",
+      "to": "israf"
+    },
+    {
+      "from": "israf.gida-israfi",
+      "order": 176,
+      "relation": "allows",
+      "to": "israf.prohibition.01"
+    },
+    {
+      "from": "borc",
+      "order": 177,
+      "relation": "allows",
+      "to": "borc.duty.01"
+    },
+    {
+      "from": "ev.borc.duty.01.ar.01",
+      "order": 178,
+      "relation": "supports",
+      "to": "borc.duty.01"
+    },
+    {
+      "from": "borc",
+      "order": 179,
+      "relation": "allows",
+      "to": "borc.duty.02"
+    },
+    {
+      "from": "ev.borc.duty.02.ar.01",
+      "order": 180,
+      "relation": "supports",
+      "to": "borc.duty.02"
+    },
+    {
+      "from": "borc",
+      "order": 181,
+      "relation": "allows",
+      "to": "borc.advice.01"
+    },
+    {
+      "from": "ev.borc.advice.01.ar.01",
+      "order": 182,
+      "relation": "supports",
+      "to": "borc.advice.01"
+    },
+    {
+      "from": "borc.borcu-kaydetme",
+      "order": 183,
+      "relation": "parent",
+      "to": "borc"
+    },
+    {
+      "from": "borc.borcu-kaydetme",
+      "order": 184,
+      "relation": "allows",
+      "to": "borc.duty.01"
+    },
+    {
+      "from": "borc.odeme-kolayligi",
+      "order": 185,
+      "relation": "parent",
+      "to": "borc"
+    },
+    {
+      "from": "borc.odeme-kolayligi",
+      "order": 186,
+      "relation": "allows",
+      "to": "borc.duty.02"
+    },
+    {
+      "from": "borc.odeme-kolayligi",
+      "order": 187,
+      "relation": "allows",
+      "to": "borc.advice.01"
+    },
+    {
+      "from": "rusvet",
+      "order": 188,
+      "relation": "allows",
+      "to": "rusvet.prohibition.01"
+    },
+    {
+      "from": "ticaret",
+      "order": 189,
+      "relation": "allows",
+      "to": "ticaret.description.01"
+    },
+    {
+      "from": "ticaret",
+      "order": 190,
+      "relation": "allows",
+      "to": "ticaret.prohibition.01"
+    },
+    {
+      "from": "ticaret",
+      "order": 191,
+      "relation": "allows",
+      "to": "ticaret.description.02"
+    },
+    {
+      "from": "ev.ticaret.description.02.ar.01",
+      "order": 192,
+      "relation": "supports",
+      "to": "ticaret.description.02"
+    },
+    {
+      "from": "ticaret.alisveriste-riza",
+      "order": 193,
+      "relation": "parent",
+      "to": "ticaret"
+    },
+    {
+      "from": "ticaret.alisveriste-riza",
+      "order": 194,
+      "relation": "allows",
+      "to": "ticaret.description.01"
+    },
+    {
+      "from": "ticaret.haksiz-kazanc",
+      "order": 195,
+      "relation": "parent",
+      "to": "ticaret"
+    },
+    {
+      "from": "ticaret.haksiz-kazanc",
+      "order": 196,
+      "relation": "allows",
+      "to": "ticaret.prohibition.01"
+    },
+    {
+      "from": "ticaret.durust-satis",
+      "order": 197,
+      "relation": "parent",
+      "to": "ticaret"
+    },
+    {
+      "from": "ticaret.durust-satis",
+      "order": 198,
+      "relation": "allows",
+      "to": "ticaret.description.02"
+    },
+    {
+      "from": "olcu-tarti",
+      "order": 199,
+      "relation": "allows",
+      "to": "olcu-tarti.duty.01"
+    },
+    {
+      "from": "olcu-tarti",
+      "order": 200,
+      "relation": "allows",
+      "to": "olcu-tarti.prohibition.01"
+    },
+    {
+      "from": "olcu-tarti.dogru-terazi",
+      "order": 201,
+      "relation": "parent",
+      "to": "olcu-tarti"
+    },
+    {
+      "from": "olcu-tarti.dogru-terazi",
+      "order": 202,
+      "relation": "allows",
+      "to": "olcu-tarti.duty.01"
+    },
+    {
+      "from": "yalan",
+      "order": 203,
+      "relation": "allows",
+      "to": "yalan.prohibition.01"
+    },
+    {
+      "from": "yalan",
+      "order": 204,
+      "relation": "allows",
+      "to": "yalan.description.01"
+    },
+    {
+      "from": "ev.yalan.description.01.ar.01",
+      "order": 205,
+      "relation": "supports",
+      "to": "yalan.description.01"
+    },
+    {
+      "from": "dogruluk",
+      "order": 206,
+      "relation": "allows",
+      "to": "dogruluk.duty.01"
+    },
+    {
+      "from": "dogruluk",
+      "order": 207,
+      "relation": "allows",
+      "to": "dogruluk.description.01"
+    },
+    {
+      "from": "ev.dogruluk.description.01.ar.01",
+      "order": 208,
+      "relation": "supports",
+      "to": "dogruluk.description.01"
+    },
+    {
+      "from": "dogruluk.dogrularla-beraber",
+      "order": 209,
+      "relation": "parent",
+      "to": "dogruluk"
+    },
+    {
+      "from": "dogruluk.dogrularla-beraber",
+      "order": 210,
+      "relation": "allows",
+      "to": "dogruluk.duty.01"
+    },
+    {
+      "from": "iftira",
+      "order": 211,
+      "relation": "allows",
+      "to": "iftira.prohibition.01"
+    },
+    {
+      "from": "ev.iftira.prohibition.01.ar.01",
+      "order": 212,
+      "relation": "supports",
+      "to": "iftira.prohibition.01"
+    },
+    {
+      "from": "iftira",
+      "order": 213,
+      "relation": "allows",
+      "to": "iftira.definition.01"
+    },
+    {
+      "from": "ev.iftira.definition.01.ar.01",
+      "order": 214,
+      "relation": "supports",
+      "to": "iftira.definition.01"
+    },
+    {
+      "from": "zan",
+      "order": 215,
+      "relation": "allows",
+      "to": "zan.prohibition.01"
+    },
+    {
+      "from": "zan",
+      "order": 216,
+      "relation": "allows",
+      "to": "zan.advice.01"
+    },
+    {
+      "from": "ev.zan.advice.01.ar.01",
+      "order": 217,
+      "relation": "supports",
+      "to": "zan.advice.01"
+    },
+    {
+      "from": "tecessus",
+      "order": 218,
+      "relation": "allows",
+      "to": "tecessus.prohibition.01"
+    },
+    {
+      "from": "tecessus",
+      "order": 219,
+      "relation": "allows",
+      "to": "tecessus.prohibition.02"
+    },
+    {
+      "from": "ev.tecessus.prohibition.02.ar.01",
+      "order": 220,
+      "relation": "supports",
+      "to": "tecessus.prohibition.02"
+    },
+    {
+      "from": "alay",
+      "order": 221,
+      "relation": "allows",
+      "to": "alay.prohibition.01"
+    },
+    {
+      "from": "alay",
+      "order": 222,
+      "relation": "allows",
+      "to": "alay.prohibition.02"
+    },
+    {
+      "from": "kibir",
+      "order": 223,
+      "relation": "allows",
+      "to": "kibir.prohibition.01"
+    },
+    {
+      "from": "kibir",
+      "order": 224,
+      "relation": "allows",
+      "to": "kibir.description.01"
+    },
+    {
+      "from": "kibir.calim",
+      "order": 225,
+      "relation": "parent",
+      "to": "kibir"
+    },
+    {
+      "from": "kibir.calim",
+      "order": 226,
+      "relation": "allows",
+      "to": "kibir.prohibition.01"
+    },
+    {
+      "from": "ofke",
+      "order": 227,
+      "relation": "allows",
+      "to": "ofke.description.01"
+    },
+    {
+      "from": "ev.ofke.description.01.ar.01",
+      "order": 228,
+      "relation": "supports",
+      "to": "ofke.description.01"
+    },
+    {
+      "from": "ofke",
+      "order": 229,
+      "relation": "allows",
+      "to": "ofke.advice.01"
+    },
+    {
+      "from": "ev.ofke.advice.01.ar.01",
+      "order": 230,
+      "relation": "supports",
+      "to": "ofke.advice.01"
+    },
+    {
+      "from": "ofke",
+      "order": 231,
+      "relation": "allows",
+      "to": "ofke.description.02"
+    },
+    {
+      "from": "ofke.hakimiyet",
+      "order": 232,
+      "relation": "parent",
+      "to": "ofke"
+    },
+    {
+      "from": "ofke.hakimiyet",
+      "order": 233,
+      "relation": "allows",
+      "to": "ofke.description.01"
+    },
+    {
+      "from": "ofke.hakimiyet",
+      "order": 234,
+      "relation": "allows",
+      "to": "ofke.description.02"
+    },
+    {
+      "from": "merhamet",
+      "order": 235,
+      "relation": "allows",
+      "to": "merhamet.description.01"
+    },
+    {
+      "from": "ev.merhamet.description.01.ar.01",
+      "order": 236,
+      "relation": "supports",
+      "to": "merhamet.description.01"
+    },
+    {
+      "from": "merhamet",
+      "order": 237,
+      "relation": "allows",
+      "to": "merhamet.description.02"
+    },
+    {
+      "from": "ev.merhamet.description.02.ar.01",
+      "order": 238,
+      "relation": "supports",
+      "to": "merhamet.description.02"
+    },
+    {
+      "from": "merhamet.merhametsizlik",
+      "order": 239,
+      "relation": "parent",
+      "to": "merhamet"
+    },
+    {
+      "from": "merhamet.merhametsizlik",
+      "order": 240,
+      "relation": "allows",
+      "to": "merhamet.description.01"
+    },
+    {
+      "from": "merhamet.muminler",
+      "order": 241,
+      "relation": "parent",
+      "to": "merhamet"
+    },
+    {
+      "from": "merhamet.muminler",
+      "order": 242,
+      "relation": "allows",
+      "to": "merhamet.description.02"
+    },
+    {
+      "from": "haset",
+      "order": 243,
+      "relation": "allows",
+      "to": "haset.prohibition.01"
+    },
+    {
+      "from": "ev.haset.prohibition.01.ar.01",
+      "order": 244,
+      "relation": "supports",
+      "to": "haset.prohibition.01"
+    },
+    {
+      "from": "soz-tutmak",
+      "order": 245,
+      "relation": "allows",
+      "to": "soz-tutmak.duty.01"
+    },
+    {
+      "from": "soz-tutmak",
+      "order": 246,
+      "relation": "allows",
+      "to": "soz-tutmak.description.01"
+    },
+    {
+      "from": "ev.soz-tutmak.description.01.ar.01",
+      "order": 247,
+      "relation": "supports",
+      "to": "soz-tutmak.description.01"
+    },
+    {
+      "from": "selam",
+      "order": 248,
+      "relation": "allows",
+      "to": "selam.advice.01"
+    },
+    {
+      "from": "ev.selam.advice.01.ar.01",
+      "order": 249,
+      "relation": "supports",
+      "to": "selam.advice.01"
+    },
+    {
+      "from": "selam",
+      "order": 250,
+      "relation": "allows",
+      "to": "selam.duty.01"
+    },
+    {
+      "from": "selam.selam-vermek",
+      "order": 251,
+      "relation": "parent",
+      "to": "selam"
+    },
+    {
+      "from": "selam.selam-vermek",
+      "order": 252,
+      "relation": "allows",
+      "to": "selam.advice.01"
+    },
+    {
+      "from": "selam.selami-almak",
+      "order": 253,
+      "relation": "parent",
+      "to": "selam"
+    },
+    {
+      "from": "selam.selami-almak",
+      "order": 254,
+      "relation": "allows",
+      "to": "selam.duty.01"
+    },
+    {
+      "from": "akrabalik",
+      "order": 255,
+      "relation": "allows",
+      "to": "akrabalik.duty.01"
+    },
+    {
+      "from": "akrabalik",
+      "order": 256,
+      "relation": "allows",
+      "to": "akrabalik.advice.01"
+    },
+    {
+      "from": "ev.akrabalik.advice.01.ar.01",
+      "order": 257,
+      "relation": "supports",
+      "to": "akrabalik.advice.01"
+    },
+    {
+      "from": "yetim",
+      "order": 258,
+      "relation": "allows",
+      "to": "yetim.prohibition.01"
+    },
+    {
+      "from": "yetim",
+      "order": 259,
+      "relation": "allows",
+      "to": "yetim.prohibition.02"
+    },
+    {
+      "from": "yetim.yetim-mali",
+      "order": 260,
+      "relation": "parent",
+      "to": "yetim"
+    },
+    {
+      "from": "yetim.yetim-mali",
+      "order": 261,
+      "relation": "allows",
+      "to": "yetim.prohibition.01"
+    },
+    {
+      "from": "yetim.yetimi-ezme",
+      "order": 262,
+      "relation": "parent",
+      "to": "yetim"
+    },
+    {
+      "from": "yetim.yetimi-ezme",
+      "order": 263,
+      "relation": "allows",
+      "to": "yetim.prohibition.02"
+    },
+    {
+      "from": "yardimlasma",
+      "order": 264,
+      "relation": "allows",
+      "to": "yardimlasma.duty.01"
+    },
+    {
+      "from": "yardimlasma",
+      "order": 265,
+      "relation": "allows",
+      "to": "yardimlasma.prohibition.01"
+    },
+    {
+      "from": "yardimlasma",
+      "order": 266,
+      "relation": "allows",
+      "to": "yardimlasma.description.01"
+    },
+    {
+      "from": "ev.yardimlasma.description.01.ar.01",
+      "order": 267,
+      "relation": "supports",
+      "to": "yardimlasma.description.01"
+    },
+    {
+      "from": "yardimlasma.iyilikte-yardim",
+      "order": 268,
+      "relation": "parent",
+      "to": "yardimlasma"
+    },
+    {
+      "from": "yardimlasma.iyilikte-yardim",
+      "order": 269,
+      "relation": "allows",
+      "to": "yardimlasma.duty.01"
+    },
+    {
+      "from": "yardimlasma.kardese-yardim",
+      "order": 270,
+      "relation": "parent",
+      "to": "yardimlasma"
+    },
+    {
+      "from": "yardimlasma.kardese-yardim",
+      "order": 271,
+      "relation": "allows",
+      "to": "yardimlasma.description.01"
+    },
+    {
+      "from": "zina",
+      "order": 272,
+      "relation": "allows",
+      "to": "zina.prohibition.01"
+    },
+    {
+      "from": "domuz-eti",
+      "order": 273,
+      "relation": "allows",
+      "to": "domuz-eti.prohibition.01"
+    },
+    {
+      "from": "domuz-eti",
+      "order": 274,
+      "relation": "allows",
+      "to": "domuz-eti.exception.01"
+    },
+    {
+      "from": "tevbe",
+      "order": 275,
+      "relation": "allows",
+      "to": "tevbe.duty.01"
+    },
+    {
+      "from": "tevbe",
+      "order": 276,
+      "relation": "allows",
+      "to": "tevbe.description.01"
+    },
+    {
+      "from": "ev.tevbe.description.01.ar.01",
+      "order": 277,
+      "relation": "supports",
+      "to": "tevbe.description.01"
+    },
+    {
+      "from": "tevbe.nasuh",
+      "order": 278,
+      "relation": "parent",
+      "to": "tevbe"
+    },
+    {
+      "from": "tevbe.nasuh",
+      "order": 279,
+      "relation": "allows",
+      "to": "tevbe.duty.01"
+    },
+    {
+      "from": "tevbe.istigfar",
+      "order": 280,
+      "relation": "parent",
+      "to": "tevbe"
+    },
+    {
+      "from": "tevbe.istigfar",
+      "order": 281,
+      "relation": "allows",
+      "to": "tevbe.description.01"
+    },
+    {
+      "from": "tevekkul",
+      "order": 282,
+      "relation": "allows",
+      "to": "tevekkul.description.01"
+    },
+    {
+      "from": "tevekkul",
+      "order": 283,
+      "relation": "allows",
+      "to": "tevekkul.advice.01"
+    },
+    {
+      "from": "sukur",
+      "order": 284,
+      "relation": "allows",
+      "to": "sukur.duty.01"
+    },
+    {
+      "from": "sukur",
+      "order": 285,
+      "relation": "allows",
+      "to": "sukur.description.01"
+    },
+    {
+      "from": "sukur.sukrun-karsiligi",
+      "order": 286,
+      "relation": "parent",
+      "to": "sukur"
+    },
+    {
+      "from": "sukur.sukrun-karsiligi",
+      "order": 287,
+      "relation": "allows",
+      "to": "sukur.description.01"
+    },
+    {
+      "from": "zikir",
+      "order": 288,
+      "relation": "allows",
+      "to": "zikir.description.01"
+    },
+    {
+      "from": "zikir",
+      "order": 289,
+      "relation": "allows",
+      "to": "zikir.duty.01"
+    },
+    {
+      "from": "zikir.kalbin-huzuru",
+      "order": 290,
+      "relation": "parent",
+      "to": "zikir"
+    },
+    {
+      "from": "zikir.kalbin-huzuru",
+      "order": 291,
+      "relation": "allows",
+      "to": "zikir.description.01"
+    },
+    {
+      "from": "tevhid",
+      "order": 292,
+      "relation": "allows",
+      "to": "tevhid.description.01"
+    },
+    {
+      "from": "tevhid",
+      "order": 293,
+      "relation": "allows",
+      "to": "tevhid.description.02"
+    },
+    {
+      "from": "tevhid.denklik",
+      "order": 294,
+      "relation": "parent",
+      "to": "tevhid"
+    },
+    {
+      "from": "tevhid.denklik",
+      "order": 295,
+      "relation": "allows",
+      "to": "tevhid.description.02"
+    },
+    {
+      "from": "sirk",
+      "order": 296,
+      "relation": "allows",
+      "to": "sirk.prohibition.01"
+    },
+    {
+      "from": "sirk",
+      "order": 297,
+      "relation": "allows",
+      "to": "sirk.definition.01"
+    },
+    {
+      "from": "sirk.ortak-kosma",
+      "order": 298,
+      "relation": "parent",
+      "to": "sirk"
+    },
+    {
+      "from": "sirk.ortak-kosma",
+      "order": 299,
+      "relation": "allows",
+      "to": "sirk.definition.01"
+    },
+    {
+      "from": "ilim",
+      "order": 300,
+      "relation": "allows",
+      "to": "ilim.description.01"
+    },
+    {
+      "from": "ev.ilim.description.01.ar.01",
+      "order": 301,
+      "relation": "supports",
+      "to": "ilim.description.01"
+    },
+    {
+      "from": "ilim",
+      "order": 302,
+      "relation": "allows",
+      "to": "ilim.prayer.01"
+    },
+    {
+      "from": "ilim",
+      "order": 303,
+      "relation": "allows",
+      "to": "ilim.description.02"
+    },
+    {
+      "from": "ilim.ilim-duasi",
+      "order": 304,
+      "relation": "parent",
+      "to": "ilim"
+    },
+    {
+      "from": "ilim.ilim-duasi",
+      "order": 305,
+      "relation": "allows",
+      "to": "ilim.prayer.01"
+    },
+    {
+      "from": "ilim.ilim-yolu",
+      "order": 306,
+      "relation": "parent",
+      "to": "ilim"
+    },
+    {
+      "from": "ilim.ilim-yolu",
+      "order": 307,
+      "relation": "allows",
+      "to": "ilim.description.01"
+    },
+    {
+      "from": "ilim.ilmin-onemi",
+      "order": 308,
+      "relation": "parent",
+      "to": "ilim"
+    },
+    {
+      "from": "ilim.ilmin-onemi",
+      "order": 309,
+      "relation": "allows",
+      "to": "ilim.description.01"
+    },
+    {
+      "from": "ilim.ilmin-onemi",
+      "order": 310,
+      "relation": "allows",
+      "to": "ilim.description.02"
+    },
+    {
+      "from": "istisare",
+      "order": 311,
+      "relation": "allows",
+      "to": "istisare.description.01"
+    },
+    {
+      "from": "istisare",
+      "order": 312,
+      "relation": "allows",
+      "to": "istisare.advice.01"
+    },
+    {
+      "from": "salavat",
+      "order": 313,
+      "relation": "allows",
+      "to": "salavat.duty.01"
+    },
+    {
+      "from": "kuran-dinlemek",
+      "order": 314,
+      "relation": "allows",
+      "to": "kuran-dinlemek.duty.01"
+    },
+    {
+      "from": "rabbena-atina",
+      "order": 315,
+      "relation": "allows",
+      "to": "rabbena-atina.prayer.01"
+    },
+    {
+      "from": "ibrahim-duasi",
+      "order": 316,
+      "relation": "allows",
+      "to": "ibrahim-duasi.prayer.01"
+    },
+    {
+      "from": "ibrahim-duasi",
+      "order": 317,
+      "relation": "allows",
+      "to": "ibrahim-duasi.prayer.02"
+    },
+    {
+      "from": "ibrahim-duasi.rabbena-gfirli",
+      "order": 318,
+      "relation": "parent",
+      "to": "ibrahim-duasi"
+    },
+    {
+      "from": "ibrahim-duasi.rabbena-gfirli",
+      "order": 319,
+      "relation": "allows",
+      "to": "ibrahim-duasi.prayer.02"
+    },
+    {
+      "from": "ibrahim-duasi.rabbicalni",
+      "order": 320,
+      "relation": "parent",
+      "to": "ibrahim-duasi"
+    },
+    {
+      "from": "ibrahim-duasi.rabbicalni",
+      "order": 321,
+      "relation": "allows",
+      "to": "ibrahim-duasi.prayer.01"
+    },
+    {
+      "from": "yolculuk-duasi",
+      "order": 322,
+      "relation": "allows",
+      "to": "yolculuk-duasi.prayer.01"
+    },
+    {
+      "from": "yolculuk-duasi",
+      "order": 323,
+      "relation": "allows",
+      "to": "yolculuk-duasi.prayer.02"
+    },
+    {
+      "from": "kolaylik",
+      "order": 324,
+      "relation": "allows",
+      "to": "kolaylik.description.01"
+    },
+    {
+      "from": "ev.kolaylik.description.01.ar.01",
+      "order": 325,
+      "relation": "supports",
+      "to": "kolaylik.description.01"
+    },
+    {
+      "from": "kolaylik",
+      "order": 326,
+      "relation": "allows",
+      "to": "kolaylik.description.02"
+    },
+    {
+      "from": "kolaylik.din-kolayliktir",
+      "order": 327,
+      "relation": "parent",
+      "to": "kolaylik"
+    },
+    {
+      "from": "kolaylik.din-kolayliktir",
+      "order": 328,
+      "relation": "allows",
+      "to": "kolaylik.description.01"
+    },
+    {
+      "from": "kolaylik.kolaylik-dilegi",
+      "order": 329,
+      "relation": "parent",
+      "to": "kolaylik"
+    },
+    {
+      "from": "kolaylik.kolaylik-dilegi",
+      "order": 330,
+      "relation": "allows",
+      "to": "kolaylik.description.02"
+    },
+    {
+      "from": "guc-yetirmek",
+      "order": 331,
+      "relation": "allows",
+      "to": "guc-yetirmek.description.01"
+    },
+    {
+      "from": "guc-yetirmek",
+      "order": 332,
+      "relation": "allows",
+      "to": "guc-yetirmek.prayer.01"
+    },
+    {
+      "from": "amel-devamliligi",
+      "order": 333,
+      "relation": "allows",
+      "to": "amel-devamliligi.description.01"
+    },
+    {
+      "from": "ev.amel-devamliligi.description.01.ar.01",
+      "order": 334,
+      "relation": "supports",
+      "to": "amel-devamliligi.description.01"
+    },
+    {
+      "from": "din-nasihattir",
+      "order": 335,
+      "relation": "allows",
+      "to": "din-nasihattir.description.01"
+    },
+    {
+      "from": "ev.din-nasihattir.description.01.ar.01",
+      "order": 336,
+      "relation": "supports",
+      "to": "din-nasihattir.description.01"
+    },
+    {
+      "from": "temizlik",
+      "order": 337,
+      "relation": "allows",
+      "to": "temizlik.description.01"
+    },
+    {
+      "from": "ev.temizlik.description.01.ar.01",
+      "order": 338,
+      "relation": "supports",
+      "to": "temizlik.description.01"
+    },
+    {
+      "from": "aldatma",
+      "order": 339,
+      "relation": "allows",
+      "to": "aldatma.prohibition.01"
+    },
+    {
+      "from": "ev.aldatma.prohibition.01.ar.01",
+      "order": 340,
+      "relation": "supports",
+      "to": "aldatma.prohibition.01"
+    },
+    {
+      "from": "el-ve-dil",
+      "order": 341,
+      "relation": "allows",
+      "to": "el-ve-dil.definition.01"
+    },
+    {
+      "from": "ev.el-ve-dil.definition.01.ar.01",
+      "order": 342,
+      "relation": "supports",
+      "to": "el-ve-dil.definition.01"
+    },
+    {
+      "from": "supheli-seyler",
+      "order": 343,
+      "relation": "allows",
+      "to": "supheli-seyler.description.01"
+    },
+    {
+      "from": "ev.supheli-seyler.description.01.ar.01",
+      "order": 344,
+      "relation": "supports",
+      "to": "supheli-seyler.description.01"
+    },
+    {
+      "from": "supheli-seyler",
+      "order": 345,
+      "relation": "allows",
+      "to": "supheli-seyler.advice.01"
+    },
+    {
+      "from": "ev.supheli-seyler.advice.01.ar.01",
+      "order": 346,
+      "relation": "supports",
+      "to": "supheli-seyler.advice.01"
+    },
+    {
+      "from": "kolaylastirmak",
+      "order": 347,
+      "relation": "allows",
+      "to": "kolaylastirmak.advice.01"
+    },
+    {
+      "from": "ev.kolaylastirmak.advice.01.ar.01",
+      "order": 348,
+      "relation": "supports",
+      "to": "kolaylastirmak.advice.01"
+    },
+    {
+      "from": "sahitlik",
+      "order": 349,
+      "relation": "allows",
+      "to": "sahitlik.duty.01"
+    },
+    {
+      "from": "sahitlik",
+      "order": 350,
+      "relation": "allows",
+      "to": "sahitlik.prohibition.01"
+    },
+    {
+      "from": "sahitlik.aleyhe-sahitlik",
+      "order": 351,
+      "relation": "parent",
+      "to": "sahitlik"
+    },
+    {
+      "from": "sahitlik.aleyhe-sahitlik",
+      "order": 352,
+      "relation": "allows",
+      "to": "sahitlik.duty.01"
+    },
+    {
+      "from": "sahitlik.sahitligi-gizleme",
+      "order": 353,
+      "relation": "parent",
+      "to": "sahitlik"
+    },
+    {
+      "from": "sahitlik.sahitligi-gizleme",
+      "order": 354,
+      "relation": "allows",
+      "to": "sahitlik.prohibition.01"
+    },
+    {
+      "from": "eve-girerken-izin",
+      "order": 355,
+      "relation": "allows",
+      "to": "eve-girerken-izin.prohibition.01"
+    },
+    {
+      "from": "eve-girerken-izin",
+      "order": 356,
+      "relation": "allows",
+      "to": "eve-girerken-izin.prohibition.02"
+    },
+    {
+      "from": "eve-girerken-izin",
+      "order": 357,
+      "relation": "allows",
+      "to": "eve-girerken-izin.advice.01"
+    },
+    {
+      "from": "ev.eve-girerken-izin.advice.01.ar.01",
+      "order": 358,
+      "relation": "supports",
+      "to": "eve-girerken-izin.advice.01"
+    },
+    {
+      "from": "eve-girerken-izin.uc-kez-izin",
+      "order": 359,
+      "relation": "parent",
+      "to": "eve-girerken-izin"
+    },
+    {
+      "from": "eve-girerken-izin.uc-kez-izin",
+      "order": 360,
+      "relation": "allows",
+      "to": "eve-girerken-izin.advice.01"
+    },
+    {
+      "from": "haber-dogrulama",
+      "order": 361,
+      "relation": "allows",
+      "to": "haber-dogrulama.duty.01"
+    },
+    {
+      "from": "haber-dogrulama",
+      "order": 362,
+      "relation": "allows",
+      "to": "haber-dogrulama.purpose.01"
+    },
+    {
+      "from": "takva",
+      "order": 363,
+      "relation": "allows",
+      "to": "takva.description.01"
+    },
+    {
+      "from": "takva",
+      "order": 364,
+      "relation": "allows",
+      "to": "takva.description.02"
+    },
+    {
+      "from": "takva",
+      "order": 365,
+      "relation": "allows",
+      "to": "takva.description.03"
+    },
+    {
+      "from": "ev.takva.description.03.ar.01",
+      "order": 366,
+      "relation": "supports",
+      "to": "takva.description.03"
+    },
+    {
+      "from": "takva.takvanin-yeri",
+      "order": 367,
+      "relation": "parent",
+      "to": "takva"
+    },
+    {
+      "from": "takva.takvanin-yeri",
+      "order": 368,
+      "relation": "allows",
+      "to": "takva.description.03"
+    },
+    {
+      "from": "takva.tanisma",
+      "order": 369,
+      "relation": "parent",
+      "to": "takva"
+    },
+    {
+      "from": "takva.tanisma",
+      "order": 370,
+      "relation": "allows",
+      "to": "takva.description.01"
+    },
+    {
+      "from": "takva.tanisma",
+      "order": 371,
+      "relation": "allows",
+      "to": "takva.description.02"
+    },
+    {
+      "from": "ihsan",
+      "order": 372,
+      "relation": "allows",
+      "to": "ihsan.definition.01"
+    },
+    {
+      "from": "ev.ihsan.definition.01.ar.01",
+      "order": 373,
+      "relation": "supports",
+      "to": "ihsan.definition.01"
+    },
+    {
+      "from": "imanin-sartlari",
+      "order": 374,
+      "relation": "allows",
+      "to": "imanin-sartlari.definition.01"
+    },
+    {
+      "from": "ev.imanin-sartlari.definition.01.ar.01",
+      "order": 375,
+      "relation": "supports",
+      "to": "imanin-sartlari.definition.01"
+    },
+    {
+      "from": "imanin-sartlari",
+      "order": 376,
+      "relation": "allows",
+      "to": "imanin-sartlari.description.01"
+    },
+    {
+      "from": "ev.imanin-sartlari.description.01.ar.01",
+      "order": 377,
+      "relation": "supports",
+      "to": "imanin-sartlari.description.01"
+    },
+    {
+      "from": "haya",
+      "order": 378,
+      "relation": "allows",
+      "to": "haya.description.01"
+    },
+    {
+      "from": "ev.haya.description.01.ar.01",
+      "order": 379,
+      "relation": "supports",
+      "to": "haya.description.01"
+    },
+    {
+      "from": "kul-hakki",
+      "order": 380,
+      "relation": "allows",
+      "to": "kul-hakki.advice.01"
+    },
+    {
+      "from": "ev.kul-hakki.advice.01.ar.01",
+      "order": 381,
+      "relation": "supports",
+      "to": "kul-hakki.advice.01"
+    },
+    {
+      "from": "kul-hakki",
+      "order": 382,
+      "relation": "allows",
+      "to": "kul-hakki.definition.01"
+    },
+    {
+      "from": "ev.kul-hakki.definition.01.ar.01",
+      "order": 383,
+      "relation": "supports",
+      "to": "kul-hakki.definition.01"
+    },
+    {
+      "from": "kul-hakki.helallesme",
+      "order": 384,
+      "relation": "parent",
+      "to": "kul-hakki"
+    },
+    {
+      "from": "kul-hakki.helallesme",
+      "order": 385,
+      "relation": "allows",
+      "to": "kul-hakki.advice.01"
+    },
+    {
+      "from": "kul-hakki.muflis",
+      "order": 386,
+      "relation": "parent",
+      "to": "kul-hakki"
+    },
+    {
+      "from": "kul-hakki.muflis",
+      "order": 387,
+      "relation": "allows",
+      "to": "kul-hakki.definition.01"
+    },
+    {
+      "from": "hayvanlara-davranis",
+      "order": 388,
+      "relation": "allows",
+      "to": "hayvanlara-davranis.description.01"
+    },
+    {
+      "from": "ev.hayvanlara-davranis.description.01.ar.01",
+      "order": 389,
+      "relation": "supports",
+      "to": "hayvanlara-davranis.description.01"
+    },
+    {
+      "from": "hayvanlara-davranis",
+      "order": 390,
+      "relation": "allows",
+      "to": "hayvanlara-davranis.description.02"
+    },
+    {
+      "from": "ev.hayvanlara-davranis.description.02.ar.01",
+      "order": 391,
+      "relation": "supports",
+      "to": "hayvanlara-davranis.description.02"
+    },
+    {
+      "from": "hayvanlara-davranis.kopege-su",
+      "order": 392,
+      "relation": "parent",
+      "to": "hayvanlara-davranis"
+    },
+    {
+      "from": "hayvanlara-davranis.kopege-su",
+      "order": 393,
+      "relation": "allows",
+      "to": "hayvanlara-davranis.description.01"
+    },
+    {
+      "from": "hayvanlara-davranis.kedi",
+      "order": 394,
+      "relation": "parent",
+      "to": "hayvanlara-davranis"
+    },
+    {
+      "from": "hayvanlara-davranis.kedi",
+      "order": 395,
+      "relation": "allows",
+      "to": "hayvanlara-davranis.description.02"
+    },
+    {
+      "from": "tebessum",
+      "order": 396,
+      "relation": "allows",
+      "to": "tebessum.advice.01"
+    },
+    {
+      "from": "ev.tebessum.advice.01.ar.01",
+      "order": 397,
+      "relation": "supports",
+      "to": "tebessum.advice.01"
+    },
+    {
+      "from": "yoldan-engel-kaldirmak",
+      "order": 398,
+      "relation": "allows",
+      "to": "yoldan-engel-kaldirmak.description.01"
+    },
+    {
+      "from": "ev.yoldan-engel-kaldirmak.description.01.ar.01",
+      "order": 399,
+      "relation": "supports",
+      "to": "yoldan-engel-kaldirmak.description.01"
+    },
+    {
+      "from": "agac-dikmek",
+      "order": 400,
+      "relation": "allows",
+      "to": "agac-dikmek.description.01"
+    },
+    {
+      "from": "ev.agac-dikmek.description.01.ar.01",
+      "order": 401,
+      "relation": "supports",
+      "to": "agac-dikmek.description.01"
+    },
+    {
+      "from": "isci-ucreti",
+      "order": 402,
+      "relation": "allows",
+      "to": "isci-ucreti.description.01"
+    },
+    {
+      "from": "ev.isci-ucreti.description.01.ar.01",
+      "order": 403,
+      "relation": "supports",
+      "to": "isci-ucreti.description.01"
+    },
+    {
+      "from": "sevdigiyle-beraber",
+      "order": 404,
+      "relation": "allows",
+      "to": "sevdigiyle-beraber.description.01"
+    },
+    {
+      "from": "ev.sevdigiyle-beraber.description.01.ar.01",
+      "order": 405,
+      "relation": "supports",
+      "to": "sevdigiyle-beraber.description.01"
+    },
+    {
+      "from": "saglik-ve-zaman",
+      "order": 406,
+      "relation": "allows",
+      "to": "saglik-ve-zaman.description.01"
+    },
+    {
+      "from": "ev.saglik-ve-zaman.description.01.ar.01",
+      "order": 407,
+      "relation": "supports",
+      "to": "saglik-ve-zaman.description.01"
+    },
+    {
+      "from": "dunyada-yolcu",
+      "order": 408,
+      "relation": "allows",
+      "to": "dunyada-yolcu.advice.01"
+    },
+    {
+      "from": "ev.dunyada-yolcu.advice.01.ar.01",
+      "order": 409,
+      "relation": "supports",
+      "to": "dunyada-yolcu.advice.01"
+    },
+    {
+      "from": "dunyada-yolcu",
+      "order": 410,
+      "relation": "allows",
+      "to": "dunyada-yolcu.description.01"
+    },
+    {
+      "from": "dunyada-yolcu.garip-yolcu",
+      "order": 411,
+      "relation": "parent",
+      "to": "dunyada-yolcu"
+    },
+    {
+      "from": "dunyada-yolcu.garip-yolcu",
+      "order": 412,
+      "relation": "allows",
+      "to": "dunyada-yolcu.advice.01"
+    },
+    {
+      "from": "dunyada-yolcu.oyun-eglence",
+      "order": 413,
+      "relation": "parent",
+      "to": "dunyada-yolcu"
+    },
+    {
+      "from": "dunyada-yolcu.oyun-eglence",
+      "order": 414,
+      "relation": "allows",
+      "to": "dunyada-yolcu.description.01"
+    },
+    {
+      "from": "yunus-duasi",
+      "order": 415,
+      "relation": "allows",
+      "to": "yunus-duasi.prayer.01"
+    },
+    {
+      "from": "yunus-duasi",
+      "order": 416,
+      "relation": "allows",
+      "to": "yunus-duasi.description.01"
+    },
+    {
+      "from": "yunus-duasi.yunus-yakarisi",
+      "order": 417,
+      "relation": "parent",
+      "to": "yunus-duasi"
+    },
+    {
+      "from": "yunus-duasi.yunus-yakarisi",
+      "order": 418,
+      "relation": "allows",
+      "to": "yunus-duasi.prayer.01"
+    },
+    {
+      "from": "ashab-i-kehf",
+      "order": 419,
+      "relation": "allows",
+      "to": "ashab-i-kehf.prayer.01"
+    },
+    {
+      "from": "ashab-i-kehf",
+      "order": 420,
+      "relation": "allows",
+      "to": "ashab-i-kehf.description.01"
+    },
+    {
+      "from": "ashab-i-kehf.magara-duasi",
+      "order": 421,
+      "relation": "parent",
+      "to": "ashab-i-kehf"
+    },
+    {
+      "from": "ashab-i-kehf.magara-duasi",
+      "order": 422,
+      "relation": "allows",
+      "to": "ashab-i-kehf.prayer.01"
+    },
+    {
+      "from": "ashab-i-kehf.magarada-kalis",
+      "order": 423,
+      "relation": "parent",
+      "to": "ashab-i-kehf"
+    },
+    {
+      "from": "ashab-i-kehf.magarada-kalis",
+      "order": 424,
+      "relation": "allows",
+      "to": "ashab-i-kehf.description.01"
+    },
+    {
+      "from": "sikinti-duasi",
+      "order": 425,
+      "relation": "allows",
+      "to": "sikinti-duasi.prayer.01"
+    },
+    {
+      "from": "ev.sikinti-duasi.prayer.01.ar.01",
+      "order": 426,
+      "relation": "supports",
+      "to": "sikinti-duasi.prayer.01"
+    },
+    {
+      "from": "rifk",
+      "order": 427,
+      "relation": "allows",
+      "to": "rifk.description.01"
+    },
+    {
+      "from": "ev.rifk.description.01.ar.01",
+      "order": 428,
+      "relation": "supports",
+      "to": "rifk.description.01"
+    },
+    {
+      "from": "rifk",
+      "order": 429,
+      "relation": "allows",
+      "to": "rifk.description.02"
+    },
+    {
+      "from": "ev.rifk.description.02.ar.01",
+      "order": 430,
+      "relation": "supports",
+      "to": "rifk.description.02"
+    },
+    {
+      "from": "rifk",
+      "order": 431,
+      "relation": "allows",
+      "to": "rifk.description.03"
+    },
+    {
+      "from": "rifk.guzellestirme",
+      "order": 432,
+      "relation": "parent",
+      "to": "rifk"
+    },
+    {
+      "from": "rifk.guzellestirme",
+      "order": 433,
+      "relation": "allows",
+      "to": "rifk.description.01"
+    },
+    {
+      "from": "rifk.rifk-sevgisi",
+      "order": 434,
+      "relation": "parent",
+      "to": "rifk"
+    },
+    {
+      "from": "rifk.rifk-sevgisi",
+      "order": 435,
+      "relation": "allows",
+      "to": "rifk.description.02"
+    },
+    {
+      "from": "kalbin-onemi",
+      "order": 436,
+      "relation": "allows",
+      "to": "kalbin-onemi.description.01"
+    },
+    {
+      "from": "ev.kalbin-onemi.description.01.ar.01",
+      "order": 437,
+      "relation": "supports",
+      "to": "kalbin-onemi.description.01"
+    },
+    {
+      "from": "kalbin-onemi",
+      "order": 438,
+      "relation": "allows",
+      "to": "kalbin-onemi.description.02"
+    },
+    {
+      "from": "ev.kalbin-onemi.description.02.ar.01",
+      "order": 439,
+      "relation": "supports",
+      "to": "kalbin-onemi.description.02"
+    },
+    {
+      "from": "kalbin-onemi.beden-kalp",
+      "order": 440,
+      "relation": "parent",
+      "to": "kalbin-onemi"
+    },
+    {
+      "from": "kalbin-onemi.beden-kalp",
+      "order": 441,
+      "relation": "allows",
+      "to": "kalbin-onemi.description.01"
+    },
+    {
+      "from": "kalbin-onemi.kalp-amel",
+      "order": 442,
+      "relation": "parent",
+      "to": "kalbin-onemi"
+    },
+    {
+      "from": "kalbin-onemi.kalp-amel",
+      "order": 443,
+      "relation": "allows",
+      "to": "kalbin-onemi.description.02"
+    },
+    {
+      "from": "dinde-zorlama",
+      "order": 444,
+      "relation": "allows",
+      "to": "dinde-zorlama.prohibition.01"
+    },
+    {
+      "from": "oruc.exception.01",
+      "order": 445,
+      "relation": "exception_to",
+      "to": "oruc.duty.01"
+    },
+    {
+      "from": "oruc.exception.01",
+      "order": 446,
+      "relation": "exception_to",
+      "to": "oruc.duty.02"
+    },
+    {
+      "from": "teyemmum.exception.01",
+      "order": 447,
+      "relation": "exception_to",
+      "to": "teyemmum.duty.01"
+    },
+    {
+      "from": "domuz-eti.exception.01",
+      "order": 448,
+      "relation": "exception_to",
+      "to": "domuz-eti.prohibition.01"
+    }
+  ],
+  "pilot_topics": [
+    "giybet",
+    "iftira",
+    "oruc",
+    "namaz",
+    "zekat",
+    "faiz",
+    "sadaka",
+    "anne-baba",
+    "sabir",
+    "kardeslik",
+    "borc",
+    "niyet"
+  ],
+  "schema_version": 2,
+  "scopes": [
+    {
+      "claim_ids": [
+        "oruc.exception.01"
+      ],
+      "kinds": [
+        "exception"
+      ],
+      "order": 0,
+      "parent": "oruc",
+      "sources": [
+        "quran:2:185"
+      ],
+      "topic_id": "oruc.kaza-orucu"
+    },
+    {
+      "claim_ids": [
+        "namaz.duty.03"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "namaz",
+      "sources": [
+        "hadith:bukhari:seq:1891"
+      ],
+      "topic_id": "namaz.bes-vakit"
+    },
+    {
+      "claim_ids": [
+        "namaz.duty.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "namaz",
+      "sources": [
+        "quran:2:43"
+      ],
+      "topic_id": "namaz.dosdogru"
+    },
+    {
+      "claim_ids": [
+        "namaz.duty.01",
+        "namaz.duty.03"
+      ],
+      "kinds": [],
+      "order": 2,
+      "parent": "namaz",
+      "sources": [
+        "hadith:bukhari:seq:1891",
+        "quran:4:103"
+      ],
+      "topic_id": "namaz.farziyet"
+    },
+    {
+      "claim_ids": [
+        "faiz.prohibition.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "faiz",
+      "sources": [
+        "quran:2:278"
+      ],
+      "topic_id": "faiz.vazgecme"
+    },
+    {
+      "claim_ids": [
+        "anne-baba.prohibition.01"
+      ],
+      "kinds": [
+        "prohibition"
+      ],
+      "order": 0,
+      "parent": "anne-baba",
+      "sources": [
+        "quran:17:23"
+      ],
+      "topic_id": "anne-baba.of-demek"
+    },
+    {
+      "claim_ids": [
+        "anne-baba.prayer.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "anne-baba",
+      "sources": [
+        "quran:17:24"
+      ],
+      "topic_id": "anne-baba.merhamet-duasi"
+    },
+    {
+      "claim_ids": [
+        "sabir.advice.01"
+      ],
+      "kinds": [
+        "advice"
+      ],
+      "order": 0,
+      "parent": "sabir",
+      "sources": [
+        "quran:2:153"
+      ],
+      "topic_id": "sabir.yardim-isteme"
+    },
+    {
+      "claim_ids": [
+        "dua.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "dua",
+      "sources": [
+        "quran:2:186"
+      ],
+      "topic_id": "dua.kabul"
+    },
+    {
+      "claim_ids": [
+        "dua.advice.01",
+        "dua.advice.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "dua",
+      "sources": [
+        "quran:7:55",
+        "quran:7:56"
+      ],
+      "topic_id": "dua.adap"
+    },
+    {
+      "claim_ids": [
+        "adalet.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "adalet",
+      "sources": [
+        "quran:4:58"
+      ],
+      "topic_id": "adalet.emanet"
+    },
+    {
+      "claim_ids": [
+        "adalet.duty.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "adalet",
+      "sources": [
+        "quran:4:58"
+      ],
+      "topic_id": "adalet.hukum"
+    },
+    {
+      "claim_ids": [
+        "musa-duasi.prayer.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "musa-duasi",
+      "sources": [
+        "quran:20:25"
+      ],
+      "topic_id": "musa-duasi.gogus-ferahligi"
+    },
+    {
+      "claim_ids": [
+        "musa-duasi.prayer.03",
+        "musa-duasi.prayer.04"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "musa-duasi",
+      "sources": [
+        "quran:20:27",
+        "quran:20:28"
+      ],
+      "topic_id": "musa-duasi.dil-dugumu"
+    },
+    {
+      "claim_ids": [
+        "kardeslik.duty.01"
+      ],
+      "kinds": [
+        "duty"
+      ],
+      "order": 0,
+      "parent": "kardeslik",
+      "sources": [
+        "quran:49:10"
+      ],
+      "topic_id": "kardeslik.baristirma"
+    },
+    {
+      "claim_ids": [
+        "kardeslik.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "kardeslik",
+      "sources": [
+        "hadith:bukhari:seq:13"
+      ],
+      "topic_id": "kardeslik.kardesine-istemek"
+    },
+    {
+      "claim_ids": [
+        "abdest.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "abdest",
+      "sources": [
+        "quran:5:6"
+      ],
+      "topic_id": "abdest.alinisi"
+    },
+    {
+      "claim_ids": [
+        "gusul.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "gusul",
+      "sources": [
+        "quran:4:43"
+      ],
+      "topic_id": "gusul.cunuplukte-namaz"
+    },
+    {
+      "claim_ids": [
+        "yolculuk.exception.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "yolculuk",
+      "sources": [
+        "quran:4:101"
+      ],
+      "topic_id": "yolculuk.namazi-kisaltma"
+    },
+    {
+      "claim_ids": [
+        "hac.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "hac",
+      "sources": [
+        "quran:2:197"
+      ],
+      "topic_id": "hac.hac-aylari"
+    },
+    {
+      "claim_ids": [
+        "hac.duty.01",
+        "hac.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "hac",
+      "sources": [
+        "hadith:bukhari:seq:8",
+        "quran:3:97"
+      ],
+      "topic_id": "hac.hac-yukumlulugu"
+    },
+    {
+      "claim_ids": [
+        "kadir-gecesi.description.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "kadir-gecesi",
+      "sources": [
+        "quran:97:3"
+      ],
+      "topic_id": "kadir-gecesi.bin-ay"
+    },
+    {
+      "claim_ids": [
+        "infak.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "infak",
+      "sources": [
+        "quran:2:261"
+      ],
+      "topic_id": "infak.infakin-fazileti"
+    },
+    {
+      "claim_ids": [
+        "sadaka.advice.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "sadaka",
+      "sources": [
+        "quran:2:271"
+      ],
+      "topic_id": "sadaka.gizli-sadaka"
+    },
+    {
+      "claim_ids": [
+        "sadaka.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "sadaka",
+      "sources": [
+        "quran:2:264"
+      ],
+      "topic_id": "sadaka.basa-kakma"
+    },
+    {
+      "claim_ids": [
+        "sadaka.description.01"
+      ],
+      "kinds": [],
+      "order": 2,
+      "parent": "sadaka",
+      "sources": [
+        "hadith:bukhari:seq:6021"
+      ],
+      "topic_id": "sadaka.her-iyilik"
+    },
+    {
+      "claim_ids": [
+        "israf.prohibition.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "israf",
+      "sources": [
+        "quran:17:26"
+      ],
+      "topic_id": "israf.sacip-savurma"
+    },
+    {
+      "claim_ids": [
+        "israf.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "israf",
+      "sources": [
+        "quran:7:31"
+      ],
+      "topic_id": "israf.gida-israfi"
+    },
+    {
+      "claim_ids": [
+        "borc.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "borc",
+      "sources": [
+        "quran:2:282"
+      ],
+      "topic_id": "borc.borcu-kaydetme"
+    },
+    {
+      "claim_ids": [
+        "borc.duty.02",
+        "borc.advice.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "borc",
+      "sources": [
+        "quran:2:280"
+      ],
+      "topic_id": "borc.odeme-kolayligi"
+    },
+    {
+      "claim_ids": [
+        "ticaret.description.01"
+      ],
+      "kinds": [
+        "description"
+      ],
+      "order": 0,
+      "parent": "ticaret",
+      "sources": [
+        "quran:4:29"
+      ],
+      "topic_id": "ticaret.alisveriste-riza"
+    },
+    {
+      "claim_ids": [
+        "ticaret.prohibition.01"
+      ],
+      "kinds": [
+        "prohibition"
+      ],
+      "order": 1,
+      "parent": "ticaret",
+      "sources": [
+        "quran:4:29"
+      ],
+      "topic_id": "ticaret.haksiz-kazanc"
+    },
+    {
+      "claim_ids": [
+        "ticaret.description.02"
+      ],
+      "kinds": [],
+      "order": 2,
+      "parent": "ticaret",
+      "sources": [
+        "hadith:bukhari:seq:2079"
+      ],
+      "topic_id": "ticaret.durust-satis"
+    },
+    {
+      "claim_ids": [
+        "olcu-tarti.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "olcu-tarti",
+      "sources": [
+        "quran:17:35"
+      ],
+      "topic_id": "olcu-tarti.dogru-terazi"
+    },
+    {
+      "claim_ids": [
+        "dogruluk.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "dogruluk",
+      "sources": [
+        "quran:9:119"
+      ],
+      "topic_id": "dogruluk.dogrularla-beraber"
+    },
+    {
+      "claim_ids": [
+        "kibir.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "kibir",
+      "sources": [
+        "quran:31:18"
+      ],
+      "topic_id": "kibir.calim"
+    },
+    {
+      "claim_ids": [
+        "ofke.description.01",
+        "ofke.description.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "ofke",
+      "sources": [
+        "hadith:bukhari:seq:6114",
+        "quran:3:134"
+      ],
+      "topic_id": "ofke.hakimiyet"
+    },
+    {
+      "claim_ids": [
+        "merhamet.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "merhamet",
+      "sources": [
+        "hadith:bukhari:seq:6013"
+      ],
+      "topic_id": "merhamet.merhametsizlik"
+    },
+    {
+      "claim_ids": [
+        "merhamet.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "merhamet",
+      "sources": [
+        "hadith:bukhari:seq:6011"
+      ],
+      "topic_id": "merhamet.muminler"
+    },
+    {
+      "claim_ids": [
+        "selam.advice.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "selam",
+      "sources": [
+        "hadith:bukhari:seq:12"
+      ],
+      "topic_id": "selam.selam-vermek"
+    },
+    {
+      "claim_ids": [
+        "selam.duty.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "selam",
+      "sources": [
+        "quran:4:86"
+      ],
+      "topic_id": "selam.selami-almak"
+    },
+    {
+      "claim_ids": [
+        "yetim.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "yetim",
+      "sources": [
+        "quran:4:10"
+      ],
+      "topic_id": "yetim.yetim-mali"
+    },
+    {
+      "claim_ids": [
+        "yetim.prohibition.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "yetim",
+      "sources": [
+        "quran:93:9"
+      ],
+      "topic_id": "yetim.yetimi-ezme"
+    },
+    {
+      "claim_ids": [
+        "yardimlasma.duty.01"
+      ],
+      "kinds": [
+        "duty"
+      ],
+      "order": 0,
+      "parent": "yardimlasma",
+      "sources": [
+        "quran:5:2"
+      ],
+      "topic_id": "yardimlasma.iyilikte-yardim"
+    },
+    {
+      "claim_ids": [
+        "yardimlasma.description.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "yardimlasma",
+      "sources": [
+        "hadith:muslim:arabic:2699.01"
+      ],
+      "topic_id": "yardimlasma.kardese-yardim"
+    },
+    {
+      "claim_ids": [
+        "tevbe.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "tevbe",
+      "sources": [
+        "quran:66:8"
+      ],
+      "topic_id": "tevbe.nasuh"
+    },
+    {
+      "claim_ids": [
+        "tevbe.description.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "tevbe",
+      "sources": [
+        "hadith:bukhari:seq:6307"
+      ],
+      "topic_id": "tevbe.istigfar"
+    },
+    {
+      "claim_ids": [
+        "sukur.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "sukur",
+      "sources": [
+        "quran:14:7"
+      ],
+      "topic_id": "sukur.sukrun-karsiligi"
+    },
+    {
+      "claim_ids": [
+        "zikir.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "zikir",
+      "sources": [
+        "quran:13:28"
+      ],
+      "topic_id": "zikir.kalbin-huzuru"
+    },
+    {
+      "claim_ids": [
+        "tevhid.description.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "tevhid",
+      "sources": [
+        "quran:112:4"
+      ],
+      "topic_id": "tevhid.denklik"
+    },
+    {
+      "claim_ids": [
+        "sirk.definition.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "sirk",
+      "sources": [
+        "quran:31:13"
+      ],
+      "topic_id": "sirk.ortak-kosma"
+    },
+    {
+      "claim_ids": [
+        "ilim.prayer.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "ilim",
+      "sources": [
+        "quran:20:114"
+      ],
+      "topic_id": "ilim.ilim-duasi"
+    },
+    {
+      "claim_ids": [
+        "ilim.description.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "ilim",
+      "sources": [
+        "hadith:muslim:arabic:2699.01"
+      ],
+      "topic_id": "ilim.ilim-yolu"
+    },
+    {
+      "claim_ids": [
+        "ilim.description.01",
+        "ilim.description.02"
+      ],
+      "kinds": [],
+      "order": 2,
+      "parent": "ilim",
+      "sources": [
+        "hadith:muslim:arabic:2699.01",
+        "quran:39:9"
+      ],
+      "topic_id": "ilim.ilmin-onemi"
+    },
+    {
+      "claim_ids": [
+        "ibrahim-duasi.prayer.02"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "ibrahim-duasi",
+      "sources": [
+        "quran:14:41"
+      ],
+      "topic_id": "ibrahim-duasi.rabbena-gfirli"
+    },
+    {
+      "claim_ids": [
+        "ibrahim-duasi.prayer.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "ibrahim-duasi",
+      "sources": [
+        "quran:14:40"
+      ],
+      "topic_id": "ibrahim-duasi.rabbicalni"
+    },
+    {
+      "claim_ids": [
+        "kolaylik.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "kolaylik",
+      "sources": [
+        "hadith:bukhari:seq:39"
+      ],
+      "topic_id": "kolaylik.din-kolayliktir"
+    },
+    {
+      "claim_ids": [
+        "kolaylik.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "kolaylik",
+      "sources": [
+        "quran:2:185"
+      ],
+      "topic_id": "kolaylik.kolaylik-dilegi"
+    },
+    {
+      "claim_ids": [
+        "sahitlik.duty.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "sahitlik",
+      "sources": [
+        "quran:4:135"
+      ],
+      "topic_id": "sahitlik.aleyhe-sahitlik"
+    },
+    {
+      "claim_ids": [
+        "sahitlik.prohibition.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "sahitlik",
+      "sources": [
+        "quran:2:283"
+      ],
+      "topic_id": "sahitlik.sahitligi-gizleme"
+    },
+    {
+      "claim_ids": [
+        "eve-girerken-izin.advice.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "eve-girerken-izin",
+      "sources": [
+        "hadith:bukhari:seq:6245"
+      ],
+      "topic_id": "eve-girerken-izin.uc-kez-izin"
+    },
+    {
+      "claim_ids": [
+        "takva.description.03"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "takva",
+      "sources": [
+        "hadith:muslim:arabic:2564.01"
+      ],
+      "topic_id": "takva.takvanin-yeri"
+    },
+    {
+      "claim_ids": [
+        "takva.description.01",
+        "takva.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "takva",
+      "sources": [
+        "quran:49:13"
+      ],
+      "topic_id": "takva.tanisma"
+    },
+    {
+      "claim_ids": [
+        "kul-hakki.advice.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "kul-hakki",
+      "sources": [
+        "hadith:bukhari:seq:2449"
+      ],
+      "topic_id": "kul-hakki.helallesme"
+    },
+    {
+      "claim_ids": [
+        "kul-hakki.definition.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "kul-hakki",
+      "sources": [
+        "hadith:muslim:arabic:2581"
+      ],
+      "topic_id": "kul-hakki.muflis"
+    },
+    {
+      "claim_ids": [
+        "hayvanlara-davranis.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "hayvanlara-davranis",
+      "sources": [
+        "hadith:bukhari:seq:2363"
+      ],
+      "topic_id": "hayvanlara-davranis.kopege-su"
+    },
+    {
+      "claim_ids": [
+        "hayvanlara-davranis.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "hayvanlara-davranis",
+      "sources": [
+        "hadith:bukhari:seq:3318"
+      ],
+      "topic_id": "hayvanlara-davranis.kedi"
+    },
+    {
+      "claim_ids": [
+        "dunyada-yolcu.advice.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "dunyada-yolcu",
+      "sources": [
+        "hadith:bukhari:seq:6416"
+      ],
+      "topic_id": "dunyada-yolcu.garip-yolcu"
+    },
+    {
+      "claim_ids": [
+        "dunyada-yolcu.description.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "dunyada-yolcu",
+      "sources": [
+        "quran:57:20"
+      ],
+      "topic_id": "dunyada-yolcu.oyun-eglence"
+    },
+    {
+      "claim_ids": [
+        "yunus-duasi.prayer.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "yunus-duasi",
+      "sources": [
+        "quran:21:87"
+      ],
+      "topic_id": "yunus-duasi.yunus-yakarisi"
+    },
+    {
+      "claim_ids": [
+        "ashab-i-kehf.prayer.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "ashab-i-kehf",
+      "sources": [
+        "quran:18:10"
+      ],
+      "topic_id": "ashab-i-kehf.magara-duasi"
+    },
+    {
+      "claim_ids": [
+        "ashab-i-kehf.description.01"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "ashab-i-kehf",
+      "sources": [
+        "quran:18:25"
+      ],
+      "topic_id": "ashab-i-kehf.magarada-kalis"
+    },
+    {
+      "claim_ids": [
+        "rifk.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "rifk",
+      "sources": [
+        "hadith:muslim:arabic:2594.01"
+      ],
+      "topic_id": "rifk.guzellestirme"
+    },
+    {
+      "claim_ids": [
+        "rifk.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "rifk",
+      "sources": [
+        "hadith:bukhari:seq:6024"
+      ],
+      "topic_id": "rifk.rifk-sevgisi"
+    },
+    {
+      "claim_ids": [
+        "kalbin-onemi.description.01"
+      ],
+      "kinds": [],
+      "order": 0,
+      "parent": "kalbin-onemi",
+      "sources": [
+        "hadith:bukhari:seq:52"
+      ],
+      "topic_id": "kalbin-onemi.beden-kalp"
+    },
+    {
+      "claim_ids": [
+        "kalbin-onemi.description.02"
+      ],
+      "kinds": [],
+      "order": 1,
+      "parent": "kalbin-onemi",
+      "sources": [
+        "hadith:muslim:arabic:2564.03"
+      ],
+      "topic_id": "kalbin-onemi.kalp-amel"
+    }
+  ],
+  "topics": [
+    {
+      "order": 0,
+      "topic_id": "giybet"
+    },
+    {
+      "order": 1,
+      "topic_id": "oruc"
+    },
+    {
+      "order": 2,
+      "topic_id": "niyet"
+    },
+    {
+      "order": 3,
+      "topic_id": "namaz"
+    },
+    {
+      "order": 4,
+      "topic_id": "zekat"
+    },
+    {
+      "order": 5,
+      "topic_id": "faiz"
+    },
+    {
+      "order": 6,
+      "topic_id": "icki-kumar"
+    },
+    {
+      "order": 7,
+      "topic_id": "anne-baba"
+    },
+    {
+      "order": 8,
+      "topic_id": "sabir"
+    },
+    {
+      "order": 9,
+      "topic_id": "dua"
+    },
+    {
+      "order": 10,
+      "topic_id": "adalet"
+    },
+    {
+      "order": 11,
+      "topic_id": "rahmet"
+    },
+    {
+      "order": 12,
+      "topic_id": "zorluk"
+    },
+    {
+      "order": 13,
+      "topic_id": "musa-duasi"
+    },
+    {
+      "order": 14,
+      "topic_id": "ayetel-kursi"
+    },
+    {
+      "order": 15,
+      "topic_id": "kardeslik"
+    },
+    {
+      "order": 16,
+      "topic_id": "kuran-ogrenmek"
+    },
+    {
+      "order": 17,
+      "topic_id": "komsu"
+    },
+    {
+      "order": 18,
+      "topic_id": "abdest"
+    },
+    {
+      "order": 19,
+      "topic_id": "teyemmum"
+    },
+    {
+      "order": 20,
+      "topic_id": "gusul"
+    },
+    {
+      "order": 21,
+      "topic_id": "yolculuk"
+    },
+    {
+      "order": 22,
+      "topic_id": "imsak"
+    },
+    {
+      "order": 23,
+      "topic_id": "sahur"
+    },
+    {
+      "order": 24,
+      "topic_id": "iftar"
+    },
+    {
+      "order": 25,
+      "topic_id": "hac"
+    },
+    {
+      "order": 26,
+      "topic_id": "cuma-namazi"
+    },
+    {
+      "order": 27,
+      "topic_id": "kible"
+    },
+    {
+      "order": 28,
+      "topic_id": "kadir-gecesi"
+    },
+    {
+      "order": 29,
+      "topic_id": "islamin-sartlari"
+    },
+    {
+      "order": 30,
+      "topic_id": "infak"
+    },
+    {
+      "order": 31,
+      "topic_id": "sadaka"
+    },
+    {
+      "order": 32,
+      "topic_id": "israf"
+    },
+    {
+      "order": 33,
+      "topic_id": "borc"
+    },
+    {
+      "order": 34,
+      "topic_id": "rusvet"
+    },
+    {
+      "order": 35,
+      "topic_id": "ticaret"
+    },
+    {
+      "order": 36,
+      "topic_id": "olcu-tarti"
+    },
+    {
+      "order": 37,
+      "topic_id": "yalan"
+    },
+    {
+      "order": 38,
+      "topic_id": "dogruluk"
+    },
+    {
+      "order": 39,
+      "topic_id": "iftira"
+    },
+    {
+      "order": 40,
+      "topic_id": "zan"
+    },
+    {
+      "order": 41,
+      "topic_id": "tecessus"
+    },
+    {
+      "order": 42,
+      "topic_id": "alay"
+    },
+    {
+      "order": 43,
+      "topic_id": "kibir"
+    },
+    {
+      "order": 44,
+      "topic_id": "ofke"
+    },
+    {
+      "order": 45,
+      "topic_id": "merhamet"
+    },
+    {
+      "order": 46,
+      "topic_id": "haset"
+    },
+    {
+      "order": 47,
+      "topic_id": "soz-tutmak"
+    },
+    {
+      "order": 48,
+      "topic_id": "selam"
+    },
+    {
+      "order": 49,
+      "topic_id": "akrabalik"
+    },
+    {
+      "order": 50,
+      "topic_id": "yetim"
+    },
+    {
+      "order": 51,
+      "topic_id": "yardimlasma"
+    },
+    {
+      "order": 52,
+      "topic_id": "zina"
+    },
+    {
+      "order": 53,
+      "topic_id": "domuz-eti"
+    },
+    {
+      "order": 54,
+      "topic_id": "tevbe"
+    },
+    {
+      "order": 55,
+      "topic_id": "tevekkul"
+    },
+    {
+      "order": 56,
+      "topic_id": "sukur"
+    },
+    {
+      "order": 57,
+      "topic_id": "zikir"
+    },
+    {
+      "order": 58,
+      "topic_id": "tevhid"
+    },
+    {
+      "order": 59,
+      "topic_id": "sirk"
+    },
+    {
+      "order": 60,
+      "topic_id": "ilim"
+    },
+    {
+      "order": 61,
+      "topic_id": "istisare"
+    },
+    {
+      "order": 62,
+      "topic_id": "salavat"
+    },
+    {
+      "order": 63,
+      "topic_id": "kuran-dinlemek"
+    },
+    {
+      "order": 64,
+      "topic_id": "rabbena-atina"
+    },
+    {
+      "order": 65,
+      "topic_id": "ibrahim-duasi"
+    },
+    {
+      "order": 66,
+      "topic_id": "yolculuk-duasi"
+    },
+    {
+      "order": 67,
+      "topic_id": "kolaylik"
+    },
+    {
+      "order": 68,
+      "topic_id": "guc-yetirmek"
+    },
+    {
+      "order": 69,
+      "topic_id": "amel-devamliligi"
+    },
+    {
+      "order": 70,
+      "topic_id": "din-nasihattir"
+    },
+    {
+      "order": 71,
+      "topic_id": "temizlik"
+    },
+    {
+      "order": 72,
+      "topic_id": "aldatma"
+    },
+    {
+      "order": 73,
+      "topic_id": "el-ve-dil"
+    },
+    {
+      "order": 74,
+      "topic_id": "supheli-seyler"
+    },
+    {
+      "order": 75,
+      "topic_id": "kolaylastirmak"
+    },
+    {
+      "order": 76,
+      "topic_id": "sahitlik"
+    },
+    {
+      "order": 77,
+      "topic_id": "eve-girerken-izin"
+    },
+    {
+      "order": 78,
+      "topic_id": "haber-dogrulama"
+    },
+    {
+      "order": 79,
+      "topic_id": "takva"
+    },
+    {
+      "order": 80,
+      "topic_id": "ihsan"
+    },
+    {
+      "order": 81,
+      "topic_id": "imanin-sartlari"
+    },
+    {
+      "order": 82,
+      "topic_id": "haya"
+    },
+    {
+      "order": 83,
+      "topic_id": "kul-hakki"
+    },
+    {
+      "order": 84,
+      "topic_id": "hayvanlara-davranis"
+    },
+    {
+      "order": 85,
+      "topic_id": "tebessum"
+    },
+    {
+      "order": 86,
+      "topic_id": "yoldan-engel-kaldirmak"
+    },
+    {
+      "order": 87,
+      "topic_id": "agac-dikmek"
+    },
+    {
+      "order": 88,
+      "topic_id": "isci-ucreti"
+    },
+    {
+      "order": 89,
+      "topic_id": "sevdigiyle-beraber"
+    },
+    {
+      "order": 90,
+      "topic_id": "saglik-ve-zaman"
+    },
+    {
+      "order": 91,
+      "topic_id": "dunyada-yolcu"
+    },
+    {
+      "order": 92,
+      "topic_id": "yunus-duasi"
+    },
+    {
+      "order": 93,
+      "topic_id": "ashab-i-kehf"
+    },
+    {
+      "order": 94,
+      "topic_id": "sikinti-duasi"
+    },
+    {
+      "order": 95,
+      "topic_id": "rifk"
+    },
+    {
+      "order": 96,
+      "topic_id": "kalbin-onemi"
+    },
+    {
+      "order": 97,
+      "topic_id": "dinde-zorlama"
+    }
+  ]
+}

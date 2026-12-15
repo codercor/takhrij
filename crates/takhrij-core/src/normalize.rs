@@ -551,6 +551,15 @@ pub(crate) fn is_arabic_framing(text: &str) -> bool {
     true
 }
 
+/// Returns true only for neutral standalone source/reference label prefixes in Arabic
+/// (`المصدر` / `مصدر` / `المرجع` / `مرجع`) separating a verified quotation from its citation.
+pub(crate) fn is_arabic_source_label(text: &str) -> bool {
+    matches!(
+        normalize_arabic(text).as_str(),
+        "المصدر" | "مصدر" | "المرجع" | "مرجع"
+    )
+}
+
 /// Extracts contiguous Arabic text spans (with at least `min_arabic_chars` Arabic letters)
 /// from a mixed-language document (e.g. a ChatGPT Markdown response).
 pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize, usize, &str)> {
@@ -583,7 +592,9 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
                 // Check at most once per span, including in long prose
                 // with many commas.
                 intro_possible = false;
-                if is_arabic_framing(&source[start..idx]) {
+                if is_arabic_framing(&source[start..idx])
+                    || is_arabic_source_label(&source[start..idx])
+                {
                     current_start = None;
                     arabic_count = 0;
                     non_arabic_gap = 0;
@@ -607,7 +618,18 @@ pub fn extract_arabic_spans(source: &str, min_arabic_chars: usize) -> Vec<(usize
         } else if current_start.is_some() {
             let allowed_bridge = matches!(
                 c,
-                ' ' | '\t' | '(' | ')' | ':' | '.' | ',' | '-' | '"' | '\'' | '*'
+                ' ' | '\t'
+                    | '('
+                    | ')'
+                    | ':'
+                    | '.'
+                    | ','
+                    | '-'
+                    | '"'
+                    | '\''
+                    | '*'
+                    | '\u{200f}'
+                    | '\u{200e}'
             );
             if allowed_bridge && non_arabic_gap < 6 {
                 non_arabic_gap += 1;

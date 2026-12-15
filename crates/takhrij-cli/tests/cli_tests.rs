@@ -456,7 +456,7 @@ fn mcp_stdio_protocol_conformance_and_checked_integers() {
 
     assert_eq!(lines[2]["id"], 3);
     let tools = lines[2]["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 8);
+    assert_eq!(tools.len(), 10);
     let replay = tools
         .iter()
         .find(|tool| tool["name"] == "takhrij_verify_answer")
@@ -536,4 +536,195 @@ fn strict_verification_requires_full_coverage_and_keeps_the_json_report() {
         let report: Value = serde_json::from_slice(&out.stdout).unwrap();
         assert_eq!(report["verdict"], verdict, "{text}");
     }
+}
+
+#[test]
+fn cli_and_mcp_v2_parity_replay_tamper_and_exit_codes() {
+    let tmp = std::env::temp_dir().join(format!("takhrij-v2-cli-{}", std::process::id()));
+    fs::create_dir_all(&tmp).unwrap();
+
+    // 1. Reference lookup across TR, EN, AR + exact quote search + production review_pending + personal
+    let reqs = [
+        (
+            "ref_ar",
+            json!({"schema_version":2,"question":"البقرة ٢:١٨٣","input_locale":"ar","output_locale":"ar","previous_topic":null}),
+            "reference",
+        ),
+        (
+            "ref_range_en",
+            json!({"schema_version":2,"question":"Ta-Ha 20:25–28","input_locale":"en","output_locale":"en","previous_topic":null}),
+            "reference",
+        ),
+        (
+            "search_ar",
+            json!({"schema_version":2,"question":"في أي آية ورد «لَآ إِكْرَاهَ فِى ٱلدِّينِ»؟","input_locale":"ar","output_locale":"tr","previous_topic":null}),
+            "passage_search",
+        ),
+        (
+            "prod_review_pending",
+            json!({"schema_version":2,"question":"Gıybet haram mı?","input_locale":"tr","output_locale":"en","previous_topic":null}),
+            "abstained",
+        ),
+        (
+            "personal_tr",
+            json!({"schema_version":2,"question":"Benim hastalığımla yarın oruç tutmam gerekir mi?","input_locale":"tr","output_locale":"tr","previous_topic":null}),
+            "abstained",
+        ),
+    ];
+
+    let mut mcp_calls = vec![
+        json!({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"v2-parity","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+    ];
+
+    let mut cli_reports = Vec::new();
+    for (idx, (name, req_val, expected_mode)) in reqs.iter().enumerate() {
+        let req_path = tmp.join(format!("{name}.req.json"));
+        let rep_path = tmp.join(format!("{name}.rep.json"));
+        fs::write(&req_path, serde_json::to_string(req_val).unwrap()).unwrap();
+
+        let out = bin()
+            .args(["ask-v2", "--request"])
+            .arg(&req_path)
+            .output()
+            .unwrap();
+        assert_eq!(
+            out.status.code(),
+            Some(0),
+            "{name}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let rep: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(rep["mode"], *expected_mode, "{name}");
+        if *name == "prod_review_pending" {
+            assert_eq!(rep["reason"], "review_pending");
+        }
+        fs::write(&rep_path, &out.stdout).unwrap();
+
+        // Verify via CLI verify-answer-v2
+        let ver = bin()
+            .args(["verify-answer-v2", "--request"])
+            .arg(&req_path)
+            .args(["--file"])
+            .arg(&rep_path)
+            .output()
+            .unwrap();
+        let ver_json: Value = serde_json::from_slice(&ver.stdout).unwrap();
+        if rep["status"] == "answered" {
+            assert_eq!(ver.status.code(), Some(0), "{name}");
+            assert_eq!(ver_json, json!({"verified":true,"code":"ok"}), "{name}");
+
+            // Tamper test: modify answer -> exit 1 + report_mismatch
+            let mut tampered = rep.clone();
+            tampered["answer"] = json!("tampered");
+            let tamp_path = tmp.join(format!("{name}.tampered.json"));
+            fs::write(&tamp_path, serde_json::to_string(&tampered).unwrap()).unwrap();
+            let tver = bin()
+                .args(["verify-answer-v2", "--request"])
+                .arg(&req_path)
+                .args(["--file"])
+                .arg(&tamp_path)
+                .output()
+                .unwrap();
+            assert_eq!(tver.status.code(), Some(1), "{name}");
+            let tjson: Value = serde_json::from_slice(&tver.stdout).unwrap();
+            assert_eq!(
+                tjson,
+                json!({"verified":false,"code":"report_mismatch"}),
+                "{name}"
+            );
+        } else {
+            assert_eq!(ver.status.code(), Some(1), "{name}");
+            assert_eq!(
+                ver_json,
+                json!({"verified":false,"code":"not_answered"}),
+                "{name}"
+            );
+        }
+
+        mcp_calls.push(json!({
+            "jsonrpc":"2.0","id": (idx + 1) * 10,"method":"tools/call",
+            "params":{"name":"takhrij_ask_v2","arguments": req_val}
+        }));
+        mcp_calls.push(json!({
+            "jsonrpc":"2.0","id": (idx + 1) * 10 + 1,"method":"tools/call",
+            "params":{"name":"takhrij_verify_answer_v2","arguments":{"request": req_val, "report": rep}}
+        }));
+        cli_reports.push(rep);
+    }
+
+    // Check CLI rejects both --request - and --file - with exit code 2
+    let both_stdin = bin()
+        .args(["verify-answer-v2", "--request", "-", "--file", "-"])
+        .output()
+        .unwrap();
+    assert_eq!(both_stdin.status.code(), Some(2));
+
+    // Check CLI rejects duplicate JSON keys with exit code 2
+    let dup_path = tmp.join("dup.req.json");
+    fs::write(
+        &dup_path,
+        r#"{"schema_version":2,"question":"Bakara 2:183","question":"Bakara 2:255","input_locale":"tr","output_locale":"tr","previous_topic":null}"#,
+    )
+    .unwrap();
+    let dup_out = bin()
+        .args(["ask-v2", "--request"])
+        .arg(&dup_path)
+        .output()
+        .unwrap();
+    assert_eq!(dup_out.status.code(), Some(2));
+
+    // Check MCP exact byte-for-byte parity with CLI across all 5 V2 requests + verify results
+    let mcp_out = mcp_responses(&mcp_calls);
+    assert_eq!(mcp_out.len(), 1 + reqs.len() * 2);
+    for (idx, cli_rep) in cli_reports.iter().enumerate() {
+        let ask_resp = &mcp_out[1 + idx * 2];
+        assert!(ask_resp["result"].get("isError").is_none());
+        let mcp_rep: Value =
+            serde_json::from_str(ask_resp["result"]["content"][0]["text"].as_str().unwrap())
+                .unwrap();
+        assert_eq!(&mcp_rep, cli_rep, "CLI/MCP V2 mismatch at index {idx}");
+
+        let ver_resp = &mcp_out[1 + idx * 2 + 1];
+        assert!(ver_resp["result"].get("isError").is_none());
+        let mcp_ver: Value =
+            serde_json::from_str(ver_resp["result"]["content"][0]["text"].as_str().unwrap())
+                .unwrap();
+        let expected_ver = if cli_rep["status"] == "answered" {
+            json!({"verified":true,"code":"ok"})
+        } else {
+            json!({"verified":false,"code":"not_answered"})
+        };
+        assert_eq!(mcp_ver, expected_ver);
+    }
+
+    // Audit-2 MCP contract: V2 invalid params return JSON-RPC -32602 (NOT isError)
+    // and tools/list exposes full inline report schema for takhrij_verify_answer_v2.
+    let v2_err_calls = [
+        json!({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"v2-err","version":"1"}}}).to_string(),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}).to_string(),
+        json!({"jsonrpc":"2.0","id":1,"method":"tools/list"}).to_string(),
+        json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":"Bakara 2:183","input_locale":"tr","output_locale":"tr"}}}).to_string(),
+        json!({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":"Bakara 2:183","input_locale":"de","output_locale":"tr","previous_topic":null}}}).to_string(),
+        json!({"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":46,"input_locale":"tr","output_locale":"tr","previous_topic":null}}}).to_string(),
+        json!({"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":"Bakara 2:183","input_locale":"tr","output_locale":"tr","previous_topic":"nonexistent-topic"}}}).to_string(),
+        r#"{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":"Bakara 2:183","question":"Bakara 2:255","input_locale":"tr","output_locale":"tr","previous_topic":null}}}"#.to_string(),
+    ];
+    let v2_err_out = mcp_responses(&v2_err_calls);
+    assert_eq!(v2_err_out.len(), 7);
+    let ver_tool = v2_err_out[1]["result"]["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["name"] == "takhrij_verify_answer_v2")
+        .unwrap();
+    let rep_schema = &ver_tool["inputSchema"]["properties"]["report"];
+    assert_eq!(rep_schema["additionalProperties"], false);
+    assert_eq!(rep_schema["required"].as_array().unwrap().len(), 15);
+    assert!(rep_schema["properties"]["evidence"]["items"]["properties"]["source_id"].is_object());
+    for resp in &v2_err_out[2..] {
+        assert_eq!(resp["error"]["code"], -32602, "expected -32602: {resp}");
+    }
+
+    let _ = fs::remove_dir_all(&tmp);
 }

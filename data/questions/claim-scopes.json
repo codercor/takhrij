@@ -1,0 +1,2702 @@
+{
+  "notes": "Language-independent per-claim support scopes for all 35 pilot claims (Mimari-5 §3).",
+  "records": [
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "anne-baba"
+          }
+        }
+      ],
+      "claim_id": "anne-baba.advice.01",
+      "companion_exception_ids": [],
+      "kind": "advice",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "06f04bfcd05ad18dcc4b39b80f74531ab461a362cd598cb072f67472aea2cf8e",
+      "primary_arabic_span": {
+        "end_byte": 434,
+        "start_byte": 375
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "anne-baba.advice.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:17:23",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "anne-baba",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 246,
+          "locale": "tr",
+          "record_sha256": "924b49d3bf4682919bd7157999274555418806ac96fff88f8a43bc0f7960fa04",
+          "start_byte": 205
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "anne-baba"
+          }
+        }
+      ],
+      "claim_id": "anne-baba.description.01",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "7813c25acaba9bf2d110536186a529fb4d5c6a3c2a9cc352d7e564577c9d7a39",
+      "primary_arabic_span": {
+        "end_byte": 817,
+        "start_byte": 471
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "anne-baba.description.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:5971",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "anne-baba",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "anne-baba"
+          }
+        }
+      ],
+      "claim_id": "anne-baba.duty.01",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "06f04bfcd05ad18dcc4b39b80f74531ab461a362cd598cb072f67472aea2cf8e",
+      "primary_arabic_span": {
+        "end_byte": 159,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "anne-baba.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:17:23",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "anne-baba",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 95,
+          "locale": "tr",
+          "record_sha256": "924b49d3bf4682919bd7157999274555418806ac96fff88f8a43bc0f7960fa04",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence",
+        "prayer"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "anne-baba"
+          }
+        }
+      ],
+      "claim_id": "anne-baba.prayer.01",
+      "companion_exception_ids": [],
+      "kind": "prayer",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "9982e021e645e65c077f10a4d34693663d1437fed1855e15aa0b9a0c9f5f0a93",
+      "primary_arabic_span": {
+        "end_byte": 197,
+        "start_byte": 98
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "anne-baba.prayer.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:17:24",
+      "sub_scopes": [
+        "anne-baba.merhamet-duasi"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "anne-baba",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 170,
+          "locale": "tr",
+          "record_sha256": "5498a756d9d7c9950b66122be65bbd00f6e5fcd4c759838a3110530ac021b098",
+          "start_byte": 66
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "anne-baba"
+          }
+        }
+      ],
+      "claim_id": "anne-baba.prohibition.01",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "06f04bfcd05ad18dcc4b39b80f74531ab461a362cd598cb072f67472aea2cf8e",
+      "primary_arabic_span": {
+        "end_byte": 374,
+        "start_byte": 285
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "anne-baba.prohibition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:17:23",
+      "sub_scopes": [
+        "anne-baba.of-demek"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "anne-baba",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 204,
+          "locale": "tr",
+          "record_sha256": "924b49d3bf4682919bd7157999274555418806ac96fff88f8a43bc0f7960fa04",
+          "start_byte": 96
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "hardship_or_necessity",
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "borc"
+          }
+        }
+      ],
+      "claim_id": "borc.advice.01",
+      "companion_exception_ids": [],
+      "kind": "advice",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "5b1eb83626548e9d47ab12511136f9c6670ec5089bd586355adb9d1ad679eff0",
+      "primary_arabic_span": {
+        "end_byte": 209,
+        "start_byte": 101
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "borc.advice.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:280",
+      "sub_scopes": [
+        "borc.odeme-kolayligi"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "borc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 205,
+          "locale": "tr",
+          "record_sha256": "16e4af4f8b84d12d2431c5f93695519a992032c3d29d10bf95718ca6dea1376e",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "borc"
+          }
+        }
+      ],
+      "claim_id": "borc.duty.01",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "5ae07116ba7a4cc66989c083ef5a3e5300b3ffef2e0153f99619171a5525612c",
+      "primary_arabic_span": {
+        "end_byte": 189,
+        "start_byte": 67
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "borc.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:282",
+      "sub_scopes": [
+        "borc.borcu-kaydetme"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "borc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 106,
+          "locale": "tr",
+          "record_sha256": "9d8451a7eb9839bd113f4578d07310eab7d165af52674d6988e9b2967fb91434",
+          "start_byte": 17
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "hardship_or_necessity",
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "borc"
+          }
+        }
+      ],
+      "claim_id": "borc.duty.02",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "5b1eb83626548e9d47ab12511136f9c6670ec5089bd586355adb9d1ad679eff0",
+      "primary_arabic_span": {
+        "end_byte": 100,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "borc.duty.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:280",
+      "sub_scopes": [
+        "borc.odeme-kolayligi"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "borc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 86,
+          "locale": "tr",
+          "record_sha256": "16e4af4f8b84d12d2431c5f93695519a992032c3d29d10bf95718ca6dea1376e",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "faiz"
+          }
+        }
+      ],
+      "claim_id": "faiz.prohibition.01",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "1a50be2418d3321b4ea2f6a266af309a295eab7f521121c1ce07b0894f775d8d",
+      "primary_arabic_span": {
+        "end_byte": 448,
+        "start_byte": 354
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "faiz.prohibition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:275",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "faiz",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 222,
+          "locale": "tr",
+          "record_sha256": "3bcf0a72edac8218d793077032a96f80abcd5cbf0e295d104276e2a23ea33427",
+          "start_byte": 160
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "faiz"
+          }
+        }
+      ],
+      "claim_id": "faiz.prohibition.02",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "8d4267702bcc4ac2c86b0b206241112fa65583c3c8fcd15c9b36694757d64648",
+      "primary_arabic_span": {
+        "end_byte": 216,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "faiz.prohibition.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:278",
+      "sub_scopes": [
+        "faiz.vazgecme"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "faiz",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 104,
+          "locale": "tr",
+          "record_sha256": "8541dbc2d6d1b631761e141bd530f5518da1fc15a86868155aeddb114e9b2f6f",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.muslim.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "definition",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "giybet"
+          }
+        }
+      ],
+      "claim_id": "giybet.definition.01",
+      "companion_exception_ids": [],
+      "kind": "definition",
+      "primary_arabic_edition_id": "hadith.muslim.ar.fawaz.1",
+      "primary_arabic_record_sha256": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d",
+      "primary_arabic_span": {
+        "end_byte": 900,
+        "start_byte": 543
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "giybet.definition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:muslim:arabic:2589",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "muslim"
+      ],
+      "topic_id": "giybet",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "giybet"
+          }
+        }
+      ],
+      "claim_id": "giybet.prohibition.01",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "58671edefb6839710bc74148f378fdc083b48fe0125692a490f7f3afa4279e8e",
+      "primary_arabic_span": {
+        "end_byte": 286,
+        "start_byte": 225
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "giybet.prohibition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:49:12",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "giybet",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 178,
+          "locale": "tr",
+          "record_sha256": "63127168fc53513c4735f5a2bccebc29bb0c59587a9c0a6eaeda26821213079d",
+          "start_byte": 132
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.muslim.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "definition",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "iftira"
+          }
+        }
+      ],
+      "claim_id": "iftira.definition.01",
+      "companion_exception_ids": [],
+      "kind": "definition",
+      "primary_arabic_edition_id": "hadith.muslim.ar.fawaz.1",
+      "primary_arabic_record_sha256": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d",
+      "primary_arabic_span": {
+        "end_byte": 900,
+        "start_byte": 543
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "iftira.definition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:muslim:arabic:2589",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "muslim"
+      ],
+      "topic_id": "iftira",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "iftira"
+          }
+        }
+      ],
+      "claim_id": "iftira.prohibition.01",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "a51cb1ccb753d0dd5aa554c1c92198aa88a3887d68092be651b87b76a6f55864",
+      "primary_arabic_span": {
+        "end_byte": 249,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "iftira.prohibition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:33:58",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "iftira",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 141,
+          "locale": "tr",
+          "record_sha256": "2c4ffe1cbaceb685ae124e7244c0269c044ce6fc7d6fa1c1657d8d96ec56b312",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "kardeslik"
+          }
+        }
+      ],
+      "claim_id": "kardeslik.description.01",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "fc8999d03fee799f6627e8be73b0ca61615e7c82ff223cd70bc0418643314187",
+      "primary_arabic_span": {
+        "end_byte": 62,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "kardeslik.description.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:49:10",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "kardeslik",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 30,
+          "locale": "tr",
+          "record_sha256": "8beee4b0585aa556c3fc59b4dcc812ec1dc6639274682b763f2e644e41ec57dd",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "kardeslik"
+          }
+        }
+      ],
+      "claim_id": "kardeslik.description.02",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5",
+      "primary_arabic_span": {
+        "end_byte": 619,
+        "start_byte": 489
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "kardeslik.description.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:13",
+      "sub_scopes": [
+        "kardeslik.kardesine-istemek"
+      ],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "kardeslik",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "kardeslik"
+          }
+        }
+      ],
+      "claim_id": "kardeslik.duty.01",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "fc8999d03fee799f6627e8be73b0ca61615e7c82ff223cd70bc0418643314187",
+      "primary_arabic_span": {
+        "end_byte": 127,
+        "start_byte": 63
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "kardeslik.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:49:10",
+      "sub_scopes": [
+        "kardeslik.baristirma"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "kardeslik",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 76,
+          "locale": "tr",
+          "record_sha256": "8beee4b0585aa556c3fc59b4dcc812ec1dc6639274682b763f2e644e41ec57dd",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence",
+        "joint_evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "namaz"
+          }
+        },
+        {
+          "joint_topic_actions": {
+            "first_topic_id": "namaz",
+            "second_topic_id": "sabir"
+          }
+        }
+      ],
+      "claim_id": "namaz.advice.01",
+      "companion_exception_ids": [],
+      "kind": "advice",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "27460dea15329355458c79dcea6936ae0fd7e5f9a7859bdb65ad1a9ee0dcfa98",
+      "primary_arabic_span": {
+        "end_byte": 141,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "namaz.advice.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:153",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "namaz",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 51,
+          "locale": "tr",
+          "record_sha256": "9b04cac86d5141591cdd25678aba56167e473a42de04795178d45156909a9966",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "namaz"
+          }
+        }
+      ],
+      "claim_id": "namaz.duty.01",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "a8f04657f90a1016b7b22da65d46a3c06745e82a1d5057b0102efd9469b167f3",
+      "primary_arabic_span": {
+        "end_byte": 397,
+        "start_byte": 269
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "namaz.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:4:103",
+      "sub_scopes": [
+        "namaz.farziyet"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "namaz",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 253,
+          "locale": "tr",
+          "record_sha256": "35f5ab3eedf11c9a61af5832d4e9058b69c5fea5899a517cb0aef67f24254939",
+          "start_byte": 186
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence",
+        "joint_duty",
+        "joint_evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "namaz"
+          }
+        },
+        {
+          "joint_topic_actions": {
+            "first_topic_id": "namaz",
+            "second_topic_id": "zekat"
+          }
+        }
+      ],
+      "claim_id": "namaz.duty.02",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "fdc95670a2f3284162b189efc668692b824042929d2efaaa6e9fa9501fa4755e",
+      "primary_arabic_span": {
+        "end_byte": 47,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "namaz.duty.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:43",
+      "sub_scopes": [
+        "namaz.dosdogru"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "namaz",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 29,
+          "locale": "tr",
+          "record_sha256": "563ae07fbeca0b2f3066d97441d789551215a657cad7a63e6ea85cb53bc7502a",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "namaz"
+          }
+        }
+      ],
+      "claim_id": "namaz.duty.03",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "6ecad711f070cb5a3c7ef22ff43485b492f44144b51bae1bed29208a1017df4f",
+      "primary_arabic_span": {
+        "end_byte": 723,
+        "start_byte": 488
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "namaz.duty.03"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:1891",
+      "sub_scopes": [
+        "namaz.bes-vakit",
+        "namaz.farziyet"
+      ],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "namaz",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "niyet"
+          }
+        }
+      ],
+      "claim_id": "niyet.description.01",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "ce2d3dfca13ad59e0c61d84a0a8882fda446e046c042d128e1ec0fb6e4be5e1f",
+      "primary_arabic_span": {
+        "end_byte": 936,
+        "start_byte": 797
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "niyet.description.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:1",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "niyet",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "oruc"
+          }
+        }
+      ],
+      "claim_id": "oruc.duty.01",
+      "companion_exception_ids": [
+        "oruc.exception.01"
+      ],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "7d9115842a97092adabbb78b14c0be34e8c0160ef2bc55903db4300fe9d2883d",
+      "primary_arabic_span": {
+        "end_byte": 201,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "oruc.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:183",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "oruc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 92,
+          "locale": "tr",
+          "record_sha256": "9d5c7a0635b345ee10898200fd6682e8d9ec34ed1f1591cac55466f143ec0fdf",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "oruc"
+          }
+        }
+      ],
+      "claim_id": "oruc.duty.02",
+      "companion_exception_ids": [
+        "oruc.exception.01"
+      ],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "e17f77e4d2198af285776e1cbcf24fb70ca344be4c7d4848ef49a87b689119ca",
+      "primary_arabic_span": {
+        "end_byte": 298,
+        "start_byte": 216
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "oruc.duty.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:185",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "oruc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 210,
+          "locale": "tr",
+          "record_sha256": "637ae5e609f99cd60562cff2e05dfbd0a43ebe6d71e356a71a54dcd34ca9f36f",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "oruc"
+          }
+        }
+      ],
+      "claim_id": "oruc.duty.03",
+      "companion_exception_ids": [
+        "oruc.exception.01"
+      ],
+      "kind": "duty",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "6ecad711f070cb5a3c7ef22ff43485b492f44144b51bae1bed29208a1017df4f",
+      "primary_arabic_span": {
+        "end_byte": 971,
+        "start_byte": 754
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "oruc.duty.03"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:1891",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "oruc",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "traveler_or_ill",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "hardship_or_necessity",
+        "illness_or_travel",
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "sick_or_traveler_fasting",
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "exception"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "oruc"
+          }
+        }
+      ],
+      "claim_id": "oruc.exception.01",
+      "companion_exception_ids": [],
+      "kind": "exception",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "e17f77e4d2198af285776e1cbcf24fb70ca344be4c7d4848ef49a87b689119ca",
+      "primary_arabic_span": {
+        "end_byte": 432,
+        "start_byte": 299
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "oruc.exception.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:185",
+      "sub_scopes": [
+        "oruc.kaza-orucu"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "oruc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 308,
+          "locale": "tr",
+          "record_sha256": "637ae5e609f99cd60562cff2e05dfbd0a43ebe6d71e356a71a54dcd34ca9f36f",
+          "start_byte": 211
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "purpose"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "oruc"
+          }
+        }
+      ],
+      "claim_id": "oruc.purpose.01",
+      "companion_exception_ids": [],
+      "kind": "purpose",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "7d9115842a97092adabbb78b14c0be34e8c0160ef2bc55903db4300fe9d2883d",
+      "primary_arabic_span": {
+        "end_byte": 245,
+        "start_byte": 65
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "oruc.purpose.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:183",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "oruc",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 116,
+          "locale": "tr",
+          "record_sha256": "9d5c7a0635b345ee10898200fd6682e8d9ec34ed1f1591cac55466f143ec0fdf",
+          "start_byte": 17
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence",
+        "joint_evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sabir"
+          }
+        },
+        {
+          "joint_topic_actions": {
+            "first_topic_id": "namaz",
+            "second_topic_id": "sabir"
+          }
+        }
+      ],
+      "claim_id": "sabir.advice.01",
+      "companion_exception_ids": [],
+      "kind": "advice",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "27460dea15329355458c79dcea6936ae0fd7e5f9a7859bdb65ad1a9ee0dcfa98",
+      "primary_arabic_span": {
+        "end_byte": 141,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sabir.advice.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:153",
+      "sub_scopes": [
+        "sabir.yardim-isteme"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "sabir",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 51,
+          "locale": "tr",
+          "record_sha256": "9b04cac86d5141591cdd25678aba56167e473a42de04795178d45156909a9966",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sabir"
+          }
+        }
+      ],
+      "claim_id": "sabir.description.01",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "27460dea15329355458c79dcea6936ae0fd7e5f9a7859bdb65ad1a9ee0dcfa98",
+      "primary_arabic_span": {
+        "end_byte": 203,
+        "start_byte": 142
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sabir.description.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:153",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "sabir",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 99,
+          "locale": "tr",
+          "record_sha256": "9b04cac86d5141591cdd25678aba56167e473a42de04795178d45156909a9966",
+          "start_byte": 52
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.muslim.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sabir"
+          }
+        }
+      ],
+      "claim_id": "sabir.description.02",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "hadith.muslim.ar.fawaz.1",
+      "primary_arabic_record_sha256": "8e01ef0663c40ce5708a4875169710883274985dcbef8f25cb2a459872bfe5c6",
+      "primary_arabic_span": {
+        "end_byte": 919,
+        "start_byte": 800
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sabir.description.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:muslim:arabic:223",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "muslim"
+      ],
+      "topic_id": "sabir",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "advice",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sadaka"
+          }
+        }
+      ],
+      "claim_id": "sadaka.advice.01",
+      "companion_exception_ids": [],
+      "kind": "advice",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "bad83db34bee0bf2e8e4beaf10b8b4ce2a848de0700d59335556a8763c6f6975",
+      "primary_arabic_span": {
+        "end_byte": 205,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sadaka.advice.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:271",
+      "sub_scopes": [
+        "sadaka.gizli-sadaka"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "sadaka",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 137,
+          "locale": "tr",
+          "record_sha256": "1ff36f161d52a104488731dd890524919cb13c39ae54cec24fa0563b59bb1ca2",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "universal",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "description",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sadaka"
+          }
+        }
+      ],
+      "claim_id": "sadaka.description.01",
+      "companion_exception_ids": [],
+      "kind": "description",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "0a31712e2c3ffd7ab6fe3b81c8af7b48028884db03c45f6270a2312e1d1b5c67",
+      "primary_arabic_span": {
+        "end_byte": 428,
+        "start_byte": 382
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sadaka.description.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:6021",
+      "sub_scopes": [
+        "sadaka.her-iyilik"
+      ],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "sadaka",
+      "translation_links": []
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "evidence",
+        "prohibition"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "sadaka"
+          }
+        }
+      ],
+      "claim_id": "sadaka.prohibition.01",
+      "companion_exception_ids": [],
+      "kind": "prohibition",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "02e5a1655a41473fdf324a8980df1ed870c6357e91cca8df46aaa99f507bf98b",
+      "primary_arabic_span": {
+        "end_byte": 163,
+        "start_byte": 65
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "sadaka.prohibition.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:264",
+      "sub_scopes": [
+        "sadaka.basa-kakma"
+      ],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "sadaka",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 85,
+          "locale": "tr",
+          "record_sha256": "dc8b775af4e5559c5b4d84d05bf4f9e9b22fdcc3834535577773d6df0d5599d4",
+          "start_byte": 17
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "quran.ar.tanzil.1.1",
+        "quran.tr.yazir.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence",
+        "joint_duty",
+        "joint_evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "zekat"
+          }
+        },
+        {
+          "joint_topic_actions": {
+            "first_topic_id": "namaz",
+            "second_topic_id": "zekat"
+          }
+        }
+      ],
+      "claim_id": "zekat.duty.01",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "quran.ar.tanzil.1.1",
+      "primary_arabic_record_sha256": "fdc95670a2f3284162b189efc668692b824042929d2efaaa6e9fa9501fa4755e",
+      "primary_arabic_span": {
+        "end_byte": 91,
+        "start_byte": 0
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "zekat.duty.01"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "quran:2:43",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "quran"
+      ],
+      "topic_id": "zekat",
+      "translation_links": [
+        {
+          "edition_id": "quran.tr.yazir.1",
+          "end_byte": 44,
+          "locale": "tr",
+          "record_sha256": "563ae07fbeca0b2f3066d97441d789551215a657cad7a63e6ea85cb53bc7502a",
+          "start_byte": 0
+        }
+      ]
+    },
+    {
+      "allowed_actors": [
+        "general_person",
+        "unspecified"
+      ],
+      "allowed_conditions": [
+        "none",
+        "unspecified"
+      ],
+      "allowed_edition_ids": [
+        "hadith.bukhari.ar.fawaz.1"
+      ],
+      "allowed_exceptions": [
+        "unspecified"
+      ],
+      "allowed_polarities": [
+        "affirmative",
+        "interrogative"
+      ],
+      "allowed_quantifiers": [
+        "existential",
+        "unspecified"
+      ],
+      "allowed_relations": [
+        "duty",
+        "evidence"
+      ],
+      "allowed_targets": [
+        {
+          "base_topic_action": {
+            "topic_id": "zekat"
+          }
+        }
+      ],
+      "claim_id": "zekat.duty.02",
+      "companion_exception_ids": [],
+      "kind": "duty",
+      "primary_arabic_edition_id": "hadith.bukhari.ar.fawaz.1",
+      "primary_arabic_record_sha256": "8e92b6c468230b2e9ed7203b58c51439d2fb37b1f1678f1d7369775ec4c7436a",
+      "primary_arabic_span": {
+        "end_byte": 1360,
+        "start_byte": 461
+      },
+      "rejected_request_kinds": [
+        "meta_speech_act",
+        "multi_clause_conflict",
+        "nominalized_ruling",
+        "personal_ruling",
+        "unconditional_universal",
+        "unresolved_constraint"
+      ],
+      "required_claim_ids": [
+        "zekat.duty.02"
+      ],
+      "review_locales": [
+        "ar",
+        "en",
+        "tr"
+      ],
+      "scope_version": "2.7.0",
+      "source_id": "hadith:bukhari:seq:1458",
+      "sub_scopes": [],
+      "supported_source_collections": [
+        "hadith",
+        "bukhari"
+      ],
+      "topic_id": "zekat",
+      "translation_links": []
+    }
+  ],
+  "schema_version": 2,
+  "scope_version": "2.7.0"
+}

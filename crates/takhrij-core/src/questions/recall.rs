@@ -125,10 +125,8 @@ const ROOTS: &[&[&str]] = &[
     &["mumin", "inanan"],
     &["borc", "borclu"],
     &["sure", "zaman", "muhlet", "vade"],
-    &["darlik", "darlig", "zorlani", "sikinti", "darda"],
-    &[
-        "yazi", "yaziy", "kaydet", "yazil", "yazma", "yazili", "kayda",
-    ],
+    &["darlik", "darlig", "zorlani", "sikinti", "darda", "zorda"],
+    &["yazi", "yaziy", "kaydet", "yazil", "yazili", "kayda"],
     &["ofke", "kizgin", "sinirlen"],
     &["affet", "affed", "bagisla"],
     &["insan", "kisi", "kimse", "birbirleri"],
@@ -151,11 +149,13 @@ const ROOTS: &[&[&str]] = &[
     &["arastir", "incele", "sorustur"],
     &[
         "tani",
-        "tanin",
         "tanis",
         "taniyalim",
         "tanima",
-        "taninm",
+        "taninmas",
+        "taninmasi",
+        "taninir",
+        "taniy",
         "taniyin",
     ],
     &["millet", "ulus"],
@@ -292,6 +292,38 @@ fn inflection(tail: &str) -> bool {
             })
         })
     }
+    // Do NOT strip verbal negation suffixes (`-mayın/-meyin`, `-mamak`, `-mamasını`, etc.)
+    // onto positive stems; negated forms must keep their distinct negative morphology.
+    if tail.starts_with("mayin")
+        || tail.starts_with("meyin")
+        || tail.starts_with("mayip")
+        || tail.starts_with("meyip")
+        || tail.starts_with("mayan")
+        || tail.starts_with("meyen")
+        || tail.starts_with("mayacak")
+        || tail.starts_with("meyecek")
+        || tail.starts_with("mayacag")
+        || tail.starts_with("meyeceg")
+        || tail.starts_with("mayiz")
+        || tail.starts_with("meyiz")
+        || tail.starts_with("mayalim")
+        || tail.starts_with("meyelim")
+        || tail.starts_with("mam")
+        || tail.starts_with("mem")
+        || tail.starts_with("maz")
+        || tail.starts_with("mez")
+        || tail.starts_with("nmam")
+        || tail.starts_with("nmem")
+        || tail.starts_with("nmay")
+        || tail.starts_with("nmey")
+        || tail.starts_with("ilmam")
+        || tail.starts_with("ilmem")
+        || tail.starts_with("ulmam")
+        || tail.starts_with("ulmem")
+        || matches!(tail, "ma" | "me" | "ilma" | "ilme" | "ulma" | "ulme")
+    {
+        return false;
+    }
     nominal(tail)
         || matches!(
             tail,
@@ -325,13 +357,22 @@ fn inflection(tail: &str) -> bool {
         )
         || [
             "li", "lu", "lik", "luk", "lig", "lug", "en", "an", "yen", "yan", "acak", "ecek",
-            "dig", "dug", "tig", "tug", "mak", "mek", "il", "ul", "ilma", "ilme", "ulma", "ulme",
-            "ma", "me", "mis", "mus", "ilen", "ulan", "ilin", "ulun", "ildig", "uldug", "inma",
-            "inme", "acag", "eceg", "yacag", "yeceg", "landig", "lendig", "ildigi", "ulmasi",
-            "acaklar", "ecekler",
+            "dig", "dug", "tig", "tug", "mak", "mek", "il", "ul", "mis", "mus", "ilen", "ulan",
+            "ilin", "ulun", "ildig", "uldug", "acag", "eceg", "yacag", "yeceg", "landig", "lendig",
+            "ildigi", "ulmasi", "ilmasi", "ilmasini", "ulmasini", "acaklar", "ecekler",
         ]
         .iter()
         .any(|suffix| tail.strip_prefix(suffix).is_some_and(nominal))
+        || ["ilma", "ilme", "ulma", "ulme", "inma", "inme", "ma", "me"]
+            .iter()
+            .any(|suffix| {
+                tail.strip_prefix(suffix).is_some_and(|rest| {
+                    !rest.is_empty()
+                        && !rest.starts_with("ma")
+                        && !rest.starts_with("me")
+                        && nominal(rest)
+                })
+            })
 }
 
 fn lemma(word: &str) -> String {
@@ -397,14 +438,23 @@ fn concepts(query: &str) -> BTreeSet<String> {
         .replace("incitmemek", "incitmeme")
         .replace("eziyet etmemesini", "incitmeme")
         .replace("zor durumda", "darlik")
+        .replace("darlik icindeyse", "darlik")
+        .replace("darlik icindeki", "darlik")
         .replace("darlikysa", "darlik")
+        .replace("kayit altina almak", "kaydet")
+        .replace("kayit altina", "kaydet")
         .replace("uzak dur", "kacin")
         .replace("zarar gormedigi", "guven")
         .replace("kotu lakap tak", "kotu lakap")
         .replace("elinden ve dilinden", "elinden dilinden")
         .replace("yola cikan", "yola giren")
-        .replace("kendi aleyhine", "aleyhine")
         .replace("zaman tani", "sure tani")
+        .replace("vakit tani", "sure tani")
+        .replace("muhlet tani", "sure tani")
+        .replace("vakit ver", "sure tani")
+        .replace("muhlet ver", "sure tani")
+        .replace("zorda kal", "darlik")
+        .replace("kendi aleyhine", "aleyhine")
         .replace("kendini tutan", "kendine hakim")
         .replace("zorlastirmayin", "zorluk cikarmama");
     canonical
@@ -591,6 +641,8 @@ fn wrapper(w: &str) -> bool {
             | "ait"
             | "biraz"
             | "zikrediliyor"
+            | "isteyen"
+            | "kalan"
             | "gosterebilir"
             | "paylasir"
             | "yazar"
@@ -600,7 +652,7 @@ fn wrapper(w: &str) -> bool {
         || w.starts_with("rivayet")
 }
 
-fn query(key: &str) -> Option<(Source, BTreeSet<String>)> {
+pub(super) fn query(key: &str) -> Option<(Source, BTreeSet<String>)> {
     let mut source = Source::Any;
     let mut content = Vec::new();
     let mut recall = false;
@@ -620,6 +672,10 @@ fn query(key: &str) -> Option<(Source, BTreeSet<String>)> {
                 "farz"
                     | "caiz"
                     | "yasak"
+                    | "yasagi"
+                    | "yasaklanmasi"
+                    | "haramligi"
+                    | "farziyeti"
                     | "gunah"
                     | "sevap"
                     | "kesin"
@@ -706,9 +762,12 @@ fn query(key: &str) -> Option<(Source, BTreeSet<String>)> {
 
 /// Intersect posting lists first. Prefer a unique precise record. No answer
 /// on a tie or if an informative word could not be grounded.
-pub(super) fn find(engine: &TakhrijEngine, key: &str) -> Option<Locator> {
+pub(super) fn search_features(
+    engine: &TakhrijEngine,
+    source: Source,
+    features: &BTreeSet<String>,
+) -> Option<Locator> {
     static INDEX: OnceLock<Index> = OnceLock::new();
-    let (source, features) = query(key)?;
     let index = INDEX.get_or_init(|| Index::build(engine));
     let candidates = features
         .iter()

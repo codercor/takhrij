@@ -1,0 +1,2261 @@
+{
+  "claims": {
+    "abdest.description.01": "Hz. Peygamber, abdesti bozulan kişinin abdest almadıkça namazının kabul edilmeyeceğini bildirir.",
+    "abdest.duty.01": "Mâide suresinde namaza kalkarken yüzün yıkanması, ellerin dirseklere kadar yıkanması, başın meshedilmesi ve ayakların topuklara kadar yıkanması istenir.",
+    "adalet.duty.01": "Allah emanetlerin ehline verilmesini ve insanlar arasında adaletle hükmedilmesini emreder.",
+    "adalet.prohibition.01": "Bir topluluğa duyulan kinin adaletsizliğe yol açmasına izin verilmemelidir.",
+    "agac-dikmek.description.01": "Hz. Peygamber, bir Müslümanın diktiği ağaçtan insan veya hayvan yediğinde bunun ağacı diken kişi için sadaka olduğunu bildirir.",
+    "akrabalik.advice.01": "Hz. Peygamber rızkının genişlemesini ve ömrünün uzamasını isteyen kişiye akrabalık bağlarını korumasını öğütler.",
+    "akrabalik.duty.01": "Nahl suresinde Allah’ın yakınları gözetmeyi emrettiği bildirilir.",
+    "alay.prohibition.01": "Hucurât suresi bir topluluğun başka bir toplulukla alay etmesini yasaklar.",
+    "alay.prohibition.02": "Hucurât suresi insanların birbirlerini kötü lakaplarla çağırmasını yasaklar.",
+    "aldatma.prohibition.01": "Hz. Peygamber, kendilerini aldatan kimseyi “bizden değildir” sözüyle uyarır.",
+    "amel-devamliligi.description.01": "Hz. Peygamber Allah’a en sevimli amelin az da olsa devamlı olanı olduğunu bildirir.",
+    "anne-baba.advice.01": "Anne ve babaya tatlı ve güzel söz söylemek öğütlenir.",
+    "anne-baba.description.01": "Hz. Peygamber, iyi davranılmayı en çok kimin hak ettiği sorusuna üç kez anne, ardından baba cevabını verir.",
+    "anne-baba.duty.01": "İsrâ suresinde anne babaya iyilik etmek emredilir.",
+    "anne-baba.prayer.01": "Kişiye, kendisini küçükken yetiştiren anne babasına Allah’ın merhamet etmesi için dua etmesi öğütlenir.",
+    "anne-baba.prohibition.01": "İnsanın yanında yaşlanan anne veya babasına “öf” bile demesi ve onları azarlaması yasaklanır.",
+    "ashab-i-kehf.description.01": "Kehf suresinde gençlerin mağarada üç yüz yıl kadar kaldıkları ve buna dokuz yıl daha eklendiği anlatılır.",
+    "ashab-i-kehf.prayer.01": "Mağaraya sığınan gençler Rablerinden rahmet vermesini ve kendilerine bir kurtuluş yolu hazırlamasını isterler.",
+    "ayetel-kursi.location.01": "Âyetel Kürsî, Bakara suresinin 255. ayetidir.",
+    "borc.advice.01": "Darlık içindeki borçluya alacağı sadaka olarak bağışlamanın daha hayırlı olduğu bildirilir.",
+    "borc.duty.01": "Bakara suresinde belirli bir vadeyle yapılan borç işlemlerinin yazıya geçirilmesi istenir.",
+    "borc.duty.02": "Ödeme güçlüğü içindeki borçluya, ödeme imkânı buluncaya kadar süre tanınması istenir.",
+    "cuma-namazi.duty.01": "Cuma günü namaz çağrısı yapıldığında müminlere alışverişi bırakıp Allah’ı anmaya yönelmeleri emredilir.",
+    "din-nasihattir.description.01": "Hz. Peygamber dinin nasihat olduğunu bildirir ve bunun Allah’a, kitabına, elçisine, Müslümanların yöneticilerine ve bütün Müslümanlara yönelik olduğunu açıklar.",
+    "dinde-zorlama.prohibition.01": "Bakara suresinde dinde zorlama olmadığı bildirilir.",
+    "dogruluk.description.01": "Hz. Peygamber doğruluğun iyiliğe, iyiliğin de cennete götürdüğünü bildirir.",
+    "dogruluk.duty.01": "Tevbe suresinde müminlere doğrularla beraber olmaları emredilir.",
+    "domuz-eti.exception.01": "Bakara suresinde yasaklanan yiyeceklerden yemeye mecbur kalan kişiye, başkasının hakkını çiğnememesi ve zorunluluk ölçüsünü aşmaması şartıyla günah yüklenmeyeceği bildirilir.",
+    "domuz-eti.prohibition.01": "Bakara suresinde domuz eti, yenmesi haram kılınan yiyecekler arasında sayılır.",
+    "dua.advice.01": "Allah’a yalvararak ve gizlice dua etmek öğütlenir.",
+    "dua.advice.02": "Allah’a korkuyla ve rahmetini umarak dua etmek öğütlenir.",
+    "dua.description.01": "Allah, kullarına yakın olduğunu ve kendisine dua edenin duasını kabul ettiğini bildirir.",
+    "dunyada-yolcu.advice.01": "Hz. Peygamber İbn Ömer’e dünyada bir yabancı veya gelip geçen bir yolcu gibi olmasını öğütler.",
+    "dunyada-yolcu.description.01": "Hadîd suresi dünya hayatını, yağmurla yeşerdikten sonra sararıp kuruyan ve çerçöp olan bitkilere benzetir.",
+    "el-ve-dil.definition.01": "Hz. Peygamber’e göre Müslüman, diğer Müslümanların elinden ve dilinden zarar görmediği kimsedir.",
+    "eve-girerken-izin.advice.01": "Hz. Peygamber üç defa izin istediği hâlde izin alamayan kişinin geri dönmesini ister.",
+    "eve-girerken-izin.prohibition.01": "Nûr suresi başkasının evine, geldiğini belli etmeden ve ev halkına selam vermeden girmeyi yasaklar.",
+    "eve-girerken-izin.prohibition.02": "Nûr suresinde evde kimse bulunmadığında izin verilene kadar içeri girilmemesi istenir.",
+    "faiz.prohibition.01": "Bakara suresinde Allah’ın alışverişi helal, faizi haram kıldığı bildirilir.",
+    "faiz.prohibition.02": "Bakara suresi müminlere faizden vazgeçmelerini emreder.",
+    "giybet.definition.01": "Hz. Peygamber’e göre birini hoşlanmayacağı bir özelliğiyle anmak, o özellik kendisinde varsa gıybet, yoksa iftiradır.",
+    "giybet.prohibition.01": "Hucurât suresinde insanların birbirini arkasından çekiştirmesi yasaklanır.",
+    "guc-yetirmek.description.01": "Bakara suresinde Allah’ın kimseye gücünün yettiğinden fazla yük yüklemediği bildirilir.",
+    "guc-yetirmek.prayer.01": "Bakara suresinin son ayetinde Allah’tan gücümüzün yetmeyeceği yükleri bize yüklememesi istenir.",
+    "gusul.description.01": "Hz. Âişe, Hz. Peygamber’in cünüplükten sonra guslederken ellerini yıkadığını, namaz abdesti aldığını, saç diplerini ıslattığını, başına üç avuç su döktüğünü ve bütün bedenine su döktüğünü anlatır.",
+    "gusul.duty.01": "Mâide suresinde cünüp olanlara temizlenmeleri emredilir.",
+    "gusul.prohibition.01": "Nisâ suresi yolcuları istisna ederek cünüp hâlde gusledinceye kadar namaza yaklaşılmamasını söyler.",
+    "haber-dogrulama.duty.01": "Hucurât suresinde, fâsık birinin getirdiği haberin doğruluğunun araştırılması emredilir.",
+    "haber-dogrulama.purpose.01": "Hucurât suresi, fâsık birinin getirdiği haber araştırılmazsa bir topluluğa bilmeden zarar verilip sonradan pişman olunabileceği konusunda uyarır.",
+    "hac.description.01": "Bakara suresinde haccın bilinen aylarda yapıldığı bildirilir.",
+    "hac.description.02": "Hz. Peygamber haccı İslam’ın beş esası arasında sayar.",
+    "hac.duty.01": "Âl-i İmrân suresinde, Kâbe’ye ulaşma imkânı bulanların onu haccetmesinin Allah’ın insanlar üzerindeki hakkı olduğu bildirilir.",
+    "haset.prohibition.01": "Hz. Peygamber insanların birbirine kin beslemesini ve haset etmesini yasaklar.",
+    "haya.description.01": "Hz. Peygamber hayânın imandan olduğunu bildirir.",
+    "hayvanlara-davranis.description.01": "Hz. Peygamber, susuzluktan soluyan bir köpeğe ayakkabısıyla su taşıyıp içiren bir adamın Allah tarafından bağışlandığını anlatır.",
+    "hayvanlara-davranis.description.02": "Hz. Peygamber bir kediyi bağlayıp ona yiyecek vermeyen ve kendi yiyeceğini bulmasına da izin vermeyen bir kadının bu yüzden cehenneme girdiğini anlatır.",
+    "ibrahim-duasi.prayer.01": "Hz. İbrâhim Allah’tan kendisini ve soyundan gelecekleri namazı dosdoğru kılanlardan eylemesini ve duasını kabul etmesini ister.",
+    "ibrahim-duasi.prayer.02": "Hz. İbrâhim hesap gününde kendisinin, anne babasının ve müminlerin bağışlanmasını diler.",
+    "icki-kumar.description.01": "Mâide suresinde şeytanın içki ve kumarla insanlar arasına kin ve düşmanlık sokmak, onları Allah’ı anmaktan ve namazdan alıkoymak istediği bildirilir.",
+    "icki-kumar.prohibition.01": "Mâide suresi iman edenlere içki ve kumardan kaçınmalarını emreder.",
+    "iftar.advice.01": "Hz. Peygamber insanların iftarı geciktirmedikleri sürece hayır üzere olacaklarını bildirir.",
+    "iftira.definition.01": "Hz. Peygamber, bir kimseyi hoşlanmayacağı bir özelliğiyle anmanın, o özellik kendisinde yoksa iftira olduğunu bildirir.",
+    "iftira.prohibition.01": "Ahzâb suresinde, müminlere yapmadıkları bir şeyden dolayı eziyet edenlerin iftira ve açık bir günah yüklendikleri bildirilir.",
+    "ihsan.definition.01": "Hz. Peygamber ihsanı Allah’ı görüyormuş gibi O’na ibadet etmek olarak tanımlar ve insan Allah’ı görmese de Allah’ın onu gördüğünü hatırlatır.",
+    "ilim.description.01": "Hz. Peygamber ilim aramak için yola giren kişiye Allah’ın cennete giden bir yolu kolaylaştıracağını bildirir.",
+    "ilim.description.02": "Zümer suresinde bilenlerle bilmeyenlerin bir olup olmayacağı sorulur.",
+    "ilim.prayer.01": "Tâhâ suresinde Hz. Peygamber’den, Rabbine ilmini artırması için dua etmesi istenir.",
+    "imanin-sartlari.definition.01": "Hz. Peygamber imanı Allah’a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve hayrıyla şerriyle kadere inanmak olarak açıklar.",
+    "imanin-sartlari.description.01": "Hz. Peygamber, dinlerini öğretmek üzere gelip sorular soran kişinin Cebrâil olduğunu Hz. Ömer’e bildirir.",
+    "imsak.description.01": "Bakara suresi, fecrin aydınlığı karanlıktan ayırt edilinceye kadar yiyip içmeye izin verir ve orucun geceye kadar sürdürülmesini ister.",
+    "infak.description.01": "Allah yolunda mal harcayanların durumu, her birinde yüz tane bulunan yedi başak veren bir tohuma benzetilir.",
+    "infak.duty.01": "Bakara suresinde, kazançların ve topraktan çıkan ürünlerin temiz olanlarından infak edilmesi istenir.",
+    "isci-ucreti.description.01": "Hz. Peygamber’in aktardığına göre Allah, işçiyi çalıştırıp işini tam yaptırdığı hâlde ücretini ödemeyen kişiye kıyamet gününde hasım olacağını bildirir.",
+    "islamin-sartlari.definition.01": "Hz. Peygamber İslam’ın beş esasını Allah’tan başka ilah olmadığına ve Muhammed’in Allah’ın elçisi olduğuna şahitlik etmek, namaz kılmak, zekât vermek, haccetmek ve Ramazan orucunu tutmak olarak sıralar.",
+    "israf.description.01": "Furkân suresinde, harcamada israf ile cimrilik arasında orta yolu tutanlar anlatılır.",
+    "israf.prohibition.01": "A‘râf suresinde yiyip içerken israf etmek yasaklanır.",
+    "israf.prohibition.02": "İsrâ suresinde malı saçıp savurmak yasaklanır.",
+    "istisare.advice.01": "Âl-i İmrân suresinde Hz. Peygamber’e işlerinde çevresindekilere danışması öğütlenir.",
+    "istisare.description.01": "Şûrâ suresinde Rablerinin çağrısına uyanların işlerini aralarında danışarak yürüttükleri bildirilir.",
+    "kadir-gecesi.description.01": "Kadir suresinde Kur’an’ın Kadir gecesinde indirildiği bildirilir.",
+    "kadir-gecesi.description.02": "Kadir gecesinin bin aydan daha hayırlı olduğu bildirilir.",
+    "kalbin-onemi.description.01": "Hz. Peygamber bedendeki bir et parçasının düzelmesiyle bütün bedenin düzeleceğini, bozulmasıyla bütün bedenin bozulacağını anlatır ve bu parçanın kalp olduğunu söyler.",
+    "kalbin-onemi.description.02": "Hz. Peygamber Allah’ın insanların görünüşlerine ve mallarına bakmadığını, kalplerine ve amellerine baktığını bildirir.",
+    "kardeslik.description.01": "Hucurât suresinde müminlerin kardeş olduğu bildirilir.",
+    "kardeslik.description.02": "Hz. Peygamber, kişinin kendisi için sevdiğini kardeşi için de sevmesini imanın gereği olarak anlatır.",
+    "kardeslik.duty.01": "Müminlerden kardeşlerinin arasını düzeltmeleri istenir.",
+    "kibir.description.01": "Nisâ suresinde Allah’ın kibirlenen ve övünen kimseyi sevmediği bildirilir.",
+    "kibir.prohibition.01": "Lokmân suresinde insanlara karşı kibirlenmek ve yeryüzünde çalımla yürümek yasaklanır.",
+    "kible.duty.01": "Bakara suresinde müminlere nerede olurlarsa olsunlar yüzlerini Mescid-i Harâm’a çevirmeleri emredilir.",
+    "kolaylastirmak.advice.01": "Hz. Peygamber kolaylaştırmayı, zorluk çıkarmamayı, müjdelemeyi ve insanları uzaklaştırmamayı öğütler.",
+    "kolaylik.description.01": "Hz. Peygamber dinin kolaylık olduğunu bildirir.",
+    "kolaylik.description.02": "Bakara suresinde oruçla ilgili açıklamaların ardından Allah’ın kulları için kolaylık dilediği bildirilir.",
+    "komsu.advice.01": "Hz. Peygamber Allah’a ve ahiret gününe inanan kişiye misafirine ikram etmesini öğütler.",
+    "komsu.advice.02": "Hz. Peygamber Allah’a ve ahiret gününe inanan kişiye hayır söylemesini veya susmasını öğütler.",
+    "komsu.prohibition.01": "Hz. Peygamber Allah’a ve ahiret gününe inanan kişinin komşusuna eziyet etmemesini ister.",
+    "kul-hakki.advice.01": "Hz. Peygamber, bir kimsenin onuruna veya başka bir hakkına zarar veren kişiye, para ile ödeme imkânının kalmayacağı gün gelmeden hak sahibiyle helalleşmesini öğütler.",
+    "kul-hakki.definition.01": "Hz. Peygamber, kıyamet gününde namaz, oruç ve zekâtla geldiği hâlde insanlara yaptığı haksızlıklar yüzünden sevapları hak sahiplerine dağıtılıp tükenen kişiyi müflis olarak tanımlar.",
+    "kuran-dinlemek.duty.01": "A‘râf suresinde Kur’an okunduğu zaman susup onu dinlemek emredilir.",
+    "kuran-ogrenmek.description.01": "Hz. Peygamber, hitap ettiği kişiler arasında en hayırlı olanın Kur’an’ı öğrenen ve öğreten kişi olduğunu söyler.",
+    "merhamet.description.01": "Hz. Peygamber merhamet etmeyene merhamet edilmeyeceğini bildirir.",
+    "merhamet.description.02": "Hz. Peygamber müminleri birbirlerine gösterdikleri merhamet, sevgi ve şefkat bakımından tek bir bedene benzetir.",
+    "musa-duasi.prayer.01": "Hz. Mûsâ Rabbinden göğsüne genişlik vermesini ister.",
+    "musa-duasi.prayer.02": "Hz. Mûsâ işinin kolaylaştırılması için dua eder.",
+    "musa-duasi.prayer.03": "Hz. Mûsâ dilindeki düğümün çözülmesini ister.",
+    "musa-duasi.prayer.04": "Hz. Mûsâ sözünün iyi anlaşılmasını diler.",
+    "namaz.advice.01": "Müminlere sabır ve namazla yardım istemeleri öğütlenir.",
+    "namaz.duty.01": "Namaz, müminlere belirli vakitlerde farz kılınmıştır.",
+    "namaz.duty.02": "Bakara suresi namazı dosdoğru kılmayı emreder.",
+    "namaz.duty.03": "Hz. Peygamber, Allah’ın hangi namazları farz kıldığını soran kişiye beş vakit namaz cevabını verir.",
+    "niyet.description.01": "Hz. Peygamber amellerin niyetlere göre olduğunu ve herkesin niyet ettiği karşılığı alacağını bildirir.",
+    "ofke.advice.01": "Hz. Peygamber kendisinden öğüt isteyen bir kişiye öfkelenmemesini tavsiye eder.",
+    "ofke.description.01": "Hz. Peygamber, asıl güçlü kişinin öfkelendiğinde kendine hâkim olan kimse olduğunu söyler.",
+    "ofke.description.02": "Âl-i İmrân suresinde öfkeyi yutmak ve insanları affetmek Allah’tan sakınanların özellikleri arasında sayılır.",
+    "olcu-tarti.duty.01": "İsrâ suresi tam ölçmeyi ve doğru teraziyle tartmayı emreder.",
+    "olcu-tarti.prohibition.01": "Mutaffifîn suresi eksik ölçüp tartanları uyarır.",
+    "oruc.duty.01": "Bakara suresinde orucun önceki topluluklar gibi iman edenlere de farz kılındığı bildirilir.",
+    "oruc.duty.02": "Bakara suresinde Ramazan ayına erişenlerin o ayda oruç tutması emredilir.",
+    "oruc.duty.03": "Hz. Peygamber, hangi orucun farz olduğunu soran kişiye Ramazan ayı orucu cevabını verir.",
+    "oruc.exception.01": "Hastalık veya yolculuk nedeniyle tutulamayan oruçların aynı sayıda başka günlerde kaza edilmesi istenir.",
+    "oruc.purpose.01": "Bakara suresi orucun, iman edenlerin korunması umuduyla farz kılındığını bildirir.",
+    "rabbena-atina.prayer.01": "Rabbenâ Âtinâ duasında Allah’tan dünya ve ahiret güzelliği ile ateş azabından korunma istenir.",
+    "rahmet.prohibition.01": "Zümer suresinde, kendilerine karşı haddi aşan kullara Allah’ın rahmetinden ümit kesmemeleri söylenir.",
+    "rifk.description.01": "Hz. Peygamber yumuşaklığın bulunduğu şeyi güzelleştirdiğini, çekilip alındığı şeyi ise çirkinleştirdiğini bildirir.",
+    "rifk.description.02": "Hz. Peygamber Allah’ın her işte yumuşak davranmayı sevdiğini söyler.",
+    "rifk.description.03": "Âl-i İmrân suresinde Hz. Peygamber’in Allah’ın rahmetiyle insanlara yumuşak davrandığı, kaba ve katı yürekli davransaydı insanların çevresinden dağılacağı bildirilir.",
+    "rusvet.prohibition.01": "Bakara suresi, başkalarının malını haksız yere almak için hâkimlere rüşvet verilmesini yasaklar.",
+    "sabir.advice.01": "Müminlere sabır ve namazla yardım istemeleri öğütlenir.",
+    "sabir.description.01": "Bakara suresinde Allah’ın sabredenlerle beraber olduğu bildirilir.",
+    "sabir.description.02": "Hz. Peygamber sabrı bir aydınlığa benzetir.",
+    "sadaka.advice.01": "Bakara suresi sadakayı açıkça vermeyi güzel, yoksullara gizlice vermeyi daha hayırlı olarak niteler.",
+    "sadaka.description.01": "Hz. Peygamber her iyiliğin sadaka olduğunu bildirir.",
+    "sadaka.prohibition.01": "Sadakaların başa kakarak ve gönül kırarak boşa çıkarılmaması istenir.",
+    "saglik-ve-zaman.description.01": "Hz. Peygamber sağlık ve boş vakti, birçok insanın değerini yeterince bilmediği iki nimet olarak anlatır.",
+    "sahitlik.duty.01": "Nisâ suresi müminlere, kendilerinin, anne babalarının veya yakınlarının aleyhine olsa bile adaleti ayakta tutup Allah için şahitlik etmelerini emreder.",
+    "sahitlik.prohibition.01": "Bakara suresinde şahitliği inkâr etmek ve gizlemek yasaklanır.",
+    "sahur.advice.01": "Hz. Peygamber sahur yapmayı öğütler ve sahurda bereket olduğunu bildirir.",
+    "salavat.duty.01": "Ahzâb suresinde müminlere Hz. Peygamber’e salât ve selam etmeleri emredilir.",
+    "selam.advice.01": "Hz. Peygamber hem tanıdık hem de tanımadık kişilere selam vermeyi öğütler.",
+    "selam.duty.01": "Nisâ suresinde verilen selamın daha güzeliyle veya aynısıyla karşılanması emredilir.",
+    "sevdigiyle-beraber.description.01": "Hz. Peygamber kişinin sevdiğiyle beraber olduğunu bildirir.",
+    "sikinti-duasi.prayer.01": "Hz. Peygamber kaygı ve üzüntüden, acizlik ve tembellikten, korkaklık ve cimrilikten, borç yükünden ve insanların baskısından Allah’a sığınırdı.",
+    "sirk.definition.01": "Lokmân suresinde şirk, Allah’a ortak koşmak olarak açıklanır ve büyük bir zulüm sayılır.",
+    "sirk.prohibition.01": "Nisâ suresinde Allah’a herhangi bir şeyi ortak koşmak yasaklanır.",
+    "soz-tutmak.description.01": "Hz. Peygamber söz verip sözünde durmamayı münafıklığın belirtileri arasında sayar.",
+    "soz-tutmak.duty.01": "İsrâ suresinde verilen sözün yerine getirilmesi emredilir ve söz verenin sorumluluğu hatırlatılır.",
+    "sukur.description.01": "İbrâhîm suresinde Allah’ın şükredenlere nimetini artıracağını bildirdiği aktarılır.",
+    "sukur.duty.01": "Bakara suresinde Allah’a şükretmek ve nankörlükten kaçınmak emredilir.",
+    "supheli-seyler.advice.01": "Hz. Peygamber şüpheli şeylerden sakınan kişinin dinini ve itibarını koruduğunu bildirir.",
+    "supheli-seyler.description.01": "Hz. Peygamber helalin ve haramın belli olduğunu, ikisi arasında ise birçok insanın hükmünü bilmediği şüpheli hususlar bulunduğunu anlatır.",
+    "takva.description.01": "Hucurât suresine göre Allah katında en değerli olan, O’ndan en çok sakınan kişidir.",
+    "takva.description.02": "Hucurât suresinde insanların birbirleriyle tanışmaları için milletlere ve kabilelere ayrıldıkları bildirilir.",
+    "takva.description.03": "Hz. Peygamber takvanın yerini anlatırken üç kez göğsünü işaret eder.",
+    "tebessum.advice.01": "Hz. Peygamber, kardeşini güler yüzle karşılamak kadar küçük görünse bile hiçbir iyiliğin küçümsenmemesini öğütler.",
+    "tecessus.prohibition.01": "Hucurât suresi insanların birbirlerinin kusurlarını araştırmasını yasaklar.",
+    "tecessus.prohibition.02": "Hz. Peygamber insanların birbirlerinin gizli hâllerini araştırmasını yasaklar.",
+    "temizlik.description.01": "Hz. Peygamber temizliğin imanın yarısı olduğunu bildirir.",
+    "tevbe.description.01": "Hz. Peygamber, günde yetmiş defadan fazla Allah’tan bağışlanma dilediğini ve O’na tövbe ettiğini bildirir.",
+    "tevbe.duty.01": "Tahrîm suresinde iman edenlere samimi bir tövbeyle Allah’a dönmeleri emredilir.",
+    "tevekkul.advice.01": "Âl-i İmrân suresinde Hz. Peygamber’e, danışıp karar verdikten sonra Allah’a güvenmesi öğütlenir.",
+    "tevekkul.description.01": "Talâk suresinde Allah’ın kendisine güvenene yeteceği bildirilir.",
+    "tevhid.description.01": "İhlâs suresinde Allah’ın bir ve tek olduğu bildirilir.",
+    "tevhid.description.02": "İhlâs suresinde Allah’ın denginin olmadığı bildirilir.",
+    "teyemmum.description.01": "Nisâ suresinde teyemmüm için temiz toprağın niyetle yüze ve ellere sürülmesi tarif edilir.",
+    "teyemmum.duty.01": "Teyemmümde yüz ve eller temiz toprakla meshedilir.",
+    "teyemmum.exception.01": "Mâide suresi hastalık, yolculuk, abdest bozma veya kadınlara dokunma hâllerinde su da bulunamazsa temiz toprakla teyemmüm edilmesini söyler.",
+    "ticaret.description.01": "Nisâ suresi karşılıklı rızaya dayanan ticareti helal olarak niteler.",
+    "ticaret.description.02": "Hz. Peygamber, alıcı ve satıcı doğru söyleyip açıklamada bulunursa alışverişlerinin bereketleneceğini bildirir.",
+    "ticaret.prohibition.01": "Nisâ suresi insanların birbirlerinin mallarını haksız yere yemelerini yasaklar.",
+    "yalan.description.01": "Hz. Peygamber yalanın kötülüğe, kötülüğün de cehenneme götürdüğünü bildirir.",
+    "yalan.prohibition.01": "Hac suresinde yalan sözden sakınılması emredilir.",
+    "yardimlasma.description.01": "Hz. Peygamber, kul kardeşinin yardımında olduğu sürece Allah’ın da onun yardımında olduğunu bildirir.",
+    "yardimlasma.duty.01": "Mâide suresinde iyilik ve takva konusunda yardımlaşmak emredilir.",
+    "yardimlasma.prohibition.01": "Mâide suresinde günah ve düşmanlık konusunda yardımlaşmak yasaklanır.",
+    "yetim.prohibition.01": "Nisâ suresinde yetimlerin mallarını haksız yere yiyenlerin cehenneme girecekleri bildirilir.",
+    "yetim.prohibition.02": "Duhâ suresinde yetimin ezilmesi yasaklanır.",
+    "yolculuk-duasi.prayer.01": "Zuhruf suresinde, bineğe yerleşenlere Allah’ın nimetini hatırlayıp bineği hizmetlerine veren Allah’ı tesbih etmeleri öğütlenir.",
+    "yolculuk-duasi.prayer.02": "Yolculuk duasında Rabbimize döneceğimiz dile getirilir.",
+    "yolculuk.description.01": "Enes b. Mâlik, Hz. Peygamber’le yolculuklarında oruç tutanlarla tutmayanların birbirlerini ayıplamadıklarını anlatır.",
+    "yolculuk.exception.01": "Nisâ suresinde, yolculukta inkârcıların kötülük yapmasından korkulursa namazı kısaltmanın sakıncası olmadığı bildirilir.",
+    "yolculuk.exception.02": "Yolculukta tutulamayan oruçların aynı sayıda başka günlerde kaza edilmesi istenir.",
+    "yoldan-engel-kaldirmak.description.01": "Hz. Peygamber yolda insanlara zarar veren bir şeyi kaldırmayı sadaka sayar.",
+    "yunus-duasi.description.01": "Enbiyâ suresinde Allah’ın Hz. Yûnus’un duasına karşılık verdiği ve onu üzüntüden kurtardığı bildirilir.",
+    "yunus-duasi.prayer.01": "Hz. Yûnus karanlıklar içinde Allah’tan başka ilah olmadığını dile getirir, O’nu yüceltir ve haksızlık edenlerden olduğunu kabul eder.",
+    "zan.advice.01": "Hz. Peygamber zandan sakınılmasını öğütler.",
+    "zan.prohibition.01": "Hucurât suresi, zannın bir kısmı günah olduğu için zannın çoğundan kaçınmayı emreder.",
+    "zekat.duty.01": "Bakara suresi namazı dosdoğru kılmayı ve zekâtı vermeyi emreder.",
+    "zekat.duty.02": "Hz. Peygamber, Muâz’dan Yemen’deki muhataplarına zekâtın farz kılındığını ve yoksullarına verileceğini bildirmesini ister.",
+    "zikir.description.01": "Ra‘d suresinde kalplerin Allah’ı anmakla huzur bulduğu bildirilir.",
+    "zikir.duty.01": "Allah, kullarından kendisini anmalarını ister ve onları anacağını bildirir.",
+    "zina.prohibition.01": "İsrâ suresinde zinaya yaklaşmak yasaklanır ve zina çirkin bir davranış, kötü bir yol olarak nitelenir.",
+    "zorluk.description.01": "İnşirâh suresinin beşinci ayeti zorlukla beraber bir kolaylık bulunduğunu bildirir.",
+    "zorluk.description.02": "İnşirâh suresinin altıncı ayeti de zorluğa bir kolaylığın eşlik ettiğini bildirir."
+  },
+  "locale": "tr",
+  "schema_version": 2,
+  "topics": {
+    "abdest": {
+      "aliases": [
+        "abdest",
+        "abdest almak",
+        "namaz abdesti",
+        "namaz için abdest",
+        "abdestli olmak"
+      ],
+      "example": "Abdest hangi ayette geçiyor?",
+      "label": "Abdest"
+    },
+    "abdest.alinisi": {
+      "aliases": [
+        "abdestin alınışı",
+        "abdestin farzları",
+        "abdest ayeti",
+        "abdest alirken"
+      ],
+      "example": "Abdest hangi ayette geçiyor?",
+      "label": "Abdestin alınışı"
+    },
+    "adalet": {
+      "aliases": [
+        "adalet",
+        "adaletli olmak",
+        "adil olmak",
+        "adil davranmak",
+        "adalet ve emanet"
+      ],
+      "example": "Adalet hangi ayette emrediliyor?",
+      "label": "Adalet ve emanet"
+    },
+    "adalet.emanet": {
+      "aliases": [
+        "emanet",
+        "emaneti ehline vermek",
+        "emanetleri ehline vermek",
+        "emaneti vermek",
+        "emanet vermek"
+      ],
+      "example": "Adalet hangi ayette emrediliyor?",
+      "label": "Emaneti ehline vermek"
+    },
+    "adalet.hukum": {
+      "aliases": [
+        "adaletle hükmetmek"
+      ],
+      "example": "Adalet hangi ayette emrediliyor?",
+      "label": "Adaletle hükmetmek"
+    },
+    "agac-dikmek": {
+      "aliases": [
+        "ağaç dikmek",
+        "fidan dikmek",
+        "ağaç dikmenin sevabı",
+        "ağaç dikmek sadakadır",
+        "ağaç dikmenin fazileti",
+        "meyve ağacı dikmek",
+        "ağaçtan hayvanların yemesi",
+        "dikilen ağaçtan yiyen hayvanlar"
+      ],
+      "example": "Ağaç dikmek hakkında hadis var mı?",
+      "label": "Ağaç dikmek"
+    },
+    "akrabalik": {
+      "aliases": [
+        "akrabalık",
+        "akrabalık bağı",
+        "akrabalık bağları",
+        "akrabalık bağlarını korumak",
+        "sıla-i rahim",
+        "sıla-i rahm",
+        "sıla rahim",
+        "sıla-i rahim yapmak",
+        "akrabaya iyilik",
+        "akrabaya yardım",
+        "akrabaları gözetmek"
+      ],
+      "example": "Akrabalık bağları hakkında delil var mı?",
+      "label": "Akrabalık bağları"
+    },
+    "alay": {
+      "aliases": [
+        "alay etmek",
+        "alay",
+        "dalga geçmek",
+        "insanlarla alay etmek",
+        "biriyle dalga geçmek",
+        "küçümsemek",
+        "kötü lakap",
+        "kötü lakap takmak",
+        "lakap takmak",
+        "birini aşağılamak"
+      ],
+      "example": "Alay etmek günah mı?",
+      "label": "Alay ve kötü lakap"
+    },
+    "aldatma": {
+      "aliases": [
+        "aldatma",
+        "aldatmak",
+        "hile yapmak",
+        "hile",
+        "insanları aldatmak",
+        "bizi aldatan bizden değildir",
+        "aldatan bizden değildir",
+        "alışverişte hile",
+        "ticarette hile",
+        "kandırmak"
+      ],
+      "example": "Aldatmakla ilgili hadis var mı?",
+      "label": "Hile ve aldatma"
+    },
+    "amel-devamliligi": {
+      "aliases": [
+        "amellerde devamlılık",
+        "ibadette devamlılık",
+        "az da olsa devamlı amel",
+        "az da olsa sürekli olan amel",
+        "amellerin en sevimlisi",
+        "Allah’a en sevimli amel",
+        "Allah’ın en sevdiği amel",
+        "amellerin en hayırlısı az da olsa devamlı olanıdır"
+      ],
+      "example": "İbadette devamlılık hakkında hadis var mı?",
+      "label": "Amellerde devamlılık"
+    },
+    "anne-baba": {
+      "aliases": [
+        "anne baba",
+        "anne babaya iyilik",
+        "anne ve baba",
+        "anne babaya iyilik etmek",
+        "anne babaya iyi davranmak",
+        "anne babaya davranış",
+        "anne babaya saygı",
+        "anne baba hakkı",
+        "anne ve babaya iyilik",
+        "ana baba",
+        "ana babaya iyilik",
+        "ebeveynlere iyilik",
+        "anne babaya",
+        "anne ve babaya",
+        "anne babamiza",
+        "anne ve babamiza",
+        "ebeveynlere"
+      ],
+      "example": "Anne babaya nasıl davranmalıyız?",
+      "label": "Anne ve babaya iyilik"
+    },
+    "anne-baba.merhamet-duasi": {
+      "aliases": [
+        "anne baba duası",
+        "anne baba için dua",
+        "anne babaya dua",
+        "anne ve baba için merhamet duası",
+        "anne baba için merhamet duası"
+      ],
+      "example": "Anne babaya nasıl davranmalıyız?",
+      "label": "Anne baba için merhamet duası"
+    },
+    "anne-baba.of-demek": {
+      "aliases": [
+        "anne babaya öf demek",
+        "anne babayı azarlamak",
+        "anneye babaya öf demek",
+        "anne babana öf demek",
+        "anne babaya öf bile demek"
+      ],
+      "example": "Anne babaya nasıl davranmalıyız?",
+      "label": "Anne babaya öf demek ve onları azarlamak"
+    },
+    "ashab-i-kehf": {
+      "aliases": [
+        "Ashab-ı Kehf",
+        "Ashabı Kehf",
+        "mağara arkadaşları",
+        "mağaraya sığınan gençler",
+        "mağarada uyuyan gençler"
+      ],
+      "example": "Mağaraya sığınan gençler hakkında ayet var mı?",
+      "label": "Ashâb-ı Kehf"
+    },
+    "ashab-i-kehf.magara-duasi": {
+      "aliases": [
+        "Ashab-ı Kehf duası",
+        "Ashabı Kehf duası",
+        "mağaraya sığınan gençlerin duası",
+        "mağaradaki gençlerin duası",
+        "Ashab-ı Kehf’in duası"
+      ],
+      "example": "Mağaraya sığınan gençler hakkında ayet var mı?",
+      "label": "Mağaraya sığınan gençlerin duası"
+    },
+    "ashab-i-kehf.magarada-kalis": {
+      "aliases": [
+        "Ashab-ı Kehf’in mağarada kaldığı süre"
+      ],
+      "example": "Mağaraya sığınan gençler hakkında ayet var mı?",
+      "label": "Gençlerin mağarada kalış süresi"
+    },
+    "ayetel-kursi": {
+      "aliases": [
+        "Ayetel Kürsi",
+        "Ayet el Kürsi",
+        "Âyetü’l Kürsî",
+        "Kürsi ayeti",
+        "Ayet ül Kürsi",
+        "Ayetül Kürsi",
+        "Ayetel Kürsü",
+        "Ayetül Kürsü",
+        "Ayete’l Kürsi"
+      ],
+      "example": "Ayetel Kürsi hangi ayet?",
+      "label": "Âyetel Kürsî"
+    },
+    "borc": {
+      "aliases": [
+        "borç",
+        "borçlanma",
+        "borç almak",
+        "borç vermek",
+        "borclanmak"
+      ],
+      "example": "Borç hakkında hangi ayetler var?",
+      "label": "Borç"
+    },
+    "borc.borcu-kaydetme": {
+      "aliases": [
+        "borç ayeti",
+        "borcu yazmak",
+        "borcu yazıya geçirmek",
+        "borcun yazılması",
+        "vadeli borç",
+        "borclari yazmak",
+        "borcu yaziyla kaydetmek"
+      ],
+      "example": "Borç hakkında hangi ayetler var?",
+      "label": "Vadeli borcu yazıya geçirmek"
+    },
+    "borc.odeme-kolayligi": {
+      "aliases": [
+        "borçluya süre vermek",
+        "borcu ertelemek",
+        "borcu bağışlamak",
+        "borçluya kolaylık",
+        "borçluya mühlet vermek",
+        "borçluya mühlet tanımak"
+      ],
+      "example": "Borç hakkında hangi ayetler var?",
+      "label": "Darlıktaki borçluya süre tanımak veya alacağı bağışlamak"
+    },
+    "cuma-namazi": {
+      "aliases": [
+        "cuma namazı",
+        "cuma namazına gitmek",
+        "cuma namazı kılmak",
+        "cuma namazı çağrısı",
+        "cuma vakti alışveriş",
+        "cuma namazında alışveriş",
+        "cuma ezanı"
+      ],
+      "example": "Cuma namazı hangi ayette geçiyor?",
+      "label": "Cuma namazı"
+    },
+    "din-nasihattir": {
+      "aliases": [
+        "din nasihattir",
+        "din nasihat",
+        "nasihat hadisi"
+      ],
+      "example": "Din nasihattir hadisi nerede geçiyor?",
+      "label": "Din nasihattir"
+    },
+    "dinde-zorlama": {
+      "aliases": [
+        "dinde zorlama",
+        "dinde zorlama yoktur",
+        "dinde zorlamak",
+        "dinde baskı",
+        "dinde baskı ve zorlama",
+        "dini zorla kabul ettirmek",
+        "zorla dine sokmak",
+        "dine zorlamak",
+        "birini dine zorlamak",
+        "zorla din değiştirmek",
+        "la ikrahe fid din",
+        "la ikrahe fiddin"
+      ],
+      "example": "Dinde zorlama hangi ayette geçiyor?",
+      "label": "Dinde zorlama"
+    },
+    "dogruluk": {
+      "aliases": [
+        "doğruluk",
+        "dürüstlük",
+        "doğru söylemek",
+        "doğru konuşmak",
+        "dürüst olmak",
+        "doğru sözlülük",
+        "doğru sözlü olmak"
+      ],
+      "example": "Doğruluk hakkında hadis var mı?",
+      "label": "Doğruluk"
+    },
+    "dogruluk.dogrularla-beraber": {
+      "aliases": [
+        "doğrularla beraber olmak"
+      ],
+      "example": "Doğruluk hakkında hadis var mı?",
+      "label": "Doğrularla beraber olmak"
+    },
+    "domuz-eti": {
+      "aliases": [
+        "domuz eti",
+        "domuz eti yemek",
+        "domuz yemek",
+        "domuz etinin haram olması",
+        "domuz eti yasağı"
+      ],
+      "example": "Domuz eti haram mı?",
+      "label": "Domuz eti"
+    },
+    "dua": {
+      "aliases": [
+        "dua",
+        "dua etmek",
+        "duaya",
+        "dualari",
+        "dualara"
+      ],
+      "example": "Allah duaları kabul eder mi?",
+      "label": "Dua"
+    },
+    "dua.adap": {
+      "aliases": [
+        "dua adabı"
+      ],
+      "example": "Allah duaları kabul eder mi?",
+      "label": "Dua adabı"
+    },
+    "dua.kabul": {
+      "aliases": [
+        "duanın kabulü",
+        "duaların kabulü",
+        "duaya cevap",
+        "duaların kabul olması",
+        "dualara karşılık"
+      ],
+      "example": "Allah duaları kabul eder mi?",
+      "label": "Duaya karşılık verilmesi"
+    },
+    "dunyada-yolcu": {
+      "aliases": [
+        "dünya hayatının geçiciliği",
+        "dünyanın geçiciliği",
+        "dünya hayatı"
+      ],
+      "example": "Dünya hayatı hakkında delil var mı?",
+      "label": "Dünyada bir yolcu gibi olmak"
+    },
+    "dunyada-yolcu.garip-yolcu": {
+      "aliases": [
+        "dünyada bir yolcu gibi olmak",
+        "dünyada bir garip gibi olmak",
+        "dünyada bir yolcu gibi ol",
+        "dünyada bir garip veya yolcu gibi ol",
+        "dünyada garip bir yolcu olmak"
+      ],
+      "example": "Dünya hayatı hakkında delil var mı?",
+      "label": "Dünyada bir garip veya yolcu gibi olmak"
+    },
+    "dunyada-yolcu.oyun-eglence": {
+      "aliases": [
+        "dünya hayatı bir oyun ve eğlencedir"
+      ],
+      "example": "Dünya hayatı hakkında delil var mı?",
+      "label": "Dünya hayatının oyun ve eğlenceye benzetilmesi"
+    },
+    "el-ve-dil": {
+      "aliases": [
+        "elinden ve dilinden emin olunan müslüman",
+        "elinden ve dilinden emin olmak",
+        "dilinden ve elinden emin olmak",
+        "elinden ve dilinden güvende olmak",
+        "elinden dilinden emin olmak",
+        "elinden ve dilinden zarar görmemek",
+        "müslümanın elinden ve dilinden emin olmak",
+        "müslümanın eli ve dili",
+        "müslümanın tanımı",
+        "müslümanın özellikleri",
+        "müslüman elinden ve dilinden emin olunan kişidir",
+        "müslüman diğer müslümanların elinden ve dilinden emin olduğu kimsedir",
+        "müslümanların dilinden ve elinden güvende olduğu kişi"
+      ],
+      "example": "Müslümanın eli ve dili hakkında hadis var mı?",
+      "label": "Elinden ve dilinden emin olunan Müslüman"
+    },
+    "eve-girerken-izin": {
+      "aliases": [
+        "eve girerken izin istemek",
+        "eve girerken izin almak",
+        "başkasının evine girerken izin istemek",
+        "izinsiz eve girmek",
+        "eve izinsiz girmek",
+        "başkasının evine izinsiz girmek",
+        "izinsiz bir eve girmek",
+        "başkasının evine girmek",
+        "evlere girerken izin istemek",
+        "ziyaret adabı",
+        "evin mahremiyeti",
+        "ev mahremiyeti"
+      ],
+      "example": "Eve girerken izin istemek hakkında delil var mı?",
+      "label": "Başkasının evine girerken izin istemek"
+    },
+    "eve-girerken-izin.uc-kez-izin": {
+      "aliases": [
+        "üç kere izin istemek",
+        "üç defa izin istemek",
+        "üç kez izin istemek"
+      ],
+      "example": "Eve girerken izin istemek hakkında delil var mı?",
+      "label": "Üç kez izin istemek"
+    },
+    "faiz": {
+      "aliases": [
+        "faiz",
+        "ribâ",
+        "faiz almak",
+        "faiz yemek",
+        "faiz yasağı",
+        "faizin haram olması",
+        "faizin haramlığı",
+        "faiz almanın",
+        "faiz yemenin",
+        "faiz vermek ve almak"
+      ],
+      "example": "Faiz haram mı?",
+      "label": "Faiz"
+    },
+    "faiz.vazgecme": {
+      "aliases": [
+        "faizden vazgeçmek"
+      ],
+      "example": "Faiz haram mı?",
+      "label": "Faizden vazgeçmek"
+    },
+    "giybet": {
+      "aliases": [
+        "gıybet",
+        "dedikodu",
+        "gıybet etmek",
+        "gıybet yapmak",
+        "dedikodu yapmak",
+        "arkasından konuşmak",
+        "arkasından çekiştirmek",
+        "birinin arkasından konuşmak",
+        "birini arkasından çekiştirmek",
+        "başkasının arkasından konuşmak",
+        "arkasindan kotu konusmak",
+        "arkasindan laf etmek",
+        "arkadan konusmak",
+        "arkasindan konusuyorum",
+        "arkasindan kotu konusuyorum",
+        "dedikodu etmek",
+        "arkadan çekiştirmek",
+        "insanların arkasından konuşmak",
+        "birinin arkasından kötü konuşmak",
+        "bir insanın arkasından konuşmak",
+        "gıybet etmenin",
+        "başkalarının arkasından konuşmak",
+        "birisi yokken arkasından konuşmak",
+        "birinin arkasından kötü konuşuyorum"
+      ],
+      "example": "Gıybet haram mı?",
+      "label": "Gıybet"
+    },
+    "guc-yetirmek": {
+      "aliases": [
+        "gücünün yetmediği yük",
+        "gücünden fazla yük",
+        "gücünün üstünde yük",
+        "gücünün üzerinde yük",
+        "gücünün yetmeyeceği yük",
+        "güç yetiremeyeceği yük",
+        "gücünün yettiği kadar sorumluluk",
+        "Allah kimseye gücünün yetmeyeceği yükü yüklemez",
+        "Allah kimseye gücünden fazla yük yüklemez",
+        "Allah kimseye kaldıramayacağı yükü yüklemez"
+      ],
+      "example": "Gücünden fazla yük hakkında ayet var mı?",
+      "label": "Gücün üstünde yük"
+    },
+    "gusul": {
+      "aliases": [
+        "gusül",
+        "boy abdesti",
+        "gusül abdesti",
+        "gusletmek",
+        "gusül almak",
+        "boy abdesti almak",
+        "cünüplük",
+        "cünüp olmak"
+      ],
+      "example": "Gusül ile ilgili ayet var mı?",
+      "label": "Gusül"
+    },
+    "gusul.cunuplukte-namaz": {
+      "aliases": [
+        "cünüpken namaz"
+      ],
+      "example": "Gusül ile ilgili ayet var mı?",
+      "label": "Cünüpken namaza yaklaşmak"
+    },
+    "haber-dogrulama": {
+      "aliases": [
+        "haber doğrulama",
+        "haber doğrulamak",
+        "haberi doğrulamak",
+        "haberin doğruluğunu araştırmak",
+        "haberin aslını araştırmak",
+        "duyduğu haberi araştırmak",
+        "bir haberin doğruluğunu araştırmak",
+        "haberin doğruluğunu kontrol etmek",
+        "gelen haberi araştırmak",
+        "fasık birinin getirdiği haber",
+        "fasıkın getirdiği haber",
+        "fasık haber getirirse",
+        "haber teyidi",
+        "haberi teyit etmek",
+        "haberi araştırmak",
+        "teyit etmeden haber yaymak"
+      ],
+      "example": "Haberin doğruluğunu araştırmak hangi ayette geçiyor?",
+      "label": "Haberin doğruluğunu araştırmak"
+    },
+    "hac": {
+      "aliases": [
+        "hac",
+        "haccetmek",
+        "hacca gitmek",
+        "hac yapmak",
+        "hac ibadeti"
+      ],
+      "example": "Hac farz mı?",
+      "label": "Hac"
+    },
+    "hac.hac-aylari": {
+      "aliases": [
+        "hac ayları"
+      ],
+      "example": "Hac farz mı?",
+      "label": "Hac ayları"
+    },
+    "hac.hac-yukumlulugu": {
+      "aliases": [
+        "haccın farz olması"
+      ],
+      "example": "Hac farz mı?",
+      "label": "Haccın farz olması"
+    },
+    "haset": {
+      "aliases": [
+        "haset",
+        "haset etmek",
+        "hasetlik",
+        "çekememezlik",
+        "birbirine haset etmek",
+        "haset etmekten sakınmak"
+      ],
+      "example": "Haset hakkında hadis var mı?",
+      "label": "Haset"
+    },
+    "haya": {
+      "aliases": [
+        "hayâ",
+        "hayâ etmek",
+        "hayâ duygusu",
+        "hayâ sahibi olmak",
+        "hayâ ve iman",
+        "hayâ imandandır",
+        "utanma duygusu",
+        "utanmak imandandır",
+        "edep ve hayâ"
+      ],
+      "example": "Hayâ hakkında hadis var mı?",
+      "label": "Hayâ ve iman"
+    },
+    "hayvanlara-davranis": {
+      "aliases": [
+        "hayvanlara davranış",
+        "hayvanlara iyilik",
+        "hayvanlara iyilik yapmak",
+        "hayvanlara merhamet",
+        "hayvanlara eziyet",
+        "hayvan hakları",
+        "hayvanları beslemek"
+      ],
+      "example": "Hayvanlara merhamet hakkında hadis var mı?",
+      "label": "Hayvanlara davranış"
+    },
+    "hayvanlara-davranis.kedi": {
+      "aliases": [
+        "kediyi aç bırakmak",
+        "kediyi hapseden kadın",
+        "kedisini aç bırakan kadın",
+        "kediye eziyet eden kadın"
+      ],
+      "example": "Hayvanlara merhamet hakkında hadis var mı?",
+      "label": "Kediyi hapsedip aç bırakmak"
+    },
+    "hayvanlara-davranis.kopege-su": {
+      "aliases": [
+        "susuz köpeğe su vermek",
+        "köpeğe su vermek",
+        "susamış köpeğe su veren adam",
+        "köpeğe su veren adam"
+      ],
+      "example": "Hayvanlara merhamet hakkında hadis var mı?",
+      "label": "Susuz bir köpeğe su vermek"
+    },
+    "ibrahim-duasi": {
+      "aliases": [
+        "İbrahim duası",
+        "İbrahim’in duası",
+        "Hz. İbrahim’in duası",
+        "İbrahim peygamberin duası"
+      ],
+      "example": "Hz. İbrahim’in duası hangi ayetlerde geçiyor?",
+      "label": "Hz. İbrâhim’in duası"
+    },
+    "ibrahim-duasi.rabbena-gfirli": {
+      "aliases": [
+        "Rabbenağfirli",
+        "Rabbenağfirli duası",
+        "Rabbenağfirli ve li valideyye"
+      ],
+      "example": "Hz. İbrahim’in duası hangi ayetlerde geçiyor?",
+      "label": "Hz. İbrâhim’in bağışlanma duası"
+    },
+    "ibrahim-duasi.rabbicalni": {
+      "aliases": [
+        "Rabbicalni",
+        "Rabbicalni duası",
+        "Rabbicalni mukimes salati",
+        "Rabbim beni namaz kılanlardan eyle"
+      ],
+      "example": "Hz. İbrahim’in duası hangi ayetlerde geçiyor?",
+      "label": "Hz. İbrâhim’in namaz duası"
+    },
+    "icki-kumar": {
+      "aliases": [
+        "içki",
+        "kumar",
+        "içki ve kumar",
+        "içki içmek",
+        "alkollü içki",
+        "alkollü içki içmek",
+        "alkol içmek",
+        "alkol almak",
+        "şarap içmek",
+        "kumar oynamak",
+        "içki içmek ve kumar oynamak",
+        "kumar ve içki",
+        "alkol ve kumar",
+        "alkol kullanmak",
+        "içkiyle kumar",
+        "içki ile kumar",
+        "alkol"
+      ],
+      "example": "İçki haram mı?",
+      "label": "İçki ve kumar"
+    },
+    "iftar": {
+      "aliases": [
+        "iftar",
+        "iftar etmek",
+        "oruç açmak",
+        "orucu açmak",
+        "iftarı geciktirmemek",
+        "iftarda acele etmek",
+        "iftarı erken yapmak"
+      ],
+      "example": "İftar hakkında hadis var mı?",
+      "label": "İftar"
+    },
+    "iftira": {
+      "aliases": [
+        "iftira",
+        "iftira atmak",
+        "iftira etmek",
+        "birine iftira atmak",
+        "asılsız suçlama"
+      ],
+      "example": "İftira günah mı?",
+      "label": "İftira"
+    },
+    "ihsan": {
+      "aliases": [
+        "ihsan",
+        "ihsanın tanımı",
+        "ihsan kavramı",
+        "Allah’ı görüyormuş gibi ibadet etmek",
+        "Allah’ı görür gibi ibadet etmek",
+        "ihsan üzere ibadet etmek",
+        "Cibril hadisinde ihsan",
+        "Allah’ı görüyormuşçasına ibadet etmek"
+      ],
+      "example": "İhsan hakkında hadis var mı?",
+      "label": "İhsan ve ibadet"
+    },
+    "ilim": {
+      "aliases": [
+        "ilim",
+        "ilim öğrenmek",
+        "ilim tahsil etmek"
+      ],
+      "example": "İlim öğrenmek hakkında hadis var mı?",
+      "label": "İlim öğrenmek"
+    },
+    "ilim.ilim-duasi": {
+      "aliases": [
+        "ilim duası",
+        "ilmimi artır",
+        "rabbim ilmimi artır",
+        "bilgimi artır"
+      ],
+      "example": "İlim öğrenmek hakkında hadis var mı?",
+      "label": "İlmin artması için dua"
+    },
+    "ilim.ilim-yolu": {
+      "aliases": [
+        "ilim aramak",
+        "ilim yolunda yürümek",
+        "ilim talep etmek"
+      ],
+      "example": "İlim öğrenmek hakkında hadis var mı?",
+      "label": "İlim aramak için yola çıkmak"
+    },
+    "ilim.ilmin-onemi": {
+      "aliases": [
+        "ilmin önemi"
+      ],
+      "example": "İlim öğrenmek hakkında hadis var mı?",
+      "label": "İlmin önemi"
+    },
+    "imanin-sartlari": {
+      "aliases": [
+        "imanın esasları",
+        "imanın şartları",
+        "imanın altı şartı",
+        "iman esasları",
+        "iman şartları",
+        "imanın altı esası",
+        "imanın tanımı",
+        "Cibril hadisi",
+        "Cebrail hadisi",
+        "Cibril hadisinde iman",
+        "kadere iman",
+        "hayır ve şerriyle kadere iman"
+      ],
+      "example": "İmanın esasları hakkında hadis var mı?",
+      "label": "İmanın esasları"
+    },
+    "imsak": {
+      "aliases": [
+        "imsak",
+        "imsak vakti",
+        "orucun başlangıcı",
+        "orucun bitişi",
+        "orucun süresi",
+        "oruca başlama vakti",
+        "orucun başlangıcı ve bitişi",
+        "orucun başlangıcı ve sonu"
+      ],
+      "example": "Orucun süresi hangi ayette geçiyor?",
+      "label": "Orucun başlangıcı ve sonu"
+    },
+    "infak": {
+      "aliases": [
+        "infak",
+        "infak etmek",
+        "Allah yolunda harcama",
+        "Allah yolunda harcamak",
+        "Allah yolunda mal harcamak",
+        "infakta bulunmak"
+      ],
+      "example": "İnfak hakkında hangi ayetler var?",
+      "label": "İnfak"
+    },
+    "infak.infakin-fazileti": {
+      "aliases": [
+        "infakın fazileti"
+      ],
+      "example": "İnfak hakkında hangi ayetler var?",
+      "label": "İnfakın fazileti"
+    },
+    "isci-ucreti": {
+      "aliases": [
+        "işçi hakkı",
+        "işçinin hakkı",
+        "işçi ücreti",
+        "işçinin ücreti",
+        "işçinin ücretini vermek",
+        "işçinin ücretini vermemek",
+        "işçinin ücretini ödememek",
+        "işçinin ücretini ödemek",
+        "işçinin hakkını vermemek",
+        "emekçinin hakkı",
+        "emeğin karşılığını vermemek",
+        "işçinin maaşını ödememek"
+      ],
+      "example": "İşçinin ücreti hakkında hadis var mı?",
+      "label": "İşçinin ücretini ödemek"
+    },
+    "islamin-sartlari": {
+      "aliases": [
+        "İslam’ın şartları",
+        "İslam’ın beş şartı",
+        "İslam’ın şartı",
+        "İslam’ın beş esası",
+        "İslam’ın temel esasları",
+        "İslam’ın esasları",
+        "İslam beş temel üzerine kurulmuştur"
+      ],
+      "example": "İslam’ın şartları hakkında hadis var mı?",
+      "label": "İslam’ın beş esası"
+    },
+    "israf": {
+      "aliases": [
+        "israf",
+        "israf etmek",
+        "savurganlık",
+        "israf yasağı",
+        "israf yapmak"
+      ],
+      "example": "İsraf haram mı?",
+      "label": "İsraf"
+    },
+    "israf.gida-israfi": {
+      "aliases": [
+        "yemekte israf",
+        "gıda israfı",
+        "yiyin için fakat israf etmeyin"
+      ],
+      "example": "İsraf haram mı?",
+      "label": "Yeme ve içmede israf"
+    },
+    "israf.sacip-savurma": {
+      "aliases": [
+        "saçıp savurmak",
+        "malını saçıp savurmak"
+      ],
+      "example": "İsraf haram mı?",
+      "label": "Malı saçıp savurmak"
+    },
+    "istisare": {
+      "aliases": [
+        "istişare",
+        "istişare etmek",
+        "istişare yapmak",
+        "danışmak",
+        "danışarak karar vermek",
+        "şûra",
+        "meşveret",
+        "meşveret etmek"
+      ],
+      "example": "İstişare hakkında hangi ayetler var?",
+      "label": "İstişare"
+    },
+    "kadir-gecesi": {
+      "aliases": [
+        "kadir gecesi",
+        "kadir gecesinin fazileti",
+        "kadir gecesinin önemi"
+      ],
+      "example": "Kadir gecesi hakkında hangi ayetler var?",
+      "label": "Kadir gecesi"
+    },
+    "kadir-gecesi.bin-ay": {
+      "aliases": [
+        "bin aydan hayırlı gece",
+        "bin aydan daha hayırlı gece"
+      ],
+      "example": "Kadir gecesi hakkında hangi ayetler var?",
+      "label": "Bin aydan hayırlı gece"
+    },
+    "kalbin-onemi": {
+      "aliases": [
+        "kalbin önemi"
+      ],
+      "example": "Kalbin önemi hakkında hadis var mı?",
+      "label": "Kalbin önemi"
+    },
+    "kalbin-onemi.beden-kalp": {
+      "aliases": [
+        "kalbin düzgün olması",
+        "vücutta bir et parçası",
+        "bedende bir et parçası",
+        "kalp düzelirse bütün beden düzelir",
+        "kalbin düzelmesi",
+        "vücuttaki et parçası"
+      ],
+      "example": "Kalbin önemi hakkında hadis var mı?",
+      "label": "Kalbin bütün bedene etkisi"
+    },
+    "kalbin-onemi.kalp-amel": {
+      "aliases": [
+        "kalpler ve ameller",
+        "Allah kalplerinize bakar",
+        "Allah kalplerinize ve amellerinize bakar",
+        "Allah dış görünüşe bakmaz",
+        "Allah suretlerinize ve mallarınıza bakmaz"
+      ],
+      "example": "Kalbin önemi hakkında hadis var mı?",
+      "label": "Allah’ın kalplere ve amellere bakması"
+    },
+    "kardeslik": {
+      "aliases": [
+        "kardeşlik",
+        "din kardeşliği",
+        "müminlerin kardeşliği",
+        "müminler kardeş",
+        "müminler kardeştir",
+        "müslümanların kardeşliği",
+        "din kardeşi"
+      ],
+      "example": "Müminler kardeş midir?",
+      "label": "Müminlerin kardeşliği"
+    },
+    "kardeslik.baristirma": {
+      "aliases": [
+        "kardeşlerin arasını düzeltmek",
+        "müminler arasında barışı sağlamak",
+        "müminler arasında barış",
+        "barışı sağlamak",
+        "müminlerin arasını düzeltmek",
+        "aralarının düzeltilmesi"
+      ],
+      "example": "Müminler kardeş midir?",
+      "label": "Kardeşlerin arasını düzeltmek"
+    },
+    "kardeslik.kardesine-istemek": {
+      "aliases": [
+        "kendisi için istediğini kardeşi için de istemek",
+        "kendisi için sevdiğini kardeşi için de sevmek"
+      ],
+      "example": "Müminler kardeş midir?",
+      "label": "Kendisi için sevdiğini kardeşi için de sevmek"
+    },
+    "kibir": {
+      "aliases": [
+        "kibir",
+        "kibirlenmek",
+        "kibirli olmak",
+        "büyüklenmek",
+        "kendini büyük görmek",
+        "buyukluk taslamak"
+      ],
+      "example": "Kibir hangi ayette geçiyor?",
+      "label": "Kibir"
+    },
+    "kibir.calim": {
+      "aliases": [
+        "çalımla yürümek"
+      ],
+      "example": "Kibir hangi ayette geçiyor?",
+      "label": "Çalımla yürümek"
+    },
+    "kible": {
+      "aliases": [
+        "kıble",
+        "kıbleye yönelmek",
+        "kıble yönü",
+        "kıblenin değişmesi",
+        "kıblenin yönü",
+        "kıbleye dönmek",
+        "kıble değişikliği"
+      ],
+      "example": "Kıble ile ilgili ayet var mı?",
+      "label": "Kıble"
+    },
+    "kolaylastirmak": {
+      "aliases": [
+        "kolaylaştırmak",
+        "kolaylaştırmak ve müjdelemek",
+        "kolaylaştırmak ve zorlaştırmamak",
+        "kolaylaştırın zorlaştırmayın",
+        "kolaylaştırınız zorlaştırmayınız",
+        "kolaylaştırın güçleştirmeyin",
+        "kolaylaştırın zorlaştırmayın müjdeleyin nefret ettirmeyin",
+        "müjdeleyin nefret ettirmeyin",
+        "müjdeleyiniz nefret ettirmeyiniz",
+        "müjdelemek ve nefret ettirmemek",
+        "müjdeleyin uzaklaştırmayın",
+        "insanlara kolaylık göstermek",
+        "insanları dinden soğutmamak"
+      ],
+      "example": "Kolaylaştırmak ve müjdelemek hakkında hadis var mı?",
+      "label": "Kolaylaştırmak ve müjdelemek"
+    },
+    "kolaylik": {
+      "aliases": [
+        "dinde kolaylık",
+        "İslam’da kolaylık",
+        "dinin kolaylığı",
+        "dinin kolay olması",
+        "kolaylık"
+      ],
+      "example": "Dinde kolaylık hakkında hadis var mı?",
+      "label": "Dinde kolaylık"
+    },
+    "kolaylik.din-kolayliktir": {
+      "aliases": [
+        "din kolaylıktır"
+      ],
+      "example": "Dinde kolaylık hakkında hadis var mı?",
+      "label": "Dinin kolaylık olması"
+    },
+    "kolaylik.kolaylik-dilegi": {
+      "aliases": [
+        "Allah kolaylık diler",
+        "Allah size kolaylık diler"
+      ],
+      "example": "Dinde kolaylık hakkında hadis var mı?",
+      "label": "Allah’ın kolaylık dilemesi"
+    },
+    "komsu": {
+      "aliases": [
+        "komşu hakkı",
+        "misafir",
+        "hayır söylemek",
+        "komşu",
+        "komşuluk",
+        "komşuya eziyet etmek",
+        "komşuya iyilik",
+        "komşu hakları",
+        "misafire ikram",
+        "misafire ikram etmek",
+        "misafir ağırlamak",
+        "hayır söylemek veya susmak",
+        "ya hayır söyle ya sus",
+        "hayır söyle ya sus",
+        "ya hayır söylesin ya sussun",
+        "ya hayır söylemek ya susmak",
+        "hayır söylesin ya sussun",
+        "hayır söylemek ya susmak"
+      ],
+      "example": "Komşu hakkıyla ilgili hadis var mı?",
+      "label": "Komşu hakkı, misafire ikram ve güzel söz"
+    },
+    "kul-hakki": {
+      "aliases": [
+        "kul hakkı",
+        "kul hakkına girmek",
+        "kul hakkının karşılığı",
+        "sevapların hak sahiplerine verilmesi"
+      ],
+      "example": "Kul hakkı hakkında hadis var mı?",
+      "label": "Kul hakkı ve helalleşme"
+    },
+    "kul-hakki.helallesme": {
+      "aliases": [
+        "helalleşme",
+        "helalleşmek",
+        "birinden helallik istemek",
+        "helallik almak",
+        "hakkını helal ettirmek",
+        "hak sahibinden helallik istemek"
+      ],
+      "example": "Kul hakkı hakkında hadis var mı?",
+      "label": "Hak sahibiyle helalleşmek"
+    },
+    "kul-hakki.muflis": {
+      "aliases": [
+        "müflis hadisi",
+        "gerçek müflis",
+        "ahirette iflas",
+        "ahirette müflis",
+        "müflis"
+      ],
+      "example": "Kul hakkı hakkında hadis var mı?",
+      "label": "Ahirette müflis olmak"
+    },
+    "kuran-dinlemek": {
+      "aliases": [
+        "Kur’an dinlemek",
+        "Kur’an’ı dinlemek",
+        "Kur’an okunurken susmak",
+        "Kur’an okunurken dinlemek",
+        "Kur’an okunduğunda susmak",
+        "Kur’an dinleme adabı",
+        "Kur’an dinlemek ve susmak"
+      ],
+      "example": "Kur’an dinlemek hangi ayette geçiyor?",
+      "label": "Kur’an dinlemek"
+    },
+    "kuran-ogrenmek": {
+      "aliases": [
+        "Kur'an öğrenmek",
+        "Kur'an öğretmek",
+        "Kur'an'ı öğrenmek",
+        "Kur'an'ı öğretmek",
+        "Kur'an öğrenmek ve öğretmek",
+        "Kur'an'ı öğrenmek ve öğretmek",
+        "Kur'an'ı öğrenen ve öğreten",
+        "sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir",
+        "Kur'an eğitimi",
+        "Kur’an okumayı öğretmek"
+      ],
+      "example": "Kur'an öğretmekle ilgili hadis var mı?",
+      "label": "Kur’an öğrenmek ve öğretmek"
+    },
+    "merhamet": {
+      "aliases": [
+        "merhamet",
+        "merhamet etmek",
+        "merhametli olmak",
+        "şefkat"
+      ],
+      "example": "Merhamet hakkında hadis var mı?",
+      "label": "Merhamet"
+    },
+    "merhamet.merhametsizlik": {
+      "aliases": [
+        "merhamet göstermeyen"
+      ],
+      "example": "Merhamet hakkında hadis var mı?",
+      "label": "Merhamet göstermemek"
+    },
+    "merhamet.muminler": {
+      "aliases": [
+        "müminlerin merhameti"
+      ],
+      "example": "Merhamet hakkında hadis var mı?",
+      "label": "Müminlerin birbirine merhameti"
+    },
+    "musa-duasi": {
+      "aliases": [
+        "Musa'nın duası",
+        "Hz. Musa'nın duası",
+        "Musa peygamberin duası",
+        "Musa duası",
+        "Musa peygamberin yaptığı dua",
+        "işimi kolaylaştır duası",
+        "Rabbim işimi kolaylaştır duası",
+        "musanin yaptigi dua"
+      ],
+      "example": "Hz. Musa'nın duası nedir?",
+      "label": "Hz. Mûsâ’nın duası"
+    },
+    "musa-duasi.dil-dugumu": {
+      "aliases": [
+        "dilimdeki düğümü çöz",
+        "Hz Musa’nın dili",
+        "Musa’nın dili",
+        "dilin düğümünün çözülmesi"
+      ],
+      "example": "Hz. Musa'nın duası nedir?",
+      "label": "Hz. Mûsâ’nın dilindeki düğümün çözülmesi"
+    },
+    "musa-duasi.gogus-ferahligi": {
+      "aliases": [
+        "göğsüme genişlik ver",
+        "Rabbim göğsüme genişlik ver",
+        "rabbişrah li sadri",
+        "rabbişrahli sadri"
+      ],
+      "example": "Hz. Musa'nın duası nedir?",
+      "label": "Hz. Mûsâ’nın göğsüne genişlik verilmesi duası"
+    },
+    "namaz": {
+      "aliases": [
+        "namaz",
+        "namaz kılmak",
+        "namazları kılmak",
+        "namaz kilmanin",
+        "namaz kilmam",
+        "namaz kilmayi",
+        "namazı kılmak",
+        "namaz kılmanın hükmü"
+      ],
+      "example": "Namaz farz mı?",
+      "label": "Namaz"
+    },
+    "namaz.bes-vakit": {
+      "aliases": [
+        "beş vakit namaz"
+      ],
+      "example": "Namaz farz mı?",
+      "label": "Beş vakit namaz"
+    },
+    "namaz.dosdogru": {
+      "aliases": [
+        "namazı dosdoğru kılmak"
+      ],
+      "example": "Namaz farz mı?",
+      "label": "Namazı dosdoğru kılmak"
+    },
+    "namaz.farziyet": {
+      "aliases": [
+        "namazın farz oluşu",
+        "namazın farz olması"
+      ],
+      "example": "Namaz farz mı?",
+      "label": "Namazın farz oluşu"
+    },
+    "niyet": {
+      "aliases": [
+        "niyet",
+        "ameller ve niyetler",
+        "ameller niyetlere göre",
+        "ameller niyetlere göredir",
+        "ameller niyetlere",
+        "amellerin niyete göre olması",
+        "amellerin niyetlere göre olması",
+        "amel ve niyet",
+        "amellerin ölçüsü",
+        "ameller",
+        "niyetin önemi",
+        "niyetle amel",
+        "niyet ile amel",
+        "amel ile niyet"
+      ],
+      "example": "Ameller niyetlere göre midir?",
+      "label": "Ameller ve niyet"
+    },
+    "ofke": {
+      "aliases": [
+        "öfke",
+        "öfkeyi kontrol etmek",
+        "öfke kontrolü",
+        "öfkelenmek",
+        "öfkelenmemek",
+        "öfkelenme",
+        "sinirlenmek"
+      ],
+      "example": "Öfke hakkında hadis var mı?",
+      "label": "Öfke kontrolü"
+    },
+    "ofke.hakimiyet": {
+      "aliases": [
+        "öfkeyi yenmek",
+        "öfkeyi yutmak",
+        "öfkesini yenmek",
+        "öfkesini yutmak",
+        "öfke anında kendine hakim olmak"
+      ],
+      "example": "Öfke hakkında hadis var mı?",
+      "label": "Öfkelendiğinde kendine hâkim olmak"
+    },
+    "olcu-tarti": {
+      "aliases": [
+        "ölçü ve tartı",
+        "ölçü tartı",
+        "eksik tartmak",
+        "eksik ölçmek",
+        "ölçüde hile",
+        "tartıda hile",
+        "ölçü ve tartıda hile",
+        "terazide hile",
+        "eksik ölçüp tartmak"
+      ],
+      "example": "Ölçü ve tartı hangi ayette geçiyor?",
+      "label": "Ölçü ve tartı"
+    },
+    "olcu-tarti.dogru-terazi": {
+      "aliases": [
+        "doğru tartmak"
+      ],
+      "example": "Ölçü ve tartı hangi ayette geçiyor?",
+      "label": "Doğru teraziyle tartmak"
+    },
+    "oruc": {
+      "aliases": [
+        "oruç",
+        "ramazan orucu",
+        "oruç tutmak",
+        "ramazanda oruç tutmak",
+        "ramazan orucu tutmak",
+        "ramazan ayinda oruc tutmak",
+        "oruc tutmanin",
+        "oruc tutmam",
+        "oruc tutmayi",
+        "ramazan ayında oruç",
+        "orucun farz kılınması",
+        "Ramazanda oruç tutma",
+        "oruç tutma",
+        "Ramazan orucu tutma"
+      ],
+      "example": "Oruç farz mı?",
+      "label": "Oruç"
+    },
+    "oruc.kaza-orucu": {
+      "aliases": [
+        "oruç kazası",
+        "kaza orucu",
+        "orucu kaza etmek",
+        "oruç tutamamak",
+        "hastalıkta oruç",
+        "yolculukta oruç",
+        "seferde oruç",
+        "seferiyken oruç",
+        "yolcunun orucu",
+        "oruç istisnaları",
+        "orucun istisnaları"
+      ],
+      "example": "Oruç farz mı?",
+      "label": "Oruç kazası, hastalık ve yolculuk"
+    },
+    "rabbena-atina": {
+      "aliases": [
+        "Rabbena atina",
+        "Rabbena atina duası",
+        "Rabbena atina fiddünya",
+        "Rabbena atina fiddünya haseneten",
+        "dünya ve ahiret duası",
+        "dünyada ve ahirette iyilik duası",
+        "dünyada ve ahirette güzellik"
+      ],
+      "example": "Rabbena Atina duası hangi ayette geçiyor?",
+      "label": "Rabbenâ Âtinâ duası"
+    },
+    "rahmet": {
+      "aliases": [
+        "Allah’ın rahmeti",
+        "ümitsizlik",
+        "umutsuzluk",
+        "Allah’ın rahmetinden ümit kesmek",
+        "Allah’ın rahmetinden umut kesmek",
+        "Allah’tan ümit kesmek",
+        "Allah’tan umudu kesmek",
+        "Allah’ın rahmetinden ümit kesmeyin",
+        "allahin rahmetinden umit",
+        "umidini kesmek",
+        "Allah’ın rahmetinden umut"
+      ],
+      "example": "Allah’ın rahmetinden ümit kesilir mi?",
+      "label": "Allah’ın rahmetinden ümit kesmemek"
+    },
+    "rifk": {
+      "aliases": [
+        "rıfk",
+        "rıfkat",
+        "yumuşak davranmak",
+        "yumuşak huyluluk",
+        "yumuşak söz",
+        "nezaket",
+        "nazik olmak",
+        "nazik davranmak",
+        "kırmadan konuşmak",
+        "yumuşak davranmanın önemi"
+      ],
+      "example": "Yumuşak davranmak hakkında delil var mı?",
+      "label": "Yumuşak davranmak"
+    },
+    "rifk.guzellestirme": {
+      "aliases": [
+        "yumuşaklık güzelleştirir",
+        "yumuşaklık bulunduğu şeyi güzelleştirir"
+      ],
+      "example": "Yumuşak davranmak hakkında delil var mı?",
+      "label": "Yumuşaklığın güzelleştirmesi"
+    },
+    "rifk.rifk-sevgisi": {
+      "aliases": [
+        "Allah yumuşak davranmayı sever"
+      ],
+      "example": "Yumuşak davranmak hakkında delil var mı?",
+      "label": "Allah’ın yumuşak davranışı sevmesi"
+    },
+    "rusvet": {
+      "aliases": [
+        "rüşvet",
+        "rüşvet vermek",
+        "hakime rüşvet vermek",
+        "rüşvet yasağı"
+      ],
+      "example": "Rüşvet hangi ayette geçiyor?",
+      "label": "Rüşvet"
+    },
+    "sabir": {
+      "aliases": [
+        "sabır",
+        "sabretmek",
+        "sabredenler",
+        "sabırlı olmak",
+        "sabır göstermek",
+        "sabredenlerle"
+      ],
+      "example": "Sabırla ilgili ayet var mı?",
+      "label": "Sabır"
+    },
+    "sabir.yardim-isteme": {
+      "aliases": [
+        "sabır ve namaz",
+        "sabır ve namazla yardım istemek",
+        "sabırla yardım istemek",
+        "sabredip namaz kılarak yardım istemek",
+        "sabır ve namaz ile yardım istemek"
+      ],
+      "example": "Sabırla ilgili ayet var mı?",
+      "label": "Sabır ve namazla yardım istemek"
+    },
+    "sadaka": {
+      "aliases": [
+        "sadaka",
+        "sadaka vermek",
+        "hayır yapmak"
+      ],
+      "example": "Sadaka hakkında delil var mı?",
+      "label": "Sadaka"
+    },
+    "sadaka.basa-kakma": {
+      "aliases": [
+        "sadakayı başa kakmak"
+      ],
+      "example": "Sadaka hakkında delil var mı?",
+      "label": "Sadakayı başa kakmak"
+    },
+    "sadaka.gizli-sadaka": {
+      "aliases": [
+        "gizli sadaka",
+        "sadakayı gizli vermek"
+      ],
+      "example": "Sadaka hakkında delil var mı?",
+      "label": "Gizli sadaka"
+    },
+    "sadaka.her-iyilik": {
+      "aliases": [
+        "her iyilik sadakadır",
+        "iyilik sayılan her davranış sadakadır",
+        "her iyi davranış sadakadır"
+      ],
+      "example": "Sadaka hakkında delil var mı?",
+      "label": "Her iyiliğin sadaka sayılması"
+    },
+    "saglik-ve-zaman": {
+      "aliases": [
+        "sağlık ve boş vakit",
+        "boş vakit ve sağlık",
+        "sıhhat ve boş vakit",
+        "sağlık ve boş zaman",
+        "sıhhat ve boş zaman",
+        "iki nimet",
+        "kıymeti bilinmeyen iki nimet",
+        "insanların aldandığı iki nimet",
+        "boş vaktin kıymeti",
+        "sağlığın ve boş vaktin kıymeti",
+        "iki büyük nimet"
+      ],
+      "example": "Sağlık ve boş vakit hakkında hadis var mı?",
+      "label": "Sağlık ve boş vakit"
+    },
+    "sahitlik": {
+      "aliases": [
+        "şahitlik",
+        "tanıklık",
+        "şahitlik yapmak",
+        "şahitlik etmek",
+        "adil şahitlik",
+        "doğru şahitlik",
+        "şahitlikte adalet",
+        "şahitlikten kaçınmak"
+      ],
+      "example": "Adil şahitlik hangi ayette geçiyor?",
+      "label": "Adil şahitlik"
+    },
+    "sahitlik.aleyhe-sahitlik": {
+      "aliases": [
+        "aleyhine şahitlik",
+        "kendi aleyhine şahitlik",
+        "kendi aleyhine bile olsa şahitlik",
+        "akraba aleyhine şahitlik",
+        "yakınlarının aleyhine şahitlik"
+      ],
+      "example": "Adil şahitlik hangi ayette geçiyor?",
+      "label": "Kendi veya yakınları aleyhine şahitlik"
+    },
+    "sahitlik.sahitligi-gizleme": {
+      "aliases": [
+        "şahitliği gizlemek",
+        "tanıklığı gizlemek"
+      ],
+      "example": "Adil şahitlik hangi ayette geçiyor?",
+      "label": "Şahitliği gizlemek"
+    },
+    "sahur": {
+      "aliases": [
+        "sahur",
+        "sahur yapmak",
+        "sahura kalkmak",
+        "sahur yemeği",
+        "sahurun bereketi",
+        "sahurda bereket"
+      ],
+      "example": "Sahur hakkında hadis var mı?",
+      "label": "Sahur"
+    },
+    "salavat": {
+      "aliases": [
+        "salavat",
+        "salavat getirmek",
+        "salavat okumak",
+        "peygambere salavat",
+        "peygambere salavat getirmek",
+        "salat ve selam",
+        "salatüselam",
+        "salatü selam"
+      ],
+      "example": "Salavat hangi ayette geçiyor?",
+      "label": "Peygamber’e salât ve selam"
+    },
+    "selam": {
+      "aliases": [
+        "selam",
+        "selamlaşmak",
+        "selamlaşma"
+      ],
+      "example": "Selam vermekle ilgili hadis var mı?",
+      "label": "Selamlaşma"
+    },
+    "selam.selam-vermek": {
+      "aliases": [
+        "selam vermek",
+        "tanımadığın kişiye selam vermek"
+      ],
+      "example": "Selam vermekle ilgili hadis var mı?",
+      "label": "Tanıdık ve tanımadık kişilere selam vermek"
+    },
+    "selam.selami-almak": {
+      "aliases": [
+        "selam almak",
+        "selamı almak",
+        "selama karşılık vermek",
+        "selamı iade etmek"
+      ],
+      "example": "Selam vermekle ilgili hadis var mı?",
+      "label": "Selama karşılık vermek"
+    },
+    "sevdigiyle-beraber": {
+      "aliases": [
+        "sevdiğiyle beraber olmak",
+        "sevdiğiyle birlikte olmak",
+        "kişi sevdiğiyle beraberdir",
+        "kişi sevdiği ile beraberdir",
+        "kişi sevdiğiyle birliktedir",
+        "insan sevdiğiyle beraberdir",
+        "insan sevdiği ile beraberdir",
+        "kişi sevdikleriyle beraberdir",
+        "sevdiği kimselerle beraber olmak"
+      ],
+      "example": "Sevdiğiyle beraber olmak hakkında hadis var mı?",
+      "label": "Sevdiğiyle beraber olmak"
+    },
+    "sikinti-duasi": {
+      "aliases": [
+        "kaygı duası",
+        "üzüntü duası",
+        "kaygı ve üzüntü duası",
+        "sıkıntı duası",
+        "sıkıntı anında dua",
+        "sıkıntı için dua",
+        "kaygı için dua",
+        "keder duası",
+        "gam ve keder duası",
+        "gam ve hüzünden Allah’a sığınmak",
+        "tembellikten Allah’a sığınmak",
+        "borç yükünden Allah’a sığınmak",
+        "Allahümme inni euzü bike minel hemmi vel hazen"
+      ],
+      "example": "Kaygı ve üzüntü duası hakkında hadis var mı?",
+      "label": "Kaygı ve üzüntü duası"
+    },
+    "sirk": {
+      "aliases": [
+        "şirk",
+        "şirk koşmak",
+        "Allah’a ortak koşmak",
+        "Allah’a şirk koşmak",
+        "Allah’a ortaklar koşmak"
+      ],
+      "example": "Şirk haram mı?",
+      "label": "Şirk"
+    },
+    "sirk.ortak-kosma": {
+      "aliases": [
+        "şirkin anlamı"
+      ],
+      "example": "Şirk haram mı?",
+      "label": "Şirkin anlamı"
+    },
+    "soz-tutmak": {
+      "aliases": [
+        "sözünü tutmak",
+        "söz tutmak",
+        "sözünde durmak",
+        "verilen sözü tutmak",
+        "ahde vefa",
+        "ahdi yerine getirmek",
+        "sözünden dönmek",
+        "sözünde durmamak",
+        "sözünü tutmamak",
+        "söz vermek"
+      ],
+      "example": "Ahde vefa hangi ayette geçiyor?",
+      "label": "Verilen sözü tutmak"
+    },
+    "sukur": {
+      "aliases": [
+        "şükür",
+        "şükretmek",
+        "şükür etmek",
+        "Allah’a şükretmek",
+        "nimete şükretmek"
+      ],
+      "example": "Şükür hakkında hangi ayetler var?",
+      "label": "Şükür"
+    },
+    "sukur.sukrun-karsiligi": {
+      "aliases": [
+        "şükretmenin karşılığı",
+        "şükrederseniz artırırım"
+      ],
+      "example": "Şükür hakkında hangi ayetler var?",
+      "label": "Şükrün karşılığı"
+    },
+    "supheli-seyler": {
+      "aliases": [
+        "helal ve haram",
+        "helal haram",
+        "helal ile haram",
+        "helal bellidir haram bellidir",
+        "helal de bellidir haram da bellidir",
+        "helal ve haram bellidir",
+        "helal ile haram arasındaki şüpheli şeyler",
+        "şüpheli şeyler",
+        "şüpheli işlerden kaçınmak",
+        "şüpheli şeylerden sakınmak",
+        "şüpheli şeylerden uzak durmak",
+        "şüpheli konular",
+        "şüpheli olan şeyler",
+        "şüpheli işlerden sakınmak"
+      ],
+      "example": "Şüpheli şeyler hakkında hadis var mı?",
+      "label": "Helal, haram ve şüpheli şeyler"
+    },
+    "takva": {
+      "aliases": [
+        "takva",
+        "üstünlük takvadadır",
+        "üstünlük ancak takvadadır",
+        "üstünlük sadece takvadadır",
+        "Allah katında üstünlük",
+        "Allah katında en üstün olan",
+        "Allah katında en değerli insan",
+        "insanların üstünlüğü",
+        "üstünlüğün ölçüsü"
+      ],
+      "example": "Allah katında üstünlük hakkında delil var mı?",
+      "label": "Allah katında üstünlük ve takva"
+    },
+    "takva.takvanin-yeri": {
+      "aliases": [
+        "takva kalptedir",
+        "takva buradadır"
+      ],
+      "example": "Allah katında üstünlük hakkında delil var mı?",
+      "label": "Takvanın yeri"
+    },
+    "takva.tanisma": {
+      "aliases": [
+        "milletler ve kabileler",
+        "kavimler ve kabileler",
+        "birbirinizi tanımanız için",
+        "birbirinizle tanışmanız için",
+        "insanların farklı milletlere ayrılması"
+      ],
+      "example": "Allah katında üstünlük hakkında delil var mı?",
+      "label": "Milletlerin ve kabilelerin tanışması"
+    },
+    "tebessum": {
+      "aliases": [
+        "tebessüm",
+        "güler yüz",
+        "güler yüzlü olmak",
+        "tebessüm etmek",
+        "güler yüzle karşılamak",
+        "kardeşini güler yüzle karşılamak",
+        "gülümsemek",
+        "küçük iyilikler",
+        "iyiliği küçümsememek",
+        "hiçbir iyiliği küçümseme",
+        "iyiliği küçük görmemek"
+      ],
+      "example": "Güler yüz hakkında hadis var mı?",
+      "label": "Güler yüz ve küçük iyilikler"
+    },
+    "tecessus": {
+      "aliases": [
+        "tecessüs",
+        "tecessüs etmek",
+        "kusur araştırmak",
+        "kusur aramak",
+        "başkalarının kusurunu araştırmak",
+        "başkalarının kusurlarını araştırmak",
+        "başkasının kusurunu araştırmak",
+        "birinin açığını aramak",
+        "insanların kusurlarını araştırmak"
+      ],
+      "example": "Tecessüs haram mı?",
+      "label": "Kusur araştırmak"
+    },
+    "temizlik": {
+      "aliases": [
+        "temizlik",
+        "temizlik imanın yarısıdır",
+        "temizlik ve iman",
+        "temizlik ile iman",
+        "temizliğin önemi",
+        "taharet",
+        "temizlenmek"
+      ],
+      "example": "Temizlik hakkında hadis var mı?",
+      "label": "Temizlik"
+    },
+    "tevbe": {
+      "aliases": [
+        "tövbe",
+        "tevbe",
+        "tövbe etmek",
+        "tevbe etmek",
+        "tövbe ve istiğfar",
+        "tevbe ve istiğfar"
+      ],
+      "example": "Tövbe hakkında delil var mı?",
+      "label": "Tövbe"
+    },
+    "tevbe.istigfar": {
+      "aliases": [
+        "istiğfar",
+        "istiğfar etmek",
+        "Allah’tan bağışlanma dilemek"
+      ],
+      "example": "Tövbe hakkında delil var mı?",
+      "label": "Allah’tan bağışlanma dilemek"
+    },
+    "tevbe.nasuh": {
+      "aliases": [
+        "nasuh tövbesi",
+        "samimi tövbe"
+      ],
+      "example": "Tövbe hakkında delil var mı?",
+      "label": "Samimi tövbe"
+    },
+    "tevekkul": {
+      "aliases": [
+        "tevekkül",
+        "tevekkül etmek",
+        "Allah’a tevekkül",
+        "Allah’a tevekkül etmek",
+        "Allah’a güvenmek",
+        "Allah’a dayanmak",
+        "Allah’a güvenen"
+      ],
+      "example": "Tevekkül hangi ayette geçiyor?",
+      "label": "Tevekkül"
+    },
+    "tevhid": {
+      "aliases": [
+        "tevhid",
+        "tevhit",
+        "Allah’ın birliği",
+        "Allah’ın tek olması",
+        "Allah’ın bir ve tek olması",
+        "Allah’ın bir oluşu",
+        "Allah birdir"
+      ],
+      "example": "Allah’ın birliği hangi ayette geçiyor?",
+      "label": "Allah’ın birliği"
+    },
+    "tevhid.denklik": {
+      "aliases": [
+        "Allah’ın eşi ve benzeri"
+      ],
+      "example": "Allah’ın birliği hangi ayette geçiyor?",
+      "label": "Allah’ın denginin olmaması"
+    },
+    "teyemmum": {
+      "aliases": [
+        "teyemmüm",
+        "teyemmüm etmek",
+        "teyemmüm almak",
+        "teyemmüm yapmak",
+        "teyemmümün şartları",
+        "teyemmümün yapılışı",
+        "teyemmüm ayeti",
+        "su yokken abdest",
+        "su bulunmadığında abdest",
+        "susuz abdest",
+        "su bulamamak",
+        "su olmadiginda teyemmum",
+        "su bulunmadiginda teyemmum"
+      ],
+      "example": "Teyemmüm hakkında hangi ayetler var?",
+      "label": "Teyemmüm"
+    },
+    "ticaret": {
+      "aliases": [
+        "ticaret",
+        "alışveriş",
+        "alışveriş yapmak",
+        "ticaret yapmak",
+        "ticaret ahlakı"
+      ],
+      "example": "Ticaret hakkında delil var mı?",
+      "label": "Ticarette dürüstlük"
+    },
+    "ticaret.alisveriste-riza": {
+      "aliases": [
+        "karşılıklı rıza",
+        "alışverişte rıza"
+      ],
+      "example": "Ticaret hakkında delil var mı?",
+      "label": "Ticarette karşılıklı rıza"
+    },
+    "ticaret.durust-satis": {
+      "aliases": [
+        "ticarette dürüstlük",
+        "alışverişte dürüstlük"
+      ],
+      "example": "Ticaret hakkında delil var mı?",
+      "label": "Alışverişte doğru söylemek"
+    },
+    "ticaret.haksiz-kazanc": {
+      "aliases": [
+        "haksız kazanç"
+      ],
+      "example": "Ticaret hakkında delil var mı?",
+      "label": "Haksız kazanç"
+    },
+    "yalan": {
+      "aliases": [
+        "yalan",
+        "yalan söylemek",
+        "yalan söz",
+        "yalancılık",
+        "yalan konuşmak",
+        "yalan söylemenin hükmü",
+        "yalan yere konuşmak"
+      ],
+      "example": "Yalan söylemek haram mı?",
+      "label": "Yalan"
+    },
+    "yardimlasma": {
+      "aliases": [
+        "yardımlaşma",
+        "yardımlaşmak",
+        "birbirine yardım etmek",
+        "başkalarına yardım etmek",
+        "ihtiyaç sahibine yardım etmek"
+      ],
+      "example": "Yardımlaşma hakkında delil var mı?",
+      "label": "Yardımlaşma"
+    },
+    "yardimlasma.iyilikte-yardim": {
+      "aliases": [
+        "iyilikte yardımlaşmak",
+        "iyilik ve takvada yardımlaşmak"
+      ],
+      "example": "Yardımlaşma hakkında delil var mı?",
+      "label": "İyilik ve takvada yardımlaşmak"
+    },
+    "yardimlasma.kardese-yardim": {
+      "aliases": [
+        "kardeşine yardım etmek"
+      ],
+      "example": "Yardımlaşma hakkında delil var mı?",
+      "label": "Kardeşine yardım etmek"
+    },
+    "yetim": {
+      "aliases": [
+        "yetim",
+        "yetimler",
+        "yetim hakkı",
+        "yetimlere iyilik",
+        "yetimleri korumak"
+      ],
+      "example": "Yetim malı yemek haram mı?",
+      "label": "Yetim hakkı"
+    },
+    "yetim.yetim-mali": {
+      "aliases": [
+        "yetim malı",
+        "yetim malı yemek",
+        "yetim hakkı yemek"
+      ],
+      "example": "Yetim malı yemek haram mı?",
+      "label": "Yetimin malını haksız yere yemek"
+    },
+    "yetim.yetimi-ezme": {
+      "aliases": [
+        "yetimi ezmek"
+      ],
+      "example": "Yetim malı yemek haram mı?",
+      "label": "Yetimi ezmek"
+    },
+    "yolculuk": {
+      "aliases": [
+        "yolculuk",
+        "seferilik",
+        "seferî olmak",
+        "yolculukta namaz ve oruç"
+      ],
+      "example": "Yolculukta namaz hangi ayette geçiyor?",
+      "label": "Yolculukta namaz ve oruç"
+    },
+    "yolculuk-duasi": {
+      "aliases": [
+        "yolculuk duası",
+        "yol duası",
+        "yola çıkma duası",
+        "seyahat duası",
+        "bineğe binme duası",
+        "araca binme duası",
+        "vasıtaya binme duası",
+        "subhanellezi sahhara lena haza"
+      ],
+      "example": "Yolculuk duası hangi ayetlerde geçiyor?",
+      "label": "Yolculuk duası"
+    },
+    "yolculuk.namazi-kisaltma": {
+      "aliases": [
+        "yolculukta namaz",
+        "seferde namaz",
+        "yolcu namazı",
+        "seferi namazı",
+        "namazı kısaltmak",
+        "yolculukta namazı kısaltmak",
+        "seferde namazı kısaltmak"
+      ],
+      "example": "Yolculukta namaz hangi ayette geçiyor?",
+      "label": "Yolculukta namazı kısaltmak"
+    },
+    "yoldan-engel-kaldirmak": {
+      "aliases": [
+        "yoldan engel kaldırmak",
+        "yoldan taş kaldırmak",
+        "yoldaki taşı kaldırmak",
+        "yoldan zararlı bir şeyi kaldırmak",
+        "yoldaki engeli kaldırmak",
+        "yoldan eziyet veren şeyi kaldırmak",
+        "yoldan insanlara zarar veren şeyleri kaldırmak",
+        "yoldan diken kaldırmak",
+        "yoldan engel kaldırmak sadakadır"
+      ],
+      "example": "Yoldan engel kaldırmak hakkında hadis var mı?",
+      "label": "Yoldan engel kaldırmak"
+    },
+    "yunus-duasi": {
+      "aliases": [
+        "Yunus duası",
+        "Yunus’un duası",
+        "Hz. Yunus’un duası",
+        "Yunus peygamberin duası",
+        "balığın karnındaki dua",
+        "balığın karnında yapılan dua",
+        "Yunus peygamberin balığın karnındaki duası",
+        "Zünnun duası",
+        "Zünnun’un duası"
+      ],
+      "example": "Hz. Yunus’un duası hangi ayette geçiyor?",
+      "label": "Hz. Yûnus’un duası"
+    },
+    "yunus-duasi.yunus-yakarisi": {
+      "aliases": [
+        "La ilahe illa ente sübhaneke",
+        "La ilahe illa ente sübhaneke inni küntü minezzalimin",
+        "senden başka ilah yoktur sen münezzehsin"
+      ],
+      "example": "Hz. Yunus’un duası hangi ayette geçiyor?",
+      "label": "Hz. Yûnus’un karanlıklar içindeki yakarışı"
+    },
+    "zan": {
+      "aliases": [
+        "zan",
+        "suizan",
+        "kötü zan",
+        "kötü zanda bulunmak",
+        "zanda bulunmak",
+        "suizanda bulunmak",
+        "suizan etmek",
+        "zan beslemek"
+      ],
+      "example": "Zan hakkında delil var mı?",
+      "label": "Zan"
+    },
+    "zekat": {
+      "aliases": [
+        "zekât",
+        "zekât vermek",
+        "zekât ödemek",
+        "zekâtı vermek",
+        "zekâtın farz oluşu",
+        "zekat vermenin",
+        "zekat vermem",
+        "zekat verme"
+      ],
+      "example": "Zekât farz mı?",
+      "label": "Zekât"
+    },
+    "zikir": {
+      "aliases": [
+        "zikir",
+        "zikretmek",
+        "zikir çekmek",
+        "Allah’ı anmak",
+        "Allah’ı zikretmek",
+        "Allah’ın zikri"
+      ],
+      "example": "Zikir hakkında hangi ayetler var?",
+      "label": "Allah’ı anmak"
+    },
+    "zikir.kalbin-huzuru": {
+      "aliases": [
+        "Allah’ı anarak huzur bulmak",
+        "kalplerin huzur bulması",
+        "kalplerin yatışması",
+        "kalpler ancak Allah’ı anmakla huzur bulur"
+      ],
+      "example": "Zikir hakkında hangi ayetler var?",
+      "label": "Kalplerin Allah’ı anmakla huzur bulması"
+    },
+    "zina": {
+      "aliases": [
+        "zina",
+        "zina etmek",
+        "zina yapmak",
+        "zinaya yaklaşmak",
+        "zina yasağı",
+        "zinaya yaklaşmayın"
+      ],
+      "example": "Zina haram mı?",
+      "label": "Zina"
+    },
+    "zorluk": {
+      "aliases": [
+        "zorluk",
+        "zorluk ve kolaylık",
+        "zorlukla beraber kolaylık",
+        "zorlukla birlikte kolaylık",
+        "her zorlukla beraber bir kolaylık",
+        "zorlukla beraber bir kolaylık",
+        "her zorlukla birlikte bir kolaylık",
+        "her güçlükle beraber bir kolaylık",
+        "her zorlukla beraber bir kolaylık vardır"
+      ],
+      "example": "Zorlukla beraber kolaylık var mı?",
+      "label": "Zorlukla beraber kolaylık"
+    }
+  }
+}

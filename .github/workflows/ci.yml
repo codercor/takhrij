@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      blind_summary_json:
+        description: "Optional post-commit blind evaluation summary JSON (digests/counts/hashed quote verdicts only; never private blind questions)"
+        required: false
+        type: string
 
 env:
   CARGO_TERM_COLOR: always
@@ -18,8 +24,9 @@ jobs:
         with:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
-      - name: Verify synced crate assets and license notices (zero drift)
+      - name: Verify synced crate assets, V2 question bundles, and license notices (zero drift)
         run: |
+          python3 scripts/build_question_data.py --check
           python3 scripts/sync_crate_assets.py
           git diff --exit-code crates/takhrij-core crates/takhrij-cli extension
       - name: Check formatting
@@ -28,12 +35,23 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Run unit & integration tests (incl. 6,236 Quran round-trip)
         run: cargo test --workspace
-      - name: Verify standalone crates.io package build (takhrij-core)
-        run: cargo package -p takhrij-core --allow-dirty
+      - name: Verify standalone crates.io package builds (takhrij-core & takhrij-cli without dev fixtures)
+        run: |
+          python3 scripts/check_crate_packages.py
+          python3 scripts/check_crate_packages.py --clean-cargo-home
       - name: Build release CLI & validate Open Mawdu'at Advisory DB
         run: |
           cargo build --release -p takhrij-cli
           ./target/release/takhrij advisory validate data/advisories
+      - name: Stage external post-commit blind evaluation summary (if provided)
+        if: inputs.blind_summary_json != ''
+        env:
+          BLIND_SUMMARY_JSON: ${{ inputs.blind_summary_json }}
+        run: |
+          printf '%s\n' "$BLIND_SUMMARY_JSON" > /tmp/takhrij-blind-summary.json
+          echo "TAKHRIJ_BLIND_SUMMARY=/tmp/takhrij-blind-summary.json" >> "$GITHUB_ENV"
+      - name: Verify production bundle & release traceability gate
+        run: python3 -B scripts/check_release_gate.py --binary ./target/release/takhrij
       - name: Validate SARIF 2.1.0 output
         run: |
           ./target/release/takhrij check --sarif --text "Sahih al-Bukhari 7842 and Quran 2:295" > /tmp/takhrij.sarif
@@ -57,6 +75,53 @@ jobs:
         run: |
           python3 bench/run_questions.py --min-hits 51 --details
           python3 bench/run_questions.py --dataset bench/questions-holdout.tr.jsonl --min-hits 26 --details
+      - name: Run strict V2 acceptance evaluator unit tests, dev fixture, Audit-1/2 regressions & native 35-claim pilot suites
+        run: |
+          python3 -m unittest discover -s bench -p 'test_acceptance.py'
+          cargo build --locked --release -p takhrij-cli --example acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset docs/antigravity/examples/cases.jsonl \
+            --binary ./target/release/examples/acceptance_fixture \
+            --report target/acceptance-dev.json
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/regresyon-24.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/regresyon-24-audit2.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/ifade-36.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/pilot-full-v26.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/pilot-native-54-v26.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/anlam-12-audit3.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/dogal-36-v26.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/yazim-36-audit3.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/anlam-pairs-v26.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/anlam4-12-audit4.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/check48-v26.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/eylem-v27.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
+          python3 bench/run_acceptance.py --suite development \
+            --dataset bench/borc-contrast-v27.jsonl \
+            --binary ./target/release/examples/acceptance_fixture
 
   msrv-check:
     name: Rust 1.85 MSRV Check
@@ -81,11 +146,12 @@ jobs:
           version: "v0.13.1"
       - name: Compile takhrij-wasm
         run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
-      - name: Verify WASM citations, questions and offline packaging
+      - name: Verify WASM citations, questions, offline packaging and headless browser check
         run: |
           cargo build --locked --release -p takhrij-cli
           node scripts/check_wasm.mjs ./target/release/takhrij
           python3 scripts/build_offline_ask.py
+          node scripts/check_offline_browser.mjs
       - name: Report WASM bundle size
         run: ls -lh web/pkg/takhrij_wasm_bg.wasm
 
@@ -102,16 +168,41 @@ jobs:
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}' \
             '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
             '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"takhrij_lookup_quran","arguments":{"surah":2,"ayah":255}}}' \
+            '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"takhrij_ask_v2","arguments":{"schema_version":2,"question":"البقرة ٢:١٨٣","input_locale":"ar","output_locale":"en","previous_topic":null}}}' \
             | docker run --rm -i --network=none takhrij:ci > /tmp/mcp_out.jsonl
           python3 -c '
           import json
           lines = [json.loads(l) for l in open("/tmp/mcp_out.jsonl") if l.strip()]
-          assert len(lines) == 3, f"expected 3 responses, got {len(lines)}"
+          assert len(lines) == 4, f"expected 4 responses, got {len(lines)}"
           assert lines[0]["result"]["protocolVersion"] == "2025-11-25"
           tools = {t["name"] for t in lines[1]["result"]["tools"]}
-          assert {"takhrij_verify", "takhrij_ask", "takhrij_verify_answer", "takhrij_lookup_quran", "takhrij_lookup_hadith", "takhrij_search_dua", "takhrij_get_advisory", "takhrij_stats"} <= tools
+          expected_tools = {
+              "takhrij_verify", "takhrij_ask", "takhrij_verify_answer",
+              "takhrij_ask_v2", "takhrij_verify_answer_v2",
+              "takhrij_lookup_quran", "takhrij_lookup_hadith",
+              "takhrij_search_dua", "takhrij_get_advisory", "takhrij_stats",
+          }
+          assert expected_tools <= tools and len(tools) == 10, f"unexpected tools: {tools}"
           payload = json.loads(lines[2]["result"]["content"][0]["text"])
           assert payload["verse"]["surah"] == 2 and payload["verse"]["ayah"] == 255
           assert "Tanzil" in payload["source"] and payload["verse"]["text_ar"]
-          print("Docker --network=none MCP smoke test OK")
+          v2_rep = json.loads(lines[3]["result"]["content"][0]["text"])
+          assert v2_rep["mode"] == "reference" and v2_rep["evidence"][0]["source_id"] == "quran:2:183"
+          # Verify positive & tampered takhrij_verify_answer_v2 inside --network=none container
+          req_v2 = {"schema_version": 2, "question": "البقرة ٢:١٨٣", "input_locale": "ar", "output_locale": "en", "previous_topic": None}
+          tampered_v2 = dict(v2_rep, answer=v2_rep["answer"] + "!")
+          import subprocess
+          wire2 = "\n".join(json.dumps({"jsonrpc": "2.0", **m}, ensure_ascii=False) for m in [
+              {"id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "ci", "version": "1.0"}}},
+              {"method": "notifications/initialized"},
+              {"id": 2, "method": "tools/call", "params": {"name": "takhrij_verify_answer_v2", "arguments": {"request": req_v2, "report": v2_rep}}},
+              {"id": 3, "method": "tools/call", "params": {"name": "takhrij_verify_answer_v2", "arguments": {"request": req_v2, "report": tampered_v2}}},
+          ]) + "\n"
+          p2 = subprocess.run(["docker", "run", "--rm", "-i", "--network=none", "takhrij:ci"], input=wire2, text=True, capture_output=True, check=True)
+          res2 = [json.loads(l) for l in p2.stdout.splitlines() if l.strip()]
+          ok_ver = json.loads(res2[1]["result"]["content"][0]["text"])
+          bad_ver = json.loads(res2[2]["result"]["content"][0]["text"])
+          assert ok_ver == {"verified": True, "code": "ok"}, ok_ver
+          assert bad_ver == {"verified": False, "code": "report_mismatch"}, bad_ver
+          print("Docker --network=none 10-tool MCP + V2 verify/tamper smoke test OK")
           '

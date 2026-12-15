@@ -94,3 +94,84 @@ fn wrapper_does_not_hide_other_claims_or_errors() {
     let hadith = engine.verify("قال الله تعالى: ﴿إنما الأعمال بالنيات وإنما لكل امرئ ما نوى﴾");
     assert_ne!(hadith.verdict, OverallVerdict::Verified);
 }
+
+#[test]
+fn audit5_arabic_neutral_source_label_and_intro_guard() {
+    use takhrij_core::questions::{AskRequestV2, Locale};
+
+    let engine = TakhrijEngine::global();
+    let seq_1220 = engine
+        .ask_v2(&AskRequestV2 {
+            schema_version: 2,
+            question: "hadith:muslim:seq:1220".to_string(),
+            input_locale: Locale::Tr,
+            output_locale: Locale::Ar,
+            previous_topic: None,
+        })
+        .unwrap();
+    let seq_1354 = engine
+        .ask_v2(&AskRequestV2 {
+            schema_version: 2,
+            question: "hadith:muslim:seq:1354".to_string(),
+            input_locale: Locale::Tr,
+            output_locale: Locale::Ar,
+            previous_topic: None,
+        })
+        .unwrap();
+    let ar_1220 = engine
+        .ask_v2(&AskRequestV2 {
+            schema_version: 2,
+            question: "hadith:muslim:arabic:1220".to_string(),
+            input_locale: Locale::Tr,
+            output_locale: Locale::Ar,
+            previous_topic: None,
+        })
+        .unwrap();
+
+    // 1. Neutral Arabic source label `المصدر:` after a verified hadith -> Verified
+    let ok_seq = format!(
+        "{}\nالمصدر: {}",
+        seq_1220.evidence[0].arabic, seq_1220.evidence[0].reference
+    );
+    let rep_ok = engine.verify(&ok_seq);
+    assert_eq!(rep_ok.verdict, OverallVerdict::Verified, "{rep_ok:?}");
+    assert!(
+        !rep_ok
+            .diagnostics
+            .iter()
+            .any(|d| d.code == DiagnosticCode::HadRefMismatch)
+    );
+
+    // 2. Neutral Arabic source label `المصدر:` with mismatched number/scheme -> Flagged (HAD-REF-MISMATCH)
+    let bad_seq = format!(
+        "{}\nالمصدر: {}",
+        seq_1220.evidence[0].arabic, seq_1354.evidence[0].reference
+    );
+    let rep_bad = engine.verify(&bad_seq);
+    assert_eq!(rep_bad.verdict, OverallVerdict::Flagged, "{rep_bad:?}");
+    assert!(
+        rep_bad
+            .diagnostics
+            .iter()
+            .any(|d| d.code == DiagnosticCode::HadRefMismatch),
+        "{rep_bad:?}"
+    );
+    let bad_cross = format!(
+        "{}\nالمصدر: {}",
+        seq_1220.evidence[0].arabic, ar_1220.evidence[0].reference
+    );
+    let rep_cross = engine.verify(&bad_cross);
+    assert_eq!(rep_cross.verdict, OverallVerdict::Flagged, "{rep_cross:?}");
+    assert!(
+        rep_cross
+            .diagnostics
+            .iter()
+            .any(|d| d.code == DiagnosticCode::HadRefMismatch),
+        "{rep_cross:?}"
+    );
+
+    // 3. Quran-only intro (`قال الله تعالى:`) still NEVER verifies a hadith!
+    let fake_intro = format!("قال الله تعالى: «{}»", seq_1354.evidence[0].arabic);
+    let rep_intro = engine.verify(&fake_intro);
+    assert_ne!(rep_intro.verdict, OverallVerdict::Verified, "{rep_intro:?}");
+}

@@ -12,8 +12,8 @@ use crate::types::{
     SurahMeta, WordDiff,
 };
 
-const QURAN_TSV_ZLIB: &[u8] = include_bytes!("../assets/quran.tsv.zlib");
-const SAHIH_HADITH_ZLIB: &[u8] = include_bytes!("../assets/sahih_hadith.tsv.zlib");
+pub(crate) const QURAN_TSV_ZLIB: &[u8] = include_bytes!("../assets/quran.tsv.zlib");
+pub(crate) const SAHIH_HADITH_ZLIB: &[u8] = include_bytes!("../assets/sahih_hadith.tsv.zlib");
 const SURAH_META_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/surah_meta.json"));
 const CORE_DUAS_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/core_duas.json"));
 const COLLECTIONS_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/hadith_collections.json"));
@@ -1108,6 +1108,17 @@ impl Corpus {
         raw_arabic: &str,
         bound_hadith: Option<(&str, &str)>,
     ) -> Option<HadithMatch> {
+        self.find_exact_arabic_hadith_with_scheme(
+            raw_arabic,
+            bound_hadith.map(|(c, n)| (c, n, None)),
+        )
+    }
+
+    pub fn find_exact_arabic_hadith_with_scheme(
+        &self,
+        raw_arabic: &str,
+        bound_hadith: Option<(&str, &str, Option<HadithNumberScheme>)>,
+    ) -> Option<HadithMatch> {
         let norm = normalize_arabic(raw_arabic);
         let qwords: Vec<&str> = norm.split_whitespace().collect();
         if qwords.len() < 3 || looks_like_pure_isnad_or_blessing(&qwords) {
@@ -1172,14 +1183,21 @@ impl Corpus {
         }
 
         let matches_bound = |hidx: usize| -> bool {
-            let Some((bcoll, bnum)) = bound_hadith else {
+            let Some((bcoll, bnum, bscheme)) = bound_hadith else {
                 return false;
             };
             let h = &self.hadiths[hidx];
             if h.collection != bcoll {
                 return false;
             }
-            hadith_matches_number(h, bnum)
+            let exact_ar_exists = self
+                .hadith_arabic_lookup
+                .get(&(bcoll.to_string(), bnum.trim().to_string()))
+                .is_some_and(|ids| {
+                    ids.iter()
+                        .any(|&i| self.hadiths[i].arabic_number == bnum.trim())
+                });
+            hadith_matches_scheme_number(h, bnum, bscheme, exact_ar_exists)
         };
 
         // Deterministic ranking: bound citation > no omitted context > collection priority > hidx
@@ -1522,6 +1540,37 @@ pub fn hadith_matches_number(h: &SahihHadith, query_num: &str) -> bool {
         }
     }
     false
+}
+
+/// Scheme-aware hadith citation matcher shared across citation verification and V2 references.
+/// When an explicit numbering scheme (`Sequential` vs `Arabic`) is given, never silently cross schemes;
+/// and when an explicit `Arabic` integer matches an exact integer record (e.g. Muslim `48`), never
+/// match its fractional sub-variants (`48.02`, `48.03`).
+pub fn hadith_matches_scheme_number(
+    h: &SahihHadith,
+    query_num: &str,
+    scheme: Option<HadithNumberScheme>,
+    exact_arabic_exists: bool,
+) -> bool {
+    let q = query_num.trim();
+    match scheme {
+        Some(HadithNumberScheme::Sequential) => h.hadith_number == q,
+        Some(HadithNumberScheme::Arabic) => {
+            if h.arabic_number.is_empty() {
+                return false;
+            }
+            if h.arabic_number == q {
+                return true;
+            }
+            if !exact_arabic_exists && !q.contains('.') {
+                if let Some((stem, _)) = h.arabic_number.split_once('.') {
+                    return stem == q;
+                }
+            }
+            false
+        }
+        None | Some(HadithNumberScheme::Default) => hadith_matches_number(h, q),
+    }
 }
 
 pub fn collection_label_en(coll_id: &str) -> &str {

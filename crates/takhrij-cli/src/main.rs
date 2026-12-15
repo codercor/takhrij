@@ -1,5 +1,6 @@
 mod mcp;
 mod render;
+mod v2_cmd;
 
 use clap::{Parser, Subcommand};
 use std::collections::HashSet;
@@ -89,6 +90,21 @@ enum Commands {
         /// Read the answer JSON from a file
         #[arg(short, long, value_name = "PATH")]
         file: Option<PathBuf>,
+    },
+    /// Answer a V2 multilingual (TR/EN/AR) request JSON (or `-` for stdin) from offline sources
+    AskV2 {
+        /// Path to AskRequestV2 JSON file, or `-` to read from stdin (max 256 KiB)
+        #[arg(long, value_name = "PATH|-")]
+        request: String,
+    },
+    /// Replay and cryptographically verify a V2 answer report against its original request
+    VerifyAnswerV2 {
+        /// Path to AskRequestV2 JSON file, or `-` to read from stdin (max 256 KiB)
+        #[arg(long, value_name = "PATH|-")]
+        request: String,
+        /// Path to AnswerReportV2 JSON file, or `-` to read from stdin (max 8 MiB)
+        #[arg(short, long, value_name = "PATH|-")]
+        file: String,
     },
     /// Look up a verbatim Tanzil Quran verse (`2:255`) or classical Arabic Hadith (`bukhari:6306`, `muslim:2699`, `muslim:seq:6853`, `nawawi40:1`)
     Lookup {
@@ -291,6 +307,10 @@ fn main() -> ExitCode {
             );
             println!("{}", serde_json::json!({ "valid": valid }));
             ExitCode::from(u8::from(!valid))
+        }
+        Commands::AskV2 { request } => v2_cmd::run_ask_v2(TakhrijEngine::global(), &request),
+        Commands::VerifyAnswerV2 { request, file } => {
+            v2_cmd::run_verify_answer_v2(TakhrijEngine::global(), &request, &file)
         }
         Commands::Ask { query, json } => {
             let engine = TakhrijEngine::global();

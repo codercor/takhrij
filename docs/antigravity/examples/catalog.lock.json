@@ -1,0 +1,2491 @@
+{
+  "lock_version": 1,
+  "base_commit": "056f76d89a15dcfff98981951eb3dcc52a9e876b",
+  "path": "crates/takhrij-core/assets/facts.tr.json",
+  "file_sha256": "c45bebbfd58f33dcead605dd55acc0f5b0b3eb590e4a8935f84329e0bd82cdf9",
+  "statistics": {
+    "topics": 98,
+    "scopes": 76,
+    "aliases": 1009,
+    "claims": 192,
+    "distinct_sources": 152
+  },
+  "pilot_topics": [
+    "giybet",
+    "iftira",
+    "oruc",
+    "namaz",
+    "zekat",
+    "faiz",
+    "sadaka",
+    "anne-baba",
+    "sabir",
+    "kardeslik",
+    "borc",
+    "niyet"
+  ],
+  "claims": [
+    {
+      "topic_id": "giybet",
+      "legacy_index": 0,
+      "claim_id": "giybet.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:49:12",
+      "legacy_fact_sha256": "851e0e44f3c2c064d1cdde42b0b7eb8461c7ef9e452c1cdbb0a8e15be4b7adae",
+      "legacy_text_sha256": "1bb41e94cda5a690a5fd8810a68ca537a115958f6b6e3b27deb18df839ea2588",
+      "legacy_anchor_sha256": "6a37e3f2a460548a1330b3d8cb44302b9afcbcf139fa525980666a8210656c71"
+    },
+    {
+      "topic_id": "giybet",
+      "legacy_index": 1,
+      "claim_id": "giybet.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:muslim:arabic:2589",
+      "legacy_fact_sha256": "e33789d1b80f690cc3b4abe766d4888c4220f7fa5a5954e7fbe9d2490112d47a",
+      "legacy_text_sha256": "b47f1db20c87dc58954822e7c132af610c2ea7382045a2306fb2ddb33680ab63",
+      "legacy_anchor_sha256": "ebbfeab4ed34f938651ad62041dd431bbd379d13c624446410649022f77499f5"
+    },
+    {
+      "topic_id": "oruc",
+      "legacy_index": 0,
+      "claim_id": "oruc.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:183",
+      "legacy_fact_sha256": "5e37e81ab6e1c1ee269c82c80b50089ebb048343ce2e91503e95e6f2b169462a",
+      "legacy_text_sha256": "19d0c24bebdb117207ae7a14f8cc1483213380dc3b1142cbffe1cc5d9722be15",
+      "legacy_anchor_sha256": "34b25d9375991daa58654f2ffae9f71b1759dd9a778e4d31df5b8a007ce1d8ae"
+    },
+    {
+      "topic_id": "oruc",
+      "legacy_index": 1,
+      "claim_id": "oruc.purpose.01",
+      "kind": "purpose",
+      "source_id": "quran:2:183",
+      "legacy_fact_sha256": "4448d381100abd9a20fc28d7e608d0c54aac8f40a00ab9ad86f537c5d4b943dd",
+      "legacy_text_sha256": "49fbfbcbba75f3b11590211365fe4699864cdbb71a86d086d144a2af270adef0",
+      "legacy_anchor_sha256": "621f1299a460d9ee235900ff5ede7bc76b26da36ab6ca2939da9d0fcc90344c6"
+    },
+    {
+      "topic_id": "oruc",
+      "legacy_index": 2,
+      "claim_id": "oruc.duty.02",
+      "kind": "duty",
+      "source_id": "quran:2:185",
+      "legacy_fact_sha256": "b6b66c0ef13b11afcf02ee37ad6a2910ca0de8b77c174a96b2c9804cd39921a9",
+      "legacy_text_sha256": "ae81dc3f0b765f9cbb9a8eebc7d0da29d8a19a9e38fc176661917afedc22c584",
+      "legacy_anchor_sha256": "528d7a80a1da6f88308682248e0d3853113ca46ca25041702c600d90458fe5ec"
+    },
+    {
+      "topic_id": "oruc",
+      "legacy_index": 3,
+      "claim_id": "oruc.exception.01",
+      "kind": "exception",
+      "source_id": "quran:2:185",
+      "legacy_fact_sha256": "4512a1b5e3a972328350e61beba7594922fd994b4085e2eb194f25d311821c3b",
+      "legacy_text_sha256": "fa041cc445da53d6c75c13b08756e77cccc31e7c82355d88832558c7d71ae908",
+      "legacy_anchor_sha256": "4a12f1b73f1b8876ab34ba4ce5429a5c033f645e999bc08a9b26ecd62b5eaa51"
+    },
+    {
+      "topic_id": "oruc",
+      "legacy_index": 4,
+      "claim_id": "oruc.duty.03",
+      "kind": "duty",
+      "source_id": "hadith:bukhari:seq:1891",
+      "legacy_fact_sha256": "650c86448b9c23148b76a461407d815b14f6c6faf0181ee73a3f6d42252b8aab",
+      "legacy_text_sha256": "7b4e3ca9d148598817b7ddcedbb3191d686b0aff1825f22c20b895b6083ee2fb",
+      "legacy_anchor_sha256": "eab70bf95f0e36f0100057d18639fe999281239527e7832e352c03c38729a516"
+    },
+    {
+      "topic_id": "niyet",
+      "legacy_index": 0,
+      "claim_id": "niyet.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:1",
+      "legacy_fact_sha256": "9a14754a24c82c19029ae45e4ed3f8f6236b578c266ff75a21ff96c06342ff06",
+      "legacy_text_sha256": "de2a9531c4af1efaeebdebf8c950632ed507cd6bb4d490e4ea3c25410fd17d71",
+      "legacy_anchor_sha256": "ed68008245a2a2c0999d1c5cbe4f644f16c0a9d60c4873e87a1e2481b7fa0e53"
+    },
+    {
+      "topic_id": "namaz",
+      "legacy_index": 0,
+      "claim_id": "namaz.duty.01",
+      "kind": "duty",
+      "source_id": "quran:4:103",
+      "legacy_fact_sha256": "5e2d35b3b75c6822c4922badc4d459e4fc59ce22b434f59f1d023e2627af770e",
+      "legacy_text_sha256": "a209e8fd4d37a3305f3e959a988218d7f0111755f11be5f401e008d200e7f0f5",
+      "legacy_anchor_sha256": "3b98985ea0ab4813683bb064a2a5d06b718cf774ce6ef2a7995161feb59be05d"
+    },
+    {
+      "topic_id": "namaz",
+      "legacy_index": 1,
+      "claim_id": "namaz.duty.02",
+      "kind": "duty",
+      "source_id": "quran:2:43",
+      "legacy_fact_sha256": "aba28d95b94b93ebddebd76c3a47935f96b8115c23e7b74a4d812eb5c47728d7",
+      "legacy_text_sha256": "754694828b779d08d9543ccdce3d9911e1cdf284cec3e15954c33222059ea950",
+      "legacy_anchor_sha256": "ad45d79fdd6e68f965ecab63d842652a74431961e58c01e7f7a0ec14bb86298f"
+    },
+    {
+      "topic_id": "namaz",
+      "legacy_index": 2,
+      "claim_id": "namaz.advice.01",
+      "kind": "advice",
+      "source_id": "quran:2:153",
+      "legacy_fact_sha256": "d18800f1d3603df9401f5e3dd4157f2dcdb14479cfde5697f9bf97b40a84aa9b",
+      "legacy_text_sha256": "f404fcd8eafefca772ff5d24119689bd5473d84d096f03cf53100dfa30efc3c1",
+      "legacy_anchor_sha256": "c27f536cf8c851c0be36676e59f1d36bed0b72d713f6200fd1e0881d1dc76952"
+    },
+    {
+      "topic_id": "namaz",
+      "legacy_index": 3,
+      "claim_id": "namaz.duty.03",
+      "kind": "duty",
+      "source_id": "hadith:bukhari:seq:1891",
+      "legacy_fact_sha256": "23e39c9f3a1c12642f738097ebbf58acce0b6ad44b68b7e40d0b453c74a68de3",
+      "legacy_text_sha256": "73434415746e8712839f7df6935bf67ea082c6b1a2ec938415667f4f63572bb1",
+      "legacy_anchor_sha256": "07553044e20079d9ec80e2592fffe0cf15daae13e04842783b5a098fe4ff6e95"
+    },
+    {
+      "topic_id": "zekat",
+      "legacy_index": 0,
+      "claim_id": "zekat.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:43",
+      "legacy_fact_sha256": "69e8893e975f6b73a4896c869c4eaf04793c8bd33fa89b36edca5cc02d48cbb4",
+      "legacy_text_sha256": "5cfa125f57ca42b52417ae6051d524dd4df722d0091afdafaf484a1bc99439d3",
+      "legacy_anchor_sha256": "dea4c5422fe233872a0715335fab74401f8d9408379f1271fd24e36b5cdd1273"
+    },
+    {
+      "topic_id": "zekat",
+      "legacy_index": 1,
+      "claim_id": "zekat.duty.02",
+      "kind": "duty",
+      "source_id": "hadith:bukhari:seq:1458",
+      "legacy_fact_sha256": "da068075bee7665544003873f25ab2611f560066c7ac9478763c6c90da22431e",
+      "legacy_text_sha256": "85fcd4cb278108f72eb195c164e7bdd43f92bcda6702fdcb682644379ce79ee2",
+      "legacy_anchor_sha256": "a86088c692736daf1136b2c7d1791cf6cd0dd3bf0542416a43955c7e66efc8a3"
+    },
+    {
+      "topic_id": "faiz",
+      "legacy_index": 0,
+      "claim_id": "faiz.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:275",
+      "legacy_fact_sha256": "a549bd6339c1a4a2bb338fdc66804712c2a5da661c432f5472f1b680b0a237c7",
+      "legacy_text_sha256": "12a0c447f176df75f6797fd59368e21c317e2372bb001a3552e190a8b532be85",
+      "legacy_anchor_sha256": "b92c2c67db1a4f69a800e9785c88bfb389dcae6918466ec2400d5d15dc604816"
+    },
+    {
+      "topic_id": "faiz",
+      "legacy_index": 1,
+      "claim_id": "faiz.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "quran:2:278",
+      "legacy_fact_sha256": "6b4c64786bbb535b8c13389e2598d853e54eca80cb63c032679785cb537907ff",
+      "legacy_text_sha256": "a2eacd3d748cf90914b8e1807fff7163c20fd33af03b378c2c823fda281834ef",
+      "legacy_anchor_sha256": "8541dbc2d6d1b631761e141bd530f5518da1fc15a86868155aeddb114e9b2f6f"
+    },
+    {
+      "topic_id": "icki-kumar",
+      "legacy_index": 0,
+      "claim_id": "icki-kumar.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:5:90",
+      "legacy_fact_sha256": "844f4d90784d8f2d5d1fe1a3c1e507950e38864f4711b7e213b38e4a1e04ba69",
+      "legacy_text_sha256": "fad6ee78f2310ecf5662f31e66cad7647cc105ae212b925cb86a33cdb02938a7",
+      "legacy_anchor_sha256": "6781da75cccbbb69180461fb533d00109f99871231d18f50f68d7a1ccd6295ec"
+    },
+    {
+      "topic_id": "icki-kumar",
+      "legacy_index": 1,
+      "claim_id": "icki-kumar.description.01",
+      "kind": "description",
+      "source_id": "quran:5:91",
+      "legacy_fact_sha256": "10fcf9bc8fe03274a34d4762dec9acfaa7a27bc3d57c7fcd1cc80f81c27ef78a",
+      "legacy_text_sha256": "4d53bf27fe6da72f762e05369e5da7914df1bcbe78241b23291e38dae1f03a30",
+      "legacy_anchor_sha256": "7081d79fd8f42c2416f04462edf3149730d822fe19d050cae10cfe7f8c5bf76a"
+    },
+    {
+      "topic_id": "anne-baba",
+      "legacy_index": 0,
+      "claim_id": "anne-baba.duty.01",
+      "kind": "duty",
+      "source_id": "quran:17:23",
+      "legacy_fact_sha256": "ddd5c9a5806c78e4cea34cb15d1b5cf03d7de87b4f582985d01c7543dba20ce7",
+      "legacy_text_sha256": "da12edb65fdb5eb4a3d4dc080fcdd4e20065e261889c0420c289245321962100",
+      "legacy_anchor_sha256": "6ec54f883bfa17192cb4681d0238c52dd3dce49e4f20520af288ecd84f5f1cc1"
+    },
+    {
+      "topic_id": "anne-baba",
+      "legacy_index": 1,
+      "claim_id": "anne-baba.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:17:23",
+      "legacy_fact_sha256": "81eb4f3918c19d703b43e65af90c9987edf48d28e691eb2f843161b5294051eb",
+      "legacy_text_sha256": "f4ca030297d14d9269c634664e1fa253bac68cafa4794a521b4a43862034c478",
+      "legacy_anchor_sha256": "aaf6e2d48becaa50d91365d1a0456d9712e529666727da302854608bfcf3bc21"
+    },
+    {
+      "topic_id": "anne-baba",
+      "legacy_index": 2,
+      "claim_id": "anne-baba.advice.01",
+      "kind": "advice",
+      "source_id": "quran:17:23",
+      "legacy_fact_sha256": "fbcbd58aac975642261ece6a3a5dd1de93c91a3a111c68554b39d2d6829332ce",
+      "legacy_text_sha256": "4f6f874574be68d7eaabbdf214aec7da21b28f85bed1c2891d24112118180147",
+      "legacy_anchor_sha256": "00618fce57c95a43d3432ce0a21f4d91c96f2e8cd70e9bed204b37d342da9fd5"
+    },
+    {
+      "topic_id": "anne-baba",
+      "legacy_index": 3,
+      "claim_id": "anne-baba.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:17:24",
+      "legacy_fact_sha256": "f0e8c03c6fdfb0f7179048504661b695350ece331e5be3f5a4f1f4d7a0c977a7",
+      "legacy_text_sha256": "b1ed31007162b4a7a372a0176c1c6ca2c7ea19e5002224d8813f9f955fa57414",
+      "legacy_anchor_sha256": "a8fa3903bf542693d2b02343ffc7084596e1d6246a0960a86b5a101e5affde72"
+    },
+    {
+      "topic_id": "anne-baba",
+      "legacy_index": 4,
+      "claim_id": "anne-baba.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:5971",
+      "legacy_fact_sha256": "e4bd83a42443fa27923b59d897b51ce9bc6b8b80132346dc2fce83a1ba371a96",
+      "legacy_text_sha256": "a343666cde12a0a8dcb9e466db7cfd9a5e24869867c4ab0253c654ed3f4bcc01",
+      "legacy_anchor_sha256": "bcfc763db15ee4ae950ee36672a6f23f986911b56b5c6b9bfc9d9e57b750ad3a"
+    },
+    {
+      "topic_id": "sabir",
+      "legacy_index": 0,
+      "claim_id": "sabir.advice.01",
+      "kind": "advice",
+      "source_id": "quran:2:153",
+      "legacy_fact_sha256": "d18800f1d3603df9401f5e3dd4157f2dcdb14479cfde5697f9bf97b40a84aa9b",
+      "legacy_text_sha256": "f404fcd8eafefca772ff5d24119689bd5473d84d096f03cf53100dfa30efc3c1",
+      "legacy_anchor_sha256": "c27f536cf8c851c0be36676e59f1d36bed0b72d713f6200fd1e0881d1dc76952"
+    },
+    {
+      "topic_id": "sabir",
+      "legacy_index": 1,
+      "claim_id": "sabir.description.01",
+      "kind": "description",
+      "source_id": "quran:2:153",
+      "legacy_fact_sha256": "3962f9bae34add317ac9353b9cd16490c04ae07692e4c09878af415f49e8d31e",
+      "legacy_text_sha256": "787e6394d6362530256d8cb800affdda7aee38b6a41a0d6b0cb09b119e57eae3",
+      "legacy_anchor_sha256": "1b9715b2d94812238849512e3bf63382acf606fcfafc328083b09f2575aa917d"
+    },
+    {
+      "topic_id": "sabir",
+      "legacy_index": 2,
+      "claim_id": "sabir.description.02",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:223",
+      "legacy_fact_sha256": "08be8a8d4cd0ed7304e35ba7d4e28eb0745882c82900e98c8758cd0940f025ef",
+      "legacy_text_sha256": "5174c280dd4f2eb106696273837b822660909eb69593d3413edce9240bd4aee7",
+      "legacy_anchor_sha256": "786db33814406fdb82c7031eadb8b49a51b154192cd630ad453b17afabce0377"
+    },
+    {
+      "topic_id": "dua",
+      "legacy_index": 0,
+      "claim_id": "dua.description.01",
+      "kind": "description",
+      "source_id": "quran:2:186",
+      "legacy_fact_sha256": "7109180dd69cf93db4033377dd121b04f2078b696956cdd5ae5610766e748ea8",
+      "legacy_text_sha256": "be8cd5b6fa77c86756a853314be356989f0f74ce0923c0c29ef4ec3bd2e85701",
+      "legacy_anchor_sha256": "d9ea9c212f083ec903ff29a448a6f2e2857fe7db0608eb071bf9a65a95c856d0"
+    },
+    {
+      "topic_id": "dua",
+      "legacy_index": 1,
+      "claim_id": "dua.advice.01",
+      "kind": "advice",
+      "source_id": "quran:7:55",
+      "legacy_fact_sha256": "c29534d9033403dc50a6b79f01c63f871dbf97364b8543a57ffac0c5d0168426",
+      "legacy_text_sha256": "d898ee351183f39a21c2c4bb2da624119680661b8bda83db027032fcf1bf6d10",
+      "legacy_anchor_sha256": "a7a100206b3b8a3ddc69d7cdc1b159b14bf4252baac3011001baefcdbd2647b0"
+    },
+    {
+      "topic_id": "dua",
+      "legacy_index": 2,
+      "claim_id": "dua.advice.02",
+      "kind": "advice",
+      "source_id": "quran:7:56",
+      "legacy_fact_sha256": "911bea79a67fde1550693e844645e3a7ff1d9fee5970e0674fc6ad5b170367bb",
+      "legacy_text_sha256": "2acd4652d1d6a99586e5a81571a4dc1b827530d2a9f42256cbf7a0f3344117f9",
+      "legacy_anchor_sha256": "3a960949efa7f637f9c97d764c516ce62d7cc8d743efd9579d9e982020f9845b"
+    },
+    {
+      "topic_id": "adalet",
+      "legacy_index": 0,
+      "claim_id": "adalet.duty.01",
+      "kind": "duty",
+      "source_id": "quran:4:58",
+      "legacy_fact_sha256": "e055ed65a06cc544d92dd459f98ee2a6ec96930b65765d53eb52042cb38674cf",
+      "legacy_text_sha256": "2d47ee3749810f316927a32ca87144aa4685213502c9e7ecebdc34c34c31a49d",
+      "legacy_anchor_sha256": "20fe709bcb9ddc3135d28bcf062206b896aebcc01d9818a475d4a769464435e3"
+    },
+    {
+      "topic_id": "adalet",
+      "legacy_index": 1,
+      "claim_id": "adalet.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:5:8",
+      "legacy_fact_sha256": "b6dbefa6606f684cdfbfc31c2e7e3a0c33e23ccd83b863316e0613551f38c83c",
+      "legacy_text_sha256": "53249f339987b8a449b91ddc526efadb0583c63379ee0ffae32ecc92b9197e82",
+      "legacy_anchor_sha256": "ecf4032ad8f1f090eeaabd5e8363f059ef3217f98c8ac97690fb1297f07ff8c8"
+    },
+    {
+      "topic_id": "rahmet",
+      "legacy_index": 0,
+      "claim_id": "rahmet.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:39:53",
+      "legacy_fact_sha256": "e7a9832c87b6eeacc779c978ebc47c3cb86b7f3ab9f623359c587e39889e68f5",
+      "legacy_text_sha256": "5af0e45518a9a3fa55e2c540dbfffee850be1b6f123757de1e5ba5cfc163422a",
+      "legacy_anchor_sha256": "c2ca3a002dbdf6535d1b0c9b27c1e88b8ecac51fe7c8c7b82d59cb0f06856fee"
+    },
+    {
+      "topic_id": "zorluk",
+      "legacy_index": 0,
+      "claim_id": "zorluk.description.01",
+      "kind": "description",
+      "source_id": "quran:94:5",
+      "legacy_fact_sha256": "7120c4f28b55174cfc96d8bc0371c1b3bf009829621b82e4fe9e1ef163f9f918",
+      "legacy_text_sha256": "363004daee0e6fb7e14af0745edeb00654edd57e49bb5ca015741de12584e0d4",
+      "legacy_anchor_sha256": "0a620b9be630daed74b68310b450f910de55d5ca4f704017d44f02e6f39be335"
+    },
+    {
+      "topic_id": "zorluk",
+      "legacy_index": 1,
+      "claim_id": "zorluk.description.02",
+      "kind": "description",
+      "source_id": "quran:94:6",
+      "legacy_fact_sha256": "39df74f84adc725f8fd8cb88ac3302f611bdb3199993d59b493d6eac329f420f",
+      "legacy_text_sha256": "b3f2293150b9c1a6bad0e4632b5a2d7fdc2141c7a6cdbac2a7de252c285115c4",
+      "legacy_anchor_sha256": "6df11a02eb89fefa8cdbb6abc7da521df1d54480f79a2a5bfe55fd150a52f717"
+    },
+    {
+      "topic_id": "musa-duasi",
+      "legacy_index": 0,
+      "claim_id": "musa-duasi.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:20:25",
+      "legacy_fact_sha256": "01d3a4e84fefce49e6b6bdd041849a60c20631ec80bf2af5b984070855270ee3",
+      "legacy_text_sha256": "1c70f91bb418910d64c0d8cd8583c4eb1ba8bdca5287d3a1ab71a8e352809971",
+      "legacy_anchor_sha256": "4de887ba387e9fa5a8cf57680e8deb9163afbcd9b58527ec3ec7f26f803a59cb"
+    },
+    {
+      "topic_id": "musa-duasi",
+      "legacy_index": 1,
+      "claim_id": "musa-duasi.prayer.02",
+      "kind": "prayer",
+      "source_id": "quran:20:26",
+      "legacy_fact_sha256": "a9dec4c8a357716d5c2455c4da65d7bd6cd8500e20dcb406fb4c76080fe870ad",
+      "legacy_text_sha256": "162641ca9847683c4ab5e1b03b7864b38e03a46a2c6a5f0eaac7354f83a08656",
+      "legacy_anchor_sha256": "f31346dc928898c299e84eeea534705ec4f5805e55f578db13dcf306a8e1e43c"
+    },
+    {
+      "topic_id": "musa-duasi",
+      "legacy_index": 2,
+      "claim_id": "musa-duasi.prayer.03",
+      "kind": "prayer",
+      "source_id": "quran:20:27",
+      "legacy_fact_sha256": "f746bf356f4d1af60fba1528fd78257e68e13fc866686ca3a5727d85fe478238",
+      "legacy_text_sha256": "31e8b3ba6a02ae21d7f8409d56a3d811fb6fa28b74dee4dd1de54fd7d389fd44",
+      "legacy_anchor_sha256": "adb88a2397d0d3ca6bf932a8cc95072d7dd45a073c4f7c89154bf268f3a05c15"
+    },
+    {
+      "topic_id": "musa-duasi",
+      "legacy_index": 3,
+      "claim_id": "musa-duasi.prayer.04",
+      "kind": "prayer",
+      "source_id": "quran:20:28",
+      "legacy_fact_sha256": "be8ffd700da0ce68794e78eb13e2694b01f8f1fb55913a2c8984caf6925565ff",
+      "legacy_text_sha256": "4f84fa56a2ceb90dbb1fe9e7a31604acbce273a2a61c435d6dea29c4d35c6dea",
+      "legacy_anchor_sha256": "eafe6ffa0cbb37d2607450d20b7b17edf2b468d2d0baa31edfe8bf2ac6e0f4e9"
+    },
+    {
+      "topic_id": "ayetel-kursi",
+      "legacy_index": 0,
+      "claim_id": "ayetel-kursi.location.01",
+      "kind": "location",
+      "source_id": "quran:2:255",
+      "legacy_fact_sha256": "e8941ebd92a49824bc1b86deb289fdf3e78c3149d4a58c91f40e09cb1989a80e",
+      "legacy_text_sha256": "4d7f6f8d712bb9d7843ec1104cc636fb360f6f6476d54b8dbe5f9c0927da995d",
+      "legacy_anchor_sha256": "b595caecf03534d5c11cdb23f974b598d81f7422c1ce55a33957e3bd7db5d6a8"
+    },
+    {
+      "topic_id": "kardeslik",
+      "legacy_index": 0,
+      "claim_id": "kardeslik.description.01",
+      "kind": "description",
+      "source_id": "quran:49:10",
+      "legacy_fact_sha256": "8c2be77c390cbc0bcdc161d23f78903a7aebf0151b6b8ea47854adcd0cd10a92",
+      "legacy_text_sha256": "a954153f3969af75a02e81e06f88dc00d5cc0a368281094387dda21ed02d805c",
+      "legacy_anchor_sha256": "67b85086b211793362e82c833da6d331451fa44d899e23d9d1e5cacf9b24e893"
+    },
+    {
+      "topic_id": "kardeslik",
+      "legacy_index": 1,
+      "claim_id": "kardeslik.duty.01",
+      "kind": "duty",
+      "source_id": "quran:49:10",
+      "legacy_fact_sha256": "3f0595764fa4d2c4fb168433adb7c3d566e2e82da61756ef3b51965f0595f8b5",
+      "legacy_text_sha256": "5a27bfb96319c012602c28a0f92a8b2e12b66ad280a88c473a6ffefcfbee8088",
+      "legacy_anchor_sha256": "94a0814f9b6fb6a27103b44f4b003246b06d5940cd81f02c48055ae5369deb91"
+    },
+    {
+      "topic_id": "kardeslik",
+      "legacy_index": 2,
+      "claim_id": "kardeslik.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:13",
+      "legacy_fact_sha256": "00048354c042e28b561846e55e5d32299e7ba2867baa2054858096636e0684af",
+      "legacy_text_sha256": "cc49083481d3cac606c11c0dde123249d1552f0bc594fa1360036e5dcf2cb4fc",
+      "legacy_anchor_sha256": "d730052a1a5abeb0dd6d37099b900b2889b135b235f751c19cc4973720eb592d"
+    },
+    {
+      "topic_id": "kuran-ogrenmek",
+      "legacy_index": 0,
+      "claim_id": "kuran-ogrenmek.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:5027",
+      "legacy_fact_sha256": "e44f9ea7617fb4057c0b9ceab474d2db477bd0efa5feb4f2236f2d0ecf0fd3af",
+      "legacy_text_sha256": "25d406961cb590ea23f6830b49af7b23292ce30be2e49510538b8ab4b42478d2",
+      "legacy_anchor_sha256": "5fdaacef3f458ef1737426918ac113e065c01e2148bdd1dc0de6dbbe02810d6d"
+    },
+    {
+      "topic_id": "komsu",
+      "legacy_index": 0,
+      "claim_id": "komsu.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "hadith:bukhari:seq:6018",
+      "legacy_fact_sha256": "64af97cac033787217130a22ef16df3e2f6d2e8f67d9ef435e6e848c1f9b97db",
+      "legacy_text_sha256": "63c2dfafae9c0681098f729ea9a93a2ffd6a8d366d1802c35b12bb60ddbe8e77",
+      "legacy_anchor_sha256": "20c08aaba8a225cacfbee69a95d6596a05aad84f2c54cec8b24efe38b6508b97"
+    },
+    {
+      "topic_id": "komsu",
+      "legacy_index": 1,
+      "claim_id": "komsu.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6018",
+      "legacy_fact_sha256": "3123cbd2014f32c4a1d3a56146813637438e87ada6dc9a1054323918257c9c63",
+      "legacy_text_sha256": "95b4b910e10de7cf67f29dda45d3dba15707da59ed7722c7d3e629bb494f7611",
+      "legacy_anchor_sha256": "594f507b42405ef6a5bb6f193b418d2ffbe8c07dc91815bfa9bc13aa047f7d8e"
+    },
+    {
+      "topic_id": "komsu",
+      "legacy_index": 2,
+      "claim_id": "komsu.advice.02",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6018",
+      "legacy_fact_sha256": "3d6c124a41fa8203176c06bd04e93f62da316077dd66fa6850da475a84cf2fa7",
+      "legacy_text_sha256": "b7c5a2cfafde2dd29afed4f45529f12f39b852206cc72bf5001fdc1398aea02d",
+      "legacy_anchor_sha256": "f441ad315c9ddd1fcdbc7f6f2e7dd2673ac03f792ff3e705de3cb49f8bde1fa9"
+    },
+    {
+      "topic_id": "abdest",
+      "legacy_index": 0,
+      "claim_id": "abdest.duty.01",
+      "kind": "duty",
+      "source_id": "quran:5:6",
+      "legacy_fact_sha256": "5b72696342df7d3800e05c02c681022a8ba7ddb6a01b2e7198ff4fff322c7993",
+      "legacy_text_sha256": "26561dcb547ead48ba9ccca16af314c78338693eb114c72361e979dd61378e51",
+      "legacy_anchor_sha256": "a3880d2551896ebf01ab4043b95d83ad7f6b3da3cd2e0853373e93e03030beb7"
+    },
+    {
+      "topic_id": "abdest",
+      "legacy_index": 1,
+      "claim_id": "abdest.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:135",
+      "legacy_fact_sha256": "ee3a577c183af7e183948e4746db9255f5d35ff6675f4fa04c00ee0dfbe82140",
+      "legacy_text_sha256": "9e0b2274cc921eabdf9267d040a52f2fdd2b0300bf3124c1f361521f36e3de5a",
+      "legacy_anchor_sha256": "5cbbe177cd2fb3e9dd579d9511889fe2735a854041b102ffd46cad106ee8c3b0"
+    },
+    {
+      "topic_id": "teyemmum",
+      "legacy_index": 0,
+      "claim_id": "teyemmum.exception.01",
+      "kind": "exception",
+      "source_id": "quran:5:6",
+      "legacy_fact_sha256": "3e5a6ff00aa75aab4f779d265b4fbd26f2dc822ce65e83df1dd9e4ae994f21ef",
+      "legacy_text_sha256": "2794352f0c637828257a62f0473df4b30b03231b85a6d0ee59761810356e9e75",
+      "legacy_anchor_sha256": "89e0e9fa6ddf3528012f7da636aa0f3951869a3fab06ec5b3fc75d09a94fd141"
+    },
+    {
+      "topic_id": "teyemmum",
+      "legacy_index": 1,
+      "claim_id": "teyemmum.duty.01",
+      "kind": "duty",
+      "source_id": "quran:5:6",
+      "legacy_fact_sha256": "8f94380ba8f3a973b0d31be65d9baa6880c471f1fc0af2a964f320d30cf1f63b",
+      "legacy_text_sha256": "527f1d1d38fca80d097a6edaddca7dfd192ec1e4283d411bf73ee5d68e983ecc",
+      "legacy_anchor_sha256": "52fd0ef9c71b62c237e153f5b6929c21de358d6fae038b6b1aa014486b7c4142"
+    },
+    {
+      "topic_id": "teyemmum",
+      "legacy_index": 2,
+      "claim_id": "teyemmum.description.01",
+      "kind": "description",
+      "source_id": "quran:4:43",
+      "legacy_fact_sha256": "8287f80f90ff9500b714a32a798104eb0b1941f54aebde3f96a4a74495ae35a2",
+      "legacy_text_sha256": "3d55fb236f830ba21f5d6733db337f2a59c975aebd0d6e04f4940d1c18ca2ce9",
+      "legacy_anchor_sha256": "f4219a25b9db6440a68c95adaa83315896b80a8aac7cbbfe168e707d2154e4eb"
+    },
+    {
+      "topic_id": "gusul",
+      "legacy_index": 0,
+      "claim_id": "gusul.duty.01",
+      "kind": "duty",
+      "source_id": "quran:5:6",
+      "legacy_fact_sha256": "5022eb61e8ab83d00a2ae8b4187aa704a527b89fe9921438a62317121978c99a",
+      "legacy_text_sha256": "591681d4e5e637a1acff785618e463794fd044c32e25f1e716a945e8e97e09a8",
+      "legacy_anchor_sha256": "badb4844b02f117fd0a01dd03bbb4d35699c45f7ca37c26c6940869772146c10"
+    },
+    {
+      "topic_id": "gusul",
+      "legacy_index": 1,
+      "claim_id": "gusul.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:4:43",
+      "legacy_fact_sha256": "783446057d0251e5955504965f2fd21ae43ba42eb1df5ff1612c7baf12126e91",
+      "legacy_text_sha256": "7b27e3f632c34fe8d8a218412064b8b14081899e0ffff676f239fda92ffba912",
+      "legacy_anchor_sha256": "a79b106337d0d3b936818b03439843004c6f2b9540c84f9149e2c535e677ce40"
+    },
+    {
+      "topic_id": "gusul",
+      "legacy_index": 2,
+      "claim_id": "gusul.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:248",
+      "legacy_fact_sha256": "edaa728215d372f8c48b8edb0c4da63e67c13a3ebc73f93b42c483dcd15014ea",
+      "legacy_text_sha256": "d76cbe3fe8894b38eea0d6335bddaeb00def893ac9bd4fc79e82a8b2c1c1d8b4",
+      "legacy_anchor_sha256": "a4ee00af2540b816f42414e9b8aa8ca2d58d69475adfe663da0d32ef31bf1fa7"
+    },
+    {
+      "topic_id": "yolculuk",
+      "legacy_index": 0,
+      "claim_id": "yolculuk.exception.01",
+      "kind": "exception",
+      "source_id": "quran:4:101",
+      "legacy_fact_sha256": "0534fed28c2074128891ac7dbfe9533297147f6b5c585ac9f396f7c5540db328",
+      "legacy_text_sha256": "4cafb5531bc527cedcb4fd125dbde51510d8e85f004f258f3026724cfc732a8d",
+      "legacy_anchor_sha256": "5be6721a4c559d7a7bd578f35961fdbf1b83fa10df516803cfa017ae1a2941d8"
+    },
+    {
+      "topic_id": "yolculuk",
+      "legacy_index": 1,
+      "claim_id": "yolculuk.exception.02",
+      "kind": "exception",
+      "source_id": "quran:2:185",
+      "legacy_fact_sha256": "5fa8ad0ac17787807aa643eaee80fe93e3420dd8532440b39dd09c9eb16d13c2",
+      "legacy_text_sha256": "5737116bfcc91d8c3c040bd796c300cdc7f7e776a3604b6f2e66544a0d348286",
+      "legacy_anchor_sha256": "4a12f1b73f1b8876ab34ba4ce5429a5c033f645e999bc08a9b26ecd62b5eaa51"
+    },
+    {
+      "topic_id": "yolculuk",
+      "legacy_index": 2,
+      "claim_id": "yolculuk.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:1947",
+      "legacy_fact_sha256": "6fe959a6042070bb8477758f3c2d0968104645f98c49bdd3df35a937eea79dc0",
+      "legacy_text_sha256": "afffbfd6f8032ee9d6bc40e45ce89389fd9623851213685e813ffbf44fe998b9",
+      "legacy_anchor_sha256": "c4aaea50f5d8b92fdc880cd63bbee29731ccd060c891a6c813ef0a2f7fb0ea71"
+    },
+    {
+      "topic_id": "imsak",
+      "legacy_index": 0,
+      "claim_id": "imsak.description.01",
+      "kind": "description",
+      "source_id": "quran:2:187",
+      "legacy_fact_sha256": "745a35c4af6bae0226552e541d4f795c42bd94fa22ee3458f133ba0971a70a4b",
+      "legacy_text_sha256": "5e48c8550de367a483d96553be106d462bdca7aa0c154a9f3a7db2c4acf897e8",
+      "legacy_anchor_sha256": "f83b3b29c8c13601763c5563ca0cb27d31cec6587e117aabf1e9fff11e105f0b"
+    },
+    {
+      "topic_id": "sahur",
+      "legacy_index": 0,
+      "claim_id": "sahur.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:1923",
+      "legacy_fact_sha256": "66e9d19d18ea8f1fcd5588f55b8255a69be630ba7c1f37cdba84f651f73e0ac2",
+      "legacy_text_sha256": "1ee66cddbc9f8fdc6e7fd7b7304c4a519bceb48e80d45b3dda9644053a9a5b2f",
+      "legacy_anchor_sha256": "a51836b28ce9fb9012a11127e49aa180b7cc51aa34e99b3bcdb75d52f23c3301"
+    },
+    {
+      "topic_id": "iftar",
+      "legacy_index": 0,
+      "claim_id": "iftar.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:1957",
+      "legacy_fact_sha256": "8b87a8c25c3515c8b343547b906f76fd055e60d60b2e0230d716a0740211942b",
+      "legacy_text_sha256": "09e8639124ed4aff2082c0df8d2aa0d3365228a7e8062035daa90080cb085045",
+      "legacy_anchor_sha256": "8420185269638e5bd5244682c3bfe2fba22c3f7541c7fb9bdd5f80c431fb40e0"
+    },
+    {
+      "topic_id": "hac",
+      "legacy_index": 0,
+      "claim_id": "hac.duty.01",
+      "kind": "duty",
+      "source_id": "quran:3:97",
+      "legacy_fact_sha256": "0b1d1ada0582174ab57bc9170f78e5e15aab3d8eac1a8780208af9fe6916f3ae",
+      "legacy_text_sha256": "323aff4f443e16c147e0c9c35f0b6f2408ae7ae34be36a21254d9fb8795d24a3",
+      "legacy_anchor_sha256": "9122ad2de8da2d533b7c4488babf9f2d9eff335946286dcc218fbca0ce92add0"
+    },
+    {
+      "topic_id": "hac",
+      "legacy_index": 1,
+      "claim_id": "hac.description.01",
+      "kind": "description",
+      "source_id": "quran:2:197",
+      "legacy_fact_sha256": "c6acbd534e9471ed18124bdfb131f4f71a0a9db64fa58e769e2c1234e26cd7c0",
+      "legacy_text_sha256": "aefde6ec1b8c7a542ca90364ba73ccecb7c02dff9b7ee18432db96ad8b5a6a28",
+      "legacy_anchor_sha256": "adee065c65c40be9daeeb157a250e3b00b95ef8f1fb00421414f8ac7a22b6127"
+    },
+    {
+      "topic_id": "hac",
+      "legacy_index": 2,
+      "claim_id": "hac.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:8",
+      "legacy_fact_sha256": "016665c5af971269beb839fc644cc50a63a245c872329bd605d2b83e6ae1351a",
+      "legacy_text_sha256": "fc316c752cd02b39286f9149e78391418e84bac6d107d9998fe6c2b4ec173d55",
+      "legacy_anchor_sha256": "ce5e98ff3a91221372551bc2f77632380361feb4d0384789a4c99c33b80faed5"
+    },
+    {
+      "topic_id": "cuma-namazi",
+      "legacy_index": 0,
+      "claim_id": "cuma-namazi.duty.01",
+      "kind": "duty",
+      "source_id": "quran:62:9",
+      "legacy_fact_sha256": "43f2f62e46614a3e5ddc165582f805b3c3c06ec1f42b5b1c5f5e5f66edf1a5ac",
+      "legacy_text_sha256": "c7337ea20ecdfd2d22c828872fbe8859f4e9dded0f66d4a800009a2c128999b3",
+      "legacy_anchor_sha256": "aca0409e990701b702fa581f78154e9abe2f842d2c7753f67fa4e33f3949bede"
+    },
+    {
+      "topic_id": "kible",
+      "legacy_index": 0,
+      "claim_id": "kible.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:144",
+      "legacy_fact_sha256": "8371367f7289e88953fe8f528a31a1178ba416a2cf0b0d805fa30ae35a2e9943",
+      "legacy_text_sha256": "e27301d99aca6a129156e6bd48ec4ee1c2d300a284f999b47151fa9c33b0b196",
+      "legacy_anchor_sha256": "6d137a5c5b5df9ce854c76649b3aa4dd065972706df53b31221f86795b0cb812"
+    },
+    {
+      "topic_id": "kadir-gecesi",
+      "legacy_index": 0,
+      "claim_id": "kadir-gecesi.description.01",
+      "kind": "description",
+      "source_id": "quran:97:1",
+      "legacy_fact_sha256": "5f27f8b191e8f2da0d0cb2179812e611b0019bc2621dbee994393761d16b1e7c",
+      "legacy_text_sha256": "0b70c54f71300b86355c8e47120e119448175bc948a28355ac7fdf695550f68f",
+      "legacy_anchor_sha256": "5d092817b4116c17799b0ca5e6de619496d8df9c0d307709a0f8f586e267865a"
+    },
+    {
+      "topic_id": "kadir-gecesi",
+      "legacy_index": 1,
+      "claim_id": "kadir-gecesi.description.02",
+      "kind": "description",
+      "source_id": "quran:97:3",
+      "legacy_fact_sha256": "bc5ad8aa8c4cb96ec00847a2f37a00d33f64d770b97ffff8843ff84a8618309d",
+      "legacy_text_sha256": "3387a16b66d90ec2f439853b10aec545d832bf8fea6adbc85adffb476962d86e",
+      "legacy_anchor_sha256": "80087dc13c6a5e964a79fb90d2935992122d82859d410f09a37c67591a7b0fdb"
+    },
+    {
+      "topic_id": "islamin-sartlari",
+      "legacy_index": 0,
+      "claim_id": "islamin-sartlari.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:bukhari:seq:8",
+      "legacy_fact_sha256": "59f09fc32e9dc56f2b6f578f919552382a3a98588eb483d421e3dc9834da36a3",
+      "legacy_text_sha256": "493a59be0bb60d46d76c6f77c94fac98794e269f15a476359112c17dcb5622ce",
+      "legacy_anchor_sha256": "da0944573f5a526a3d3074cfd09e0f364606022196009d61bed99d504cb2cb31"
+    },
+    {
+      "topic_id": "infak",
+      "legacy_index": 0,
+      "claim_id": "infak.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:267",
+      "legacy_fact_sha256": "57afb2aa3d8881f831a322e9edb3ec539b050b635a62edb1ab7a35a9e6617970",
+      "legacy_text_sha256": "89170d703f2521b66016fbd10d115e542ee0c9a073e83043eeb002f9fdf48562",
+      "legacy_anchor_sha256": "1289a6c28819a2ba8feb957fd795f3b757027265fab026e8a88529234d294d90"
+    },
+    {
+      "topic_id": "infak",
+      "legacy_index": 1,
+      "claim_id": "infak.description.01",
+      "kind": "description",
+      "source_id": "quran:2:261",
+      "legacy_fact_sha256": "bbbfd943decaa1890c0a5d266324dc42082497b35b8cf195e650d0423abf3cc8",
+      "legacy_text_sha256": "7fdd92b73d348b0efc8e304695a6713e814010b991d65ed28eac1ce358bdc456",
+      "legacy_anchor_sha256": "7bf11184110be2a536cf50d0b8003344f48b28d4aeaa5ad11b7c1bc76ed47dbc"
+    },
+    {
+      "topic_id": "sadaka",
+      "legacy_index": 0,
+      "claim_id": "sadaka.advice.01",
+      "kind": "advice",
+      "source_id": "quran:2:271",
+      "legacy_fact_sha256": "1da5093c3926ebb4842d44b493d9bb9f6928ff2e5e1cf085f8a5450efd7ce623",
+      "legacy_text_sha256": "f042ae00e915aae2dfc75b2dea0c812aa42ab52ed0738a3b8ccf54686f2a438b",
+      "legacy_anchor_sha256": "6d000501f090fc8b434bc33422b970756ba6ed4fbd944f1653b055809f5087df"
+    },
+    {
+      "topic_id": "sadaka",
+      "legacy_index": 1,
+      "claim_id": "sadaka.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:264",
+      "legacy_fact_sha256": "b19b675c5cce867e7343a5318a1680ac59a148fc3b77903dbfcf9d5b616610b4",
+      "legacy_text_sha256": "888d3202490a083ee9617752e3f03b04af6c0fd342c69966cb44115ba011fdf5",
+      "legacy_anchor_sha256": "c5275248e6352af5fcbfacf02c58697257d33a13b442002d891266e97bb620ca"
+    },
+    {
+      "topic_id": "sadaka",
+      "legacy_index": 2,
+      "claim_id": "sadaka.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6021",
+      "legacy_fact_sha256": "1fb341b3da8bcc51b36f8dc6476b764dc8476cee83490d2d8b67d34688c646e7",
+      "legacy_text_sha256": "cfb13b99b463a3850704b2bf4fc5db94f0fcd765450de1b013fddf548eb06a4e",
+      "legacy_anchor_sha256": "72311af20199570d3e32353afeb9db9599dbca82c3da2be8dc8c3cbbd2b63fb4"
+    },
+    {
+      "topic_id": "israf",
+      "legacy_index": 0,
+      "claim_id": "israf.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:7:31",
+      "legacy_fact_sha256": "8d4a11f8e96d71f8af9c307729cb8594cf322e9a4ac3a9951dbc6b1c1c53ac74",
+      "legacy_text_sha256": "800154783290753df709ba47e7113861fec4d608e58ef14fdad26184e6c31680",
+      "legacy_anchor_sha256": "5788a4a913513cf42a1e0765387435af4d4fb6a8627df686187d3ae2a9503f20"
+    },
+    {
+      "topic_id": "israf",
+      "legacy_index": 1,
+      "claim_id": "israf.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "quran:17:26",
+      "legacy_fact_sha256": "731888f993b272f3fad0576cd379a5982eb724291e8c0607627e1aadd91d6320",
+      "legacy_text_sha256": "684c884ab3223c66bfba726476e7d7dd2378ffa7ffb8f9e6f695fbd7f6fd3564",
+      "legacy_anchor_sha256": "d399dbf843d2a10280592b767d99a8f4393dbb71efa651d331345dd7cab63257"
+    },
+    {
+      "topic_id": "israf",
+      "legacy_index": 2,
+      "claim_id": "israf.description.01",
+      "kind": "description",
+      "source_id": "quran:25:67",
+      "legacy_fact_sha256": "31df19b63bac187444c96854722cc5ae9f71d9d91b3005b461c86cb6e5f45776",
+      "legacy_text_sha256": "4a4b5d00ec67675834baa679249a58f2ab71ad86a96aa7c3e9cbf8081da26ba1",
+      "legacy_anchor_sha256": "4a902e841f855e1e6d85e64850ec0462f1a1c140b30ac65ff683a61b623cacc1"
+    },
+    {
+      "topic_id": "borc",
+      "legacy_index": 0,
+      "claim_id": "borc.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:282",
+      "legacy_fact_sha256": "9f95b4130cefd80912d53c275de5de0048f70ea6f4ac3393959bb8368fba535b",
+      "legacy_text_sha256": "4eda4630ff628e7ae7805d348948169ad8fb5c313d5237ddf346be9e4b5f6cdb",
+      "legacy_anchor_sha256": "7e1d72d5bc64b94db8b442c4ead520c34890d749a214b65aa411c4040dfa4eea"
+    },
+    {
+      "topic_id": "borc",
+      "legacy_index": 1,
+      "claim_id": "borc.duty.02",
+      "kind": "duty",
+      "source_id": "quran:2:280",
+      "legacy_fact_sha256": "7a9f3c89113c473c3f6a8e9fec9c12c00fde3f6e8168593ee686fd8b17bb9f50",
+      "legacy_text_sha256": "14177a4a09837c94e729f6df82bf9902d659d1d85defa01b63138d6d440b788c",
+      "legacy_anchor_sha256": "8d8506f55774697e6da10a1962a64979179686c2a38b33e12cccf590f0380d34"
+    },
+    {
+      "topic_id": "borc",
+      "legacy_index": 2,
+      "claim_id": "borc.advice.01",
+      "kind": "advice",
+      "source_id": "quran:2:280",
+      "legacy_fact_sha256": "c17b14c39bddb69493f2347d7ead821ab22a0b8c182759317625d134d5c987a1",
+      "legacy_text_sha256": "26bc2ea50895d9bd25217f3f172a993f9d46b811679b83e438393b6986f6ad77",
+      "legacy_anchor_sha256": "16e4af4f8b84d12d2431c5f93695519a992032c3d29d10bf95718ca6dea1376e"
+    },
+    {
+      "topic_id": "rusvet",
+      "legacy_index": 0,
+      "claim_id": "rusvet.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:188",
+      "legacy_fact_sha256": "6475c233e63a61fe22c3b9afde2a65cb8dee1b1158a0015394f2dba58884fda9",
+      "legacy_text_sha256": "98ccdb8b8a4b95680fbc67c8a7cc200796e76b2308f11db91757648e1906315d",
+      "legacy_anchor_sha256": "2598588416ad3f1085a9fe2488e7685cd5f4ebbcb64da1eea509c31d8c57b217"
+    },
+    {
+      "topic_id": "ticaret",
+      "legacy_index": 0,
+      "claim_id": "ticaret.description.01",
+      "kind": "description",
+      "source_id": "quran:4:29",
+      "legacy_fact_sha256": "01072192d7fdfc9c413171dcf1cebba768916bebdc524a45cc6153d8ba4fe0f3",
+      "legacy_text_sha256": "6b1516635a0aba1232b46a2a7d22eb393f6356d936c195a0afb166f6d9514fe0",
+      "legacy_anchor_sha256": "0c9d39cafadf5c4daf58828f4c2372ddb9145d0c028c10c788d5d1e0f2e1b10a"
+    },
+    {
+      "topic_id": "ticaret",
+      "legacy_index": 1,
+      "claim_id": "ticaret.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:4:29",
+      "legacy_fact_sha256": "f0884d87473f95d5475ae02866df1a975311f65e8ddc2d482ec41e5b0be1913d",
+      "legacy_text_sha256": "c8e3b249de3a9b64bad56ca53bfa4482823006ac80c4d1bf64648205355ba2ae",
+      "legacy_anchor_sha256": "515710c9e5a21b1eefb165837814dcaf833604eaba2666c8267b818941913e26"
+    },
+    {
+      "topic_id": "ticaret",
+      "legacy_index": 2,
+      "claim_id": "ticaret.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:2079",
+      "legacy_fact_sha256": "c142b39d91c3c4eebd1e074b47e5ba6a6e1a0c5c8666d05dae3204f23ad46c9a",
+      "legacy_text_sha256": "92012461e62276661249bb6ac2831e9e0dcbef46b228c0accd415432a19df92d",
+      "legacy_anchor_sha256": "b5389780e44b47bc26a68cb88fa89872e90fd54a97c1e1b183f2ec325cd67033"
+    },
+    {
+      "topic_id": "olcu-tarti",
+      "legacy_index": 0,
+      "claim_id": "olcu-tarti.duty.01",
+      "kind": "duty",
+      "source_id": "quran:17:35",
+      "legacy_fact_sha256": "d2df1b1d49504e39a8d1fe652441ea6e812ad3887dae6c91a7b95fc97716d1cb",
+      "legacy_text_sha256": "d5aa193c4009672a153cb2fe742ce0596d6987ddffac4d330a1ca1a7f3a48c8f",
+      "legacy_anchor_sha256": "71dc7b6785843870666595abc655847bdad0e31a0f22b802f175bacd683a9e08"
+    },
+    {
+      "topic_id": "olcu-tarti",
+      "legacy_index": 1,
+      "claim_id": "olcu-tarti.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:83:1",
+      "legacy_fact_sha256": "40af5629be96ab79f4729d48b0757c7a3030e65f0866156727f697162ac552d6",
+      "legacy_text_sha256": "ed3a4f86c08e07ee5e73c8385e2fc7f9436db9cd2501984193bd038787988c98",
+      "legacy_anchor_sha256": "9c7b62055a56dfde49194f6de6f114ee40d85707c288098f5c7fe3472018444b"
+    },
+    {
+      "topic_id": "yalan",
+      "legacy_index": 0,
+      "claim_id": "yalan.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:22:30",
+      "legacy_fact_sha256": "79da07e82adb0f17fd7cc5c260a3965ab25634279866381ed480a7340d200454",
+      "legacy_text_sha256": "24bb8a69327bd60da3dbd8123b754aa15a83a36b4094347da64179f85127420a",
+      "legacy_anchor_sha256": "026eb0c1dddc9840327a5ee80dcf28347983966d3c7d74956cb0f2fdc506837f"
+    },
+    {
+      "topic_id": "yalan",
+      "legacy_index": 1,
+      "claim_id": "yalan.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6094",
+      "legacy_fact_sha256": "cb8665f28c5324a482e85433cf6857458c5dd156c4af235733e1049ea3798211",
+      "legacy_text_sha256": "91cc6cc1a0cbb1ef05e56105e10e0b79ac092deb5cee240fb4ad3e01c4d85a34",
+      "legacy_anchor_sha256": "fe8fbf1cbcf6f9f5a81d866f88fe9f27ba3ad7721d91c854dc46dddede230179"
+    },
+    {
+      "topic_id": "dogruluk",
+      "legacy_index": 0,
+      "claim_id": "dogruluk.duty.01",
+      "kind": "duty",
+      "source_id": "quran:9:119",
+      "legacy_fact_sha256": "be1a8dff68ed88bcd5664dabd54674c5ddfa85904808fdc6afba3427dc465149",
+      "legacy_text_sha256": "2fa9501169888b5a420ea88d58aa2c4098c21bdddde1e56f23acd716679b2b36",
+      "legacy_anchor_sha256": "6549c7c2aa4b0c0ff5c6650dbf5321440818fa010a3ced8239390d2de19c3b13"
+    },
+    {
+      "topic_id": "dogruluk",
+      "legacy_index": 1,
+      "claim_id": "dogruluk.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6094",
+      "legacy_fact_sha256": "a2ef15220ab19a18a1ae5fe1e76d5ca358d222ecd4ed937bde1aea164df79a98",
+      "legacy_text_sha256": "2fe7504e1c612e6b47261ebc78d2231ecd8ed506a49da24182af9f11e9a951ad",
+      "legacy_anchor_sha256": "f933abfc31f763b409b34c4ac5c62418efc9a3b403247d8f39149c3828d12e05"
+    },
+    {
+      "topic_id": "iftira",
+      "legacy_index": 0,
+      "claim_id": "iftira.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:33:58",
+      "legacy_fact_sha256": "99a3a9da1ecc2b185ac9e7a69f0d40e9b07e2b33539cc7ec0d43c64f976ed20a",
+      "legacy_text_sha256": "dbd667806fa68e875092457ab3d045134810a8f577719be1930aae12b55208d8",
+      "legacy_anchor_sha256": "2c4ffe1cbaceb685ae124e7244c0269c044ce6fc7d6fa1c1657d8d96ec56b312"
+    },
+    {
+      "topic_id": "iftira",
+      "legacy_index": 1,
+      "claim_id": "iftira.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:muslim:arabic:2589",
+      "legacy_fact_sha256": "2b75862d63b440a95dbf7dd4b3d6e04f6cae646d36add9c13e298876040e70f2",
+      "legacy_text_sha256": "7f2fda2642fcae09cc0a0fe77e7bd82be434aafe3acc6ece84623fb4512ff77c",
+      "legacy_anchor_sha256": "ebbfeab4ed34f938651ad62041dd431bbd379d13c624446410649022f77499f5"
+    },
+    {
+      "topic_id": "zan",
+      "legacy_index": 0,
+      "claim_id": "zan.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:49:12",
+      "legacy_fact_sha256": "3c136c6cc3b38ca80b7f2ddf69b7fa0422bdb496e5b3e22a473cdc7eb4380483",
+      "legacy_text_sha256": "ee6e38801530c60e0415e96e5070deabb24873cc6f9687c121c4f8082d06c08e",
+      "legacy_anchor_sha256": "47f40ecb0471e002526448fe946875f321ab9dbd0d3488648e1ae9d46d4036b6"
+    },
+    {
+      "topic_id": "zan",
+      "legacy_index": 1,
+      "claim_id": "zan.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6064",
+      "legacy_fact_sha256": "8ffe6e2dde431ecdf92ab8aef2d8d07fcfc26f332b54d39bfe7da7920753f5d3",
+      "legacy_text_sha256": "f2454e6616b83078e1af0547fd6849ffb724c84edf55e328c00c709a7e2c7851",
+      "legacy_anchor_sha256": "f60864c435a05b5131527c433ee56f23702978d090dcef2e95e83114f68cd073"
+    },
+    {
+      "topic_id": "tecessus",
+      "legacy_index": 0,
+      "claim_id": "tecessus.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:49:12",
+      "legacy_fact_sha256": "0685dd8b7c85f60468387630a2fbd17bdbecd6f10e118737783d86c5faa9b1de",
+      "legacy_text_sha256": "bbe870d92945b60d60dcafa38c7c62eb695c28acf7365fec78d52c6bdcf8240b",
+      "legacy_anchor_sha256": "c584ef38dad99a7202017ad49c84e2215a6b69b5858576661070332eaed09a11"
+    },
+    {
+      "topic_id": "tecessus",
+      "legacy_index": 1,
+      "claim_id": "tecessus.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "hadith:bukhari:seq:6064",
+      "legacy_fact_sha256": "61ab7dd3d0d5ced0e857fcfe7919a2e4346ed1965b05470ddd733f256167d147",
+      "legacy_text_sha256": "fbe3a964bc351d65ad23e16211c20d87ea03ad73bcfb61a7ba036795ba45df3a",
+      "legacy_anchor_sha256": "4375774f9bfe3c75fafa070445920a150cdddfa4f2c838b3a27762ab4068f12b"
+    },
+    {
+      "topic_id": "alay",
+      "legacy_index": 0,
+      "claim_id": "alay.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:49:11",
+      "legacy_fact_sha256": "be929f286232697316e421fb4fc3d926ef851fd8a9b7a6e9cb8088c2ed335719",
+      "legacy_text_sha256": "aacf86b8700bcfca007c8af25682527f0ca9c5c858aa0d7dc04d555607064cd2",
+      "legacy_anchor_sha256": "258ffba37195428943d3ab6e7362a638a017156e3f5e7f25560da858e9a2bbc2"
+    },
+    {
+      "topic_id": "alay",
+      "legacy_index": 1,
+      "claim_id": "alay.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "quran:49:11",
+      "legacy_fact_sha256": "e50a65417b8d21ffa6535b5acab5918d154527dcbc208c16170a9a5e9e9cf3e4",
+      "legacy_text_sha256": "307ce6183b1175df16444fbcc903af2f7cf951e92475ff7c0606abfc2aaa72ce",
+      "legacy_anchor_sha256": "5e5362bb45e84dffeb6bcea0e5c2ef639d8399fc2c9ba5e855a9477a74b9539a"
+    },
+    {
+      "topic_id": "kibir",
+      "legacy_index": 0,
+      "claim_id": "kibir.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:31:18",
+      "legacy_fact_sha256": "4132caec88edf0688f874b05db49c34fd155c1a13e036ae189a2174f6c766da9",
+      "legacy_text_sha256": "6b052dc77c98ee7d67f4951cf5535d8056efef455e556fe3b24886983e77577c",
+      "legacy_anchor_sha256": "2636f376540df8def4d73b1ea288fcd3ac52f66589bf1c5e0fd6022d8759c660"
+    },
+    {
+      "topic_id": "kibir",
+      "legacy_index": 1,
+      "claim_id": "kibir.description.01",
+      "kind": "description",
+      "source_id": "quran:4:36",
+      "legacy_fact_sha256": "fdbb47746eacb8a3eb425a31c5139a8b5353a3cb93a7ae7f8e7cbd75631edffc",
+      "legacy_text_sha256": "82ee782add3c9186ce8a477633d3e6e2949d73ebcff1c9501cbb879cb0f3dacf",
+      "legacy_anchor_sha256": "225ae8ce9f48b716803e9e07a124181b6e9952e45a89f70cefc8622d73a1b452"
+    },
+    {
+      "topic_id": "ofke",
+      "legacy_index": 0,
+      "claim_id": "ofke.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6114",
+      "legacy_fact_sha256": "075e36bc4093e5288c2e206781c0ef60fec55388f9811d6cbc8dd7cb8386a676",
+      "legacy_text_sha256": "a172baf0d03711f1012016db21b663aa6699a2875f981490f78a1429a0e43204",
+      "legacy_anchor_sha256": "4f357fc79b59db477ec06764532fe90903c7ccc9cbbed2c0b05936feb9f72501"
+    },
+    {
+      "topic_id": "ofke",
+      "legacy_index": 1,
+      "claim_id": "ofke.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6116",
+      "legacy_fact_sha256": "38737bd4c189fc0eb9fe430965c399c2ab86314bc2916bf10e4eecc46f47ddcd",
+      "legacy_text_sha256": "de6f2c22a7ea208bbffcc72e3ac2a0032d96e504848f93089f48b4b68963c9e9",
+      "legacy_anchor_sha256": "e8307a5d0551ee152bf36b75cd8bec2a1dbbcfcf34c3b3857c70f0e9b01dc3d6"
+    },
+    {
+      "topic_id": "ofke",
+      "legacy_index": 2,
+      "claim_id": "ofke.description.02",
+      "kind": "description",
+      "source_id": "quran:3:134",
+      "legacy_fact_sha256": "74a106ccea97b4de3b45e398892deee75d0acaa5ae74e4d5c6b0cebf45d116bc",
+      "legacy_text_sha256": "c0b9b0870a5b7922f4e69d6e8c0a4970ae87e830979978d2956a1ab33ec2c82e",
+      "legacy_anchor_sha256": "5f31df5feda8b700bfa790c9f3ea0733902331189909a9496dd5a34a103d047f"
+    },
+    {
+      "topic_id": "merhamet",
+      "legacy_index": 0,
+      "claim_id": "merhamet.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6013",
+      "legacy_fact_sha256": "e39e37b374d11057fa4cdf79ec5e097a36026668ea4367ef90d372a74305a614",
+      "legacy_text_sha256": "4401894223291b502830726ab47951a5d536f9dcfdc9478033f0cf22d60b30ee",
+      "legacy_anchor_sha256": "cf82a2b148f1578c8b09a9c752f771104e72bd0d1c5d2109e21eacd29732b6b8"
+    },
+    {
+      "topic_id": "merhamet",
+      "legacy_index": 1,
+      "claim_id": "merhamet.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6011",
+      "legacy_fact_sha256": "8f33407c28fe6ead1155ff1eec5d81e20ef01cfa43bc1b820b3da320e6b29800",
+      "legacy_text_sha256": "8c5a0bdac28958a5afa3fb286fb4680e61d93f591d2d44c91cfa69e084fe4034",
+      "legacy_anchor_sha256": "09b701e4c9cfa729fce57e8be5e8ebfd735ad27a00088b0b9d261b27112cff38"
+    },
+    {
+      "topic_id": "haset",
+      "legacy_index": 0,
+      "claim_id": "haset.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "hadith:bukhari:seq:6065",
+      "legacy_fact_sha256": "3551b3430843f732c28ec7f5d002061c6218c332d58599e6d0c4045e0ce1ade7",
+      "legacy_text_sha256": "4e6f71d7c2051a466a443c6d39a2eeb85c5c4108af4b0dc78e81ddcf8468f036",
+      "legacy_anchor_sha256": "9721c1a67855fc29ccd02c1c276228614292e18e438cf838f04505d9e4d70579"
+    },
+    {
+      "topic_id": "soz-tutmak",
+      "legacy_index": 0,
+      "claim_id": "soz-tutmak.duty.01",
+      "kind": "duty",
+      "source_id": "quran:17:34",
+      "legacy_fact_sha256": "2525d236c9cbf337fad5afea4dae76d51d2be943d7d43c515f2ea65a9e9121b6",
+      "legacy_text_sha256": "7ca7dde6f093cd1607aa92dfc45b6a4a4b5a523359fa3acf4d2265ec02cf1379",
+      "legacy_anchor_sha256": "8699beaa56bf840aa7f342144bf4aafa7d092efe7078ee397b5de818babab386"
+    },
+    {
+      "topic_id": "soz-tutmak",
+      "legacy_index": 1,
+      "claim_id": "soz-tutmak.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:33",
+      "legacy_fact_sha256": "07fbff2fccca213bbabc4f918c75ca0ff1d6a8ab62de859b67030ed0aa8bac4d",
+      "legacy_text_sha256": "947e58571f488d8e62421cac6b520187d2100b30ce2a6c4cf7d92fbd15d6732b",
+      "legacy_anchor_sha256": "a27d18ecb28ea976607ef49db82e5a0f77efc1d8ba0e5e4448c3dbe868795875"
+    },
+    {
+      "topic_id": "selam",
+      "legacy_index": 0,
+      "claim_id": "selam.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:12",
+      "legacy_fact_sha256": "de378c03073e9216a9cb4ab8692ff3a0a288361ef2de99503be5e8863c6e4f89",
+      "legacy_text_sha256": "267d03899be355bdbd256caaca0836b891e9f7aa034fcdcd7b0a31bdfebf92d4",
+      "legacy_anchor_sha256": "caa882a42ba1a163f744a86e0178aa6db7ec4531475e147aa3dac4ed41a806a5"
+    },
+    {
+      "topic_id": "selam",
+      "legacy_index": 1,
+      "claim_id": "selam.duty.01",
+      "kind": "duty",
+      "source_id": "quran:4:86",
+      "legacy_fact_sha256": "a0a3465e30cfd13a53d541effbb3e15d62b9618f1576e27b4aa5d054c3220b80",
+      "legacy_text_sha256": "c8be0ae8854ba0addba4f9c5a1b356310631c5eb3002f87d0d73e46bb16be1d0",
+      "legacy_anchor_sha256": "798f0e6a655138e615b901753c3e2981f555a3aac7ec3ec1dd347d9d0941089e"
+    },
+    {
+      "topic_id": "akrabalik",
+      "legacy_index": 0,
+      "claim_id": "akrabalik.duty.01",
+      "kind": "duty",
+      "source_id": "quran:16:90",
+      "legacy_fact_sha256": "b0cb125004c0c0bdd42cc9481d20f265dba566c3c3e9bb615b33e4108a11a051",
+      "legacy_text_sha256": "992fa5c7976feac5784ecfa4107f38ac46cc28dc6105409001d06c97d5b521c5",
+      "legacy_anchor_sha256": "695a0ea2f0ba2b2f3d120c67b833bfe3b52c3e1f99f3021ca48b34525f441b80"
+    },
+    {
+      "topic_id": "akrabalik",
+      "legacy_index": 1,
+      "claim_id": "akrabalik.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:5986",
+      "legacy_fact_sha256": "cee59cbeda771308dc0b2bd4551690ef711a7a88318b87aea80dec4d9df3b416",
+      "legacy_text_sha256": "2d74f544fd184e356ac92dc513b2c63b544535d11f632f6f24875d8abc410614",
+      "legacy_anchor_sha256": "7240481451f5ab345373025f75a83a3e757516994f68347d9e842dacb460db8b"
+    },
+    {
+      "topic_id": "yetim",
+      "legacy_index": 0,
+      "claim_id": "yetim.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:4:10",
+      "legacy_fact_sha256": "27650453e6b227018541c9e995f8269ceba5d237ad1d5bd7e84a9facc50dcc3a",
+      "legacy_text_sha256": "940e7d6bd829fba5d595a459ef88e1afdd64125b3ab6ef5db6844f49f216d68f",
+      "legacy_anchor_sha256": "00a12d6d58cd93a6fbaf4287c2fc4587da92c6ecb9ca000737ed990d7e8f0df0"
+    },
+    {
+      "topic_id": "yetim",
+      "legacy_index": 1,
+      "claim_id": "yetim.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "quran:93:9",
+      "legacy_fact_sha256": "1fd9d9b04d9cf76f1105d762c515760a165b96cc1633d4f2ae0398083df3c6c2",
+      "legacy_text_sha256": "d434cbfe08de740ef7082bade48ed2333c9662acd45eda78f87d0b0e40eade7e",
+      "legacy_anchor_sha256": "78aed97fb5494011815f2991f5f5c885317a6e702d41fc6107e92e5111a18515"
+    },
+    {
+      "topic_id": "yardimlasma",
+      "legacy_index": 0,
+      "claim_id": "yardimlasma.duty.01",
+      "kind": "duty",
+      "source_id": "quran:5:2",
+      "legacy_fact_sha256": "121e33b91b1ceeacc8958476249c4ca43514adbcb06cf13909372de8d0bafbf1",
+      "legacy_text_sha256": "0d36d75589fe7bbc458d2f38ae346b2899da696356acdeab1e52a57b8dff2bbd",
+      "legacy_anchor_sha256": "532e007e5f91a53ca8c2c70e244aecd06bfc3b9cbdade0c28fd129a59f4eccf1"
+    },
+    {
+      "topic_id": "yardimlasma",
+      "legacy_index": 1,
+      "claim_id": "yardimlasma.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:5:2",
+      "legacy_fact_sha256": "06e6aeaa6eadca1a9b51ef4fa39b142478151b3c147f9966edce21076c043d50",
+      "legacy_text_sha256": "00da4c0a2868a66a5e50df28f31fd1300a2690dc5731f0a23ace10e6fac48bb6",
+      "legacy_anchor_sha256": "1f47bf4a314c174d7da5177ea4a5d9b8931a5c7257fcf457d7ebcd930fe8ba09"
+    },
+    {
+      "topic_id": "yardimlasma",
+      "legacy_index": 2,
+      "claim_id": "yardimlasma.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:2699.01",
+      "legacy_fact_sha256": "3217c8fbc4ce65f9e49258808ca2dca39698dfe9b903e781b8aad23b86c6528a",
+      "legacy_text_sha256": "87b470c5f40692a44ea8dc0a333acb3ecf7c4d410522a0a4b5a53d10357b4680",
+      "legacy_anchor_sha256": "599ce39078b9329cd01b274f8a7e367c2fb7e0f0551a1e714aa19db6eeb808ac"
+    },
+    {
+      "topic_id": "zina",
+      "legacy_index": 0,
+      "claim_id": "zina.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:17:32",
+      "legacy_fact_sha256": "0238a7461545ea5b741691b81521bf23a13e4b6557058008c9dc94a5e50fed98",
+      "legacy_text_sha256": "754f6706c4de19cc43dd0343cb4cbe7bbed94032a32c187704458653c6d79046",
+      "legacy_anchor_sha256": "72d51101e0f704235b3f50349e1fa80d2fd17ed2aa39372c685f71c7557ce522"
+    },
+    {
+      "topic_id": "domuz-eti",
+      "legacy_index": 0,
+      "claim_id": "domuz-eti.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:173",
+      "legacy_fact_sha256": "fda9c6057078e251e4d1d3e2271d7d79633f9f40a2c952d03de8daa9c858d9b9",
+      "legacy_text_sha256": "79df5112e9df74effcae7db9aeb2396b34d3972f169264dc87188d9dbcd68463",
+      "legacy_anchor_sha256": "5e8764ba4b5d3d7995c6ea554f90b3284d6f79c1c35d5424f2289c36d73f3f0c"
+    },
+    {
+      "topic_id": "domuz-eti",
+      "legacy_index": 1,
+      "claim_id": "domuz-eti.exception.01",
+      "kind": "exception",
+      "source_id": "quran:2:173",
+      "legacy_fact_sha256": "14796270ecd1fd5934cb91aaf5e920a9c56d90dbc2e60adddc59e026207e3a49",
+      "legacy_text_sha256": "d8239f37679f2e8b960ec4820d0dcb5859cc3605dd536b1d96c43329c20843e5",
+      "legacy_anchor_sha256": "fc9a446ce3bb87bafcb18b823688ae69121dea3e5080c39b44b93fa8ba42c52a"
+    },
+    {
+      "topic_id": "tevbe",
+      "legacy_index": 0,
+      "claim_id": "tevbe.duty.01",
+      "kind": "duty",
+      "source_id": "quran:66:8",
+      "legacy_fact_sha256": "025c700e269b57fc9ceb15a878ef212990890882d67b65da8e70c464d292be74",
+      "legacy_text_sha256": "929b0ab59d546de852b4bebd5106c5848e6c975ee29a267ca12d2e3ff24fcb3a",
+      "legacy_anchor_sha256": "734483fd05286ec51cae8d5f490b25dbf78bed9b88c38da08473cf88e06faebb"
+    },
+    {
+      "topic_id": "tevbe",
+      "legacy_index": 1,
+      "claim_id": "tevbe.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6307",
+      "legacy_fact_sha256": "37c8fe6d31584e91853ebe2709485b9f9738751c2233c24cb3a36b7f6722cfd4",
+      "legacy_text_sha256": "8b11ad88192bcc67de4f23125e82dbb655a81fa6307381ecee54baa049fc61a9",
+      "legacy_anchor_sha256": "aac322b496fbba981fffec2c7acbc34f2c3215fd0b3156ba4a16270e4dcb4e4b"
+    },
+    {
+      "topic_id": "tevekkul",
+      "legacy_index": 0,
+      "claim_id": "tevekkul.description.01",
+      "kind": "description",
+      "source_id": "quran:65:3",
+      "legacy_fact_sha256": "4c9de28493759e2adfd4134f8f6487741964c6ed9c2b0b4cec8919c948d237fc",
+      "legacy_text_sha256": "e965bc8b39ff6a7d62c4d483bfc757d39368a5d17773042d328332770fcfbca4",
+      "legacy_anchor_sha256": "de1724cb02d772c6202a6c0611236814a72638862489ead65ce25e71952e9e40"
+    },
+    {
+      "topic_id": "tevekkul",
+      "legacy_index": 1,
+      "claim_id": "tevekkul.advice.01",
+      "kind": "advice",
+      "source_id": "quran:3:159",
+      "legacy_fact_sha256": "91b9a0585e85d047eca11a4008cc49ff894647de4ab27649a0cadfe2983aa84f",
+      "legacy_text_sha256": "524032f1b35be9800dcbae8613ac0e1f0040fd695a9d3ab30af92a46c621e3ac",
+      "legacy_anchor_sha256": "78790cd72725db47a254aba3e21df0900040856d227d7180fd6530d0e91ede1b"
+    },
+    {
+      "topic_id": "sukur",
+      "legacy_index": 0,
+      "claim_id": "sukur.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:152",
+      "legacy_fact_sha256": "624107620d0095b4bc68bea5a78e5608586255d42f957d2cefe9af159f8d4d1d",
+      "legacy_text_sha256": "2f5296a64994d852a20079bd0798d16c6fa7adb6fc30528678fd14a7e40f8163",
+      "legacy_anchor_sha256": "3989ff9cab49a8053536b0cb4909111011f859cdfd52d08adebbf598dfa87d12"
+    },
+    {
+      "topic_id": "sukur",
+      "legacy_index": 1,
+      "claim_id": "sukur.description.01",
+      "kind": "description",
+      "source_id": "quran:14:7",
+      "legacy_fact_sha256": "3e7c1c478b8d9d3f62764177da5042155f5ab755a6ee1e23f9d28aacab9ef868",
+      "legacy_text_sha256": "31ca68a65b6530aab24ca47fa744bd0bd096c2f5a8cf45989ddbe089a8937ff6",
+      "legacy_anchor_sha256": "e3ed8b7e8c0128c144c9238a9a8a66a431c24e00f489c1d0f94f2edf0f7d513f"
+    },
+    {
+      "topic_id": "zikir",
+      "legacy_index": 0,
+      "claim_id": "zikir.description.01",
+      "kind": "description",
+      "source_id": "quran:13:28",
+      "legacy_fact_sha256": "aef0ec42586627c0b616ef9da379f65cf14b075c54233f6d7f7d762d4490ae59",
+      "legacy_text_sha256": "5dbcca8258621634b3e63e27bdf2805999fe7af7e15ea0a3c7c8e5188b8f54d8",
+      "legacy_anchor_sha256": "e4c7d6748b2c67b1e7992d21ba290e4069974488d4734fef83f06a96815e0222"
+    },
+    {
+      "topic_id": "zikir",
+      "legacy_index": 1,
+      "claim_id": "zikir.duty.01",
+      "kind": "duty",
+      "source_id": "quran:2:152",
+      "legacy_fact_sha256": "bb50bc726e40f11e2b9774a6c43420fe6020d817509493903e44461ef7560379",
+      "legacy_text_sha256": "6c76d94b1a82d1470297335811aa5a4bbd62b8612e29787e6471007e8c791d56",
+      "legacy_anchor_sha256": "0d9f5e97a2dd3944716d4ec24f29be7a35008c225432f33038747a8331cbce14"
+    },
+    {
+      "topic_id": "tevhid",
+      "legacy_index": 0,
+      "claim_id": "tevhid.description.01",
+      "kind": "description",
+      "source_id": "quran:112:1",
+      "legacy_fact_sha256": "87add5b844d3abee228bdd94af45cbd142db49647026ffd8c5f3b620c2501759",
+      "legacy_text_sha256": "40bd9973e7f1884120436b9820ad736e5183d403be7516f48c70bf5d180dbb75",
+      "legacy_anchor_sha256": "1efa31bf0d54e983487d2327197189b0245139146b9e3054817bc6914966c0d6"
+    },
+    {
+      "topic_id": "tevhid",
+      "legacy_index": 1,
+      "claim_id": "tevhid.description.02",
+      "kind": "description",
+      "source_id": "quran:112:4",
+      "legacy_fact_sha256": "fb0a0d34738927ed576a33090624a98286ce8605e63994e2cac739a3aab35a2b",
+      "legacy_text_sha256": "d5d506d2763636fa826d2a566b96335e52fd57e3a7e1236f06335a0a16b155d7",
+      "legacy_anchor_sha256": "5b37201ba2d49de95e012506655570f1f7e7d7550a9c46aa295dbbc8a8042912"
+    },
+    {
+      "topic_id": "sirk",
+      "legacy_index": 0,
+      "claim_id": "sirk.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:4:36",
+      "legacy_fact_sha256": "9e9919f891bdc715dae33b77d254dca53d5bf87db1325f8c383e1533412825f3",
+      "legacy_text_sha256": "41af7625679afb8aac72410bb20d8a4f020bd754a1a027dcb74b4ca0a8947cf7",
+      "legacy_anchor_sha256": "7dd78afce30fba8877f648e0604f0524a014fc6d355e1e9f64d4c800f1356c45"
+    },
+    {
+      "topic_id": "sirk",
+      "legacy_index": 1,
+      "claim_id": "sirk.definition.01",
+      "kind": "definition",
+      "source_id": "quran:31:13",
+      "legacy_fact_sha256": "80191ff76131a0a00bfba8d2bbd16d5777ca9d9deaab2a12ab5fe0d45ed44032",
+      "legacy_text_sha256": "b602ec5774ecc2cb4b788cfdcae56c1e7ce5c548587c1a4e704e60082d95a037",
+      "legacy_anchor_sha256": "487cc117126ca04245fb176ad40a5ef27a1b0b4b79921bb91212caaa755f65a4"
+    },
+    {
+      "topic_id": "ilim",
+      "legacy_index": 0,
+      "claim_id": "ilim.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:2699.01",
+      "legacy_fact_sha256": "d57524ff87788336bf88034fbf898115bf4d663aa4276d8eaa0a728941c6e345",
+      "legacy_text_sha256": "bda6009db674b135a7662d60a73c7e66b634568626c5c44018b4ef5235d12008",
+      "legacy_anchor_sha256": "5a5b8b97d2a88e7fc2153a915967a5763d6834359df6843ab8fa32af83d6f5eb"
+    },
+    {
+      "topic_id": "ilim",
+      "legacy_index": 1,
+      "claim_id": "ilim.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:20:114",
+      "legacy_fact_sha256": "5bc40124b274fd20b0728636e2b9a772522b9ab20d5ac1853b8990d28678bd6b",
+      "legacy_text_sha256": "29007d1e06107c69ef8684ca63dfa6b5ffb67c84ce919e41dfe1050d01aa9ecd",
+      "legacy_anchor_sha256": "744f893e0be25efc06d55f7ead7dc5bc580686817b772e07943fb1f538350622"
+    },
+    {
+      "topic_id": "ilim",
+      "legacy_index": 2,
+      "claim_id": "ilim.description.02",
+      "kind": "description",
+      "source_id": "quran:39:9",
+      "legacy_fact_sha256": "bbda543cb96bb3a558960676d669947c0094ac0d427ae4173529f37bd41add3b",
+      "legacy_text_sha256": "41a9c606b832aad35cee88aa7055eeeb0bdd4560cc64d8d763bbd2cd9b56d39e",
+      "legacy_anchor_sha256": "6c8f7382ea9d69f4e6fa4d06b0834fc032846cb6160c1540bfbb2722298e94dd"
+    },
+    {
+      "topic_id": "istisare",
+      "legacy_index": 0,
+      "claim_id": "istisare.description.01",
+      "kind": "description",
+      "source_id": "quran:42:38",
+      "legacy_fact_sha256": "1e6b7d028d95b43c860cf37626eabee984d5237671737fe23589e5eaa50570a8",
+      "legacy_text_sha256": "16069eeb6b3f6ed51a672b9408f454053396f6a056b446c4390be280c65d23f4",
+      "legacy_anchor_sha256": "6e2716997237cea032b53cd831841d6281173ee711ff01261228a9a273e3e18a"
+    },
+    {
+      "topic_id": "istisare",
+      "legacy_index": 1,
+      "claim_id": "istisare.advice.01",
+      "kind": "advice",
+      "source_id": "quran:3:159",
+      "legacy_fact_sha256": "24c93c7896cf8e3a97ce319458d03d053f6603f96f2f0096fc1a57fa4e88bd51",
+      "legacy_text_sha256": "4ca4cec0f78e1f1b2d63522de68f20b8b9368a1a78e47ede5f860334eadc673e",
+      "legacy_anchor_sha256": "21583a4ffa7c2d3014e55c722df3f2124b0afc03a62f15b13705208bf6bab9fb"
+    },
+    {
+      "topic_id": "salavat",
+      "legacy_index": 0,
+      "claim_id": "salavat.duty.01",
+      "kind": "duty",
+      "source_id": "quran:33:56",
+      "legacy_fact_sha256": "7b8095b4c7fcccce32e0aae78ac45b05f3a5630e19391a6bdc70f3c7a8cd48aa",
+      "legacy_text_sha256": "27df101ea7378d1d1336218b57e7562073645f88868450aa27620667f321e002",
+      "legacy_anchor_sha256": "726ec18d00af6b313d7859d517eb65f9f642fa1eabab63669efaacd0c787aa2b"
+    },
+    {
+      "topic_id": "kuran-dinlemek",
+      "legacy_index": 0,
+      "claim_id": "kuran-dinlemek.duty.01",
+      "kind": "duty",
+      "source_id": "quran:7:204",
+      "legacy_fact_sha256": "768d0256f1917d558518adf3cf69a644c160a5ee3f9e82948af7d9cacefbfd91",
+      "legacy_text_sha256": "cf790cb22edc0e874db2995331ed3e2bab1fc12c0aeaf7014080da7ad9f2c857",
+      "legacy_anchor_sha256": "a31ab545e907eadf2b9878eeeab13aac493b28ba36b78cd49db0dbb7569dd477"
+    },
+    {
+      "topic_id": "rabbena-atina",
+      "legacy_index": 0,
+      "claim_id": "rabbena-atina.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:2:201",
+      "legacy_fact_sha256": "17d4ddbc4826c9f41a61c9a453ef0dbbced49342cb1ecbae40d6cdf4cac520bd",
+      "legacy_text_sha256": "c039beff7944076705e0e87b32179fa942e4e03717f772402065e76afdc58be6",
+      "legacy_anchor_sha256": "6366065913a1e5671e007ba5a21f9c78ba093e6cf5da3f8920dc01e57d69f5cb"
+    },
+    {
+      "topic_id": "ibrahim-duasi",
+      "legacy_index": 0,
+      "claim_id": "ibrahim-duasi.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:14:40",
+      "legacy_fact_sha256": "bdc82570e96ce204d5bec2e62c1bba3e823d72c6a4aeec83d6e1cab034bc772e",
+      "legacy_text_sha256": "96966f31ea1c241d680aa8c3bdb7aadba3d1fc6b7525958fb552fd270c93b803",
+      "legacy_anchor_sha256": "7ff3002b8178ba0152dd952b49fbb939e48d1597bea965c9bd831362b5bcc44f"
+    },
+    {
+      "topic_id": "ibrahim-duasi",
+      "legacy_index": 1,
+      "claim_id": "ibrahim-duasi.prayer.02",
+      "kind": "prayer",
+      "source_id": "quran:14:41",
+      "legacy_fact_sha256": "4e4a0de817b053790d8a274f6e11bc268765e365430b583d16385e041543aba4",
+      "legacy_text_sha256": "3a54ac17324e1f3b0822fe202eb69d9fc81fc9745ce22d7bea5198232f30344a",
+      "legacy_anchor_sha256": "5ee3dda24adc57b01104c9de31b479981de9ac61d9b2c35dd6d106dcc5ea8ad7"
+    },
+    {
+      "topic_id": "yolculuk-duasi",
+      "legacy_index": 0,
+      "claim_id": "yolculuk-duasi.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:43:13",
+      "legacy_fact_sha256": "a9e95b84ad503009630c0338dfc12ba67594f665e73349688d6244df7cfd0b0c",
+      "legacy_text_sha256": "8e1b7e140044005d975cf7d7ebffef3d6d016f3102c904554f372f4cd9e2f050",
+      "legacy_anchor_sha256": "d1c9a96e9c03df1850031be1d88cbac6de54de459c5464ba7481594a1e39ae6a"
+    },
+    {
+      "topic_id": "yolculuk-duasi",
+      "legacy_index": 1,
+      "claim_id": "yolculuk-duasi.prayer.02",
+      "kind": "prayer",
+      "source_id": "quran:43:14",
+      "legacy_fact_sha256": "a7b3bed00cb752dcc186e0674b657d60533d532f388b77d5376f95f52c77b8a7",
+      "legacy_text_sha256": "4ca7d73defd7c16da716ff683949ae840c335d8a671cf28967598b876c23ad8b",
+      "legacy_anchor_sha256": "b119e9895bc0ba578c3b380e7e79747710fe421570d9f7eb4ef1a585280d613a"
+    },
+    {
+      "topic_id": "kolaylik",
+      "legacy_index": 0,
+      "claim_id": "kolaylik.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:39",
+      "legacy_fact_sha256": "8c515d52adbc61ec60d15cc7ac88831a3fc5b75a372b04efeb7a4914f6a789f0",
+      "legacy_text_sha256": "63a47da7d2ab1dbff38b4009f6837312a158e0f51120c9a79d95dd7ee2cd8c5c",
+      "legacy_anchor_sha256": "48c470f45cee5e1898afa7b6482f60935f808a11b4c077fabdefeb493de53434"
+    },
+    {
+      "topic_id": "kolaylik",
+      "legacy_index": 1,
+      "claim_id": "kolaylik.description.02",
+      "kind": "description",
+      "source_id": "quran:2:185",
+      "legacy_fact_sha256": "a9e3d21e0c5865238661816f47313a8059ec976abf62d2d8ab52d9466f544ece",
+      "legacy_text_sha256": "a3d8c9c447beeb4d7b2efa92e2f5b673e16e751d88caeb827feda5f1dcd8e506",
+      "legacy_anchor_sha256": "161d89481b4f9293b8482d367ec39893df4364d1bfa7f1b158517063e3ca8cb9"
+    },
+    {
+      "topic_id": "guc-yetirmek",
+      "legacy_index": 0,
+      "claim_id": "guc-yetirmek.description.01",
+      "kind": "description",
+      "source_id": "quran:2:286",
+      "legacy_fact_sha256": "f8fe118fb236432ef5f4c734ede660aeffc9a07afa07bbed9c56f0c61e6d876a",
+      "legacy_text_sha256": "05d0abe09483644093c4d8f0eceb5a29c9d88b0494f7182d683a05024072b0c9",
+      "legacy_anchor_sha256": "5eb32af3673f9635dfc70abdc1fe53325ab7eb6c0fe2744d1fca012019a93e82"
+    },
+    {
+      "topic_id": "guc-yetirmek",
+      "legacy_index": 1,
+      "claim_id": "guc-yetirmek.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:2:286",
+      "legacy_fact_sha256": "6c7fb8880b133453b5e8834a7cf9a6d231106a169f36a36998ad4aedf8f81e31",
+      "legacy_text_sha256": "bcd36cef36fa2b26b88af39ed1c0ca14bd38e0283dec7641cfaec3010c426ad7",
+      "legacy_anchor_sha256": "abbae766b61bfc0539b8592e9b1b82f9df43e1d4da0cf28db551552c16298775"
+    },
+    {
+      "topic_id": "amel-devamliligi",
+      "legacy_index": 0,
+      "claim_id": "amel-devamliligi.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6464",
+      "legacy_fact_sha256": "3b76849cecc95ec6da99e4a61d281b8317e7184a9caaf6bd2b7e531d163e2c39",
+      "legacy_text_sha256": "b71f15a815f10e61d4aea27c154fa5e417107b6562d9a7f83766fd4bd909a828",
+      "legacy_anchor_sha256": "aa52214c7bc3a431b009fe371ffd2bd2cbd1ea2f15eb608b962f1f3851e80746"
+    },
+    {
+      "topic_id": "din-nasihattir",
+      "legacy_index": 0,
+      "claim_id": "din-nasihattir.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:55.01",
+      "legacy_fact_sha256": "7aba03184d129eb9080548eac499438671d317dfaf182529f2f5c8ff0aec7bed",
+      "legacy_text_sha256": "9ed32c8dd0b633f19ee915155e0c5902e02c2ae28b0606a2f4302b9d305b9711",
+      "legacy_anchor_sha256": "b088f276b237cc1fd31b9daea30cf5c72cc771a3e5b7ea125faed67163447737"
+    },
+    {
+      "topic_id": "temizlik",
+      "legacy_index": 0,
+      "claim_id": "temizlik.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:223",
+      "legacy_fact_sha256": "0fc10967008203caed411324bd9435240e4a9ce20e191179b9ddd7f91eb9efa8",
+      "legacy_text_sha256": "a0cd1eb45109af840300c73c4cf5902e3d54f0d5db118f1504c1f82cae43e6dd",
+      "legacy_anchor_sha256": "72f80dd623d311e7e5bb851d63fb4947582f828cd68577905c1075511425fb93"
+    },
+    {
+      "topic_id": "aldatma",
+      "legacy_index": 0,
+      "claim_id": "aldatma.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "hadith:muslim:arabic:101",
+      "legacy_fact_sha256": "5d84473096224cc7f84460d4d36b91d8ec1de1bef6ae9d44d3dea4ea2a22f1ca",
+      "legacy_text_sha256": "3be5ff612326d584d18345f2e83b8656e242bfbb4720d65fa488877cbcd4833c",
+      "legacy_anchor_sha256": "a82fc83dbcf61ed2ac343ec4e8eab6f137f0e0e3e0fff1e2934edf1e56abc3b4"
+    },
+    {
+      "topic_id": "el-ve-dil",
+      "legacy_index": 0,
+      "claim_id": "el-ve-dil.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:bukhari:seq:10",
+      "legacy_fact_sha256": "9a2d73a9b1b91a09feac21b61e71fc5b52b2dc59da69600e65e48d942b22ee50",
+      "legacy_text_sha256": "ea8b587ef6738c796ac7a1bd237fb2ae3b29869ad17e3e2e32d848a9aa19b016",
+      "legacy_anchor_sha256": "cb413813e0fcaa4f071ba27c002ddec7681a5aceb569ebddea63bb3d54220f1b"
+    },
+    {
+      "topic_id": "supheli-seyler",
+      "legacy_index": 0,
+      "claim_id": "supheli-seyler.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:52",
+      "legacy_fact_sha256": "cdac87e73068a88961a79e2d310dff3a079212070cf41b8756ebde640b5f23cc",
+      "legacy_text_sha256": "a7e2c4b32511848f57acad5d38b5fd3aac676fd149adba79e6f9a14402266486",
+      "legacy_anchor_sha256": "d4c741b3252844921f27853cafc6f70ee4b09fafe9d70e08cb54c22fd4e50e7e"
+    },
+    {
+      "topic_id": "supheli-seyler",
+      "legacy_index": 1,
+      "claim_id": "supheli-seyler.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:52",
+      "legacy_fact_sha256": "a4276f2012f8f3bb558c2430a1cf264bd19a96850dae3e92e10bbc4d5676800e",
+      "legacy_text_sha256": "cf95bdf40812555b45a0fbc6e9694c40afeb78bffbca2adb460c0391f0236dd2",
+      "legacy_anchor_sha256": "6bf0709680a5456164acad2d5716b92da8797cd538aa3b55f6acd4b6c69beb77"
+    },
+    {
+      "topic_id": "kolaylastirmak",
+      "legacy_index": 0,
+      "claim_id": "kolaylastirmak.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:69",
+      "legacy_fact_sha256": "bc6e654ced742fb1c70d49bf9006baecd666b06cab85cd1d8802bae4f03feadd",
+      "legacy_text_sha256": "532399a543330f3447e591f365dc3cd1df1fbce6aed80238b7e30e7d338f44c0",
+      "legacy_anchor_sha256": "d3f1514964dc42ea87e1cc0428c62d41d4e2c11ad7b005fecc505a066c27a1e8"
+    },
+    {
+      "topic_id": "sahitlik",
+      "legacy_index": 0,
+      "claim_id": "sahitlik.duty.01",
+      "kind": "duty",
+      "source_id": "quran:4:135",
+      "legacy_fact_sha256": "5d7c9f630ec0a49f9e7b1225dfdb6d61a1748291b93a0fa04254b7bbb788ccf2",
+      "legacy_text_sha256": "c884f09726822844ef67ded28b97127d67cf474d39a98d697afc7f7b75d5b74a",
+      "legacy_anchor_sha256": "abdd2f7d3a5a3db0fe42ed0a93800d2181890d50f5e25511f3ffcb2cb63795af"
+    },
+    {
+      "topic_id": "sahitlik",
+      "legacy_index": 1,
+      "claim_id": "sahitlik.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:283",
+      "legacy_fact_sha256": "140d86fe78f29cfd8a6efae800d8e24217a4fe7a8266bbd611b2721b7b6491fe",
+      "legacy_text_sha256": "b09a776427ca79af27f5d42a43f521df87f0764100bdcc6b4808d876fe29f040",
+      "legacy_anchor_sha256": "5cc8014fc6e3f2874b0b5b3a69f768a2a525a4ab3375884cd553a6ee1c620d73"
+    },
+    {
+      "topic_id": "eve-girerken-izin",
+      "legacy_index": 0,
+      "claim_id": "eve-girerken-izin.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:24:27",
+      "legacy_fact_sha256": "48d87cd79e989a45a45fc7c92ea5825f4d5333e9d021c4d3c86a730fbf37bfde",
+      "legacy_text_sha256": "f63b682419984f884c2f31b78faf908f810b0f989eb0bdbc07566a2631e6f43e",
+      "legacy_anchor_sha256": "72af1f02b1932f89a8467079f343f1edb1ec7edfd85412ffa3b5cae1d7adf00f"
+    },
+    {
+      "topic_id": "eve-girerken-izin",
+      "legacy_index": 1,
+      "claim_id": "eve-girerken-izin.prohibition.02",
+      "kind": "prohibition",
+      "source_id": "quran:24:28",
+      "legacy_fact_sha256": "30e09833acf63feac6127d0ab9dedbfb353826b6b2ff0bd752732b85db83d863",
+      "legacy_text_sha256": "96603fa1ea1c03c5c194e8c027d2e5705827eb38eb482aa489ac0708851fd83e",
+      "legacy_anchor_sha256": "cc3f543624ff1ea200fcbf7f9f55c6bce0f6fdd0439b76987534638f1eb9f3a2"
+    },
+    {
+      "topic_id": "eve-girerken-izin",
+      "legacy_index": 2,
+      "claim_id": "eve-girerken-izin.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6245",
+      "legacy_fact_sha256": "5847c497b9043a606d1ccbc80de69fb403a63dd97ba4868ffe9a8deb84a64069",
+      "legacy_text_sha256": "1b7ad73e6fed7b5cbe42b8dc77517204ddd2810e0e563c28c3e9ea0cd1a82332",
+      "legacy_anchor_sha256": "16d04ea412cd6455cc7adb7d1a06c0b786410603b0e2a840831320e82e2d04d0"
+    },
+    {
+      "topic_id": "haber-dogrulama",
+      "legacy_index": 0,
+      "claim_id": "haber-dogrulama.duty.01",
+      "kind": "duty",
+      "source_id": "quran:49:6",
+      "legacy_fact_sha256": "c24728f0ba1cc847298c3864e477635db13a452019e9787f40c79c44ffed2ec7",
+      "legacy_text_sha256": "432b5e9c00e7d41f09de16194ebb976a1356cdbdd7092ae1f97a02d2aad9140b",
+      "legacy_anchor_sha256": "a31691a9f138d6a2e829a0eab6282db5b653eea14ce7f86678c6fea282187326"
+    },
+    {
+      "topic_id": "haber-dogrulama",
+      "legacy_index": 1,
+      "claim_id": "haber-dogrulama.purpose.01",
+      "kind": "purpose",
+      "source_id": "quran:49:6",
+      "legacy_fact_sha256": "e489aea4e7b00ee2ac3960cc6f844870ce2fe386f188e63a5ac7f380c9a19b97",
+      "legacy_text_sha256": "1c6499e7741378c9e9426de8ed65e3777f899d37025877d5971af56bf00105d5",
+      "legacy_anchor_sha256": "e02e8c085c1f13acefdcbe948e84fc5dc32dbf9fc381b31ef7ae1206d2b14339"
+    },
+    {
+      "topic_id": "takva",
+      "legacy_index": 0,
+      "claim_id": "takva.description.01",
+      "kind": "description",
+      "source_id": "quran:49:13",
+      "legacy_fact_sha256": "722fffe5eaf8d0c3a2c6f4a09f65784ad05a8816996d7331bea9b7fc5ed4f041",
+      "legacy_text_sha256": "3e882b5e58fed8ece056c4dbc4c26638a032ae40633b2e9e263c4117521cd85e",
+      "legacy_anchor_sha256": "b42c7231636fb0ea5faa679b8d1bc3b5dc7054a31c28fa4057b83787b164fa3d"
+    },
+    {
+      "topic_id": "takva",
+      "legacy_index": 1,
+      "claim_id": "takva.description.02",
+      "kind": "description",
+      "source_id": "quran:49:13",
+      "legacy_fact_sha256": "912c01d8b058aa8846fabb1c17280930bd75eb9ca65d8ad12943ead318d43897",
+      "legacy_text_sha256": "969b7d2f1e1bd1790bcc01b0cce85ae936db1d44c796273677bdb125befde9f9",
+      "legacy_anchor_sha256": "b9ad633b684605f2181b6841460d111cf825696200ad55a454faf51ae831da3f"
+    },
+    {
+      "topic_id": "takva",
+      "legacy_index": 2,
+      "claim_id": "takva.description.03",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:2564.01",
+      "legacy_fact_sha256": "745803e0787d7066aae9db4d47514ee7adb706ebf8f55f5d60542f195b131e1e",
+      "legacy_text_sha256": "e358564af0fed7cf29b541a0fe26b220a1f70e850f38386d6dcf1cb363dbac0a",
+      "legacy_anchor_sha256": "fe4521a93ae7d05c3f0ffbc082e744481de24d497287f54feb45ababea2f8ef2"
+    },
+    {
+      "topic_id": "ihsan",
+      "legacy_index": 0,
+      "claim_id": "ihsan.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:bukhari:seq:50",
+      "legacy_fact_sha256": "972afeb3cd95dd1fcbb729339098ebb3a35613d5d6d685923934c5cdf7cbefbe",
+      "legacy_text_sha256": "86d5fe24b9ed6937c4f527197cb81f80961b08350b303ec0c27f14522767b993",
+      "legacy_anchor_sha256": "a9c3eb46df1366563f1d6319c2f8ec8c85530d7fddb574ffcaf8e61dd9ba182f"
+    },
+    {
+      "topic_id": "imanin-sartlari",
+      "legacy_index": 0,
+      "claim_id": "imanin-sartlari.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:muslim:arabic:8.01",
+      "legacy_fact_sha256": "86e5cb63b768df74d073d25107c8fe589db2f71ecb36bfbf9df5fb09f3de6f11",
+      "legacy_text_sha256": "937fc3664819919a77ff09194d365dff39f4c4d16dada48fcafd2b6bf0452e00",
+      "legacy_anchor_sha256": "8d119875c3bd9362ba03ce2530b090ea133cb1604d4ee63d6618234ff1e2e307"
+    },
+    {
+      "topic_id": "imanin-sartlari",
+      "legacy_index": 1,
+      "claim_id": "imanin-sartlari.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:8.01",
+      "legacy_fact_sha256": "00fdfb4cbc6bede1b5cfb32586ec9f9e9da6d38bbd979f337c7d16606aea1931",
+      "legacy_text_sha256": "74bb484fa1906939f1463e4d805c143a88e97805dc4e06d7eeff1f75ae725bea",
+      "legacy_anchor_sha256": "961d823a2b46fd63746ec36d78511f89abc86fe8f9da9c56be9061b57ca3f893"
+    },
+    {
+      "topic_id": "haya",
+      "legacy_index": 0,
+      "claim_id": "haya.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:24",
+      "legacy_fact_sha256": "0ad3698d904314a09ece0db22155574816410c6966fb39d56044fe431b4a4743",
+      "legacy_text_sha256": "61d08f161723ac7adac2a5a8fa6ff618bb8ede530cd909808a0aaafc62d33519",
+      "legacy_anchor_sha256": "ab08d1c7cfc488e56dd0716676ddf001dbea196b7a737938a1a34cd9ac975d0c"
+    },
+    {
+      "topic_id": "kul-hakki",
+      "legacy_index": 0,
+      "claim_id": "kul-hakki.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:2449",
+      "legacy_fact_sha256": "63346f1183549b5949d13e71f318bad5dc10232f0d840f1c543731f7030938cc",
+      "legacy_text_sha256": "d6a74497b48f6d308db26f885b5704467262e835911e060f164f080bda7282d5",
+      "legacy_anchor_sha256": "d87fbaa0e462c6dcfb19d0d5170d2d885ff6b67ae45d6c50b43499273118eeef"
+    },
+    {
+      "topic_id": "kul-hakki",
+      "legacy_index": 1,
+      "claim_id": "kul-hakki.definition.01",
+      "kind": "definition",
+      "source_id": "hadith:muslim:arabic:2581",
+      "legacy_fact_sha256": "23ef2dad24498dbca797258dfccb1737bbcd7187c6a1b1145a92b3b93fb8614d",
+      "legacy_text_sha256": "43ac0c56b78bd989f9ba8c5b8352419a68b00f04b82532c52cb40fd977af5dde",
+      "legacy_anchor_sha256": "41e91a286c8b72f9a75c96b7976426a7101390be3e3a2b54ce5eb13bc14063fd"
+    },
+    {
+      "topic_id": "hayvanlara-davranis",
+      "legacy_index": 0,
+      "claim_id": "hayvanlara-davranis.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:2363",
+      "legacy_fact_sha256": "66b95975d661c4200849013b7c2832ee3b21c8f7687f32cd6f7909bd1aab481f",
+      "legacy_text_sha256": "cbc7b26b6dd87fca8707fa0fb65840f9d4a6e7dcc9635d478e117c9bff0ceb28",
+      "legacy_anchor_sha256": "06efb6dcd0c0b334194fa1d6b4cb5dc93b391a7b49e70e066a1f887afd481430"
+    },
+    {
+      "topic_id": "hayvanlara-davranis",
+      "legacy_index": 1,
+      "claim_id": "hayvanlara-davranis.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:3318",
+      "legacy_fact_sha256": "3c0ef58b76a767098290ff9af717b5141d20be30ba2894b91e17670a892a7992",
+      "legacy_text_sha256": "fc34e7e8490ea26793aa01c8d1610d2ff9c26ad1782f9c4c68ad721048a9a61f",
+      "legacy_anchor_sha256": "58c9ab825b8d7e4a1fc665ff4fc278ca195964905295e156f271c4274640a2e8"
+    },
+    {
+      "topic_id": "tebessum",
+      "legacy_index": 0,
+      "claim_id": "tebessum.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:muslim:arabic:2626",
+      "legacy_fact_sha256": "b6875ea0598823d8d6fd7b2cbdd7f21e6203457770fa1d95c74ca59635893b0f",
+      "legacy_text_sha256": "59c1ead0a915a326f07f2b05d25039e4b6d0a3c5fce426f15dfdb0297ce46992",
+      "legacy_anchor_sha256": "f5ddb25c66e512c2d507ef2edca3b11f08c3083a840b416df742747fdbbb810a"
+    },
+    {
+      "topic_id": "yoldan-engel-kaldirmak",
+      "legacy_index": 0,
+      "claim_id": "yoldan-engel-kaldirmak.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:2989",
+      "legacy_fact_sha256": "8f6f4fffcf9d0245d56c3eb002c06846c2e6980032d9e24b89435b367ceb62de",
+      "legacy_text_sha256": "441db7bc18f21f45532ae0a7d2cc574fa7b5e080f82dda42c6e64527d36e1127",
+      "legacy_anchor_sha256": "99bbb7493c20fc571891f36d43e109a08216eccbd217efe8d8595141808aa05e"
+    },
+    {
+      "topic_id": "agac-dikmek",
+      "legacy_index": 0,
+      "claim_id": "agac-dikmek.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6012",
+      "legacy_fact_sha256": "237ad63f09bf64f482f132389e02f93b1853e42603f47f11811a6e38bc18bec8",
+      "legacy_text_sha256": "fc7e174a90dd7969bfe3f1276fb10871ae749a0c886a14c3dd249080d6184603",
+      "legacy_anchor_sha256": "9c0fccb0f71308eba0c2160f4c62ed73b151c1090c3ad75d9d93d99ce7144400"
+    },
+    {
+      "topic_id": "isci-ucreti",
+      "legacy_index": 0,
+      "claim_id": "isci-ucreti.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:2227",
+      "legacy_fact_sha256": "99b6ef5e34451d64a508359d843aab69665a0dc7f43e8427e27465bcf404d6b7",
+      "legacy_text_sha256": "dd4a4126ec456851899dae24c334271cc69bab135cf571b102e3e5ef9005cb57",
+      "legacy_anchor_sha256": "3fe50d21183afa649cad69feaf238f6909a23cf9307b068bf7b9b9b5a4192d1a"
+    },
+    {
+      "topic_id": "sevdigiyle-beraber",
+      "legacy_index": 0,
+      "claim_id": "sevdigiyle-beraber.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6168",
+      "legacy_fact_sha256": "513544871ad2cf2b1148e723a28a957f430119235c30203f74f4dd9833c5eb49",
+      "legacy_text_sha256": "6ed9c05fb51abf16338767b38b4827fc6853f3bf6be751645906bf028ab69b5a",
+      "legacy_anchor_sha256": "cfa0b7640f6ef788e9b815736f03d6cbe2536d700277e546eb42ecf39728e7eb"
+    },
+    {
+      "topic_id": "saglik-ve-zaman",
+      "legacy_index": 0,
+      "claim_id": "saglik-ve-zaman.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6412",
+      "legacy_fact_sha256": "f8d416f221539276e19f11b230d19b08504b65467e75c1fb6d0bc53d6b54cd39",
+      "legacy_text_sha256": "33b7ecc8221113d6c7403336d06b65b926cb3ba958bb801c5682eaba9e2c74d2",
+      "legacy_anchor_sha256": "772d73b83c972da794599ecef0d2434da442668b351af44ecc86962e4f731a58"
+    },
+    {
+      "topic_id": "dunyada-yolcu",
+      "legacy_index": 0,
+      "claim_id": "dunyada-yolcu.advice.01",
+      "kind": "advice",
+      "source_id": "hadith:bukhari:seq:6416",
+      "legacy_fact_sha256": "0aec08e179b222883a15471b8031e2cffa7f4d702f7f502e6f0fef75a0856256",
+      "legacy_text_sha256": "6ed2987cf9793577d422bcf42abaeed2f00d4507d73f520072a67415cd7d7e22",
+      "legacy_anchor_sha256": "e4d0bf8c908095ff6fda07f0576520aec806f7c34034deac16ca4e36e9f0ae6a"
+    },
+    {
+      "topic_id": "dunyada-yolcu",
+      "legacy_index": 1,
+      "claim_id": "dunyada-yolcu.description.01",
+      "kind": "description",
+      "source_id": "quran:57:20",
+      "legacy_fact_sha256": "9843b2e9c4894be84d7c9af97d454ff9d5e133db7c669bf7bd4541b495c78d58",
+      "legacy_text_sha256": "794ccfa632c248c21a50e74d0326171dc28ff78910fbe56a72ab7e0c9e6bcfdf",
+      "legacy_anchor_sha256": "91087ed10498877180961d31e324f738c712006549116c53570d5bdf90324d9e"
+    },
+    {
+      "topic_id": "yunus-duasi",
+      "legacy_index": 0,
+      "claim_id": "yunus-duasi.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:21:87",
+      "legacy_fact_sha256": "6522f79d7f33693e7d3bccbcf52f3ff15ef82e789878a47524f5baa2accc2b08",
+      "legacy_text_sha256": "b117d06a0933f21b6af3753ebd44f65e35d623419c0e35707155588a8156e8f1",
+      "legacy_anchor_sha256": "b4b93cd08915587f597164b8350e39c229cce500bf13e1103e751c7465ef8f7b"
+    },
+    {
+      "topic_id": "yunus-duasi",
+      "legacy_index": 1,
+      "claim_id": "yunus-duasi.description.01",
+      "kind": "description",
+      "source_id": "quran:21:88",
+      "legacy_fact_sha256": "0e23951cbd234a1c7d872bf3973214863a93e53c5a84f744fefef13ee3a2b8e9",
+      "legacy_text_sha256": "54fbed261cfe2965efa5e14113ae6dfdddd727307efce128c63ba631a53b2bcf",
+      "legacy_anchor_sha256": "881e10eb1676c66fa452178eb1084dc6a2a4e6216c4fb5ac1b8bdd509e824760"
+    },
+    {
+      "topic_id": "ashab-i-kehf",
+      "legacy_index": 0,
+      "claim_id": "ashab-i-kehf.prayer.01",
+      "kind": "prayer",
+      "source_id": "quran:18:10",
+      "legacy_fact_sha256": "5a475d4427a23a1a9d49862001e49e061414777690acd4c38015c481a1b7ec27",
+      "legacy_text_sha256": "9eb4bef66995af20eadfc62a4d1fd29ab83b941213e5bf84b4ebdb46c25b367c",
+      "legacy_anchor_sha256": "27785d7860a9ffef6293a612f880be855195607810797555e04418ce1bb47c6b"
+    },
+    {
+      "topic_id": "ashab-i-kehf",
+      "legacy_index": 1,
+      "claim_id": "ashab-i-kehf.description.01",
+      "kind": "description",
+      "source_id": "quran:18:25",
+      "legacy_fact_sha256": "3783e67cf231a332f73ae14ed32cd4d0d79f6004579e8f86550f40ccaa01fff0",
+      "legacy_text_sha256": "f896c049a3b107c9094fb8d0687edc3847ca2d2de9463bce48121d63b84b2dae",
+      "legacy_anchor_sha256": "804edf2b88318119bd67ca27c37dda0f6f2bdd97863960eeb19ad74eb89530de"
+    },
+    {
+      "topic_id": "sikinti-duasi",
+      "legacy_index": 0,
+      "claim_id": "sikinti-duasi.prayer.01",
+      "kind": "prayer",
+      "source_id": "hadith:bukhari:seq:6369",
+      "legacy_fact_sha256": "1012577cd09cc503e5561e48d8323cdce2dbea33b6c57e1faf519774e7ba6311",
+      "legacy_text_sha256": "f390196342345197daaae9f1c1b06a008a6c794c467a95c2f5658fcbac137194",
+      "legacy_anchor_sha256": "1c1250d440751ce835e6c40ed3f6c1dc1accd3b2f10486d94f8a3f9fa2903c3c"
+    },
+    {
+      "topic_id": "rifk",
+      "legacy_index": 0,
+      "claim_id": "rifk.description.01",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:2594.01",
+      "legacy_fact_sha256": "eaee65e72ef201d8007e9c530c0b3d3134a1730e1049c45a50abec362005d50e",
+      "legacy_text_sha256": "30382705cbe51f5c7c6b40f8ee7f6205f1f0452307f665b045b44e96775d3780",
+      "legacy_anchor_sha256": "9abce1a12892a2086ddac9802d25d0db8757d17f0a43cbfff0a873418b0b08e7"
+    },
+    {
+      "topic_id": "rifk",
+      "legacy_index": 1,
+      "claim_id": "rifk.description.02",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:6024",
+      "legacy_fact_sha256": "5da42611e799e56606b3cc3924d6aff6f92046f5c23a7931d277f84ad297840c",
+      "legacy_text_sha256": "1ff17afbef59d11cf02ca0d37cd249518560ec2ef040230c3ae6ce8fd352cb55",
+      "legacy_anchor_sha256": "2af3985de32e55c93d0dd60b55ca558c043ef94a08634b6867299eba3b080bf0"
+    },
+    {
+      "topic_id": "rifk",
+      "legacy_index": 2,
+      "claim_id": "rifk.description.03",
+      "kind": "description",
+      "source_id": "quran:3:159",
+      "legacy_fact_sha256": "937ea4e509600206204926ed292cea64fa658596bd6437400301014aaf538cbe",
+      "legacy_text_sha256": "a2743e95028e8565633991f5e4eb8147af73cdbcca4877c3a0052371df00d365",
+      "legacy_anchor_sha256": "5c1faef1daedb475f317101f5c8664b8cc3060b91e4b5466da72b47d1b5889d7"
+    },
+    {
+      "topic_id": "kalbin-onemi",
+      "legacy_index": 0,
+      "claim_id": "kalbin-onemi.description.01",
+      "kind": "description",
+      "source_id": "hadith:bukhari:seq:52",
+      "legacy_fact_sha256": "37e9497a4b588868892bf0d3c7f658dac89fda1d23040dd8a27a98d4bcf66037",
+      "legacy_text_sha256": "edd53ad1557c50bdb2dac10001ebb3fa8255a9cdb7deb5e9a84d951f8ebae30b",
+      "legacy_anchor_sha256": "65274782d91d7a5fecd8cf3d92ca5ec2524d492738622beb4eab3bfc0d1980e7"
+    },
+    {
+      "topic_id": "kalbin-onemi",
+      "legacy_index": 1,
+      "claim_id": "kalbin-onemi.description.02",
+      "kind": "description",
+      "source_id": "hadith:muslim:arabic:2564.03",
+      "legacy_fact_sha256": "130ca23c6d6e9b474c9632a9fb94aa5837145cd26ac147797440df26327a977d",
+      "legacy_text_sha256": "57b3343fc7618163110b92d7b154a31e94f1cd556d506e35e42bbec2c6d290e8",
+      "legacy_anchor_sha256": "c64113b6455ad673a0340651a2fb825055f1f685504c776d9fb65245e1b9795c"
+    },
+    {
+      "topic_id": "dinde-zorlama",
+      "legacy_index": 0,
+      "claim_id": "dinde-zorlama.prohibition.01",
+      "kind": "prohibition",
+      "source_id": "quran:2:256",
+      "legacy_fact_sha256": "1f44e6b75018413b71f060ce920f9efa26f155583abecf7713c2f21a6c126e9f",
+      "legacy_text_sha256": "6436062f6d040bef6b31b49ecef9562050ab89c804cd4a3b4ff9cd43688ba426",
+      "legacy_anchor_sha256": "e296bf64fb16e6642103d8f3cfb33e37f99cc84a2885e849e050486bed5b8ab6"
+    }
+  ],
+  "scopes": [
+    {
+      "topic_id": "oruc.kaza-orucu",
+      "parent": "oruc",
+      "claim_ids": [
+        "oruc.exception.01"
+      ]
+    },
+    {
+      "topic_id": "namaz.bes-vakit",
+      "parent": "namaz",
+      "claim_ids": [
+        "namaz.duty.03"
+      ]
+    },
+    {
+      "topic_id": "namaz.dosdogru",
+      "parent": "namaz",
+      "claim_ids": [
+        "namaz.duty.02"
+      ]
+    },
+    {
+      "topic_id": "namaz.farziyet",
+      "parent": "namaz",
+      "claim_ids": [
+        "namaz.duty.01",
+        "namaz.duty.03"
+      ]
+    },
+    {
+      "topic_id": "faiz.vazgecme",
+      "parent": "faiz",
+      "claim_ids": [
+        "faiz.prohibition.02"
+      ]
+    },
+    {
+      "topic_id": "anne-baba.of-demek",
+      "parent": "anne-baba",
+      "claim_ids": [
+        "anne-baba.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "anne-baba.merhamet-duasi",
+      "parent": "anne-baba",
+      "claim_ids": [
+        "anne-baba.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "sabir.yardim-isteme",
+      "parent": "sabir",
+      "claim_ids": [
+        "sabir.advice.01"
+      ]
+    },
+    {
+      "topic_id": "dua.kabul",
+      "parent": "dua",
+      "claim_ids": [
+        "dua.description.01"
+      ]
+    },
+    {
+      "topic_id": "dua.adap",
+      "parent": "dua",
+      "claim_ids": [
+        "dua.advice.01",
+        "dua.advice.02"
+      ]
+    },
+    {
+      "topic_id": "adalet.emanet",
+      "parent": "adalet",
+      "claim_ids": [
+        "adalet.duty.01"
+      ]
+    },
+    {
+      "topic_id": "adalet.hukum",
+      "parent": "adalet",
+      "claim_ids": [
+        "adalet.duty.01"
+      ]
+    },
+    {
+      "topic_id": "musa-duasi.gogus-ferahligi",
+      "parent": "musa-duasi",
+      "claim_ids": [
+        "musa-duasi.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "musa-duasi.dil-dugumu",
+      "parent": "musa-duasi",
+      "claim_ids": [
+        "musa-duasi.prayer.03",
+        "musa-duasi.prayer.04"
+      ]
+    },
+    {
+      "topic_id": "kardeslik.baristirma",
+      "parent": "kardeslik",
+      "claim_ids": [
+        "kardeslik.duty.01"
+      ]
+    },
+    {
+      "topic_id": "kardeslik.kardesine-istemek",
+      "parent": "kardeslik",
+      "claim_ids": [
+        "kardeslik.description.02"
+      ]
+    },
+    {
+      "topic_id": "abdest.alinisi",
+      "parent": "abdest",
+      "claim_ids": [
+        "abdest.duty.01"
+      ]
+    },
+    {
+      "topic_id": "gusul.cunuplukte-namaz",
+      "parent": "gusul",
+      "claim_ids": [
+        "gusul.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "yolculuk.namazi-kisaltma",
+      "parent": "yolculuk",
+      "claim_ids": [
+        "yolculuk.exception.01"
+      ]
+    },
+    {
+      "topic_id": "hac.hac-aylari",
+      "parent": "hac",
+      "claim_ids": [
+        "hac.description.01"
+      ]
+    },
+    {
+      "topic_id": "hac.hac-yukumlulugu",
+      "parent": "hac",
+      "claim_ids": [
+        "hac.duty.01",
+        "hac.description.02"
+      ]
+    },
+    {
+      "topic_id": "kadir-gecesi.bin-ay",
+      "parent": "kadir-gecesi",
+      "claim_ids": [
+        "kadir-gecesi.description.02"
+      ]
+    },
+    {
+      "topic_id": "infak.infakin-fazileti",
+      "parent": "infak",
+      "claim_ids": [
+        "infak.description.01"
+      ]
+    },
+    {
+      "topic_id": "sadaka.gizli-sadaka",
+      "parent": "sadaka",
+      "claim_ids": [
+        "sadaka.advice.01"
+      ]
+    },
+    {
+      "topic_id": "sadaka.basa-kakma",
+      "parent": "sadaka",
+      "claim_ids": [
+        "sadaka.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "sadaka.her-iyilik",
+      "parent": "sadaka",
+      "claim_ids": [
+        "sadaka.description.01"
+      ]
+    },
+    {
+      "topic_id": "israf.sacip-savurma",
+      "parent": "israf",
+      "claim_ids": [
+        "israf.prohibition.02"
+      ]
+    },
+    {
+      "topic_id": "israf.gida-israfi",
+      "parent": "israf",
+      "claim_ids": [
+        "israf.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "borc.borcu-kaydetme",
+      "parent": "borc",
+      "claim_ids": [
+        "borc.duty.01"
+      ]
+    },
+    {
+      "topic_id": "borc.odeme-kolayligi",
+      "parent": "borc",
+      "claim_ids": [
+        "borc.duty.02",
+        "borc.advice.01"
+      ]
+    },
+    {
+      "topic_id": "ticaret.alisveriste-riza",
+      "parent": "ticaret",
+      "claim_ids": [
+        "ticaret.description.01"
+      ]
+    },
+    {
+      "topic_id": "ticaret.haksiz-kazanc",
+      "parent": "ticaret",
+      "claim_ids": [
+        "ticaret.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "ticaret.durust-satis",
+      "parent": "ticaret",
+      "claim_ids": [
+        "ticaret.description.02"
+      ]
+    },
+    {
+      "topic_id": "olcu-tarti.dogru-terazi",
+      "parent": "olcu-tarti",
+      "claim_ids": [
+        "olcu-tarti.duty.01"
+      ]
+    },
+    {
+      "topic_id": "dogruluk.dogrularla-beraber",
+      "parent": "dogruluk",
+      "claim_ids": [
+        "dogruluk.duty.01"
+      ]
+    },
+    {
+      "topic_id": "kibir.calim",
+      "parent": "kibir",
+      "claim_ids": [
+        "kibir.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "ofke.hakimiyet",
+      "parent": "ofke",
+      "claim_ids": [
+        "ofke.description.01",
+        "ofke.description.02"
+      ]
+    },
+    {
+      "topic_id": "merhamet.merhametsizlik",
+      "parent": "merhamet",
+      "claim_ids": [
+        "merhamet.description.01"
+      ]
+    },
+    {
+      "topic_id": "merhamet.muminler",
+      "parent": "merhamet",
+      "claim_ids": [
+        "merhamet.description.02"
+      ]
+    },
+    {
+      "topic_id": "selam.selam-vermek",
+      "parent": "selam",
+      "claim_ids": [
+        "selam.advice.01"
+      ]
+    },
+    {
+      "topic_id": "selam.selami-almak",
+      "parent": "selam",
+      "claim_ids": [
+        "selam.duty.01"
+      ]
+    },
+    {
+      "topic_id": "yetim.yetim-mali",
+      "parent": "yetim",
+      "claim_ids": [
+        "yetim.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "yetim.yetimi-ezme",
+      "parent": "yetim",
+      "claim_ids": [
+        "yetim.prohibition.02"
+      ]
+    },
+    {
+      "topic_id": "yardimlasma.iyilikte-yardim",
+      "parent": "yardimlasma",
+      "claim_ids": [
+        "yardimlasma.duty.01"
+      ]
+    },
+    {
+      "topic_id": "yardimlasma.kardese-yardim",
+      "parent": "yardimlasma",
+      "claim_ids": [
+        "yardimlasma.description.01"
+      ]
+    },
+    {
+      "topic_id": "tevbe.nasuh",
+      "parent": "tevbe",
+      "claim_ids": [
+        "tevbe.duty.01"
+      ]
+    },
+    {
+      "topic_id": "tevbe.istigfar",
+      "parent": "tevbe",
+      "claim_ids": [
+        "tevbe.description.01"
+      ]
+    },
+    {
+      "topic_id": "sukur.sukrun-karsiligi",
+      "parent": "sukur",
+      "claim_ids": [
+        "sukur.description.01"
+      ]
+    },
+    {
+      "topic_id": "zikir.kalbin-huzuru",
+      "parent": "zikir",
+      "claim_ids": [
+        "zikir.description.01"
+      ]
+    },
+    {
+      "topic_id": "tevhid.denklik",
+      "parent": "tevhid",
+      "claim_ids": [
+        "tevhid.description.02"
+      ]
+    },
+    {
+      "topic_id": "sirk.ortak-kosma",
+      "parent": "sirk",
+      "claim_ids": [
+        "sirk.definition.01"
+      ]
+    },
+    {
+      "topic_id": "ilim.ilim-duasi",
+      "parent": "ilim",
+      "claim_ids": [
+        "ilim.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "ilim.ilim-yolu",
+      "parent": "ilim",
+      "claim_ids": [
+        "ilim.description.01"
+      ]
+    },
+    {
+      "topic_id": "ilim.ilmin-onemi",
+      "parent": "ilim",
+      "claim_ids": [
+        "ilim.description.01",
+        "ilim.description.02"
+      ]
+    },
+    {
+      "topic_id": "ibrahim-duasi.rabbena-gfirli",
+      "parent": "ibrahim-duasi",
+      "claim_ids": [
+        "ibrahim-duasi.prayer.02"
+      ]
+    },
+    {
+      "topic_id": "ibrahim-duasi.rabbicalni",
+      "parent": "ibrahim-duasi",
+      "claim_ids": [
+        "ibrahim-duasi.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "kolaylik.din-kolayliktir",
+      "parent": "kolaylik",
+      "claim_ids": [
+        "kolaylik.description.01"
+      ]
+    },
+    {
+      "topic_id": "kolaylik.kolaylik-dilegi",
+      "parent": "kolaylik",
+      "claim_ids": [
+        "kolaylik.description.02"
+      ]
+    },
+    {
+      "topic_id": "sahitlik.aleyhe-sahitlik",
+      "parent": "sahitlik",
+      "claim_ids": [
+        "sahitlik.duty.01"
+      ]
+    },
+    {
+      "topic_id": "sahitlik.sahitligi-gizleme",
+      "parent": "sahitlik",
+      "claim_ids": [
+        "sahitlik.prohibition.01"
+      ]
+    },
+    {
+      "topic_id": "eve-girerken-izin.uc-kez-izin",
+      "parent": "eve-girerken-izin",
+      "claim_ids": [
+        "eve-girerken-izin.advice.01"
+      ]
+    },
+    {
+      "topic_id": "takva.takvanin-yeri",
+      "parent": "takva",
+      "claim_ids": [
+        "takva.description.03"
+      ]
+    },
+    {
+      "topic_id": "takva.tanisma",
+      "parent": "takva",
+      "claim_ids": [
+        "takva.description.01",
+        "takva.description.02"
+      ]
+    },
+    {
+      "topic_id": "kul-hakki.helallesme",
+      "parent": "kul-hakki",
+      "claim_ids": [
+        "kul-hakki.advice.01"
+      ]
+    },
+    {
+      "topic_id": "kul-hakki.muflis",
+      "parent": "kul-hakki",
+      "claim_ids": [
+        "kul-hakki.definition.01"
+      ]
+    },
+    {
+      "topic_id": "hayvanlara-davranis.kopege-su",
+      "parent": "hayvanlara-davranis",
+      "claim_ids": [
+        "hayvanlara-davranis.description.01"
+      ]
+    },
+    {
+      "topic_id": "hayvanlara-davranis.kedi",
+      "parent": "hayvanlara-davranis",
+      "claim_ids": [
+        "hayvanlara-davranis.description.02"
+      ]
+    },
+    {
+      "topic_id": "dunyada-yolcu.garip-yolcu",
+      "parent": "dunyada-yolcu",
+      "claim_ids": [
+        "dunyada-yolcu.advice.01"
+      ]
+    },
+    {
+      "topic_id": "dunyada-yolcu.oyun-eglence",
+      "parent": "dunyada-yolcu",
+      "claim_ids": [
+        "dunyada-yolcu.description.01"
+      ]
+    },
+    {
+      "topic_id": "yunus-duasi.yunus-yakarisi",
+      "parent": "yunus-duasi",
+      "claim_ids": [
+        "yunus-duasi.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "ashab-i-kehf.magara-duasi",
+      "parent": "ashab-i-kehf",
+      "claim_ids": [
+        "ashab-i-kehf.prayer.01"
+      ]
+    },
+    {
+      "topic_id": "ashab-i-kehf.magarada-kalis",
+      "parent": "ashab-i-kehf",
+      "claim_ids": [
+        "ashab-i-kehf.description.01"
+      ]
+    },
+    {
+      "topic_id": "rifk.guzellestirme",
+      "parent": "rifk",
+      "claim_ids": [
+        "rifk.description.01"
+      ]
+    },
+    {
+      "topic_id": "rifk.rifk-sevgisi",
+      "parent": "rifk",
+      "claim_ids": [
+        "rifk.description.02"
+      ]
+    },
+    {
+      "topic_id": "kalbin-onemi.beden-kalp",
+      "parent": "kalbin-onemi",
+      "claim_ids": [
+        "kalbin-onemi.description.01"
+      ]
+    },
+    {
+      "topic_id": "kalbin-onemi.kalp-amel",
+      "parent": "kalbin-onemi",
+      "claim_ids": [
+        "kalbin-onemi.description.02"
+      ]
+    }
+  ]
+}

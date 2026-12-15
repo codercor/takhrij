@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      blind_summary_json:
+        description: "Optional post-commit blind evaluation summary JSON (digests/counts/hashed quote verdicts only; never private blind questions)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -28,8 +33,23 @@ jobs:
       - uses: jetli/wasm-pack-action@v0.4.0
         with:
           version: "v0.13.1"
-      - name: Build takhrij-wasm into web/pkg
-        run: wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg
+      - name: Stage external post-commit blind evaluation summary (if provided)
+        if: inputs.blind_summary_json != ''
+        env:
+          BLIND_SUMMARY_JSON: ${{ inputs.blind_summary_json }}
+        run: |
+          printf '%s\n' "$BLIND_SUMMARY_JSON" > /tmp/takhrij-blind-summary.json
+          echo "TAKHRIJ_BLIND_SUMMARY=/tmp/takhrij-blind-summary.json" >> "$GITHUB_ENV"
+      - name: Verify data integrity, tests, WASM parity, and offline bundle before deploy
+        run: |
+          python3 scripts/build_question_data.py --check
+          cargo test --locked --workspace
+          cargo build --locked --release -p takhrij-cli
+          python3 -B scripts/check_release_gate.py --binary ./target/release/takhrij
+          wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg -- --locked
+          node scripts/check_wasm.mjs ./target/release/takhrij
+          python3 scripts/build_offline_ask.py
+          node scripts/check_offline_browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

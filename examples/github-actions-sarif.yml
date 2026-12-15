@@ -1,0 +1,32 @@
+name: Verify Religious Citations (SARIF 2.1.0)
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "**.md"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  takhrij-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint documentation citations with takhrij
+        uses: codercor/takhrij@v2
+        with:
+          file: docs/guide.md
+          sarif-file: takhrij.sarif
+          fail-on-error: true
+
+      - name: Upload SARIF results to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: takhrij.sarif
