@@ -1,6 +1,7 @@
 # takhrij
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+[![M8ven Score](https://m8ven.ai/badge/mcp/codercor-takhrij-tw9e9c?v=1a98fbe6f55124c84f0370cd8c1ed045)](https://m8ven.ai/mcp/codercor-takhrij-tw9e9c?s=readme)
 
 **Yapay zekâ ajanları, uygulamalar ve CI hatları için Kur'an ve hadis doğrulama altyapısı (`CLI · MCP · Rust SDK · WebAssembly · SARIF 2.1.0`).**
 
@@ -38,6 +39,8 @@ curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | 
 # Agent Skill (skills.sh) / Claude Code eklentisi
 npx skills add codercor/takhrij
 ```
+
+**Tarayıcı Eklentisi (Çevrimdışı Manifest V3):** [Chrome Web Store](https://chromewebstore.google.com/detail/apabnfahgnlcecdfkbeoblbdobilpmai) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hngknpcokfahbnbbadojnmdeconafeed) · [GitHub Releases](https://github.com/codercor/takhrij/releases)
 
 ## Hızlı Kullanım
 
@@ -148,6 +151,8 @@ WASM modülü (`ask_v2`, `verify_answer_v2`, `verify_answer_v2_json`, `v2_bundle
 wasm-pack build crates/takhrij-wasm --release --target web --out-dir ../../web/pkg -- --locked
 python3 scripts/build_offline_ask.py
 ```
+
+[![takhrij MCP server](https://mcprush.com/badge/takhrij-mcp/card.svg)](https://mcprush.com/to/takhrij-mcp?ref=badge)
 
 ## Neleri Doğrular? (v2.0.0)
 

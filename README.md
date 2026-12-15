@@ -10,6 +10,7 @@
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)
 [![Glama MCP Score](https://glama.ai/mcp/servers/codercor/takhrij/badges/score.svg)](https://glama.ai/mcp/servers/codercor/takhrij)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+[![M8ven Score](https://m8ven.ai/badge/mcp/codercor-takhrij-tw9e9c?v=1a98fbe6f55124c84f0370cd8c1ed045)](https://m8ven.ai/mcp/codercor-takhrij-tw9e9c?s=readme)
 
 [English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Live Offline Browser Demo**](https://codercor.github.io/takhrij/)
 
@@ -51,6 +52,8 @@ npx skills add codercor/takhrij
 ```
 
 Prebuilt binaries for Linux (`x86_64`), macOS (`arm64` & `x86_64`), Windows (`x86_64`), and the offline Manifest V3 browser extension are published on [GitHub Releases](https://github.com/codercor/takhrij/releases).
+
+**Browser Extension (Offline Manifest V3):** [Chrome Web Store](https://chromewebstore.google.com/detail/apabnfahgnlcecdfkbeoblbdobilpmai) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hngknpcokfahbnbbadojnmdeconafeed)
 
 ---
 
@@ -208,11 +211,12 @@ Available tools
 
 Official MCP Registry verification token: `mcp-name: io.github.codercor/takhrij`
 
-### Glama MCP Server Listing
+### MCP Directory Listings
 
 [![takhrij MCP server](https://glama.ai/mcp/servers/codercor/takhrij/badge)](https://glama.ai/mcp/servers/codercor/takhrij)
+[![takhrij MCP server](https://mcprush.com/badge/takhrij-mcp/card.svg)](https://mcprush.com/to/takhrij-mcp?ref=badge)
 
-Browse the project on [Glama](https://glama.ai/mcp/servers/codercor/takhrij) or try [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+Browse the project on [Glama](https://glama.ai/mcp/servers/codercor/takhrij), [M8ven](https://m8ven.ai/mcp/codercor-takhrij-tw9e9c?s=readme), and [MCPRush](https://mcprush.com/to/takhrij-mcp?ref=badge), or try [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ---
 

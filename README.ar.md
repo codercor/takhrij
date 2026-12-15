@@ -1,6 +1,7 @@
 # takhrij (تخريج)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
+[![M8ven Score](https://m8ven.ai/badge/mcp/codercor-takhrij-tw9e9c?v=1a98fbe6f55124c84f0370cd8c1ed045)](https://m8ven.ai/mcp/codercor-takhrij-tw9e9c?s=readme)
 
 **بنية تحقق ومرجع نصي حتمية للوكلاء الذكيين والتطبيقات وخطوط CI بلغة Rust دون إنترنت (`CLI · MCP · Rust SDK · WebAssembly · SARIF 2.1.0`).**
 
@@ -37,6 +38,8 @@ takhrij lookup muslim:seq:6853    # الترقيم التسلسلي الصريح
 # تشغيل خادم MCP
 takhrij mcp
 ```
+
+**إضافة المتصفح دون إنترنت (Manifest V3):** [Chrome Web Store](https://chromewebstore.google.com/detail/apabnfahgnlcecdfkbeoblbdobilpmai) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hngknpcokfahbnbbadojnmdeconafeed)
 
 ## التحقق الصارم والأسئلة متعددة اللغات (`ask` v1 و`ask-v2`)
 
@@ -85,6 +88,8 @@ printf '{"schema_version":2,"question":"البقرة ٢:١٨٣","input_locale":"
 يرفض `verify-answer-v2` المفاتيح المكررة والحقول المجهولة، ويعيد حساب التقرير لمطابقة `request_sha256` و`bundle_sha256` وجميع الاقتباسات. رمز الخروج 0 عند التطابق (`{"verified":true,"code":"ok"}`)، و1 عند الاختلاف (`bundle_mismatch` أو `report_mismatch`)، و2 للإدخال غير الصالح؛ وتثبت `verified: true` إعادة الإنتاج الحتمية وسلامة السجل والنص فقط لا الاعتماد العلمي.
 
 يوفّر خادم MCP المبني من المصدر **عشر أدوات (10 tools)** بإضافة `takhrij_ask_v2` و`takhrij_verify_answer_v2` إلى الأدوات الثماني السابقة (بحد سطر 9 MiB). وتدعم صفحة HTML المستقلة دون إنترنت (`target/takhrij-cevrimdisi.html`) العربية من اليمين إلى اليسار (`dir="rtl"`) مع `<bdi dir="ltr">` لأرقام المصادر دون أي طلبات شبكية خارجية. راجع [نتائج الاختبار وحدوده](bench/QUESTIONS.md).
+
+[![takhrij MCP server](https://mcprush.com/badge/takhrij-mcp/card.svg)](https://mcprush.com/to/takhrij-mcp?ref=badge)
 
 ## نطاق التحقق (الإصدار 2.0.0)
 
