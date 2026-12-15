@@ -80,7 +80,7 @@ jobs:
           python3 -m unittest discover -s bench -p 'test_acceptance.py'
           cargo build --locked --release -p takhrij-cli --example acceptance_fixture
           python3 bench/run_acceptance.py --suite development \
-            --dataset docs/antigravity/examples/cases.jsonl \
+            --dataset docs/v2/examples/cases.jsonl \
             --binary ./target/release/examples/acceptance_fixture \
             --report target/acceptance-dev.json
           python3 bench/run_acceptance.py --suite development \

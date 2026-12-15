@@ -1,4 +1,4 @@
-//! Deterministic core latency microbenchmark (`06 §5`).
+//! Deterministic core latency microbenchmark.
 //!
 //! Separates engine/index initialization from hot query execution:
 //!   - 20 warmup calls + 500 timed hot queries x 3 runs per (locale, mode)

@@ -1,5 +1,5 @@
 //! Cross-crate dev-fixture tests:
-//!   - All 96 official request_sha256 vectors from docs/antigravity/examples/request-hashes.json
+//!   - All 96 official request_sha256 vectors from docs/v2/examples/request-hashes.json
 //!   - Production engine rejects dev-fixture reports via bundle_mismatch
 //!   - Reverse JSON array load order produces identical V2 claims/evidence/answer
 //!   - Cross-locale 9-pair (TR/EN/AR x TR/EN/AR) claim & source invariance
@@ -36,8 +36,8 @@ fn req(q: &str, in_loc: Locale, out_loc: Locale, prev: Option<&str>) -> AskReque
 
 #[test]
 fn pure_rust_sha256_matches_all_96_official_request_hashes() {
-    let cases_raw = include_str!("../../../docs/antigravity/examples/cases.jsonl");
-    let hashes_raw = include_str!("../../../docs/antigravity/examples/request-hashes.json");
+    let cases_raw = include_str!("../../../docs/v2/examples/cases.jsonl");
+    let hashes_raw = include_str!("../../../docs/v2/examples/request-hashes.json");
     let expected: Vec<serde_json::Value> = serde_json::from_str(hashes_raw).unwrap();
     let mut by_id = std::collections::BTreeMap::new();
     for item in expected {
@@ -231,7 +231,7 @@ fn resign_bundle(b_val: &serde_json::Value) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
 
 #[test]
 fn authoritative_graph_edges_are_enforced_in_rust_bundle_loader_and_runtime() {
-    // 1. Edgeless graph (`edges: []`) MUST fail bundle load in Rust (`P0-3`)
+    // 1. Edgeless graph (`edges: []`) MUST fail bundle load in Rust
     let mut no_edges: serde_json::Value = serde_json::from_slice(DEV_BUNDLE).unwrap();
     no_edges["edges"] = serde_json::json!([]);
     let (m, b, g) = resign_bundle(&no_edges);
@@ -431,7 +431,7 @@ fn real_multi_turn_followups_and_cross_topic_p02_generalization() {
         );
     }
 
-    // Cross-topic & non-pilot P0-2 generalization (avoidance + false premise + dual-source)
+    // Cross-topic & non-pilot action-target generalization (avoidance + false premise + dual-source)
     for (loc, q) in [
         (Locale::Tr, "Hacdan kaçınmak farz mı?"),
         (Locale::Tr, "Yalandan sakınmak haram mı?"),
@@ -475,7 +475,7 @@ fn real_multi_turn_followups_and_cross_topic_p02_generalization() {
         assert!(rep.evidence.len() >= min_srcs, "{q}");
     }
 
-    // Audit-2 P0-2 negatives: avoidance on evidence/definition/exception, clause contradictions,
+    // Negatives: avoidance on evidence/definition/exception, clause contradictions,
     // temporal/transactive relations, and unsatisfied compositional source pairs (Quran + Muslim on fasting).
     for (loc, q) in [
         (Locale::Ar, "ما الدليل على ترك الصلاة؟"),
@@ -501,7 +501,7 @@ fn real_multi_turn_followups_and_cross_topic_p02_generalization() {
 }
 
 #[test]
-fn audit3_rust_bundle_parity_and_cross_locale_approval_binding() {
+fn rust_bundle_parity_and_cross_locale_approval_binding() {
     // 1. All 6 re-signed bundle consistency tamper classes MUST fail in Rust `QuestionBundle::from_raw_files`
     let resign_all = |m_val: &serde_json::Value,
                       b_val: &serde_json::Value,
@@ -618,7 +618,7 @@ fn audit3_rust_bundle_parity_and_cross_locale_approval_binding() {
 }
 
 #[test]
-fn audit3_discourse_morphology_diacritics_and_nominalized_predicates() {
+fn discourse_morphology_diacritics_and_nominalized_predicates() {
     let dev = dev_engine();
 
     // Discourse stripping preserves meaning across TR/EN/AR while preserving "Selam vermek"
@@ -698,7 +698,7 @@ fn audit3_discourse_morphology_diacritics_and_nominalized_predicates() {
 }
 
 #[test]
-fn audit4_action_target_binding_catalog_editions_and_suggestion_validation() {
+fn action_target_binding_catalog_editions_and_suggestion_validation() {
     let dev = dev_engine();
     let prod = TakhrijEngine::new();
 
@@ -1055,7 +1055,7 @@ fn mimari5_dev_contrasts_3x3_isolation_scope_tamper_and_companion_exceptions() {
 }
 
 #[test]
-fn audit5_mandatory_companion_exceptions_and_tamper() {
+fn mandatory_companion_exceptions_and_tamper() {
     let dev = dev_engine();
 
     // 1. TR / EN / AR fasting duty queries MUST surface companion `oruc.exception.01` in claims, evidence, and visible answer
@@ -1163,7 +1163,7 @@ fn audit5_mandatory_companion_exceptions_and_tamper() {
 }
 
 #[test]
-fn audit5_verifier_rejects_selector_fault_injection_on_untouched_bundle() {
+fn verifier_rejects_selector_fault_injection_on_untouched_bundle() {
     use takhrij_core::questions::v2_grammar::parse_question_v2;
     use takhrij_core::questions::v2_ir::{ActionTarget, RelationKind, SourceConstraintIR};
     use takhrij_core::questions::v2_verifier::{VerificationInput, verify_semantic_support};
@@ -1232,7 +1232,7 @@ fn audit5_verifier_rejects_selector_fault_injection_on_untouched_bundle() {
 }
 
 #[test]
-fn audit5_edition_policy_anchor_vs_auxiliary_pickthall() {
+fn edition_policy_anchor_vs_auxiliary_pickthall() {
     use takhrij_core::questions::v2_grammar::parse_question_v2;
     use takhrij_core::questions::v2_ir::{ActionTarget, RelationKind, SourceConstraintIR};
     use takhrij_core::questions::v2_verifier::{
@@ -1303,7 +1303,7 @@ fn audit5_edition_policy_anchor_vs_auxiliary_pickthall() {
 }
 
 #[test]
-fn audit6_p0_2_red_action_target_shifts_and_verify_answer_v2() {
+fn action_target_shifts_and_verify_answer_v2() {
     let dev = dev_engine();
 
     // All 7 EN shifted targets + TR/AR equivalents + additional verb/document traps MUST abstain!
@@ -1436,7 +1436,7 @@ fn audit6_p0_2_red_action_target_shifts_and_verify_answer_v2() {
 }
 
 #[test]
-fn audit6_p0_2_red_independent_verifier_simultaneous_selector_and_ir_corruption() {
+fn independent_verifier_simultaneous_selector_and_ir_corruption() {
     use takhrij_core::questions::v2_grammar::parse_question_v2;
     use takhrij_core::questions::v2_ir::{
         ActionTarget, ActorKind, ConditionKind, ExceptionKind, ModalityKind, PolarityKind,

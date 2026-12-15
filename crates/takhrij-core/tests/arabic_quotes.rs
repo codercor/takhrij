@@ -96,7 +96,7 @@ fn wrapper_does_not_hide_other_claims_or_errors() {
 }
 
 #[test]
-fn audit5_arabic_neutral_source_label_and_intro_guard() {
+fn arabic_neutral_source_label_and_intro_guard() {
     use takhrij_core::questions::{AskRequestV2, Locale};
 
     let engine = TakhrijEngine::global();

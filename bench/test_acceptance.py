@@ -1,6 +1,6 @@
-"""Unit tests for the strict V2 acceptance evaluator (T04).
+"""Unit tests for the strict V2 acceptance evaluator.
 
-Verifies that bench/run_acceptance.py catches every trap listed in 05 §2:
+Verifies that bench/run_acceptance.py catches every acceptance & tamper case:
   1. Extra unrelated source alongside the right verse
   2. Missing ayah from a multi-ayah range (20:25-28)
   3. Returning passage_search with the right verse when grounded_answer is expected
@@ -10,7 +10,7 @@ Verifies that bench/run_acceptance.py catches every trap listed in 05 §2:
   7. Forbidden sources returned
   8. Duplicate JSON keys, duplicate case IDs, contradictory expectations
   9. compare_runs determinism drift, missing/extra IDs
- 10. All 96 official request_sha256 vectors in docs/antigravity/examples/request-hashes.json
+ 10. All 96 official request_sha256 vectors in docs/v2/examples/request-hashes.json
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ class AcceptanceEvaluatorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.corpus = IndependentCorpus(REPO_ROOT)
-        cls.cases = load_cases(REPO_ROOT / "docs/antigravity/examples/cases.jsonl")
+        cls.cases = load_cases(REPO_ROOT / "docs/v2/examples/cases.jsonl")
         cls.cases_by_id = {c["id"]: c for c in cls.cases}
 
     def _make_quran_ev(self, surah: int, ayah: int, with_tr: bool = True) -> dict:
@@ -108,7 +108,7 @@ class AcceptanceEvaluatorTests(unittest.TestCase):
     def test_00_loads_all_96_cases_and_matches_all_96_request_hashes(self) -> None:
         self.assertEqual(len(self.cases), 96)
         expected_hashes = json.loads(
-            (REPO_ROOT / "docs/antigravity/examples/request-hashes.json").read_text(encoding="utf-8")
+            (REPO_ROOT / "docs/v2/examples/request-hashes.json").read_text(encoding="utf-8")
         )
         self.assertEqual(len(expected_hashes), 96)
         for row in expected_hashes:
@@ -504,8 +504,8 @@ class AcceptanceEvaluatorTests(unittest.TestCase):
         self.assertTrue(any("BLIND_QUOTE_REPORT_INCOMPLETE" in x for x in sum_b["suite_issues"]))
         self.assertTrue(any("BLIND_CONTAMINATED_BY_OPEN_DATA" in x for x in sum_b["suite_issues"]))
 
-    def test_12_audit3_quote_report_quotas_suggestions_and_open_exclusion(self) -> None:
-        """Audit-3: 20-quote expected!=observed, binary/commit binding, search/followup real quotas,
+    def test_12_quote_report_quotas_suggestions_and_open_exclusion(self) -> None:
+        """20-quote expected!=observed, binary/commit binding, search/followup real quotas,
         suggestion tampering, and single-source open-data exclusion MUST all be enforced."""
         import hashlib
         import run_acceptance as ra

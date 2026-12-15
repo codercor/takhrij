@@ -1032,7 +1032,7 @@ pub(crate) fn find_typo_correction_for_token(
 }
 
 // ============================================================================
-// Productive Finite-State Morphological Analyzers (`Mimari-5 §2.1, §2.2`)
+// Productive Finite-State Morphological Analyzers
 // ============================================================================
 
 /// Vowel-elision nominal stem pairs in Turkish (`stem_elided -> lemma`).

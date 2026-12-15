@@ -1438,7 +1438,7 @@ def _open_dataset_paths(repo_root: pathlib.Path) -> list[pathlib.Path]:
     """Single source of truth for ALL open V2 JSONL datasets excluded from blind runs."""
     paths: list[pathlib.Path] = []
     seen: set[pathlib.Path] = set()
-    candidates = [repo_root / "docs/antigravity/examples/cases.jsonl"]
+    candidates = [repo_root / "docs/v2/examples/cases.jsonl"]
     bench_dir = repo_root / "bench"
     if bench_dir.is_dir():
         candidates.extend(sorted(bench_dir.glob("*.jsonl")))

@@ -610,7 +610,7 @@ impl QuestionBundle {
             primary_ev_owner.insert(anchor.evidence_id.as_str(), cid.as_str());
         }
 
-        // Authoritative edge indexing & integrity enforcement (`P0-3`)
+        // Authoritative edge indexing & integrity enforcement
         let mut seen_edges: BTreeSet<(&str, &str, &str)> = BTreeSet::new();
         let mut parent_by_scope: BTreeMap<String, String> = BTreeMap::new();
         let mut allows_by_node: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -1137,7 +1137,7 @@ impl QuestionBundle {
             .map(|e| e.edition_id.as_str())
     }
 
-    /// Authoritatively derives allowed claims from graph `allows` edges (`P0-3`).
+    /// Authoritatively derives allowed claims from graph `allows` edges.
     pub fn allowed_claims(&self, topic_or_scope: &str) -> Vec<&GraphClaimEntry> {
         self.allows_by_node
             .get(topic_or_scope)

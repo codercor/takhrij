@@ -1,5 +1,5 @@
 //! Compositional trilingual (`TR / EN / AR`) phrase/clause grammar building `QuestionIR`
-//! from the shared finite-state token stream (`Mimari-5 §2, §2.1, §2.2`).
+//! from the shared finite-state token stream.
 //!
 //! Strictly zero whole-sentence pattern matching, zero network/LLM, deterministic `BTreeMap`/`BTreeSet`
 //! canonical ordering, and explicit budget bounds (`MAX_READINGS_PER_SPAN = 16`, `MAX_STATES_PER_REQUEST = 4096`).
@@ -1703,7 +1703,7 @@ pub fn parse_question_v2(
         abstention_hint,
     };
 
-    // 5. Emit genuine multiple competing `QuestionReading`s whenever ambiguous (`Audit-5 §2`)
+    // 5. Emit genuine multiple competing `QuestionReading`s whenever ambiguous
     let mut competing_readings = vec![base_reading.clone()];
     if !budget_exceeded && !any_personal && !has_search_query {
         if let RefOutcome::Abstain {

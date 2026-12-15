@@ -6,7 +6,7 @@ No V2 explanation claim can become active in a production bundle without indepen
 
 | File | Purpose |
 |---|---|
-| `data/questions/legacy-map.json` | Lossless mapping of all 192 legacy claims locked to `docs/antigravity/examples/catalog.lock.json` |
+| `data/questions/legacy-map.json` | Lossless mapping of all 192 legacy claims locked to `docs/v2/examples/catalog.lock.json` |
 | `data/questions/graph.json` | 98 topics, 76 scopes, 192 claims, and typed edges (`parent`, `allows`, `supports`, `requires`, `exception_to`, `conflicts_with`) |
 | `data/questions/editions.json` | Edition provenance, raw & packed SHA-256 digests, licenses, and distribution targets |
 | `data/questions/evidence.json` | Verified UTF-8 byte-span `[start_byte, end_byte)` slices bound to `record_sha256` |

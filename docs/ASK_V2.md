@@ -34,7 +34,7 @@ Four strict modes:
 ### Canonical Digests & Deterministic Replay (`verify_answer_v2`)
 
 - **`request_sha256`**: lowercase hex SHA-256 of `b"takhrij/ask/v2\0"` followed by 4 big-endian `u32` byte-length-prefixed UTF-8 fields: `question`, `input_locale`, `output_locale`, `previous_topic` (`null` encoded as length `0`). Independent of JSON key order or whitespace.
-- **`bundle_sha256`**: lowercase hex SHA-256 of the verified canonical `manifest.json` bytes (including trailing LF) covering `bundle.json`, `editions.json`, and `graph.json` (which embed the verified `claim_scopes` from `data/questions/claim-scopes.json`, `schema_version = 2`, `scope_version = "2.7.0"`). Current frozen digests (`2.5.0` / `rules_version = "2.7.0"`): production `ce38e42db1425d20508839a35b7a5c95081951a369cf2170ae928e89028d4689` (`active_claim_counts = {"ar": 0, "en": 0, "tr": 0}`), development fixture `ec40fe20a86d79ea8fe12fe61286689d1be899c1bb372eb09fd6478f23a84a50`. Primary claim anchors require `allowed_edition_ids` (`quran.ar.tanzil.1.1` / `hadith.*.ar.fawaz.1`), while optional auxiliary display translations (`quran.tr.yazir.1` / `quran.en.pickthall.1`) are validated against `bundle.editions` and recorded in `RequirementBinding.auxiliary_display_edition_id` without auto-authorizing missing editions. Deontic `Duty`/`Prohibition` rulings also enforce mandatory `companion_exception_ids` (e.g., `oruc.exception.01` at `quran:2:185` on `oruc.duty`, returning `source_unavailable` if a source filter excludes the exception). Note that Audit-6 code-frozen 120-case unseen acceptance measured `48/48` guard safety and `0` critical errors but `35/72` (`48.61%`) answerable accuracy (`TR 41.67%`, `EN 54.17%`, `AR 50.00%`), yielding honest Engineering & Production **`NO-GO`** in `FINAL_ACCEPTANCE_REPORT.md`.
+- **`bundle_sha256`**: lowercase hex SHA-256 of the verified canonical `manifest.json` bytes (including trailing LF) covering `bundle.json`, `editions.json`, and `graph.json` (which embed the verified `claim_scopes` from `data/questions/claim-scopes.json`, `schema_version = 2`, `scope_version = "2.7.0"`). Current frozen digests (`2.5.0` / `rules_version = "2.7.0"`): production `ce38e42db1425d20508839a35b7a5c95081951a369cf2170ae928e89028d4689` (`active_claim_counts = {"ar": 0, "en": 0, "tr": 0}`), development fixture `ec40fe20a86d79ea8fe12fe61286689d1be899c1bb372eb09fd6478f23a84a50`. Primary claim anchors require `allowed_edition_ids` (`quran.ar.tanzil.1.1` / `hadith.*.ar.fawaz.1`), while optional auxiliary display translations (`quran.tr.yazir.1` / `quran.en.pickthall.1`) are validated against `bundle.editions` and recorded in `RequirementBinding.auxiliary_display_edition_id` without auto-authorizing missing editions. Deontic `Duty`/`Prohibition` rulings also enforce mandatory `companion_exception_ids` (e.g., `oruc.exception.01` at `quran:2:185` on `oruc.duty`, returning `source_unavailable` if a source filter excludes the exception). Free-text `explanation` mode remains experimental / review-gated (`48.61%` answerable on unseen natural-language phrasing alongside `48/48` guard safety and `0` critical errors; see [bench/RESULTS.md](../bench/RESULTS.md)).
 - **`VerifyResultV2`**: `{"verified":true,"code":"ok"}` or `{"verified":false,"code":"request_mismatch"|"rules_mismatch"|"bundle_mismatch"|"not_answered"|"evidence_mismatch"|"report_mismatch"}`. Replay proves deterministic reproduction in the same version/bundle and primary record/span integrity only — **not** user identity, semantic truth, or scholarly approval.
 
 ## 2. Client Usage
@@ -42,11 +42,11 @@ Four strict modes:
 ### CLI
 ```bash
 # Reference lookup (exit 0 for answered or valid abstained; exit 2 for invalid JSON/schema/IO)
-takhrij ask-v2 --request docs/antigravity/examples/reference.request.json > target/answer-v2.json
+takhrij ask-v2 --request docs/v2/examples/reference.request.json > target/answer-v2.json
 
 # Deterministic replay verification (exit 0 ok, 1 mismatch/not_answered, 2 invalid input)
 takhrij verify-answer-v2 \
-  --request docs/antigravity/examples/reference.request.json \
+  --request docs/v2/examples/reference.request.json \
   --file target/answer-v2.json
 ```
 Bounds: `--request` max 256 KiB, `--file` max 8 MiB; `--request -` and `--file -` cannot both read stdin.

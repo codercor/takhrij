@@ -33,7 +33,7 @@ from run_acceptance import (  # noqa: E402
 )
 
 PROD_MANIFEST = REPO_ROOT / "crates/takhrij-core/assets/questions/manifest.json"
-DEFAULT_BLIND_SUMMARY = REPO_ROOT / "docs/antigravity/blind-summary.json"
+DEFAULT_BLIND_SUMMARY = REPO_ROOT / "docs/v2/blind-summary.json"
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("TAKHRIJ_BLIND_SUMMARY", str(DEFAULT_BLIND_SUMMARY)),
         help=(
             "Path to post-commit external blind evaluation summary JSON "
-            "(defaults to $TAKHRIJ_BLIND_SUMMARY or docs/antigravity/blind-summary.json; "
+            "(defaults to $TAKHRIJ_BLIND_SUMMARY or docs/v2/blind-summary.json; "
             "required only when active_claim_counts > 0; never requires committing back into HEAD)"
         ),
     )

@@ -6,8 +6,10 @@
 
 - Repository: https://github.com/codercor/takhrij
 - Live Offline WASM Demo: https://codercor.github.io/takhrij/
-- Rust Library Crate (`takhrij-core` v2.0.0): https://crates.io/crates/takhrij-core
-- CLI & MCP Binary Crate (`takhrij-cli` v2.0.0): https://crates.io/crates/takhrij-cli
+- Developer Integration Examples: https://github.com/codercor/takhrij/tree/main/examples
+- Browser Extensions: https://chromewebstore.google.com/detail/apabnfahgnlcecdfkbeoblbdobilpmai (Chrome) · https://microsoftedge.microsoft.com/addons/detail/hngknpcokfahbnbbadojnmdeconafeed (Edge)
+- Rust Library Crate (`takhrij-core` v2.5.0): https://crates.io/crates/takhrij-core
+- CLI & MCP Binary Crate (`takhrij-cli` v2.5.0): https://crates.io/crates/takhrij-cli
 - Data Licenses & Provenance Manifest: https://github.com/codercor/takhrij/blob/main/DATA_LICENSES.md
 - Benchmarks & Limitations: https://github.com/codercor/takhrij/blob/main/bench/RESULTS.md
 

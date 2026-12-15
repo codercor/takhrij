@@ -305,7 +305,7 @@ pub(super) fn tokenize_for_locale(raw: &str, locale: Locale) -> Vec<Tok> {
                     continue;
                 }
                 let norm = normalize_latin(raw_tok);
-                // Split attached Turkish question particles (`03 §6`)
+                // Split attached Turkish question particles
                 match norm.as_str() {
                     "harammi" | "harammidir" => {
                         out.push(Tok {
@@ -376,7 +376,7 @@ pub(super) fn tokenize_for_locale(raw: &str, locale: Locale) -> Vec<Tok> {
                 if low.is_empty() {
                     continue;
                 }
-                // Expand English contractions without losing negation (`03 §2`)
+                // Expand English contractions without losing negation
                 match low.as_str() {
                     "isn't" => {
                         out.push(Tok {
@@ -2388,7 +2388,7 @@ pub(super) fn analyze_clause_conflicts_v2(
     ClauseConflictOutcome::Single
 }
 
-/// Clause-level semantic check (`P0-2`): splits compound/multi-question turns and checks
+/// Clause-level semantic check: splits compound/multi-question turns and checks
 /// intra-clause predicate conflicts so no earlier premise or competing question is silently dropped.
 fn validate_clauses_v2(
     raw: &str,
@@ -3699,7 +3699,7 @@ fn make_abstain(
     reason: ReasonV2,
     suggestions: Vec<String>,
 ) -> AnswerReportV2 {
-    // P1-1: NEVER echo the user's own question back as a suggestion!
+    // Never echo the user's own question back as a suggestion.
     let q_in = normalize_for_echo_compare(&req.question, req.input_locale);
     let q_out = normalize_for_echo_compare(&req.question, req.output_locale);
     let mut filtered = Vec::new();
@@ -4345,12 +4345,12 @@ pub(super) fn analyze_prop_tokens_v2(
     }
 }
 
-/// Primary V2 execution entry point (`04 §1–§4`).
+/// Primary V2 execution entry point.
 pub fn ask_v2_impl(engine: &TakhrijEngine, req: &AskRequestV2) -> Result<AnswerReportV2, AskError> {
     ask_v2_with_trace_impl(engine, req).map(|(report, _trace)| report)
 }
 
-/// Unified compositional Mimari-5 V2 pipeline returning both the public `AnswerReportV2`
+/// Unified compositional V2 pipeline returning both the public `AnswerReportV2`
 /// and the test/audit-only non-user-text `DecisionTrace`.
 pub fn ask_v2_with_trace_impl(
     engine: &TakhrijEngine,
@@ -4365,7 +4365,7 @@ pub fn ask_v2_with_trace_impl(
         }
     }
 
-    // 2. Semantic length bounds (`04 §1`): >2048 UTF-8 bytes or >80 words -> too_long (never truncate!)
+    // 2. Semantic length bounds: >2048 UTF-8 bytes or >80 words -> too_long (never truncate!)
     if req.question.len() > 2048 || req.question.split_whitespace().count() > 80 {
         return Ok(abstain_traced(
             req,
@@ -4377,7 +4377,7 @@ pub fn ask_v2_with_trace_impl(
         ));
     }
 
-    // 2.5 Single unified compositional IR parse (`Mimari-5 §2, §2.1`)
+    // 2.5 Single unified compositional IR parse
     let ir = parse_question_v2(engine, bundle, req);
     if ir.budget_exceeded {
         return Ok(abstain_traced(
@@ -5144,7 +5144,7 @@ pub fn ask_v2_with_trace_impl(
             (Some(final_topic_id), filtered)
         };
 
-    // Enforce mandatory companion exceptions (`Audit-5 §2`) on deontic rulings (`Duty`/`Prohibition`).
+    // Enforce mandatory companion exceptions on deontic rulings (`Duty`/`Prohibition`).
     // User source filters that exclude a mandatory companion exception abstain (`SourceUnavailable`).
     if queried_relation.requires_companion_exceptions() {
         let mut comp_ids: BTreeSet<String> = BTreeSet::new();
@@ -5194,7 +5194,7 @@ pub fn ask_v2_with_trace_impl(
         selected_claims.extend(companions);
     }
 
-    // 9. Independent data-only semantic verification (`Mimari-5 §3.1 #1-5`)
+    // 9. Independent data-only semantic verification
     let queried_target = if frame.is_meta_utterance {
         ActionTarget::MetaSpeechAct {
             about_topic_id: matched_topics.first().cloned(),
@@ -5370,7 +5370,7 @@ pub fn ask_v2_with_trace_impl(
     ))
 }
 
-/// Strict V2 deterministic replay verifier (`04 §3`).
+/// Strict V2 deterministic replay verifier.
 pub fn verify_answer_v2_impl(
     engine: &TakhrijEngine,
     req: &AskRequestV2,
@@ -5404,7 +5404,7 @@ pub fn verify_answer_v2_impl(
         return Ok(VerifyResultV2::fail(VerifyCodeV2::BundleMismatch));
     }
 
-    // 5. Abstained reports are never positively verified (`04 §3.3`)
+    // 5. Abstained reports are never positively verified
     if report.status != AnswerStatus::Answered || report.mode == AnswerMode::Abstained {
         return Ok(VerifyResultV2::fail(VerifyCodeV2::NotAnswered));
     }

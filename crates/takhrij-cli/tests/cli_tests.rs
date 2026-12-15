@@ -698,7 +698,7 @@ fn cli_and_mcp_v2_parity_replay_tamper_and_exit_codes() {
         assert_eq!(mcp_ver, expected_ver);
     }
 
-    // Audit-2 MCP contract: V2 invalid params return JSON-RPC -32602 (NOT isError)
+    // MCP contract: V2 invalid params return JSON-RPC -32602 (NOT isError)
     // and tools/list exposes full inline report schema for takhrij_verify_answer_v2.
     let v2_err_calls = [
         json!({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"v2-err","version":"1"}}}).to_string(),

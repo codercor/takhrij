@@ -2,7 +2,7 @@
 """Lossless migration of crates/takhrij-core/assets/facts.tr.json into data/questions/.
 
 Default mode (no --write) performs a read-only audit against
-docs/antigravity/examples/catalog.lock.json and existing data/questions/ without
+docs/v2/examples/catalog.lock.json and existing data/questions/ without
 mutating the lock file. Pass --write to generate/refresh data/questions/ from
 facts.tr.json and the pinned primary corpora.
 """
@@ -29,7 +29,7 @@ from run_acceptance import (  # noqa: E402
     strict_json_loads,
 )
 
-LOCK_PATH = REPO_ROOT / "docs/antigravity/examples/catalog.lock.json"
+LOCK_PATH = REPO_ROOT / "docs/v2/examples/catalog.lock.json"
 LEGACY_FACTS_PATH = REPO_ROOT / "crates/takhrij-core/assets/facts.tr.json"
 OUT_DIR = REPO_ROOT / "data/questions"
 

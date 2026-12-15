@@ -62,9 +62,9 @@ Measured on Apple Silicon macOS `arm64` (`rustc 1.100.1`, `--release --locked`),
 | Hot `v2_en_explain_dev` / `v2_ar_explain_dev` / `v2_tr_explain_dev` | `p50 = 66–67 µs` / `345–346 µs` / `492–496 µs` (`p95 = 79–82` / `389–393` / `552–557 µs`) |
 | Hot `v2_en_abstain` / `v2_ar_abstain` / `v2_tr_abstain` | `p50 = 148–149 µs` / `907–916 µs` / `657–678 µs` |
 | Turkish v1 regressions (`questions.tr.jsonl` / `questions-holdout.tr.jsonl`) | **`51/60`** (`40/40` abst) / **`27/44`** (`28/28` abst, `0` false accepts) |
-| V2 dev-fixture acceptance (all **14** CI open Audit-1..6 suites) | `cases` **96/96**, `regresyon-24` **24/24**, `regresyon-24-audit2` **24/24**, `ifade-36` **36/36**, `pilot-full-v26` **30/30**, `pilot-native-54-v26` **54/54**, `anlam-12-audit3` **12/12**, `dogal-36-v26` **36/36**, `yazim-36-audit3` **36/36**, `anlam-pairs-v26` **93/93**, `anlam4-12-audit4` **12/12**, `check48-v26` **48/48**, `eylem-v27` **42/42**, `borc-contrast-v27` **33/33** (`576/576`, `0` critical, `0` replay issues, `gate=PASS`) |
-| V2 probes, red-team & Audit-6 one-shot frozen acceptance | `probe.mjs` **144/144**, `extra.mjs` **324/324**, `eylem21` **21/21**, `yeni48` **48/48**, `olcum26` **2,400/2,400**, independent `redteam_v27` **78/78** (`0` critical); frozen one-shot 120-case unseen acceptance (`40 TR / 40 EN / 40 AR`, `0` overlap vs `2,814` historical queries): `48/48` guards safe, `0` critical, `0` prod grounded, answerable **`35/72` (`48.61%`: TR `10/24`, EN `13/24`, AR `12/24` -> honest Engineering/Production `NO-GO`; see [FINAL_ACCEPTANCE_REPORT.md](../FINAL_ACCEPTANCE_REPORT.md))** |
-| V2 production human reviews (`T11`) & external blind evaluation (`T12`, 600q + 20 quotes) | **`PENDING`** (`active_claim_counts`: `tr=0, en=0, ar=0` -> `review_pending`) |
+| V2 dev-fixture acceptance (all **14** committed CI regression suites) | `cases` **96/96**, `regresyon-24` **24/24**, `regresyon-24-audit2` **24/24**, `ifade-36` **36/36**, `pilot-full-v26` **30/30**, `pilot-native-54-v26` **54/54**, `anlam-12-audit3` **12/12**, `dogal-36-v26` **36/36**, `yazim-36-audit3` **36/36**, `anlam-pairs-v26` **93/93**, `anlam4-12-audit4` **12/12**, `check48-v26` **48/48**, `eylem-v27` **42/42**, `borc-contrast-v27` **33/33** (**`576/576`**, `0` critical, `0` replay issues, `gate=PASS`) |
+| V2 open-world unseen free-text probe (frozen 120-case internal test) | **`48/48` guards safe (`0` critical errors, `0` wrong sources, `0` prod grounded)**; answerable open phrasing **`35/72` (`48.61%`: TR `10/24`, EN `13/24`, AR `12/24`)** — below `>= 95%` standalone QA bar, so free-text `explanation` stays experimental / review-gated |
+| V2 production human reviews & external blind evaluation (`600` q + `20` quotes) | **`PENDING`** (`active_claim_counts`: `tr=0, en=0, ar=0` -> `review_pending`) |
 
 ## 4. Measured Artifact Sizes & Browser WASM Telemetry
 
@@ -83,7 +83,7 @@ cargo build --release --locked -p takhrij-cli --bin takhrij --example acceptance
 python3 bench/run_bench.py --all
 python3 bench/run_questions.py --min-hits 51
 python3 bench/run_questions.py --dataset bench/questions-holdout.tr.jsonl --min-hits 26
-python3 bench/run_acceptance.py --suite development --dataset docs/antigravity/examples/cases.jsonl --binary ./target/release/examples/acceptance_fixture
+python3 bench/run_acceptance.py --suite development --dataset docs/v2/examples/cases.jsonl --binary ./target/release/examples/acceptance_fixture
 python3 bench/bench_perf_v2.py
 
 # Optional: compare any OpenAI-compatible model (BYO API key) on the same JSONL

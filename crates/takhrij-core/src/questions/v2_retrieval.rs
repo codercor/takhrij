@@ -1,4 +1,4 @@
-//! Partitioned trilingual (TR / EN / AR) passage retrieval for V2 (`03 §5`).
+//! Partitioned trilingual (TR / EN / AR) passage retrieval for V2.
 //!
 //! Replaces single-language global `OnceLock` state with explicit edition- and
 //! locale-partitioned indexes keyed by `(edition_id, locale, norm_version)`.
@@ -87,7 +87,7 @@ struct PartitionedIndexes {
 }
 
 /// Exact Turkish Unicode case-folding (`İ` -> `i`, `I` -> `ı`) WITHOUT collapsing
-/// `ş`/`s`, `ç`/`c`, or circumflexes `â`/`î`/`û` (`P1-2` strict literal quote guarantee!).
+/// `ş`/`s`, `ç`/`c`, or circumflexes `â`/`î`/`û` (strict literal quote guarantee).
 pub fn fold_turkish_exact(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
@@ -284,7 +284,7 @@ pub fn fold_english_exact(s: &str) -> String {
 }
 
 /// Strips Arabic tashkeel/harakat, Quranic annotation marks, and tatweel while
-/// strictly preserving `ة` vs `ه` and `ى` vs `ي` (`03 §2`).
+/// strictly preserving `ة` vs `ه` and `ى` vs `ي`.
 pub fn strip_arabic_diacritics_conservative(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
@@ -476,7 +476,7 @@ pub enum SearchMatchKind {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SearchHitsV2 {
     pub sources: Vec<SourceRefV2>,
-    /// If the match occurred in a translation edition, surface that translation explicitly (`04 §2.2`).
+    /// If the match occurred in a translation edition, surface that translation explicitly.
     pub matched_translation: Option<TranslationLocale>,
     pub match_kind: SearchMatchKind,
     pub retrieval_trace: RetrievalTrace,
@@ -2624,7 +2624,7 @@ fn candidate_matches_units_and_polarity(
     !(req_neg_eval && !has_negative_eval_polarity(cand_tokens, locale))
 }
 
-/// Safe descriptive passage recall (`P1-2`): returns ONLY `SearchHitsV2` (for `mode: passage_search`,
+/// Safe descriptive passage recall: returns ONLY `SearchHitsV2` (for `mode: passage_search`,
 /// `claims: []`), respecting explicit source type constraints (`Quran` vs `Hadith` / collection)
 /// and strict 100%-distinguishing action/object/condition/unit/polarity consistency.
 pub fn try_descriptive_recall_v2(

@@ -1,4 +1,4 @@
-//! Trilingual (TR / EN / AR) explicit reference parser for V2 (`03 §5`, `04 §2`).
+//! Trilingual (TR / EN / AR) explicit reference parser for V2.
 //!
 //! Resolves explicit Quran verse/range references and Hadith collection lookups
 //! across Turkish, English, and Arabic with strict bounds, surah-name agreement,

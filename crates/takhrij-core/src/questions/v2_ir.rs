@@ -1,5 +1,5 @@
 //! Typed language-independent intermediate representation (IR), deterministic search
-//! budgets, and non-user-text-storing decision trace for Takhrij V2 (`Mimari-5 §2, §3.1, §5`).
+//! budgets, and non-user-text-storing decision trace for Takhrij V2.
 
 use std::collections::BTreeSet;
 
@@ -368,7 +368,7 @@ impl SourceConstraintIR {
     }
 }
 
-/// Explicit structural binding for an individual question byte span (`Audit-5 §2`).
+/// Explicit structural binding for an individual question byte span.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SpanBinding {
     pub span: ByteSpan,
@@ -426,7 +426,7 @@ pub struct RequirementBinding {
     pub scope_version: String,
 }
 
-/// Descriptive/passage retrieval stage reached during query execution (`Audit-5 §1`, test trace only).
+/// Descriptive/passage retrieval stage reached during query execution (test trace only).
 #[derive(
     Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
 )]
@@ -439,7 +439,7 @@ pub enum RetrievalStage {
     StrictDescriptive,
 }
 
-/// Canonical feature-matching trace for descriptive/quote passage retrieval (`Audit-5 §1`).
+/// Canonical feature-matching trace for descriptive/quote passage retrieval.
 /// Stores ONLY canonical role tags and counts — NEVER stores raw user question strings.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct RetrievalTrace {

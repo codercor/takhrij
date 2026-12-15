@@ -321,9 +321,9 @@ try {
     `Expected separate Text & Citation labels in breakdown, got: ${p13Web.schemeBreakdown}`
   );
 
-  // 3c. Audit-3 real-browser checks: import-result clears on edit & file read, status stays empty on UI lang switch,
+  // 3c. Real-browser UI checks: import-result clears on edit & file read, status stays empty on UI lang switch,
   //     and suggestion click after UI language switch preserves suggestion's own input_locale!
-  const audit3Web = await evalJs(`(async () => {
+  const uiChecks = await evalJs(`(async () => {
     document.querySelector('[data-ui-lang="tr"]').click();
     const statusAfterTr = document.getElementById('status').textContent;
     document.querySelector('[data-ui-lang="en"]').click();
@@ -372,14 +372,14 @@ try {
       suggTurnMeta: lastTurn?.querySelector('.turn-meta')?.textContent,
     };
   })()`);
-  assert.equal(audit3Web.statusAfterTr, "", `status after TR switch not empty: ${audit3Web.statusAfterTr}`);
-  assert.equal(audit3Web.statusAfterEn, "", `status after EN switch not empty: ${audit3Web.statusAfterEn}`);
-  assert.equal(audit3Web.statusAfterAr, "", `status after AR switch not empty: ${audit3Web.statusAfterAr}`);
-  assert.ok(audit3Web.beforeEdit.length > 0, "Expected non-empty import result before edit");
-  assert.equal(audit3Web.afterPasteEdit, "", `Expected stale import result cleared on edit, got: ${audit3Web.afterPasteEdit}`);
-  assert.equal(audit3Web.suggInLoc, "tr", `Expected suggestion dataset.inLoc='tr', got ${audit3Web.suggInLoc}`);
-  assert.equal(audit3Web.suggTurnMode, "reference", `Expected reference mode on cross-locale suggestion click, got ${audit3Web.suggTurnMode}`);
-  assert.ok(audit3Web.suggTurnMeta.includes("tr → en"), `Expected tr → en meta line, got ${audit3Web.suggTurnMeta}`);
+  assert.equal(uiChecks.statusAfterTr, "", `status after TR switch not empty: ${uiChecks.statusAfterTr}`);
+  assert.equal(uiChecks.statusAfterEn, "", `status after EN switch not empty: ${uiChecks.statusAfterEn}`);
+  assert.equal(uiChecks.statusAfterAr, "", `status after AR switch not empty: ${uiChecks.statusAfterAr}`);
+  assert.ok(uiChecks.beforeEdit.length > 0, "Expected non-empty import result before edit");
+  assert.equal(uiChecks.afterPasteEdit, "", `Expected stale import result cleared on edit, got: ${uiChecks.afterPasteEdit}`);
+  assert.equal(uiChecks.suggInLoc, "tr", `Expected suggestion dataset.inLoc='tr', got ${uiChecks.suggInLoc}`);
+  assert.equal(uiChecks.suggTurnMode, "reference", `Expected reference mode on cross-locale suggestion click, got ${uiChecks.suggTurnMode}`);
+  assert.ok(uiChecks.suggTurnMeta.includes("tr → en"), `Expected tr → en meta line, got ${uiChecks.suggTurnMeta}`);
 
   // 4. Test responsive viewports: 320, 390, 768, 1440px (both RTL and LTR) — zero horizontal overflow!
   const viewports = [320, 390, 768, 1440];

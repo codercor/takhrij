@@ -1,5 +1,5 @@
 //! V2 multilingual question-answering contract types, canonical hashing,
-//! schema invariants, and structured verification results (04 §1-§3).
+//! schema invariants, and structured verification results.
 
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -133,7 +133,7 @@ pub struct AskRequestV2 {
 }
 
 impl AskRequestV2 {
-    /// Canonical SHA-256 digest per `04 §3`.
+    /// Canonical SHA-256 request digest.
     /// Independent of JSON key ordering, whitespace, or escaping.
     pub fn request_sha256(&self) -> String {
         let mut payload = Vec::with_capacity(64 + self.question.len());
@@ -422,7 +422,7 @@ impl AnswerReportV2 {
     }
 }
 
-/// Deterministic verification outcome code per `04 §3`.
+/// Deterministic verification outcome code.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum VerifyCodeV2 {

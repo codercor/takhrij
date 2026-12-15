@@ -1,4 +1,4 @@
-//! Independent data-only semantic evidence verifier (`Mimari-5 §3.1`).
+//! Independent data-only semantic evidence verifier.
 //!
 //! Never searches the corpus and never invokes candidate selection again.
 //! Verifies ALL 5 conditions in strict deterministic order:
@@ -142,7 +142,7 @@ fn validate_auxiliary_display_translation(
     Ok(Some(ed.edition_id.clone()))
 }
 
-/// Completely self-contained raw-text semantic audit (`Denetim-6 P0-2`).
+/// Completely self-contained raw-text semantic audit.
 ///
 /// Inspects `input.request.question`, `input.ir` byte spans, `input.selected_claims`, and
 /// `bundle.claim_scopes` directly — NEVER trusting selector parameters (`queried_target`,
@@ -808,7 +808,7 @@ pub fn verify_semantic_support(
         return Err((DecisionStage::Verification, ReasonV2::Unavailable));
     }
 
-    // Independent raw-text semantic audit (`Denetim-6 P0-2`): executes BEFORE review lookup
+    // Independent raw-text semantic audit: executes BEFORE review lookup
     // and never relies on selector parameters or IR claims when inspecting the user question!
     raw_audit::audit_raw_request_and_claims(
         &input.request.question,
@@ -819,7 +819,7 @@ pub fn verify_semantic_support(
     )?;
 
     // Independently extract authoritative target, relation, and source constraint from `QuestionIR`
-    // rather than trusting candidate selector parameters (`Audit-5 §2`).
+    // rather than trusting candidate selector parameters.
     let ir_relation = reading.propositions[0].relation;
     let ir_target = &reading.propositions[0].target;
     let ir_source_constraint = reading.source_constraint;
@@ -846,7 +846,7 @@ pub fn verify_semantic_support(
         }
     }
 
-    // Selector fault-injection parity check against independent IR (`Audit-5 §2`)
+    // Selector fault-injection parity check against independent IR
     if input.queried_target != ir_target
         || input.queried_relation != ir_relation
         || input.source_constraint != ir_source_constraint
@@ -925,7 +925,7 @@ pub fn verify_semantic_support(
         .map(|c| c.claim_id.as_str())
         .collect();
 
-    // Collect mandatory companion exception IDs on deontic rulings (`Audit-5 §2`)
+    // Collect mandatory companion exception IDs on deontic rulings
     let mut required_companions: BTreeSet<&str> = BTreeSet::new();
     if ir_relation.requires_companion_exceptions() {
         for claim in input.selected_claims {
@@ -1158,7 +1158,7 @@ pub fn verify_semantic_support(
 
 /// Independently verifies that a materialized `GroundedAnswer` report matches `ClaimSupportScope`
 /// spans, visible `answer` text, auxiliary display editions, and mandatory companion exceptions
-/// without re-invoking candidate selection (`§3.1 #5`, `Audit-5 §2`).
+/// without re-invoking candidate selection.
 pub fn verify_bindings_against_bundle(
     bundle: &QuestionBundle,
     claims: &[ClaimV2],

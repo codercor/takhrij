@@ -53,7 +53,7 @@ python3 bench/run_questions.py --min-hits 51
 python3 bench/run_questions.py --dataset bench/questions-holdout.tr.jsonl --min-hits 26
 python3 -m unittest discover -s bench -p 'test_acceptance.py'
 python3 bench/run_acceptance.py --suite development \
-  --dataset docs/antigravity/examples/cases.jsonl \
+  --dataset docs/v2/examples/cases.jsonl \
   --binary ./target/release/examples/acceptance_fixture
 node scripts/check_wasm.mjs ./target/release/takhrij
 python3 scripts/build_offline_ask.py

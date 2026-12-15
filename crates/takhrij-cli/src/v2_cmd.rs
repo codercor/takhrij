@@ -1,6 +1,6 @@
 //! Shared bounded IO and CLI execution helpers for `ask-v2` and `verify-answer-v2`.
 //!
-//! Enforces exact `04 §1` & `04 §4` limits and exit codes:
+//! Enforces exact V2 request/report byte limits and CLI exit codes:
 //!   - request file bound: 256 KiB (read max + 1 bytes)
 //!   - report file bound:  8 MiB  (read max + 1 bytes)
 //!   - cannot read both `--request -` and `--file -` from stdin simultaneously

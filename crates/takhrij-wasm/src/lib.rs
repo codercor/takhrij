@@ -161,7 +161,7 @@ fn wire_value(value: JsValue, depth: usize) -> Result<serde_json::Value, JsValue
     if has_prop(&value, "toJSON")? {
         return Err(invalid_report());
     }
-    // Inspect own property descriptors BEFORE reading any value so accessor getters are NEVER invoked (`P1-3`)!
+    // Own property descriptors inspected BEFORE reading any value so accessor getters are NEVER invoked.
     // Also validate every JS property key for unpaired UTF-16 surrogates before converting to Rust String.
     let keys_arr = object_keys(&value)?;
     let key_count = keys_arr.unchecked_ref::<JsStringLike>().js_len();
@@ -228,7 +228,7 @@ pub fn verify_answer_v2(request: JsValue, report: JsValue) -> Result<JsValue, Js
 }
 
 /// V2 strict raw-JSON verifier for file imports: rejects duplicate JSON keys and
-/// unpaired UTF-16 surrogates in Rust BEFORE `JSON.parse` could collapse them (`04 §4`).
+/// unpaired UTF-16 surrogates in Rust BEFORE `JSON.parse` could collapse them.
 #[wasm_bindgen]
 pub fn verify_answer_v2_json(
     request_json: JsValue,

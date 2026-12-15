@@ -1,4 +1,4 @@
-//! Isolated development-only acceptance test runner (`06 §4`).
+//! Isolated development-only acceptance test runner.
 //!
 //! Uses the EXACT same `takhrij-core` decision engine and CLI V2 argument/IO
 //! parser (`v2_cmd.rs`) as the production `takhrij` binary, loaded strictly with

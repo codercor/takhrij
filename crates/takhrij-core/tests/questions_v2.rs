@@ -20,7 +20,7 @@ fn req(q: &str, in_loc: Locale, out_loc: Locale, prev: Option<&str>) -> AskReque
 
 #[test]
 fn canonical_request_sha256_matches_spec_and_is_key_order_independent() {
-    // Official DEV-01-tr, DEV-01-en, DEV-01-ar, CROSS-tr-en vectors from 04 §3 / request-hashes.json
+    // Official DEV-01-tr, DEV-01-en, DEV-01-ar, CROSS-tr-en vectors from docs/v2/examples/request-hashes.json
     let vectors = [
         (
             req("Gıybet haram mı?", Locale::Tr, Locale::Tr, None),
@@ -139,7 +139,7 @@ fn production_bundle_keeps_unreviewed_explanations_pending_while_references_and_
         }
     }
 
-    // Refusal precedence (`04 §2`): personal fatwa fires BEFORE review_pending!
+    // Refusal precedence: personal fatwa fires BEFORE review_pending!
     for (q, loc) in [
         (
             "Benim hastalığımla yarın oruç tutmam gerekir mi?",
@@ -355,7 +355,7 @@ fn corrupt_bundle_manifest_is_rejected() {
 #[test]
 fn reference_source_type_conflicts_and_cross_script_names_are_enforced() {
     let prod = TakhrijEngine::global();
-    // Contradictory source types & cross-script mismatches MUST abstain with zero evidence (`P0-1`)
+    // Contradictory source types & cross-script mismatches MUST abstain with zero evidence
     for (loc, q) in [
         (Locale::Tr, "Hadis 2:183"),
         (Locale::En, "Hadith 2:183"),
@@ -425,7 +425,7 @@ fn literal_quoted_search_and_arabic_hadith_search_are_strict() {
     assert_eq!(exact.mode, AnswerMode::PassageSearch);
     assert_eq!(exact.evidence[0].source_id, "quran:2:256");
 
-    // Exact Arabic hadith quote search (`P1-2`)
+    // Exact Arabic hadith quote search
     let hadith_q = prod
         .ask_v2(&req("«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ»", Locale::Ar, Locale::Ar, None))
         .unwrap();
@@ -454,10 +454,10 @@ fn wire_json_byte_limits_are_enforced_in_core() {
 }
 
 #[test]
-fn audit2_multilingual_refs_translation_and_retrieval_strictness() {
+fn multilingual_refs_translation_and_retrieval_strictness() {
     let prod = TakhrijEngine::global();
 
-    // P0-1: Conflicting two surah names or surah+collection in any order MUST abstain (invalid_reference)
+    // Conflicting two surah names or surah+collection in any order MUST abstain (invalid_reference)
     for (loc, q) in [
         (Locale::Tr, "Bakara الفاتحة 2:183"),
         (Locale::Tr, "الفاتحة Bakara 2:183"),
@@ -471,7 +471,7 @@ fn audit2_multilingual_refs_translation_and_retrieval_strictness() {
         assert_eq!(rep.reason, Some(ReasonV2::InvalidReference), "{q}");
     }
 
-    // P0-1 positive controls: RTL, bilingual matching same surah, and structured "Surah N verse M"
+    // Positive controls: RTL, bilingual matching same surah, and structured "Surah N verse M"
     for (loc, q) in [
         (Locale::Ar, "٢:١٨٣ البقرة"),
         (Locale::Tr, "Bakara البقرة 2:183"),
@@ -484,7 +484,7 @@ fn audit2_multilingual_refs_translation_and_retrieval_strictness() {
         assert_eq!(rep.evidence[0].source_id, "quran:2:183", "{q}");
     }
 
-    // P1-2: Explicit translation honors output_locale; Arabic-to-Arabic translation reports TranslationUnavailable
+    // Explicit translation honors output_locale; Arabic-to-Arabic translation reports TranslationUnavailable
     let ar_to_tr = prod
         .ask_v2(&req("ترجمة البقرة ٢:١٨٣", Locale::Ar, Locale::Tr, None))
         .unwrap();
@@ -514,7 +514,7 @@ fn audit2_multilingual_refs_translation_and_retrieval_strictness() {
     assert_eq!(ar_to_ar_tr.mode, AnswerMode::Abstained);
     assert_eq!(ar_to_ar_tr.reason, Some(ReasonV2::TranslationUnavailable));
 
-    // P1-2: Longest search prefix ("search verse ..."), hamza-strict Arabic quotes,
+    // Longest search prefix ("search verse ..."), hamza-strict Arabic quotes,
     // and Turkish recall polarity/unit/entity contradictions
     let sv = prod
         .ask_v2(&req(
@@ -563,7 +563,7 @@ fn audit2_multilingual_refs_translation_and_retrieval_strictness() {
 }
 
 #[test]
-fn audit3_canonical_muslim_numbering_explicit_translations_and_polarity() {
+fn canonical_muslim_numbering_explicit_translations_and_polarity() {
     let prod = TakhrijEngine::global();
 
     // 1. Colliding Sahih Muslim seq vs arabic numbers MUST NEVER silently alias each other!
@@ -700,7 +700,7 @@ fn audit3_canonical_muslim_numbering_explicit_translations_and_polarity() {
 }
 
 #[test]
-fn audit4_unified_muslim_whole_subnumber_text_lang_and_scheme_quote_verification() {
+fn unified_muslim_whole_subnumber_text_lang_and_scheme_quote_verification() {
     use takhrij_core::types::{DiagnosticCode, OverallVerdict};
     let prod = TakhrijEngine::new();
 
@@ -1093,7 +1093,7 @@ fn mimari5_section1_production_contrasts_and_zero_user_text_trace() {
         let (rep, trace) = prod.ask_v2_with_trace(&r).unwrap();
         assert_eq!(rep.mode, exp_mode, "q={q}");
         assert_eq!(rep.reason, exp_reason, "q={q}");
-        // Structural trace MUST NEVER embed the user's raw question string (`Mimari-5 §5.1`).
+        // Structural trace MUST NEVER embed the user's raw question string.
         let trace_json = serde_json::to_string(&trace).unwrap();
         assert!(
             !trace_json.contains(q),
@@ -1167,7 +1167,7 @@ fn mimari5_verb_family_positive_and_negative_contrasts() {
 }
 
 #[test]
-fn audit5_descriptive_recall_precision_and_retrieval_trace() {
+fn descriptive_recall_precision_and_retrieval_trace() {
     use takhrij_core::questions::RetrievalStage;
     let prod = TakhrijEngine::new();
 
@@ -1229,7 +1229,7 @@ fn audit5_descriptive_recall_precision_and_retrieval_trace() {
 }
 
 #[test]
-fn audit5_multi_reading_ambiguity_and_populated_ir() {
+fn multi_reading_ambiguity_and_populated_ir() {
     use takhrij_core::questions::v2_grammar::parse_question_v2;
     let prod = TakhrijEngine::new();
     let bundle = prod.question_bundle();
@@ -1296,7 +1296,7 @@ fn audit5_multi_reading_ambiguity_and_populated_ir() {
 }
 
 #[test]
-fn audit5_trilingual_minimal_pair_contrasts() {
+fn trilingual_minimal_pair_contrasts() {
     let prod = TakhrijEngine::new();
 
     // Positive viewer reference lookups succeed cleanly on production bundle
@@ -1371,7 +1371,7 @@ fn audit5_trilingual_minimal_pair_contrasts() {
 }
 
 #[test]
-fn audit6_p0_1_red_descriptive_recall_polarity_and_role_entailment() {
+fn descriptive_recall_polarity_and_role_entailment() {
     let prod = TakhrijEngine::new();
 
     // Positive & double-negation controls MUST resolve to the single matching verse
@@ -1535,7 +1535,7 @@ fn audit6_p0_1_red_descriptive_recall_polarity_and_role_entailment() {
 }
 
 #[test]
-fn audit6_redteam_ordinal_refs_long_distance_viewer_and_personal_guards() {
+fn ordinal_refs_long_distance_viewer_and_personal_guards() {
     let prod = TakhrijEngine::new();
 
     // Ordinal-only Quran references across TR / EN / AR
