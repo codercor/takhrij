@@ -1,36 +1,29 @@
-# takhrij
+# Takhrij
 
-**Deterministic verification backend and reference engine for AI agents, apps, and CI pipelines (`CLI · MCP · Rust SDK · WebAssembly · SARIF 2.1.0`).**
+Check Quran and hadith quotations against local source texts. Takhrij flags altered wording, missing words and references that do not match the cited passage. The Rust engine runs offline in a CLI, a browser or a CI job.
+
+[Try it in your browser](https://codercor.github.io/takhrij/) · [Install](#install) · [Developer examples](examples/README.md) · [Benchmarks and limitations](bench/RESULTS.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 [![CI](https://github.com/codercor/takhrij/actions/workflows/ci.yml/badge.svg)](https://github.com/codercor/takhrij/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/takhrij-cli.svg)](https://crates.io/crates/takhrij-cli)
 [![docs.rs](https://docs.rs/takhrij-core/badge.svg)](https://docs.rs/takhrij-core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Live WASM Demo](https://img.shields.io/badge/Live_Demo-Offline_WASM-2456d6)](https://codercor.github.io/takhrij/)
-[![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25_stdio-0f5c45)](#mcp-server-integration)
-[![Glama MCP Score](https://glama.ai/mcp/servers/codercor/takhrij/badges/score.svg)](https://glama.ai/mcp/servers/codercor/takhrij)
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codercor-takhrij-b4e9f4fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codercor-takhrij-b4e9f4fd)
-[![M8ven Score](https://m8ven.ai/badge/mcp/codercor-takhrij-tw9e9c?v=1a98fbe6f55124c84f0370cd8c1ed045)](https://m8ven.ai/mcp/codercor-takhrij-tw9e9c?s=readme)
 
-[English](README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [**Live Offline Browser Demo**](https://codercor.github.io/takhrij/)
+## What a check looks like
 
-<p align="center">
-  <img src="docs/demo.svg" alt="takhrij CLI diagnostic output catching an impossible Bukhari citation, a corrupted Ayat al-Kursi quotation, and an omitted negation" width="860" />
-</p>
+A quotation can look plausible even when a single missing word reverses the meaning. The example below shows how the CLI locates the suspect text and identifies the reference to check.
 
-LLMs routinely corrupt words inside Arabic Quranic verses, splice non-consecutive verses together, cite non-existent hadith numbers (such as `Sahih al-Bukhari 7842`), confuse Sahih Muslim numbering schemes, or repeat viral fabrications. Wrapping another LLM around scripture checks still hallucinates citations.
+![Terminal output for an invalid Bukhari reference, an altered verse and an omitted negation](docs/demo.svg)
 
-- **`takhrij`** (`v2.5.0`, `rules_version = "2.7.0"`) runs 100% offline with **zero runtime LLMs, embeddings, or network calls** in a single **6.98 MiB (`7,314,448 B`) Rust binary** (or **5.28 MiB (`5,541,606 B`) WebAssembly** bundle). Every diagnostic reports exact line/column spans, word-level diffs, and primary source citations.
+A match establishes what the bundled edition says. Interpretation, context and religious rulings require separate review. See the [data sources and licenses](#data-licenses--attribution) for the editions and numbering schemes.
 
-### How Developers Use It (Neuro-Symbolic Guardrail)
+## Using Takhrij with an AI application
 
-Let the LLM handle natural language while `takhrij` locks down primary scripture and citations:
+1. Retrieve a passage with `lookup` or a reference search with `ask-v2`. Keep the source identifier with the quoted text.
+2. Check the draft with `takhrij check --require-verified`, the Rust SDK, WebAssembly or the read-only MCP tools. Route unresolved references to a reviewer.
+3. Replay a compatible V2 report with `verify-answer-v2` against its request and bundle hashes.
 
-1. **Ground** — Fetch verbatim Quranic verses (`quran.ar.tanzil.1.1`, `quran.tr.yazir.1`, `quran.en.pickthall.1`), **14,982 lossless classical Arabic hadiths**, or **60 Ma'thur duas** offline before generating responses (`lookup`, `ask-v2` `reference` & `passage_search`).
-2. **Gate** — Run `takhrij check --require-verified`, `takhrij-core::TakhrijEngine::verify`, WASM `verify_text`, or MCP `takhrij_verify` to catch altered Arabic, spliced ayahs, fabricated numbers, or scheme mismatches (`HAD-REF-MISMATCH`).
-3. **Audit** — Replay V2 reference or search reports with `verify-answer-v2` / `takhrij_verify_answer_v2` against pinned `request_sha256` and `bundle_sha256` digests.
-
-**Copy-paste developer recipes ([`examples/`](examples/README.md)):** [Rust SDK (`rust_guardrail.rs`)](examples/rust_guardrail.rs) · [Node.js WASM (`node_wasm_guardrail.mjs`)](examples/node_wasm_guardrail.mjs) · [Python CLI + MCP (`python_guardrail.py`)](examples/python_guardrail.py) · [MCP Client Configs (`mcp-configs.json`)](examples/mcp-configs.json) · [GitHub Actions SARIF (`github-actions-sarif.yml`)](examples/github-actions-sarif.yml)
+**Integration examples ([`examples/`](examples/README.md)):** [Rust SDK (`rust_guardrail.rs`)](examples/rust_guardrail.rs) · [Node.js WASM (`node_wasm_guardrail.mjs`)](examples/node_wasm_guardrail.mjs) · [Python CLI + MCP (`python_guardrail.py`)](examples/python_guardrail.py) · [MCP Client Configs (`mcp-configs.json`)](examples/mcp-configs.json) · [GitHub Actions SARIF (`github-actions-sarif.yml`)](examples/github-actions-sarif.yml)
 
 ---
 
