@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { reviewCitations } from "../web/citation-review.mjs";
 import init, {
+  lookup_quran, lookup_hadith_all,
   ask_question,
   ask_followup,
   list_questions,
@@ -16,6 +18,24 @@ import init, {
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 await init({ module_or_path: read("web/pkg/takhrij_wasm_bg.wasm") });
+
+const inspect = text => reviewCitations(text, verify_text(text), { lookup_quran, lookup_hadith_all });
+const omitted = inspect('Quran 2:256 "There is compulsion in religion. The right direction is henceforth distinct from error."');
+assert.equal(omitted.verdict, 'flagged');
+assert.equal(omitted.diagnostics[0].code, 'QUR-NEGATION-OMITTED');
+assert.match(omitted.diagnostics[0].comparison, /There is no compulsion/);
+assert.equal(inspect('Quran 2:256 There is no compulsion in religion.').error_count, 0);
+assert.equal(inspect('Quran 2:256 لا إكراه في الدين').verdict, 'verified');
+for (const text of ['Sahih al-Bukhari 3000: Actions are judged by intentions.', 'Actions depend on intentions (Bukhari #3000).']) {
+  const result = inspect(text);
+  assert.equal(result.verdict, 'caution');
+  assert.equal(result.diagnostics[0].code, 'CITATION-UNVERIFIED');
+  assert.equal(result.diagnostics[0].comparison, lookup_hadith_all('bukhari', '3000', 'default').records[0].text_ar);
+}
+const mismatch = inspect('Sahih al-Bukhari 3000: إنما الأعمال بالنيات وإنما لكل امرئ ما نوى');
+assert.equal(mismatch.diagnostics[0].code, 'HAD-REF-MISMATCH');
+assert.equal(mismatch.diagnostics[1].code, 'HAD-VERIFIED');
+assert.equal(inspect('See the schedule at 2:56 tomorrow').diagnostics.length, 0);
 
 let cases = 0;
 for (const name of ["dataset", "adversarial"]) {

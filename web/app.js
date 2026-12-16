@@ -1,3 +1,4 @@
+import { reviewCitations } from "./citation-review.mjs";
 import init, {
   corpus_stats,
   list_advisories,
@@ -127,7 +128,7 @@ function runVerify() {
   }
 
   const t0 = performance.now();
-  const report = verify_text(text);
+  const report = reviewCitations(text, verify_text(text), { lookup_quran, lookup_hadith_all });
   const dt = (performance.now() - t0).toFixed(2);
   lastReport = report;
 
@@ -145,7 +146,7 @@ function runVerify() {
   if (!report.diagnostics.length) {
     currentBlocks = [];
     $("output-list").innerHTML = `<p class="wasm-meta">${
-      lang === "tr" ? "Herhangi bir uydurma iddia, bozuk ayet veya geçersiz atıf tespit edilmedi." : "No corrupted scripture, invalid citation, or known Mawdu'at match detected."
+      lang === "tr" ? "Doğrulanabilir bir eşleşme bulunamadı. Bu sonuç metnin doğruluğunu göstermez." : "No match found. This does not confirm that the text or its attribution is correct."
     }</p>`;
     $("diag-pager").hidden = true;
     return;
@@ -180,6 +181,7 @@ function runVerify() {
       </div>
       <p class="diag-msg">${esc(msg)}</p>
       ${d.canonical_arabic ? `<div class="diag-ar">${esc(d.canonical_arabic.slice(0, 180))}${d.canonical_arabic.length > 180 ? "…" : ""}</div>` : ""}
+      ${d.comparison ? `<blockquote class="diag-msg" dir="auto">${esc(d.comparison)}</blockquote>` : ""}
       ${diffHtml}
       ${altHtml}
       ${sug ? `<div class="diag-cite">${esc(sug)}</div>` : ""}
@@ -373,10 +375,11 @@ function buildReplyText() {
     const sug = lang === "tr" ? d.suggestion_tr || d.suggestion_en : d.suggestion_en;
     lines.push(`\n- [${d.code}] ${title}`);
     lines.push(`  ${msg}`);
+    if (d.comparison) lines.push(d.comparison);
     if (d.reference) lines.push(`  Source: ${d.reference}`);
     if (sug) lines.push(`  Alternative: ${sug}`);
   }
-  lines.push(`\nVerified offline with takhrij (https://github.com/codercor/takhrij)`);
+  lines.push(`\nChecked offline with takhrij (https://github.com/codercor/takhrij)`);
   return lines.join("\n");
 }
 
