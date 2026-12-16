@@ -18,6 +18,9 @@ cargo install takhrij-cli
 
 # Or prebuilt macOS / Linux binary (SHA-256 verified)
 curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | sh
+
+# Agent Skill (skills.sh) / Claude Code plugin marketplace
+npx skills add codercor/takhrij
 ```
 
 ## Verification Workflow
@@ -30,10 +33,11 @@ curl -fsSL https://raw.githubusercontent.com/codercor/takhrij/main/install.sh | 
    - Forty Hadith of al-Nawawi: `takhrij lookup nawawi40:1`
 
 2. **Before emitting a response or merging documentation containing scriptural quotes or citations**, run the offline linter:
-   - Inline text: `takhrij check --json --text "<response>"` (or MCP tool `takhrij_verify`)
+   - Inline text: `takhrij check --require-verified --json --text "<response>"` (or MCP tool `takhrij_verify`)
    - File / CI SARIF 2.1.0: `takhrij check --sarif --file docs/article.md --fail-on-error`
+   - Trilingual (`tr`/`en`/`ar`) V2 reference lookup, exact-quote search, and cryptographic replay: `takhrij ask-v2` / `takhrij verify-answer-v2` (or MCP tools `takhrij_ask_v2` and `takhrij_verify_answer_v2`, part of the 10 read-only MCP `2025-11-25` tools)
 
-3. **Respect the v2.0.0 verification contract:**
+3. **Respect the v2.5.0 verification contract:**
    - `verified`: Every substantive quote matched verbatim/orthographically against embedded primary texts.
    - `partially_verified`: At least one quote matched, but unchecked claims or unresolved citations remain — inspect the uncovered text.
    - `caution`: Vocalization difference (`QUR-HARAKAT-DIFF`), omitted negation/qualification (`CONTEXT-OMITTED`), altered hadith/dua wording (`HAD-CORRUPT`/`DUA-CORRUPT`), or weak wording with an authentic alternative (`MWD-WEAK-ALT`). Never treat `caution` as verified.

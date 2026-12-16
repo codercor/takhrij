@@ -2,7 +2,7 @@
 
 All notable changes to `takhrij` are documented in this file.
 
-## [Unreleased]
+## [2.5.0] - 2026-12-15
 
 ### Added
 

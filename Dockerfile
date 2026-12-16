@@ -16,7 +16,8 @@ FROM debian:bookworm-slim AS runtime
 LABEL org.opencontainers.image.title="takhrij" \
       org.opencontainers.image.description="Offline deterministic Rust linter and MCP server for Quran & hadith quotations, citation bounds, and Mawdu'at advisories." \
       org.opencontainers.image.source="https://github.com/codercor/takhrij" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="MIT" \
+      io.modelcontextprotocol.server.name="io.github.codercor/takhrij"
 
 RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin takhrij
 

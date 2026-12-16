@@ -22,9 +22,9 @@ inputs:
     required: false
     default: "true"
   version:
-    description: "takhrij GitHub release tag to download (e.g. `v2.0.0`)"
+    description: "takhrij GitHub release tag to download (e.g. `v2.5.0`)"
     required: false
-    default: "v2.0.0"
+    default: "v2.5.0"
 
 outputs:
   sarif-file:

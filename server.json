@@ -3,7 +3,7 @@
   "name": "io.github.codercor/takhrij",
   "title": "takhrij",
   "description": "Offline Rust linter for Quran & hadith quotations, citation bounds, and Mawdu'at advisories.",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "repository": {
     "url": "https://github.com/codercor/takhrij",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "cargo",
       "identifier": "takhrij-cli",
-      "version": "2.0.0",
+      "version": "2.5.0",
       "transport": {
         "type": "stdio"
       },

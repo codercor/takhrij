@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>takhrij: Offline Rust linter for Quran, hadith, and Mawdu'at checks</title>
 <meta name="description" content="Offline, deterministic Rust and WebAssembly linter for 6,236 Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation checks, and 75 Mawdu'at advisories.">
+<link rel="canonical" href="https://codercor.github.io/takhrij/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://codercor.github.io/takhrij/">
 <meta property="og:title" content="takhrij: Offline Rust linter for Quran, hadith, and Mawdu'at checks">
 <meta property="og:description" content="Check Quranic verses, 14,982 classical Arabic hadiths, Ma'thur duas, citation bounds, and known Mawdu'at advisories offline in Rust and WebAssembly.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://codercor.github.io/takhrij/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codercor.github.io/takhrij/share.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -17,11 +20,35 @@
   "name": "takhrij",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows, WebAssembly",
-  "softwareVersion": "2.0.0",
+  "softwareVersion": "2.5.0",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://codercor.github.io/takhrij/",
   "codeRepository": "https://github.com/codercor/takhrij",
   "description": "Offline, deterministic Rust linter and reference engine for Quranic verses, 14,982 classical Arabic hadiths (Bukhari, Muslim, Nawawi 40), Ma'thur duas, citation errors, and Open Mawdu'at advisories. Ships as CLI, SARIF 2.1.0 scanner, stdio MCP server, and WebAssembly."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does takhrij use an LLM or external network API during verification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Takhrij runs 100% offline with zero LLMs, embeddings, or network calls in Rust or WebAssembly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does takhrij flag personal prayers or issue religious rulings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unattributed personal supplications return personal_or_unattributed with zero errors, and takhrij performs textual provenance checks only."
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -362,7 +389,7 @@
       </div>
       <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="42" role="img" aria-label="Takhrij diagnostic window catching corrupted Quran text, a fabricated Bukhari citation, and a viral Ramadan hoax">
         <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>takhrij check · v2.0.0</span></div>
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>takhrij check · v2.5.0</span></div>
           <div class="d-win__body">
             <div class="d-side">
               <span class="is-on">Inspector</span><span>Phonetic</span><span>Lookup</span><span>Advisories</span>
@@ -567,7 +594,7 @@
         </div>
       </div>
       <dl class="stats statement-stats">
-        <div><dt>Tools in the source build</dt><dd class="t-stat">8 MCP</dd></div>
+        <div><dt>Tools in the source build</dt><dd class="t-stat">10 MCP</dd></div>
         <div><dt>GitHub Code Scanning</dt><dd class="t-stat">SARIF 2.1</dd></div>
         <div><dt>Offline release binary</dt><dd class="t-stat">5.1&nbsp;MB</dd></div>
       </dl>

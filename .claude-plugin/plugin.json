@@ -1,6 +1,6 @@
 {
   "name": "takhrij",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "description": "Offline deterministic Rust linter & MCP server for Quranic verses, 14,982 lossless classical Arabic hadiths, citation bounds, and Open Mawdu'at advisories.",
   "author": {
     "name": "codercor",
